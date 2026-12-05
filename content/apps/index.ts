@@ -123,6 +123,17 @@ export const allApps: AppEntry[] = [
     },
     icon: img("icons/reel.svg"),
   },
+  {
+    slug: "aljazari",
+    group: "browser",
+    name: { en: "Al-Jazari", ar: "الجزري" },
+    kind: { en: "Web game", ar: "لعبة ويب" },
+    desc: {
+      en: "Rebuild al-Jazari's water machines of 1206 with real physics: a mechanical puzzle game.",
+      ar: "أعِد بناء آلات الجزري المائية بفيزياء حقيقية: لعبة ألغاز ميكانيكية.",
+    },
+    icon: img("icons/aljazari.svg"),
+  },
 ]
 
 /** Apps the owner has not hidden (content/site-settings.json). A hidden app gets no row and no page. */
