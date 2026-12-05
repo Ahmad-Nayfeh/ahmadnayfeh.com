@@ -26,20 +26,32 @@ export const detail: AppDetail = {
       primary: true,
       note: { en: "Made for a phone held upright; works on a computer too.", ar: "مصمّمة للجوال بالوضع الرأسي، وتعمل على الحاسوب أيضًا." },
     },
+    {
+      label: { en: "Download the app (APK)", ar: "نزّل التطبيق (APK)" },
+      href: "aljazari.apk",
+      release: ".",
+      kind: "apk",
+      version: "0.2.0",
+      size: "3.9 MB",
+      note: {
+        en: "Android 7 or newer. Works offline. This build has not yet been tried on a real phone; the browser version is the tested one.",
+        ar: "أندرويد 7 فأحدث. يعمل بلا إنترنت. هذه النسخة لم تُجرَّب بعد على جوال حقيقي؛ نسخة المتصفح هي المختبَرة.",
+      },
+    },
   ],
   features: [
     {
-      title: { en: "Three machines, nine levels", ar: "ثلاث آلات وتسع مراحل" },
+      title: { en: "Three machines, thirteen levels", ar: "ثلاث آلات وثلاث عشرة مرحلة" },
       body: {
-        en: "Make a boat sink exactly on the hour, make a bucket tip at one hundred dirhams, balance a serpent so the Elephant Clock resets itself.",
-        ar: "اجعل زورقًا يغوص عند تمام الساعة، وكفّةً تنقلب عند مئة درهم، ووازن ثعبانًا حتى تعيد ساعة الفيل نفسها بنفسها.",
+        en: "Make a boat sink exactly on the hour, make a bucket tip at one hundred dirhams, balance a serpent so the Elephant Clock resets itself; then take a commission for each machine and design it yourself.",
+        ar: "اجعل زورقًا يغوص عند تمام الساعة، وكفّةً تنقلب عند مئة درهم، ووازن ثعبانًا حتى تعيد ساعة الفيل نفسها بنفسها؛ ثم خذ تكليفًا لكل آلة وصمّمها بنفسك.",
       },
     },
     {
       title: { en: "Physics you can check", ar: "فيزياء يمكن التحقق منها" },
       body: {
-        en: "The simulation is tested against hand calculations (35 automated checks) and gives the same result on every run.",
-        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (٣٥ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
+        en: "The simulation is tested against hand calculations (39 automated checks) and gives the same result on every run.",
+        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (٣٩ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
       },
     },
     {
