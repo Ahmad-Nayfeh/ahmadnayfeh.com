@@ -91,6 +91,20 @@ export const detail: AppDetail = {
       },
     },
     {
+      title: { en: "Rewrite, idea by idea", ar: "إعادة كتابة، فكرةً فكرة" },
+      body: {
+        en: "The recording's ideas are listed first; pick some or all and have them written as a summary, an edited text in the speaker's own words (anything added is shown in brackets), an essay, or a Friday sermon with all its pillars and verses taken from the Quran text, never from the AI. A long recording is written idea by idea, so nothing is squeezed into a few lines.",
+        ar: "تظهر أفكار التسجيل أولاً، فتختار منها ما تريد أو كلها، ليُكتب تلخيصاً، أو تهذيباً بكلمات المتحدث نفسه (وما أُضيف يظهر بين معقوفتين)، أو مقالاً، أو خطبة جمعة بأركانها كاملة وآياتها من نص المصحف لا من الذكاء الاصطناعي. ويُكتب التسجيل الطويل فكرةً فكرة، فلا يُختصر في أسطر قليلة.",
+      },
+    },
+    {
+      title: { en: "Find it by meaning, then cut the clip", ar: "ابحث بالمعنى ثم قصّ المقطع" },
+      body: {
+        en: "Describe an idea in your own words and Voxa shows where it was discussed, even if it was said differently. Play from there, or cut that part as audio, or from the original video.",
+        ar: "اكتب الفكرة بكلماتك فيُريك Voxa أين نوقشت، حتى لو قيلت بكلمات أخرى. استمع من موضعها، أو قصّ ذلك الجزء صوتاً، أو فيديو من الملف الأصلي.",
+      },
+    },
+    {
       title: { en: "Export", ar: "تصدير" },
       body: {
         en: "Word, PDF and TXT, SRT and VTT subtitle files, or the original video with Arabic subtitles printed on it, with or without timestamps and speaker names. A whole series can become one book.",
@@ -120,7 +134,7 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/voxa/summary.webp",
-      caption: { en: "The summary tab: a short summary, the key points and chapters that jump to the audio", ar: "تبويب الملخص: خلاصة قصيرة وأهم النقاط وفصول تنقلك إلى الصوت" },
+      caption: { en: "At a glance, under Rewrite: a short summary, the key points and chapters that jump to the audio", ar: "«نظرة سريعة» في تبويب «إعادة كتابة»: خلاصة قصيرة وأهم النقاط وفصول تنقلك إلى الصوت" },
       shape: "phone",
     },
     {
@@ -243,8 +257,8 @@ export const detail: AppDetail = {
       ar: "كل شيء يعمل داخل المتصفح أو التطبيق، ومكتبتك محفوظة على جهازك حتى بلا حساب.",
     },
     {
-      en: "The pictures and video on this page show the real app with sample content for illustration. The video was recorded before the app's new design.",
-      ar: "الصور والفيديو في هذه الصفحة تعرض التطبيق الحقيقي مع محتوى تجريبي للتوضيح. سُجّل الفيديو قبل التصميم الجديد للتطبيق.",
+      en: "The pictures and video on this page show the real app with sample content for illustration.",
+      ar: "الصور والفيديو في هذه الصفحة تعرض التطبيق الحقيقي مع محتوى تجريبي للتوضيح.",
     },
   ],
   links: [
