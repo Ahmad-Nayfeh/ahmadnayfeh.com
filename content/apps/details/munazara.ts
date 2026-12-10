@@ -18,6 +18,7 @@ export const detail: AppDetail = {
     { en: "Sign in with Google or email", ar: "دخول بحساب Google أو بالبريد" },
     { en: "An assistant arranges your argument", ar: "مساعدٌ يرتّب حجتك" },
     { en: "Public or private debates", ar: "مناظرات عامة أو خاصة" },
+    { en: "A notification when your opponent replies", ar: "إشعارٌ حين يردّ خصمك" },
   ],
   downloads: [
     {
@@ -26,8 +27,8 @@ export const detail: AppDetail = {
       release: ".",
       kind: "apk",
       primary: true,
-      version: "1.0.1",
-      size: "0.9 MB",
+      version: "1.0.2",
+      size: "2.4 MB",
       note: { en: "Android 7 or newer, with Chrome", ar: "أندرويد 7 فأحدث، مع متصفح Chrome" },
     },
     {
