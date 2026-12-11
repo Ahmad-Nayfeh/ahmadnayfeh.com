@@ -9,8 +9,8 @@ export const detail: AppDetail = {
     ar: "أعِد بناء آلات الجزري بفيزياء حقيقية",
   },
   intro: {
-    en: "A mechanical puzzle game about ten machines from al-Jazari's book of 1206: the whistling boat, the tipping bucket with the wine servant, the Elephant Clock, the alternating fountain, the two-cylinder pump, the peacock basin, the scribe's beaker clock, the water train of the castle clock, the perpetual flute with two buckets and the swordsman's candle clock. You set a hole, an axle, a gear or a weight, then watch the water do what the calculation says.",
-    ar: "لعبة ألغاز ميكانيكية عن عشر آلات من كتاب الجزري (٦٠٢هـ / ١٢٠٦م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين، وفنكان السيّاف (ساعة الشمعة). تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
+    en: "A mechanical puzzle game about eleven machines from al-Jazari's book of 1206: the whistling boat, the tipping bucket with the wine servant, the Elephant Clock, the alternating fountain, the two-cylinder pump, the peacock basin, the scribe's beaker clock, the water train of the castle clock, the perpetual flute with two buckets, the swordsman's candle clock and the animal-driven ladle machines. You set a hole, an axle, a gear or a weight, then watch the water do what the calculation says.",
+    ar: "لعبة ألغاز ميكانيكية عن إحدى عشرة آلة من كتاب الجزري (٦٠٢هـ / ١٢٠٦م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين، وفنكان السيّاف (ساعة الشمعة)، والمغرفة التي تديرها دابّة. تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
   },
   facts: [
     { en: "Free game", ar: "لعبة مجانية" },
@@ -31,8 +31,8 @@ export const detail: AppDetail = {
       href: "aljazari.apk",
       release: ".",
       kind: "apk",
-      version: "0.6.0",
-      size: "3.9 MB",
+      version: "0.7.0",
+      size: "4.0 MB",
       note: {
         en: "Android 7 or newer. Works offline. This build has not yet been tried on a real phone; the browser version is the tested one.",
         ar: "أندرويد 7 فأحدث. يعمل بلا إنترنت. هذه النسخة لم تُجرَّب بعد على جوال حقيقي؛ نسخة المتصفح هي المختبَرة.",
@@ -41,7 +41,7 @@ export const detail: AppDetail = {
   ],
   features: [
     {
-      title: { en: "Ten machines, forty-one levels", ar: "عشر آلات وإحدى وأربعون مرحلة" },
+      title: { en: "Eleven machines, forty-five levels", ar: "إحدى عشرة آلة وخمس وأربعون مرحلة" },
       body: {
         en: "Make a boat sink exactly on the hour, make a bucket tip at one hundred dirhams, balance a serpent so the Elephant Clock resets itself, choose the crank and gear that lift water twenty cubits, shape a beaker so the water falls evenly every hour; then take a commission for each machine and design it yourself.",
         ar: "اجعل زورقًا يغوص عند تمام الساعة، وكفّةً تنقلب عند مئة درهم، ووازن ثعبانًا حتى تعيد ساعة الفيل نفسها بنفسها، واختر ذراعًا وترسًا يرفعان الماء عشرين ذراعًا، وشكّل كأسًا ينزل ماؤها بالتساوي كل ساعة؛ ثم خذ تكليفًا لكل آلة وصمّمها بنفسك.",
@@ -50,8 +50,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Physics you can check", ar: "فيزياء يمكن التحقق منها" },
       body: {
-        en: "The simulation is tested against hand calculations (102 automated checks) and gives the same result on every run.",
-        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (١٠٢ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
+        en: "The simulation is tested against hand calculations (112 automated checks) and gives the same result on every run.",
+        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (١١٢ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
       },
     },
     {
@@ -72,6 +72,7 @@ export const detail: AppDetail = {
     { src: "/images/apps/aljazari/castle.webp", caption: { en: "The castle clock: reservoir, float chamber and flow regulator", ar: "ساعة القلعة: الخزانة والرُّبع والدستور" }, shape: "phone" },
     { src: "/images/apps/aljazari/flute.webp", caption: { en: "The perpetual flute: two buckets, two sealed tanks, two siphons", ar: "الزمر الدائم: كفّتان وخزانتان مسدودتان وسيفونان" }, shape: "phone" },
     { src: "/images/apps/aljazari/candle.webp", caption: { en: "The swordsman's candle clock: candle, weight, balls, falcon and swordsman", ar: "فنكان السيّاف: الشمعة والثقّالة والبنادق والبازي والغلام" }, shape: "phone" },
+    { src: "/images/apps/aljazari/ladle.webp", caption: { en: "The ladle machine: a donkey, a quarter-wheel and four ladles", ar: "المغرفة: حمارٌ وربع دولاب وأربع مغارف" }, shape: "phone" },
   ],
   notes: [
     {
