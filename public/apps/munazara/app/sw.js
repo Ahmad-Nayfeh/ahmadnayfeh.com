@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'mxi1tzac';
-const ASSETS = ["./","./assets/index-DGg5yHfY.js","./assets/index-DCSvBj7e.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./fonts/plex-arabic-arabic-400.woff2","./fonts/plex-arabic-arabic-600.woff2","./fonts/plex-arabic-latin-400.woff2","./fonts/plex-arabic-latin-600.woff2"];
+const VERSION = 'mxint1al';
+const ASSETS = ["./","./assets/index-DQOJyROg.js","./assets/index-iBkEMGws.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./fonts/plex-arabic-arabic-400.woff2","./fonts/plex-arabic-arabic-600.woff2","./fonts/plex-arabic-latin-400.woff2","./fonts/plex-arabic-latin-600.woff2"];
 const CACHE = `munazara-${VERSION}`;
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -33,7 +33,7 @@ self.addEventListener('notificationclick', (e) => {
   const target = new URL('./' + (e.notification.data?.url || '#/'), self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ws) => {
     const w = ws.find((c) => c.url.startsWith(self.registration.scope));
-    if (w) return w.navigate ? w.focus().then(() => w.navigate(target)) : w.focus();
+    if (w && w.navigate) return w.focus().then(() => w.navigate(target)).catch(() => self.clients.openWindow(target));
     return self.clients.openWindow(target);
   }));
 });
