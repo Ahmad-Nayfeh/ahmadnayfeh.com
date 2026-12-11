@@ -84,12 +84,34 @@ export const detail: AppDetail = {
   ],
   screenshots: [
     {
-      src: "/images/apps/munazara-shot.webp",
-      shape: "wide",
-      caption: {
-        en: "Writing an argument, a debate with what is waiting on you, and the welcome screen",
-        ar: "كتابة حجة، ومناظرة فيها ما ينتظرك، وشاشة الترحيب",
-      },
+      src: "/images/apps/munazara/inbox.webp",
+      caption: { en: "What is waiting on you, across all your debates", ar: "ما ينتظرك في كل مناظراتك، في مكان واحد" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/munazara/debate.webp",
+      caption: { en: "A debate: the thesis, both sides, and each argument", ar: "مناظرة: الدعوى والطرفان وحجج الدعوى" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/munazara/map.webp",
+      caption: { en: "The debate map: every argument and what answered it", ar: "خريطة المناظرة: كل حجة وما أُقيم عليها" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/munazara/practice.webp",
+      caption: { en: "Practice against a bot, beginner or advanced, no account", ar: "تدرّب مع خصم آلي، مبتدئاً أو متقدّماً، بلا حساب" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/munazara/won.webp",
+      caption: { en: "A practice win, with the coach explaining why", ar: "فوز في التدريب، والمدرّب يشرح السبب" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/munazara/profile.webp",
+      caption: { en: "Your record and settings", ar: "سجلّك وإعداداتك" },
+      shape: "phone",
     },
   ],
   sections: [
