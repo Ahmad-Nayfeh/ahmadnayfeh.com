@@ -19,7 +19,7 @@ export const detail: AppDetail = {
     { en: "An assistant arranges your argument", ar: "مساعدٌ يرتّب حجتك" },
     { en: "Public or private debates", ar: "مناظرات عامة أو خاصة" },
     { en: "A notification when your opponent replies", ar: "إشعارٌ حين يردّ خصمك" },
-    { en: "Practise against a bot first, no account needed", ar: "تدرّبْ أولاً مع خصمٍ آلي، بلا حساب" },
+    { en: "Practise against a bot, beginner or advanced, no account needed", ar: "تدرّبْ مع خصمٍ آلي، مبتدئاً أو متقدّماً، بلا حساب" },
   ],
   downloads: [
     {
