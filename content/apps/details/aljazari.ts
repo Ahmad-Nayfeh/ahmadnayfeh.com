@@ -9,8 +9,8 @@ export const detail: AppDetail = {
     ar: "أعِد بناء آلات الجزري بفيزياء حقيقية",
   },
   intro: {
-    en: "A mechanical puzzle game about eight machines from al-Jazari's book of 1206: the whistling boat, the tipping bucket with the wine servant, the Elephant Clock, the alternating fountain, the two-cylinder pump, the peacock basin, the scribe's beaker clock and the water train of the castle clock. You set a hole, an axle, a gear or a weight, then watch the water do what the calculation says.",
-    ar: "لعبة ألغاز ميكانيكية عن ثماني آلات من كتاب الجزري (٦٠٢هـ / ١٢٠٦م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة. تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
+    en: "A mechanical puzzle game about nine machines from al-Jazari's book of 1206: the whistling boat, the tipping bucket with the wine servant, the Elephant Clock, the alternating fountain, the two-cylinder pump, the peacock basin, the scribe's beaker clock, the water train of the castle clock and the perpetual flute with two buckets. You set a hole, an axle, a gear or a weight, then watch the water do what the calculation says.",
+    ar: "لعبة ألغاز ميكانيكية عن تسع آلات من كتاب الجزري (٦٠٢هـ / ١٢٠٦م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين. تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
   },
   facts: [
     { en: "Free game", ar: "لعبة مجانية" },
@@ -31,7 +31,7 @@ export const detail: AppDetail = {
       href: "aljazari.apk",
       release: ".",
       kind: "apk",
-      version: "0.4.0",
+      version: "0.5.0",
       size: "3.9 MB",
       note: {
         en: "Android 7 or newer. Works offline. This build has not yet been tried on a real phone; the browser version is the tested one.",
@@ -41,7 +41,7 @@ export const detail: AppDetail = {
   ],
   features: [
     {
-      title: { en: "Eight machines, thirty-three levels", ar: "ثماني آلات وثلاث وثلاثون مرحلة" },
+      title: { en: "Nine machines, thirty-seven levels", ar: "تسع آلات وسبع وثلاثون مرحلة" },
       body: {
         en: "Make a boat sink exactly on the hour, make a bucket tip at one hundred dirhams, balance a serpent so the Elephant Clock resets itself, choose the crank and gear that lift water twenty cubits, shape a beaker so the water falls evenly every hour; then take a commission for each machine and design it yourself.",
         ar: "اجعل زورقًا يغوص عند تمام الساعة، وكفّةً تنقلب عند مئة درهم، ووازن ثعبانًا حتى تعيد ساعة الفيل نفسها بنفسها، واختر ذراعًا وترسًا يرفعان الماء عشرين ذراعًا، وشكّل كأسًا ينزل ماؤها بالتساوي كل ساعة؛ ثم خذ تكليفًا لكل آلة وصمّمها بنفسك.",
@@ -50,8 +50,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Physics you can check", ar: "فيزياء يمكن التحقق منها" },
       body: {
-        en: "The simulation is tested against hand calculations (82 automated checks) and gives the same result on every run.",
-        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (٨٢ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
+        en: "The simulation is tested against hand calculations (92 automated checks) and gives the same result on every run.",
+        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (٩٢ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
       },
     },
     {
@@ -70,6 +70,7 @@ export const detail: AppDetail = {
     { src: "/images/apps/aljazari/peacock.webp", caption: { en: "The peacock basin with its two servants", ar: "طاووس الوضوء وغلاماه" }, shape: "phone" },
     { src: "/images/apps/aljazari/beaker.webp", caption: { en: "The scribe's beaker clock", ar: "ساعة الكأس والكاتب" }, shape: "phone" },
     { src: "/images/apps/aljazari/castle.webp", caption: { en: "The castle clock: reservoir, float chamber and flow regulator", ar: "ساعة القلعة: الخزانة والرُّبع والدستور" }, shape: "phone" },
+    { src: "/images/apps/aljazari/flute.webp", caption: { en: "The perpetual flute: two buckets, two sealed tanks, two siphons", ar: "الزمر الدائم: كفّتان وخزانتان مسدودتان وسيفونان" }, shape: "phone" },
   ],
   notes: [
     {
