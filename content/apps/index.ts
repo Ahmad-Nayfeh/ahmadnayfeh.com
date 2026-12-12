@@ -8,7 +8,7 @@ export type { L10n } from "./types"
 
 export interface AppEntry {
   slug: string
-  /** "sync": has a web app and a phone app that share one account. */
+  /** "sync": has a web app and a phone app; some share one account, the games do not. */
   group: "sync" | "android" | "browser"
   name: L10n
   kind: L10n
