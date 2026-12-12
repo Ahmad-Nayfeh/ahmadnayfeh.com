@@ -39,11 +39,9 @@ export const detail: AppDetail = {
   video: {
     src: "/apps/grid-shift/media/grid-shift-explainer-ar.mp4",
     poster: "/apps/grid-shift/media/poster.jpg",
-    captions: "/apps/grid-shift/media/grid-shift-explainer-ar.vtt",
-    captionsLang: "ar",
     title: {
-      en: "What the game is, why it is useful, and how to play it",
-      ar: "ما هي اللعبة، ولماذا هي مفيدة، وكيف تلعبها",
+      en: "Tayyar in three minutes: the control room, the labs, the 3D gallery and the field (silent, with Arabic on-screen text)",
+      ar: "تيّار في ثلاث دقائق: غرفة التحكم والمختبر والمعرض والميدان (بلا صوت، بنصوص عربية على الشاشة)",
     },
   },
   features: [
@@ -191,8 +189,8 @@ export const detail: AppDetail = {
       ar: "اللعبة مبنية على مواصفات ومراجع منشورة (حسابات قصر الدائرة IEC 60909، ومنحنيات الحماية IEC 60255 و IEEE)، وكل تبسيط مكتوب داخل اللعبة في «ملاحظات النموذج».",
     },
     {
-      en: "The voice-over in the video is machine-generated with a synthetic Arabic voice. The video shows the real game in an earlier version (before the 3D city and the control room).",
-      ar: "التعليق الصوتي في الفيديو مولّد آليًا بصوت عربي اصطناعي. الفيديو يعرض اللعبة الحقيقية في إصدار سابق (قبل المدينة ثلاثية الأبعاد وغرفة التحكم).",
+      en: "The video has no voice-over: the on-screen Arabic text explains each step. Everything in it is recorded from the real app (version 1.5.1).",
+      ar: "الفيديو بلا تعليق صوتي: النصوص العربية على الشاشة تشرح كل خطوة. كل ما فيه مسجَّل من التطبيق الحقيقي (الإصدار 1.5.1).",
     },
   ],
 }
