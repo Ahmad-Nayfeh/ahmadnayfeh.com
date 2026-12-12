@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision f350d25). References to other project files are shown as plain text.</header>
+<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision c3a3d27). References to other project files are shown as plain text.</header>
 <h1>Decision log</h1>
 <p>Format: <strong>D-NNN — title</strong> (date). Context → Decision → Alternatives rejected → Evidence → Reversibility.</p>
 <h2>D-001 — Work on branch <code>claude/new-session-k41b2n</code> (2026-11-13)</h2>
@@ -933,6 +933,15 @@
 <li>layout route <code>/lab/earth</code>.</li>
 </ul>
 </li>
+</ul>
+<h2>D-090 — New explainer video: silent, Arabic on-screen text, recorded frame by frame (2026-12-12, owner request)</h2>
+<p>Replaces the narrated video of D-020 on <a href="https://ahmadnayfeh.com/apps/grid-shift/#video" rel="noopener">https://ahmadnayfeh.com/apps/grid-shift/#video</a>. The owner judged the synthetic voice unacceptable and asked for a silent explainer whose meaning comes from on-screen text and the real app.</p>
+<ul>
+<li><strong>Content (about 2:50, 1920×1080, 30 fps, H.264 yuv420p, faststart, no audio track):</strong> hook (a district goes dark) → brand and promise → the district map home → «غرفة التحكم»: Lesson 1 in the 3D night city (locate → isolate → restore), the shift report of seed 8 and «لماذا؟» opening the cable lab with «من مناوبتك» → «المختبر»: the catalogue, the <code>tprot</code> «لكن… فتضيف…» chain (predict first), screen 2 (answer, then the fuse curve and lamps), the earth lab&#39;s touch-voltage plot → «المعرض»: RMU cutaway, transformer cut, cable layers, package substation doors (high tier) → «الميدان»: an interlock refusal with its reason, then the isolation steps → close (free, Arabic, offline, web + Android, the address).</li>
+<li><strong>Pipeline (<code>video/silent/</code>):</strong> <code>shots.cjs</code> records the real production build, one shot per scene, with a virtual clock (<code>lib/vclock.js</code>: <code>performance.now</code>, <code>Date</code>, timers, <code>requestAnimationFrame</code> and every Web Animation advance exactly 1/30 s per frame), so slow software-GL frames still give perfectly smooth 30 fps; taps are recorded with their positions. <code>stage/compose.html</code> + <code>render.js</code> draw every frame from the time alone (kinetic Arabic captions word by word, title cards, the app window with camera moves and a touch indicator); <code>edl.js</code> is the edit; <code>compose.cjs</code> pipes the frames into ffmpeg. Fonts: Readex Pro 600 (headings) and IBM Plex Sans Arabic, the app&#39;s own. Numbers with units are kept as isolated LTR runs.</li>
+<li><strong>No external assets:</strong> everything drawn in code or recorded from the app; no music, no voice. The old pipeline is kept in <code>video/legacy/</code>.</li>
+<li><strong>Site:</strong> the captions file is removed (nothing is spoken); the page note now says the video has no voice-over. The home link says «شاهد فيديو الشرح (3 دقائق)» (app 1.5.1).</li>
+<li>Reversible: yes; re-record with <code>node video/silent/shots.cjs</code> and <code>node video/silent/compose.cjs</code> (usage in the header comments of both scripts; needs <code>npx vite build</code> first).</li>
 </ul>
 
 </main>
