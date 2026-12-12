@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 22999ae). References to other project files are shown as plain text.</header>
+<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision f350d25). References to other project files are shown as plain text.</header>
 <h1>VALIDATION — engine results vs published references</h1>
 <p><em>Generated from test output on 2026-11-13 (engine version 1). Re-run with <code>npx vitest run</code> (61 tests) and <code>npx playwright test</code> (5 e2e). Every row is a passing automated test unless marked otherwise.</em></p>
 <p>Label key: <strong>published</strong> = value printed in the source; <strong>our-3-solver</strong> = agreement of three independent solvers (ours, numpy, pandapower) on the same data (research/04 PF-C1).</p>
@@ -323,6 +323,7 @@
 <td>pass</td>
 </tr>
 </tbody></table>
+<p>The CML/CI rule moved unchanged from <code>sim.ts</code> into <code>src/engine/reliability.ts</code> (<code>customerMinutes</code>, D-057); these goldens, the baseline and the replay tests still pass, and <code>validation/check_rel.py</code> restates them (§7b).</p>
 <h2>5. Deterministic math and RNG (<code>tests/unit</code>)</h2>
 <table>
 <thead>
@@ -468,10 +469,120 @@
 <td>&quot;</td>
 </tr>
 </tbody></table>
+<h2>7b. Independent Python cross-check (<code>validation/</code>, platform round, 2026-12-04)</h2>
+<p>Run <code>bash validation/run_all.sh</code> (numpy 2.4.6, pandapower 3.5.6). The script bundles the TypeScript engine, evaluates it on a fixed case list (<code>validation/dump_engine.ts</code>) and compares with references written from the formulas, not from the TypeScript. It is gate 6 of <code>scripts/gates.mjs</code>; <code>deploy-site.sh</code> refuses to publish if it fails.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Script</th>
+<th>Named cases</th>
+<th>Comparisons</th>
+<th>Failed</th>
+<th>References</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Short circuit (MV 3PH/SLG/LL/DLG with NER, C0 on/off, cable midpoint, LV terminals with KT at c 1.05/1.10, min case, Dyn11 MV-side currents, closed ring, Ith 60 Hz)</td>
+<td><code>check_sc.py</code></td>
+<td>40</td>
+<td>265</td>
+<td>0</td>
+<td>pandapower <code>calc_sc</code>; own numpy harness (with C0, Dyn11 shifts)</td>
+</tr>
+<tr>
+<td>Per-unit (bases, change of base, feeder and transformer z, one-line chains)</td>
+<td><code>check_pu.py</code></td>
+<td>35</td>
+<td>150</td>
+<td>0</td>
+<td>numpy restatement; research/20 E5.1 printed values</td>
+</tr>
+<tr>
+<td>Three-phase (Y/Δ, ±30°, neutral, sequence components, unbalance incl. ACB, S and p(t), Δ↔Y)</td>
+<td><code>check_3ph.py</code></td>
+<td>16</td>
+<td>416</td>
+<td>0</td>
+<td>numpy restatement; research/20 E3.1–E3.3 printed values</td>
+</tr>
+<tr>
+<td>AC power and power factor (series R–L–C, RMS of a sampled wave, S = V·I*, PF and its word, p(t) split, Qc = P(tanφ1 − tanφ2), C star/delta, currents, bank sweep 0–1000 kvar into leading, cable I²R vs PF, bank voltage rating, true PF, resonance order)</td>
+<td><code>check_power.py</code></td>
+<td>22</td>
+<td>340</td>
+<td>0</td>
+<td>numpy/cmath restatement; independent phasor check (bank capacitance in parallel with the load impedance gives the target PF to 1e-12); research/20 E1.2, E1.3, E2.1–E2.4 printed values</td>
+</tr>
+<tr>
+<td>Distribution transformer (rated currents and LV fault level for 500/1000/1500 kVA, regulation first-order and exact at lagging, unity and leading PF, U2 with U1 held, the five SEC off-load taps, losses and efficiency with the maximum-efficiency point, Dyn11/Dyn1 phase shift and MV line currents for an LV single-phase load with zero MV 3I0, parallel units with a tap difference: circulating current and load sharing, IEC 60076-8 eq. 59 sharing)</td>
+<td><code>check_tx.py</code></td>
+<td>31</td>
+<td>224</td>
+<td>0</td>
+<td>numpy restatement of the formulas; pandapower 2-winding transformer (taps on HV, shift_degree, parallel units with init &quot;flat&quot;); IEC 60076-8 clause 6 printed examples (p 0.01, z 0.1 → 1/20; 10 MVA 10 % ‖ 20 MVA 12 % at 27 MVA → 1.01 / 0.84)</td>
+</tr>
+<tr>
+<td>Reliability and FLISR (Ofgem CML/CI with merging, IEEE 1366 SAIDI/SAIFI/CAIDI/MAIFI with the 5-min split and the exact-5.0 boundary, ENS; FLISR plans on the open ring for every cable at peak and night, manual and automatic: tripping device, flagged FPIs, isolating switches, upstream/downstream/left-off RMUs, shed switch, other-feeder current, minutes off per RMU; mid-feeder breaker; the lab&#39;s six-event year in every mode; research/07 GT-1/2/3/5 and docs/labs/rel.md printed values)</td>
+<td><code>check_rel.py</code></td>
+<td>61</td>
+<td>1033</td>
+<td>0</td>
+<td>plain-Python restatement on the physical ring (graph search over switch states); research/07 and rel.md printed values</td>
+</tr>
+<tr>
+<td>Transformer loading, IEC 60076-7:2005 (Table 2 ageing printed values for Kraft and upgraded paper; Annex C 41 steps at ±0.15 K and loss of life 8851 min; Annex E 76.7/114.2 °C; the SEC 500 kVA steady state on a load × air × kiosk grid; the C9 ageing ratio; SEC 51-SDMS-04 emergency table for 500/1000/1500 kVA at 30/40 °C, one-sided; loss of life over mixed days; Riyadh July air profile; summer load shape; EV fleets on arrival and managed, with wrap past midnight; apparent power with EVs at PF 1; six whole days with EVs, heatwave and overload)</td>
+<td><code>check_load.py</code> (with <code>dump_load.ts</code>)</td>
+<td>37</td>
+<td>593</td>
+<td>0</td>
+<td>own Python IEC 60076-7 implementation (steady state, ageing, exact exponential update); days also checked by forward differences at 0.1 min; IEC printed examples</td>
+</tr>
+<tr>
+<td>MV cable sizing (SCC catalogue tables typed again from the PDF and compared value by value; Iz for the lab cases, two touching circuits, the game&#39;s 40 °C value (rounds to 278 A; DPS route 285 A), six cables at 0.15 m on the small-section soil row and the design laying for every section; voltage drop approximate and full phasor for C5, E2, research/20 E6.1 and E6.2, unity PF; IEC 60949 k for Al and Cu; SCC p. 82 0.0937 kA/mm² for 1 s; clearing times of the game relay at 11.37 and 20 kA (M capped at 20); minimum section and withstand; screen 7.0 kA scaled; the screen check with the earth-fault current at the relay&#39;s time (earth element, 0.422 s at 1 kA); the C10 sizing table and its pick 240 mm²)</td>
+<td><code>check_cable.py</code> (with <code>dump_cable.ts</code>)</td>
+<td>30</td>
+<td>108</td>
+<td>0</td>
+<td>numpy/cmath restatement; IEC 60255 SI formula; SCC catalogue and research/20 printed values</td>
+</tr>
+<tr>
+<td>Rooftop PV on LV feeders (the 500 kVA unit&#39;s Z_T from uk/Pk; exact constant-power sweeps for C2, C3, C11, E1, E2, screen 1 and a grid of load/export cases, end and busbar voltage, current, losses; hosting by voltage (PF 1 and 0.95 absorbing, 400 V and 410.26 V busbar) and by the 310 A rating; the crossing length; approximate rise, drop and hosting with the wrong-answer values W-02…W-08; the duck curve for 0/150/300/400 kWp in March, June and December (minimum, peak, ramp, reverse-flow hours, W-12…W-14); C12 and W-17…W-19; ratios 1/0.95 and 1/0.95²; C14 R/X; SEC v3.2 Q(V) points and the Q(V) and IEEE 1547 Cat B equilibria; frozen PVGIS profiles and totals; the seeded Q1/Q2/Q4 instance spaces regenerated here (V-25))</td>
+<td><code>check_pv.py</code> (with <code>dump_pv.ts</code>)</td>
+<td>60</td>
+<td>508</td>
+<td>0</td>
+<td>numpy/cmath restatement (fixed-point sweep, own hosting scan and bisection, own Q(V) bisection); pandapower <code>runpp</code> (ext_grid on 13.8 kV, <code>trafo</code> vk 5 % vkr 0.94 %, <code>line</code> from parameters) to 1e-4; docs/labs/pv.md §11 printed values</td>
+</tr>
+<tr>
+<td>Earthing and earth potential rise (the SLG loop with the substation electrode as fault impedance s·R_E for 0/2/5 km × NER/solid × R_E 1/5/25 Ω × s 1/0.5 against <code>check_sc.py</code>&#39;s numpy harness, EPR &lt; E in every case (review EARTH-I1); the <code>sc</code> engine&#39;s bolted SLG currents NER/solid at 2 km and the busbar, the 3PH current for W-04, the earth element&#39;s IEC SI time and the clearing time; C2/C3 EPR with W-02…W-05; r₀; V(r) at eight distances; C5 with W-07, W-08; touch and steps (C6, W-11); the W-06 linear profile; touch share at ρ 30/300; Dwight with the radius for 2.4/4.8 m and ρ 30…1000, W-12, W-13; SEC Table 1 exact and the crowding ratios; E1–E3; a 135-point grid of every engine function; the seeded Q1–Q3 instance spaces regenerated here (V-17); the reserved IEEE 80 values (V-18) computed and checked absent from the lab&#39;s sources)</td>
+<td><code>check_earth.py</code> (with <code>dump_earth.ts</code>)</td>
+<td>193</td>
+<td>3960</td>
+<td>0</td>
+<td><code>check_sc.py</code> numpy sequence-network harness (to 1e-7); numpy/math restatement; IEC 60255 SI formula; SDCS-03 Part III Table 1 typed again; docs/labs/earth.md §11 printed values</td>
+</tr>
+</tbody></table>
+<p>One documented difference (shown as KNOWN, not a failure): <strong>D-1</strong>, minimum-case earth faults. The frozen game path heats only R1; pandapower also heats R0 as IEC 60909-0 §7.1.2 asks. The labs&#39; path heats R0 when θe is given (D-040), and the harness row with heated R0 equals pandapower.</p>
+<h2>7c. Lab numbers (<code>tests/unit/*-lab.test.ts</code>)</h2>
+<p>Every number a lab shows is computed by the engine at run time; the lab specs (docs/labs/*.md) list the expected values and the unit tests pin them:</p>
+<ul>
+<li>IDMT (<code>idmt-lab.test.ts</code>): E1–E4, C1–C7 keys and wrong-answer values, the grading steps, gG gates.</li>
+<li>Short circuit (<code>sc-lab.test.ts</code>): I″k3 vs distance (game and max case), the 8 kA distance (3.877 / 4.71 km), SLG with the NER (1008 → 619 A), solid earthing (5.00 kA), the per-unit chain (33.14 / 22.47 kA), IEC max case (35.87 / 36.95 kA, κ 1.603, ip 81.3 kA), the Dyn11 MV side (1039.6 A; 618 / 618 / 0 A), κ and ip at the busbar and 2 km, LL and DLG, seeded-item sanity, bidi runs.</li>
+<li>Three-phase (<code>3ph-lab.test.ts</code>, <code>threephase.test.ts</code>): E3.1–E3.3, constant balanced p(t), Q2 55.4 kW, seeded-item sanity, deterministic trig vs Math within 4e-15.</li>
+<li>Power (<code>power-lab.test.ts</code>, <code>power.test.ts</code>): research/20 E1.2/E1.3 (10.779 A lagging, 18.244 A leading), E2.1–E2.4 (2766.2 var, 106.43 kvar, 247.40 kvar, true PF 0.8821), C1–C13 keys and wrong-answer values (W-01…W-20), 800 kvar → 0.952 leading, worked examples (505.58 / 207.46 kvar), the 440 V bank at 400 V (247.93 kvar), seeded-item sanity, every MCQ wrong option has feedback.</li>
+<li>Transformer (<code>tx-lab.test.ts</code>, <code>transformer.test.ts</code>): SEC presets and source status, C2 1443.4 A, C3 24.06 kA, C5 3.990 % (first order 3.890 % named as the approximation), C8 3.35 kW, C9 349.6 kVA, C11 389.74 V on tap 5 at 13.11 kV, C14 33.47 A / 0 A on the MV lines, C16 308.4 A circulating (IEC 300.7 A accepted with a note), C17 12.03 kA for Dyn11 ‖ Dyn1, C18 450.08 kVA (IEC 450), worked examples E1 3.0646 % and E2 3.2748 %, in-grid 3.18 % / 6.86 kW, wrong-answer values W-01…W-33, seeded Q1–Q3 sanity, every MCQ wrong option has feedback.</li>
+<li>Reliability (<code>rel-lab.test.ts</code>): GT-1/2/3, exactly 5.0 min momentary, ENS 1219.02 kWh; plans (FPIs, isolation, capacity shed A3.L at 305 A → 245 A, mirrored feeder B, mid breaker); screen 1 manual 60/77 min and C2 21240, remote 9/13, FLISR 0.625/0.875 (all momentary); the year SAIDI 143.93, SAIFI 2.733 → 1.733 with the breaker, FLISR SAIFI 0.40 and CAIDI 300; ring view per FLISR stage; E1/E2/C11; MCQ keys with feedback for every wrong option; seeded Q1/Q3 with wrong values ≥ 5 % from the key; switch names and SEC source status (no absolute SEC index shown).</li>
+<li>Loading (<code>load-lab.test.ts</code>): SEC basis on IEC Table 5 ONAN (θh 98 °C at K 1 and 35 °C by construction), R 6.267, kiosk +7.5 K; C2 106.4 °C (wrong 98, 88.4, 141.4, 121.4); C4 V(107) 2.828 (wrong 2.5, 1.5, 0.734, 1.866); C5 19 h (averaged 14.27); the July day at peak 0.9 in a kiosk 98.90 °C at 16:43, loss of life 0.348 day; heatwave ×1.782; C8 496.9 kVA; C9 ×7.11; C10 106.44 °C on arrival (20:11) vs 99.03 °C managed vs 98.90 °C; EV energy conserved (10 kWh per car); periodic day; E1 86.02 °C, V 0.251; MCQ keys with feedback for every wrong option; seeded Q1–Q4 never repeat the Try items. The thermal engine is used unchanged (§3b goldens and the game baseline unchanged).</li>
+<li>Cable (<code>cable-lab.test.ts</code>): tables as printed and the chips&#39; status (278 A D, screen and relay A); C2 293.15 A (wrong 384, 288.0, 314.9, 364.8, 300); C3 234.5 A; 40 °C 277.7 A → game 278 vs DPS 285; C5 2.521 % (wrong 1.456, 1.664, 4.367, 2.545), full phasor slightly higher; C6 1.5 % at 2.38 km; k 94.48 / 143.1; 0.2867 s at 11.37 kA; C8 64.43 mm² (wrong 34.50, 120.3, 42.55); E1 255.24 A, E2 1.1851 %, E3 112.26 mm²; C10 188.3 A and pick 240 mm²; MCQ keys with feedback for every wrong option; seeded Q1–Q3 never repeat a Try item or a worked example.</li>
+<li>Rooftop PV (<code>pv-lab.test.ts</code>): V-01…V-25 of docs/labs/pv.md: Z_T 3.008 + j15.7147 mΩ; C2 15.600 V (wrong 27.130, 9.0067, 19.681), exact 414.873 / 415.561 V; C3 19.544 V drop vs 15.600 V rise; hosting 301.5 / 206.3 / 156.8 / 106.1 / 80.1 / 64.4 kW by voltage and 222.9…250.5 kW by current, crossing 0.273 km at 225.5 kW; C5 98.756 kW (wrong 102.564, 197.511, 214.774); PF 0.95 hosting 363.0…95.8 kW; C6 51.05 kW; E1 8.4016 / 8.1338 V; E2 11.6022 / 10.7241 V; E3 145.43 / 156.8 kW; C8 −98.88 kW, ramp 428.88 kW, reverse flow 10–14; C12 175.731 A; C11 422.43 → 415.13 V; Q(V) 421.79 V / 3.55 kvar, IEEE 418.29 V / 22.64 kvar; dated SEC v3.2 / SERA chips; no “leading/lagging” for the inverter; MCQ keys with feedback for every wrong option; seeded Q1/Q2/Q4 never repeat a Try item.</li>
+<li>Earthing (<code>earth-lab.test.ts</code>): V-01…V-17 of docs/labs/earth.md: bolted 3I₀ 855 A (NER, 2 km), 5.00 kA solid, 1008 A busbar, 11.37 kA 3PH, earth element 0.395 s + 0.06 s; with the electrode in the loop 556.86 A / 2784.28 V (34.95 %), solid 1225.88 A / 6129.42 V (76.93 %), 25 Ω 232.28 A / 5807.0 V, clearing 0.587 s; EPR &lt; 7967 V over the whole slider range; C2 2785 V (wrong 928.33, 5000, 56 850), solid 6130 V (× 2.2014); r₀ 3.18310 m; V(r) 2785.0…88.65 V; C5 886.49 V (wrong 1300.43, 443.25); touch 665.77 V, steps 295.50 / 80.59 / 21.11 V; W-06 2619.39 V; touch share 0.51153 / 0.094793; Dwight 40.3861 / 22.4913 Ω (W-12 35.7895, W-13 20.1930); SEC Table 1 exact, crowding 1.160…1.801; E1–E3; dmath ln values; no IEEE 80 tolerable value, body current or probability in the strings; banner and safety card text; quiz keys spread over positions.</li>
+</ul>
+<p>Two independent review rounds per lab recomputed these numbers in Python (research/REVIEW-idmt-lab.md, REVIEW-round2-labs.md, REVIEW-round3-labs.md).</p>
 <h2>8. Not validated (stated openly)</h2>
 <ul>
 <li>Saudi-specific numbers that are assumptions (crew times, customers per substation, cold-load pickup, NER current, FPI thresholds, switchgear duty counts) — no public data; labelled <code>assumption</code> in the in-game Model notes.</li>
-<li>Phase-unbalanced behaviour, transients, transformer thermal ageing — not modelled in v1 (FIDELITY F9).</li>
+<li>Phase-unbalanced behaviour in the game, transients, transformer thermal ageing — not modelled in the game (FIDELITY F9). The three-phase lab computes unbalanced LV loads with its own engine module; the game does not.</li>
 <li>The reference bot (&quot;par&quot;) is a documented heuristic, not an optimum; the &quot;informed reference&quot; is not a strict lower bound (it shares the backfeed heuristic).</li>
 </ul>
 
