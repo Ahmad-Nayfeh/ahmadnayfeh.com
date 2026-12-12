@@ -125,14 +125,15 @@ export const allApps: AppEntry[] = [
   },
   {
     slug: "aljazari",
-    group: "browser",
+    group: "sync",
     name: { en: "Al-Jazari", ar: "الجزري" },
-    kind: { en: "Web game", ar: "لعبة ويب" },
+    kind: { en: "Web game · Android", ar: "لعبة ويب · أندرويد" },
     desc: {
       en: "Rebuild al-Jazari's water machines of 1206 with real physics: a mechanical puzzle game.",
       ar: "أعِد بناء آلات الجزري المائية بفيزياء حقيقية: لعبة ألغاز ميكانيكية.",
     },
     icon: img("icons/aljazari.svg"),
+    thumb: img("aljazari-shot.webp"),
   },
 ]
 
