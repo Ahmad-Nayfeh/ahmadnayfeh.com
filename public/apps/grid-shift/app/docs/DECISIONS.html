@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 178c8f5). References to other project files are shown as plain text.</header>
+<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 6c0189b). References to other project files are shown as plain text.</header>
 <h1>Decision log</h1>
 <p>Format: <strong>D-NNN — title</strong> (date). Context → Decision → Alternatives rejected → Evidence → Reversibility.</p>
 <h2>D-001 — Work on branch <code>claude/new-session-k41b2n</code> (2026-11-13)</h2>
@@ -971,6 +971,8 @@
 <li>layout route <code>/lab/sc</code>.</li>
 </ul>
 </li>
+<li><p><strong>Review r1</strong> (research/REVIEW-chains-sc-tx-rel-r1.md): each break now has a consequence the learner can picture. Step 2: adding magnitudes understates the current. Step 3: one value is not enough for both switchgear and protection. Step 5: solid earthing means more damage and a higher voltage on earthed metalwork, which is why the NER is added. Step 6: the phase element may not start through fault resistance. Also «مقاومةً». Wiring and keys unchanged.</p>
+</li>
 </ul>
 <h2>D-092 — <code>tx</code>: opening chain (roll-out step 5) (2026-12-13)</h2>
 <p><code>tx</code> gains «السلسلة», listed before its six reviewed screens. The screens keep their numbers, addresses (<code>?s=1…6</code>), items, keys and gates (<code>gs.labtx.open.N</code>); the lab takes no shift case or payload.</p>
@@ -981,6 +983,7 @@
 <li><strong>Unchanged:</strong> the chain gates nothing and records no evidence. New storage key <code>gs.labtx.chain</code> only.</li>
 <li><strong>Own review pass:</strong> keys absent at every reachable step with no screen open (C2, C3, C5, C8, C9, C11, C14, C16, C18 values), MutationObserver, focus after each reveal, axe and no sideways scroll at 360 and 1280 px in both languages, Arabic run order. One Minor fixed in the test: the word «ثلث» (C7) matched inside «مثلث» (delta); the word list now names C7&#39;s phrase.</li>
 <li><strong>Tests:</strong> <code>opening-chains</code> unit and e2e rows <code>tx</code> (Q6 set as attempted for the full walk); tx-lab.spec opens <code>?s=1</code>; layout route <code>/lab/tx</code>.</li>
+<li><strong>Review r1</strong> (research/REVIEW-chains-sc-tx-rel-r1.md): the tap break no longer says the LV leaves its band at no load. Screen 4&#39;s 380 V is the edge of the band; the LV leaves it once the load adds the drop. The vector-group step is split so the delta arrives with its own break (M3), making 9 steps. <code>neutral</code> (earthed LV star, screen 5) comes first, then <code>group</code> (the balancing current circulates in the MV delta, so no MV earth current). The <code>group</code> step states C14&#39;s and Q5&#39;s key, so it also waits for «تحقّق» Q5 (<code>afterItems</code>), which supersedes «not the delta&#39;s zero-sequence reason» above. The parallel break now also covers the uk condition, without saying which unit takes more. Smaller fixes: consequences for the rated-current and uk breaks, the losses fix, «مبدّل الجهد بلا حمل» (T76).</li>
 </ul>
 <h2>D-093 — <code>rel</code>: opening chain (roll-out step 6) (2026-12-13)</h2>
 <p><code>rel</code> gains «السلسلة», listed before its three reviewed screens. The screens keep their numbers, addresses (<code>?s=1…3</code>), items, keys and gates (<code>gs.labrel.open.N</code>), and «افهم», «تحقّق» and «للمتقدمين» still open with them. A «لماذا؟» restoration case or a payload opens screen 1 as before. The note &quot;customers and loads are illustrative&quot; now shows under the screens only, since the chain names no customer or load.</p>
@@ -991,6 +994,7 @@
 <li><strong>Unchanged:</strong> the chain gates nothing and records no evidence. New storage key <code>gs.labrel.chain</code> only.</li>
 <li><strong>Own review pass:</strong> keys absent at every reachable step with no screen open (C1 customers, C2, C5, C6, C9, C10 values), MutationObserver, focus after each reveal, axe and no sideways scroll at 360 and 1280 px in both languages, Arabic run order. One Minor fixed: with <code>/lab/rel</code> added to the layout routes, the English h1 «Reliability and restoration» left «restoration» alone on the last line at 360 and 390 px (<code>text-wrap: balance</code> could not help: «and restoration» does not fit after «Reliability»). The lab title now has a no-break space before «restoration», so the two words wrap together.</li>
 <li><strong>Tests:</strong> <code>opening-chains</code> unit and e2e rows <code>rel</code>; rel-lab.spec opens <code>?s=1</code>; layout route <code>/lab/rel</code>.</li>
+<li><strong>Review r1</strong> (research/REVIEW-chains-sc-tx-rel-r1.md): the automatic logic now comes right before the FPIs that tell it where the fault is. New order: NOP → isolating → remote → SAIDI/SAIFI → extra breaker → automatic FLISR (<code>needs: 3</code>) → FPI → capacity. The extra-breaker break is named as the one left from the isolating step (M3b). The isolating break now says why the open point cannot simply be closed. Glossary terms «مفتاح فصل الحمل» (T06) and FLISR spelled out (T85).</li>
 </ul>
 
 </main>
