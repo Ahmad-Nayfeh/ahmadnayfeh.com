@@ -41,11 +41,9 @@ export const detail: AppDetail = {
     },
   ],
   video: {
-    src: "/apps/voxa/media/voxa-intro.mp4",
-    poster: "/apps/voxa/media/poster.jpg",
-    captions: "/apps/voxa/media/voxa-intro.ar.vtt",
-    captionsLang: "ar",
-    title: { en: "Voxa in two minutes", ar: "Voxa في دقيقتين" },
+    src: "/apps/voxa/media/voxa-tour.mp4",
+    poster: "/apps/voxa/media/voxa-tour.jpg",
+    title: { en: "Voxa in one minute", ar: "Voxa في دقيقة" },
   },
   features: [
     {
