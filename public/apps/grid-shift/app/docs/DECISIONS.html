@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision c3a3d27). References to other project files are shown as plain text.</header>
+<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 178c8f5). References to other project files are shown as plain text.</header>
 <h1>Decision log</h1>
 <p>Format: <strong>D-NNN — title</strong> (date). Context → Decision → Alternatives rejected → Evidence → Reversibility.</p>
 <h2>D-001 — Work on branch <code>claude/new-session-k41b2n</code> (2026-11-13)</h2>
@@ -942,6 +942,55 @@
 <li><strong>No external assets:</strong> everything drawn in code or recorded from the app; no music, no voice. The old pipeline is kept in <code>video/legacy/</code>.</li>
 <li><strong>Site:</strong> the captions file is removed (nothing is spoken); the page note now says the video has no voice-over. The home link says «شاهد فيديو الشرح (3 دقائق)» (app 1.5.1).</li>
 <li>Reversible: yes; re-record with <code>node video/silent/shots.cjs</code> and <code>node video/silent/compose.cjs</code> (usage in the header comments of both scripts; needs <code>npx vite build</code> first).</li>
+</ul>
+<h2>D-091 — <code>sc</code>: opening chain; a screen counts as answered once its items have had an attempt (roll-out step 4) (2026-12-13)</h2>
+<p><code>sc</code> gains «السلسلة», listed before its three reviewed screens. The screens keep their numbers, addresses (<code>?s=1…3</code>), items, keys and evidence. A «لماذا؟» shift case or a payload opens the same screen as before (screen 2 for an earth fault, otherwise screen 1).</p>
+<ul>
+<li><p><strong>The chain (8 steps):</strong> dividing by the cable alone grows without limit near the station → source impedance; R/X differ → complex sum; the current falls with distance, not in proportion → fault current against distance; operating values understate the switchgear duty → named maximum case; solid earthing brings the phase-to-earth fault close to the three-phase one → NER; the limited earth current is slow on the phase element → earth-fault element; two voltages and a percentage impedance → per-unit; the delta passes no earth current to the MV side → what the MV relay sees.</p>
+</li>
+<li><p><strong>Waiting:</strong> step 1 has its own predict check and waits for nothing (it states no item&#39;s answer). Steps 2–4 wait for screen 1 (C1–C3), 5–6 for screen 2 (C5, C6), 7–8 for screen 3 (C8–C10).</p>
+</li>
+<li><p><strong>New: <code>screenOpen</code> from the items.</strong> <code>sc</code> has no screen gates (its readouts are open by design). For the chain, screen n counts as answered once each of its items has had a first attempt, read from <code>gs.evItems</code> (<code>ScLab</code> <code>screenOpen</code>). No new storage key except <code>gs.labsc.chain</code>; players who already answered the screens find those steps open.</p>
+</li>
+<li><p><strong>Keys:</strong> no digit; no MCQ key text; C9&#39;s key word «أكبر»/&quot;larger&quot; in no form; C4&#39;s &quot;c cancels at the busbar&quot; stays in «افهم». Q2 (<code>تحقّق</code>) is not stated: step 5 says the NER limits the current, not how it changes with distance.</p>
+</li>
+<li><p><strong>Unchanged:</strong> the chain gates nothing and records no evidence.</p>
+</li>
+<li><p><strong>Own review pass:</strong></p>
+<ul>
+<li>keys absent at every reachable step with no screen open (C1, C2, C3, C5, C8, C9, C10 values);</li>
+<li>a MutationObserver over the walk; focus after each reveal;</li>
+<li>axe and no sideways scroll at 360 and 1280 px in both languages; Arabic run order.</li>
+</ul>
+<p>One Minor fixed: the e2e walk waited a fixed 30 ms for focus after a reveal and flaked on the earth row (en, 1280 px) when the rows ran in sequence. It now polls for the focused step; the focus itself was correct.</p>
+</li>
+<li><p><strong>Tests:</strong></p>
+<ul>
+<li><code>opening-chains</code> unit row <code>sc</code> (C5, C6, C9, C10, Q2 keys; word list; name after need) and e2e row (the awaited items set in <code>gs.evItems</code>);</li>
+<li>sc-lab.spec opens <code>?s=1</code>;</li>
+<li>layout route <code>/lab/sc</code>.</li>
+</ul>
+</li>
+</ul>
+<h2>D-092 — <code>tx</code>: opening chain (roll-out step 5) (2026-12-13)</h2>
+<p><code>tx</code> gains «السلسلة», listed before its six reviewed screens. The screens keep their numbers, addresses (<code>?s=1…6</code>), items, keys and gates (<code>gs.labtx.open.N</code>); the lab takes no shift case or payload.</p>
+<ul>
+<li><strong>The chain (8 steps):</strong> customers&#39; wiring cannot take the cable&#39;s voltage → turns ratio; the same power at a lower voltage → rated current per side; a terminal fault limited only by the unit → impedance voltage uk; the load current in that impedance changes the voltage → voltage drop; the core and windings lose power all their life → no-load and load losses; a long feeder brings the MV low → tap changer; an LV earth fault needs a way back → vector group (Dyn: earthed star on LV, delta on MV); two units on one busbar drive a current between them → parallel operation.</li>
+<li><strong>Waiting:</strong> step 1 has its own predict check and waits for nothing. Steps 2–3 wait for screen 1, then one step each for screens 2–6. The parallel step also waits for «تحقّق» Q6, whose answer its list of conditions gives by elimination (<code>afterItems</code>).</li>
+<li><strong>Keys:</strong> no digit; no MCQ key text; no tap direction or position (C10, Q4); not the delta&#39;s zero-sequence reason (C14, Q5); not C7&#39;s &quot;equal losses, about a third&quot;, C6&#39;s rise with a leading load or C12&#39;s safety steps (the tap fix says only &quot;set once for the site with the unit switched off&quot;, after screen 4).</li>
+<li><strong>Unchanged:</strong> the chain gates nothing and records no evidence. New storage key <code>gs.labtx.chain</code> only.</li>
+<li><strong>Own review pass:</strong> keys absent at every reachable step with no screen open (C2, C3, C5, C8, C9, C11, C14, C16, C18 values), MutationObserver, focus after each reveal, axe and no sideways scroll at 360 and 1280 px in both languages, Arabic run order. One Minor fixed in the test: the word «ثلث» (C7) matched inside «مثلث» (delta); the word list now names C7&#39;s phrase.</li>
+<li><strong>Tests:</strong> <code>opening-chains</code> unit and e2e rows <code>tx</code> (Q6 set as attempted for the full walk); tx-lab.spec opens <code>?s=1</code>; layout route <code>/lab/tx</code>.</li>
+</ul>
+<h2>D-093 — <code>rel</code>: opening chain (roll-out step 6) (2026-12-13)</h2>
+<p><code>rel</code> gains «السلسلة», listed before its three reviewed screens. The screens keep their numbers, addresses (<code>?s=1…3</code>), items, keys and gates (<code>gs.labrel.open.N</code>), and «افهم», «تحقّق» and «للمتقدمين» still open with them. A «لماذا؟» restoration case or a payload opens screen 1 as before. The note &quot;customers and loads are illustrative&quot; now shows under the screens only, since the chain names no customer or load.</p>
+<ul>
+<li><strong>The chain (8 steps):</strong> a radial feeder leaves everyone past the fault waiting for the repair → normally open point (open ring); the station breaker is the only device that breaks fault current, so the whole feeder goes off → isolating the faulted cable with RMU load-break switches; the crew drives and switches by hand → remote switching; each remote command still takes time → automatic FLISR; one fault says nothing about the year → SAIDI and SAIFI; every fault reaches the whole feeder → an extra protected breaker; the logic knows the breaker tripped, not which cable → fault passage indicators; closing the open point can overload the other feeder → checking its capacity.</li>
+<li><strong>Waiting:</strong> step 1 has its own predict check and waits for nothing (the open ring is the screens&#39; given layout). Steps 2–4 wait for screen 1 (C1, C3), 5–6 for screen 2 (C4, C5), 7–8 for screen 3 (C7, C10).</li>
+<li><strong>Keys:</strong> no digit; no MCQ key text; no CAIDI (C6), no IEEE 1366 or Ofgem threshold (C3, Q2), and none of Q4&#39;s safe-work steps (proving dead, earthing, permit), enforced by the unit test&#39;s word list.</li>
+<li><strong>Unchanged:</strong> the chain gates nothing and records no evidence. New storage key <code>gs.labrel.chain</code> only.</li>
+<li><strong>Own review pass:</strong> keys absent at every reachable step with no screen open (C1 customers, C2, C5, C6, C9, C10 values), MutationObserver, focus after each reveal, axe and no sideways scroll at 360 and 1280 px in both languages, Arabic run order. One Minor fixed: with <code>/lab/rel</code> added to the layout routes, the English h1 «Reliability and restoration» left «restoration» alone on the last line at 360 and 390 px (<code>text-wrap: balance</code> could not help: «and restoration» does not fit after «Reliability»). The lab title now has a no-break space before «restoration», so the two words wrap together.</li>
+<li><strong>Tests:</strong> <code>opening-chains</code> unit and e2e rows <code>rel</code>; rel-lab.spec opens <code>?s=1</code>; layout route <code>/lab/rel</code>.</li>
 </ul>
 
 </main>
