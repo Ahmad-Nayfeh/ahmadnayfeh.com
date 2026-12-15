@@ -88,6 +88,13 @@ export const detail: AppDetail = {
         ar: "تدرّب أولاً مع خصم آلي، مبتدئاً أو متقدّماً. وفي مناظراتك الحقيقية يشرح لك المدرّب ما ينتظرك ومعنى كل ردّ، حتى تخفيه. اضغط على مصطلح مثل «إلزام» أو «إفحام» لتقرأ معناه، وافتح «المجرى» لتتبّع المناظرة خطوةً خطوة.",
       },
     },
+    {
+      title: { en: "Build the strongest case", ar: "ابنِ أقوى حجة" },
+      body: {
+        en: "Before you open a debate, list the routes to your claim, pick the strongest and say why. The composer flags absolute words that one counterexample would defeat, and marks a premise that several of your arguments rest on. At the end, the verdict also shows what still stands of each side, not only who won.",
+        ar: "قبل أن تفتح المناظرة، اكتب الطرق إلى دعواك واختر أقواها وقل لماذا. وينبّهك المحرّر إلى الألفاظ العامّة التي يسقطها مثال واحد، وإلى المقدمة التي تقوم عليها أكثر من حجة لك. وفي النهاية يبيّن الحكم ما ثبت من كلام كل طرف، لا مَن فاز فقط.",
+      },
+    },
   ],
   screenshots: [
     {
