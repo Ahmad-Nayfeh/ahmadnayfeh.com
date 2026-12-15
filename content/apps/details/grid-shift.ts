@@ -49,15 +49,15 @@ export const detail: AppDetail = {
     {
       title: { en: "A guided path", ar: "مسار موجَّه" },
       body: {
-        en: "The home screen, \"Path\", shows one next step at a time, in seven units: the first shift, faults, protection, safety, cables and restoration, the transformer, and the basics (three-phase and power). Each unit mixes lessons, labs, 3D exhibits and short checks; nothing is locked, and the path picks up from the progress you already have.",
-        ar: "الشاشة الرئيسية «المسار» تعرض خطوة تالية واحدة في كل مرة، في سبع وحدات: المناوبة الأولى، والأعطال، والحماية، والسلامة، والكابلات واستعادة التغذية، والمحوّل، والأساسيات (الأطوار الثلاثة والقدرة). كل وحدة تجمع دروسًا ومختبرات ومعروضات ثلاثية الأبعاد واختبارات قصيرة؛ لا شيء مقفل، ويبدأ المسار من التقدّم الذي عندك.",
+        en: "The home screen, \"Path\", shows one next step at a time, in seven units: First shift, Fault current, Protection, Safety and earthing, Cables and reliability, Transformers and loads, and Under the hood (three-phase systems and AC power). The units mix lessons, labs, 3D exhibits, field procedures and short checks; nothing is locked, and the path picks up from the progress you already have.",
+        ar: "الشاشة الرئيسية «المسار» تعرض خطوة تالية واحدة في كل مرة، في سبع وحدات: «أول مناوبة»، و«تيار العطل»، و«الحماية»، و«السلامة والتأريض»، و«الكابل والموثوقية»، و«المحوّل والأحمال»، و«ما تحت الغطاء» (الأنظمة ثلاثية الأطوار والقدرة). وتجمع الوحدات دروسًا ومختبرات ومعروضات ثلاثية الأبعاد وإجراءات ميدانية واختبارات قصيرة؛ لا شيء مقفل، ويبدأ المسار من التقدّم الذي عندك.",
       },
     },
     {
       title: { en: "12 labs: predict, understand, check", ar: "12 مختبرًا: توقّع، افهم، تحقّق" },
       body: {
-        en: "Short-circuit current; IDMT protection and grading (IDMT: inverse definite minimum time relays); transformer protection from the fuse to the relay; interlocking; earthing and earth potential rise; sizing a medium-voltage (MV) cable; reliability and restoration; the distribution transformer; loading in summer heat and electric-vehicle charging; rooftop solar on low-voltage (LV) feeders; three-phase systems; AC power and power factor. Each lab asks you to predict first, then explains: an overview, a table of every symbol with its unit and where its value comes from (nameplate, datasheet, standard, network study or an assumption), formulas you can build one term at a time, worked examples that list their inputs before the calculation, and a summary of how to use it. Then it checks you with new questions.",
-        ar: "تيار القصر؛ والحماية الزمنية العكسية والتنسيق (IDMT: مرحّلات زمنها يقصر كلما كبر التيار)؛ وحماية المحوّل من المصهر إلى المرحّل؛ والتعشيق؛ والتأريض وارتفاع جهد الأرض؛ وتحجيم كابل الجهد المتوسط؛ والموثوقية واستعادة التغذية؛ ومحوّل التوزيع؛ والتحميل في الحرّ وشحن السيارات الكهربائية؛ والألواح الشمسية على مغذّيات الجهد المنخفض؛ والأنظمة ثلاثية الأطوار؛ والقدرة ومعامل القدرة. كل مختبر يطلب منك أن تتوقّع أولًا، ثم يشرح: نظرة عامة، وجدول بكل رمز ووحدته ومن أين تأتي قيمته (لوحة البيانات، أو ورقة بيانات المصنّع، أو المعيار، أو دراسة الشبكة، أو افتراض)، ومعادلات تبنيها حدًّا بعد حدّ، وأمثلة محلولة تبدأ بمدخلاتها قبل الحساب، وملخّص لطريقة الاستعمال. ثم يختبرك بأسئلة جديدة.",
+        en: "Short-circuit current; IDMT protection and grading (IDMT: inverse definite minimum time, relays whose operating time falls as the current rises); transformer protection from the fuse to the relay; interlocking; earthing and earth potential rise; sizing a medium-voltage (MV) cable; reliability and restoration; the distribution transformer; loading in summer heat and electric-vehicle charging; rooftop solar on low-voltage (LV) feeders; three-phase systems; AC power and power factor. Each lab asks you to predict first, then explains: an overview, a table of every symbol with its unit and where its value comes from (nameplate, datasheet, standard, network study or an assumption), formulas you can build one term at a time, worked examples that list their inputs before the calculation, and a summary of how to use it. Then it checks you with new questions.",
+        ar: "تيار القصر؛ والحماية الزمنية العكسية والتنسيق (IDMT: زمن عكسي بحدّ أدنى محدّد، مرحّلات زمنها يقصر كلما كبر التيار)؛ وحماية المحوّل من المصهر إلى المرحّل؛ والتعشيق؛ والتأريض وارتفاع جهد الأرض؛ وتحجيم كابل الجهد المتوسط؛ والموثوقية واستعادة التغذية؛ ومحوّل التوزيع؛ والتحميل في الحرّ وشحن السيارات الكهربائية؛ والألواح الشمسية على مغذّيات الجهد المنخفض؛ والأنظمة ثلاثية الأطوار؛ والقدرة ومعامل القدرة. كل مختبر يطلب منك أن تتوقّع أولًا، ثم يشرح: نظرة عامة، وجدول بكل رمز ووحدته ومن أين تأتي قيمته (لوحة البيانات، أو ورقة بيانات المصنّع، أو المعيار، أو دراسة الشبكة، أو افتراض)، ومعادلات تبنيها حدًّا بعد حدّ، وأمثلة محلولة تبدأ بمدخلاتها قبل الحساب، وملخّص لطريقة الاستعمال. ثم يختبرك بأسئلة جديدة.",
       },
     },
     {
@@ -179,8 +179,8 @@ export const detail: AppDetail = {
     {
       q: { en: "Do I need experience with electricity?", ar: "هل أحتاج خبرة في الكهرباء؟" },
       a: {
-        en: "No. Lesson one explains each step when you reach it, hints are available in every shift, and the path starts from the basics if you choose \"Engineering student\".",
-        ar: "لا. الدرس الأول يشرح كل خطوة في وقتها، والتلميحات متاحة في كل مناوبة، ويبدأ المسار من الأساسيات إن اخترت «طالب هندسة».",
+        en: "No. Lesson one explains each step when you reach it, hints are available in every shift, and in the lab catalogue the choice \"Engineering student\" puts the basics (AC power, three-phase systems, the transformer) first.",
+        ar: "لا. الدرس الأول يشرح كل خطوة في وقتها، والتلميحات متاحة في كل مناوبة، وفي قائمة المختبرات يضع اختيار «طالب هندسة» الأساسيات (القدرة، والأنظمة ثلاثية الأطوار، والمحوّل) أولًا.",
       },
     },
     {
