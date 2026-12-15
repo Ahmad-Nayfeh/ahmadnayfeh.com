@@ -26,9 +26,9 @@ export const detail: AppDetail = {
       release: ".",
       kind: "apk",
       primary: true,
-      version: "1.6.0",
+      version: "1.7.0",
       size: "9.0 MB",
-      note: { en: "Android 8 or newer. Works offline. Version 1.6.0 is signed with a new key: if you have an older version, export your progress in Settings, uninstall the old app, install this one, then import.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت. الإصدار 1.6.0 موقَّع بمفتاح جديد: إن كان عندك إصدار أقدم فصدِّر تقدّمك من الإعدادات، واحذف التطبيق القديم، ثم ثبّت هذا الإصدار واستورد تقدّمك." },
+      note: { en: "Android 8 or newer. Works offline. Since version 1.6.0 the app is signed with a new key: if you have version 1.5.1 or older, export your progress in Settings, uninstall the old app, install the new one, then import.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت. منذ الإصدار 1.6.0 صار التطبيق موقَّعًا بمفتاح جديد: إن كان عندك الإصدار 1.5.1 أو أقدم فصدِّر تقدّمك من الإعدادات، واحذف التطبيق القديم، ثم ثبّت الإصدار الجديد واستورد تقدّمك." },
     },
     {
       label: { en: "Play in the browser", ar: "العب في المتصفح" },
