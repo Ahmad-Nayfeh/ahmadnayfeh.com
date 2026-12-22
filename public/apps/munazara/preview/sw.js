@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'mxz5veza';
-const ASSETS = ["./","./assets/index-BL4P_npy.js","./assets/index-jboGA2Qb.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./fonts/plex-arabic-arabic-400.woff2","./fonts/plex-arabic-arabic-600.woff2","./fonts/plex-arabic-latin-400.woff2","./fonts/plex-arabic-latin-600.woff2"];
+const VERSION = 'mxz6crkp';
+const ASSETS = ["./","./assets/index-Cgn3YPmL.js","./assets/index-Bp_-BZ1y.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./fonts/plex-arabic-arabic-400.woff2","./fonts/plex-arabic-arabic-600.woff2","./fonts/plex-arabic-latin-400.woff2","./fonts/plex-arabic-latin-600.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
