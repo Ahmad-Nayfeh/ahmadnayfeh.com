@@ -103,10 +103,17 @@ export const detail: AppDetail = {
       },
     },
     {
+      title: { en: "Organise and listen", ar: "نظّم واستمع" },
+      body: {
+        en: "Put tags on recordings and filter the library by them, see how much each speaker talked, skip long silences, and continue a long lecture from where you stopped.",
+        ar: "ضع وسوماً على تسجيلاتك وصفِّ المكتبة بها، واعرف كم تحدّث كل متحدث، وتخطَّ فترات الصمت الطويلة، وأكمل المحاضرة الطويلة من حيث توقفت.",
+      },
+    },
+    {
       title: { en: "Export", ar: "تصدير" },
       body: {
-        en: "Word, PDF and TXT, SRT and VTT subtitle files, or the original video with Arabic subtitles printed on it, with or without timestamps and speaker names. A whole series can become one book.",
-        ar: "Word و PDF و TXT، وملفات الترجمة SRT و VTT، أو الفيديو الأصلي بترجمة عربية مطبوعة عليه، مع التوقيت وأسماء المتحدثين أو بدونهما. ويمكن أن تصير سلسلة كاملة كتاباً واحداً.",
+        en: "Word, PDF, TXT, Markdown for notes apps and CSV for Excel, SRT and VTT subtitle files, or the original video with Arabic subtitles printed on it, with or without timestamps and speaker names. A whole series can become one book.",
+        ar: "Word و PDF و TXT، وMarkdown لتطبيقات الملاحظات، وCSV لبرنامج Excel، وملفات الترجمة SRT و VTT، أو الفيديو الأصلي بترجمة عربية مطبوعة عليه، مع التوقيت وأسماء المتحدثين أو بدونهما. ويمكن أن تصير سلسلة كاملة كتاباً واحداً.",
       },
     },
     {
