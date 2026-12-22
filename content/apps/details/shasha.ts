@@ -358,8 +358,8 @@ export const detail: AppDetail = {
       ar: "بعد التثبيت الأول يتحدّث التطبيق من داخله (الإصدارات حتى 1.10.1 تحتاج تثبيتاً يدوياً واحداً آخر؛ راجع سؤال التحديث أدناه).",
     },
     {
-      en: "Last published: 2026-11-07. Each new version installs over the previous one, and your data and settings stay as they are.",
-      ar: "آخر نشر: 2026-11-07. كل نسخة جديدة تُثبَّت فوق السابقة، وتبقى بياناتك وإعداداتك كما هي.",
+      en: "Each new version installs over the previous one, and your data and settings stay as they are.",
+      ar: "كل نسخة جديدة تُثبَّت فوق السابقة، وتبقى بياناتك وإعداداتك كما هي.",
     },
     {
       en: "Made by Ahmad Nayfeh. Sponsored segments are skipped using SponsorBlock data (sponsor.ajay.app).",
