@@ -69,22 +69,22 @@ export const detail: AppDetail = {
     {
       title: { en: "Full gestures", ar: "إيماءات كاملة" },
       body: {
-        en: "Brightness and volume up to 200%, double tap to skip, free two-finger zoom, and a screen lock.",
-        ar: "سطوع وصوت حتى 200%، ونقر مزدوج للقفز، وتكبير حر بإصبعين، وقفل للشاشة.",
+        en: "Brightness and volume up to 200%, double tap to skip, free two-finger zoom, press and hold to play faster, and a screen lock.",
+        ar: "سطوع وصوت حتى 200%، ونقر مزدوج للقفز، وتكبير حر بإصبعين، وضغط مطوّل لتسريع التشغيل، وقفل للشاشة.",
       },
     },
     {
       title: { en: "Subtitles and audio tracks", ar: "ترجمة وصوتيات" },
       body: {
-        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background.",
-        ar: "اختر مسار الصوت والترجمة، أو حمّل ‎.srt و‎.ass و‎.vtt، وتحكم بحجم الترجمة ولونها وخلفيتها.",
+        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time.",
+        ar: "اختر مسار الصوت والترجمة، أو حمّل ‎.srt و‎.ass و‎.vtt، وتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف الذي تحمّله يعود مع الفيديو في المرة القادمة.",
       },
     },
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer, repeat, a playlist, picture-in-picture, and a black AMOLED theme.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم، وتكرار، وقائمة تشغيل، وصورة داخل صورة، وسمة سوداء AMOLED.",
+        en: "Speed from 0.25× to 4×, a sleep timer, repeat, a playlist, A–B repeat, an equalizer, picture-in-picture, and dark, black AMOLED or light themes.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، ومعادل صوت، وصورة داخل صورة، وسمة داكنة أو سوداء AMOLED أو فاتحة.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
-        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle and repeat.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار.",
+        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Long recordings continue from where you stopped.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. والمقاطع الطويلة تكمل من حيث توقفت.",
       },
     },
   ],
