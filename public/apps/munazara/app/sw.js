@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'mxyx1wg4';
-const ASSETS = ["./","./assets/index-DMyT_CFs.js","./assets/index-GxdgOagx.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./fonts/plex-arabic-arabic-400.woff2","./fonts/plex-arabic-arabic-600.woff2","./fonts/plex-arabic-latin-400.woff2","./fonts/plex-arabic-latin-600.woff2"];
+const VERSION = 'mxyx6hzk';
+const ASSETS = ["./","./assets/index-o-gddBno.js","./assets/index-GxdgOagx.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./fonts/plex-arabic-arabic-400.woff2","./fonts/plex-arabic-arabic-600.woff2","./fonts/plex-arabic-latin-400.woff2","./fonts/plex-arabic-latin-600.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
@@ -18,7 +18,8 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req).catch(() => caches.match('./index.html')));
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
+  // ignoreVary: every file is one fixed version, and some hosts send `Vary: Origin`, which would miss the stored copy
+  e.respondWith(caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(req)));
 });
 // Web Push: show the server's message; a tap opens (or focuses) the debate.
 self.addEventListener('push', (e) => {
