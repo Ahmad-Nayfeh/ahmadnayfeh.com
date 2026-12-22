@@ -27,7 +27,7 @@ export const detail: AppDetail = {
       release: "tv",
       kind: "apk",
       primary: true,
-      version: "1.10.1",
+      version: "1.11.1",
       size: "31.8 MB",
       note: {
         en: "Google TV and Android TV (Android 7.1 or newer), and Amazon Fire TV (Fire OS 6 or newer)",
@@ -39,8 +39,8 @@ export const detail: AppDetail = {
       href: "shasha-mobile.apk",
       release: "mobile",
       kind: "apk",
-      version: "1.10.1",
-      size: "3.8 MB",
+      version: "1.11.1",
+      size: "3.9 MB",
       note: { en: "Android 8 or newer", ar: "أندرويد 8 فأحدث" },
     },
     {
@@ -48,7 +48,7 @@ export const detail: AppDetail = {
       href: "shasha-setup.zip",
       release: "kit",
       kind: "zip",
-      size: "55.2 MB",
+      size: "55.3 MB",
       note: {
         en: "For the first install on a TV, from your computer",
         ar: "لأول تثبيت على التلفاز، من حاسوبك",
@@ -103,6 +103,13 @@ export const detail: AppDetail = {
       body: {
         en: "On the TV: play a video, choose a duration (20 minutes, for example), and turn off the picture while the sound continues. Playback stops by itself.",
         ar: "على التلفاز: شغّل فيديو، واختر مدة (مثلاً 20 دقيقة)، وأطفئ الصورة مع بقاء الصوت. ينتهي التشغيل وحده.",
+      },
+    },
+    {
+      title: { en: "Video chapters", ar: "فصول الفيديو" },
+      body: {
+        en: "On the TV, the seek bar shows a video's chapters and their names, and a list takes you straight to any of them.",
+        ar: "على التلفاز: شريط التقديم يبيّن فصول الفيديو وأسماءها، ومن القائمة تنتقل إلى أي فصل مباشرة.",
       },
     },
   ],
