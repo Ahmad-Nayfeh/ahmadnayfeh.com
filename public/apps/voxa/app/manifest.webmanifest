@@ -1,0 +1,50 @@
+{
+  "name": "Voxa",
+  "short_name": "Voxa",
+  "description": "تفريغ الصوت والفيديو إلى نص",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#0f5c5a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "icons/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تسجيل جديد",
+      "url": "./#/transcribe?tab=record"
+    },
+    {
+      "name": "تفريغ ملف",
+      "url": "./#/transcribe"
+    },
+    {
+      "name": "تفريغ مباشر",
+      "url": "./#/live"
+    }
+  ]
+}
