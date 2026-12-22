@@ -16,7 +16,7 @@
 }
 
 /* =========================================================================
- * "Two Scripts" — design tokens (November 2026).
+ * "Two Scripts" - design tokens (November 2026).
  *
  * A bold, typographic look built on the fact that the site speaks two
  * languages: one saturated blue, ink black, white, and very large type in
@@ -830,16 +830,30 @@
 }
 
 /* Arabic / RTL content */
+/* Direction follows the writing itself, never an outer element: an English article inside the
+   Arabic site stays left to right. So everything here uses start/end, not [dir="rtl"] rules. */
 .prose {
-  text-align: left;
+  text-align: start;
 }
-[dir="rtl"] .prose {
-  text-align: right;
+.prose :where(ul, ol) {
+  padding-inline: 1.625em 0;
 }
-[dir="rtl"] .prose ul,
-[dir="rtl"] .prose ol {
-  padding-right: 1.625em;
+.prose :where(li) {
+  padding-inline: 0.375em 0;
+}
+.prose :where(blockquote) {
+  border-left-width: 0;
   padding-left: 0;
+  border-inline-start: 3px solid hsl(var(--accent) / 0.55);
+  padding-inline-start: 1.1em;
+}
+.prose :where(th, td) {
+  text-align: start;
+}
+.prose video {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
 }
 
 /* =========================================================================
@@ -871,30 +885,22 @@
 }
 .project-prose-container ul {
   list-style: none;
-  padding-left: 0;
+  padding-inline: 0;
 }
 .project-prose-container ul > li {
   position: relative;
-  padding-left: 1.4rem;
+  padding-inline: 1.4rem 0;
   margin: 0.55rem 0;
 }
 .project-prose-container ul > li::before {
   content: "";
   position: absolute;
-  left: 0.15rem;
+  inset-inline-start: 0.15rem;
   top: 0.72em;
   width: 7px;
   height: 7px;
   border-radius: 9999px;
   background: hsl(var(--accent));
-}
-[dir="rtl"] .project-prose-container ul > li {
-  padding-left: 0;
-  padding-right: 1.4rem;
-}
-[dir="rtl"] .project-prose-container ul > li::before {
-  left: auto;
-  right: 0.15rem;
 }
 .project-gallery {
   display: grid;
@@ -1101,12 +1107,15 @@ code[data-theme] span {
 }
 
 /* Wide content inside writings scrolls inside its own box, never the page. */
-.article-body table,
-.project-prose-container table,
-.about-story table {
-  display: block;
+.table-scroll {
   max-width: 100%;
+  margin-block: 2em;
   overflow-x: auto;
+}
+.prose .table-scroll table {
+  width: max-content;
+  min-width: 100%;
+  margin-block: 0;
 }
 .article-body .katex-display,
 .project-prose-container .katex-display {
@@ -1373,7 +1382,7 @@ html.theme-anim *::after {
 .app-theme-tayyar {
   --brand: 216 33% 12%;               /* #141b26 */
   --brand-deep: 216 45% 6%;
-  --accent: 37 90% 42%;               /* #cc8a0b */
+  --accent: 37 92% 31%;               /* #986206, readable as text */
   --section-accent: var(--accent);
   background:
     radial-gradient(900px 420px at 100% 0%, hsl(40 89% 60% / 0.08), transparent 60%),
@@ -1424,7 +1433,7 @@ html.theme-anim *::after {
 .app-theme-munazara {
   --brand: 175 56% 16%;               /* #12403C */
   --brand-deep: 176 60% 10%;
-  --accent: 38 67% 41%;               /* #B07D22 */
+  --accent: 38 72% 32%;               /* #8C6117, readable as text on paper */
   --section-accent: var(--accent);
   background:
     radial-gradient(900px 420px at 100% 0%, hsl(38 67% 45% / 0.07), transparent 60%),

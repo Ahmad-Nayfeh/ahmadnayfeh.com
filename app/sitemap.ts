@@ -8,9 +8,8 @@ import { siteConfig } from "@/config/site"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, posts] = await Promise.all([getAllProjects(), getAllPosts()])
   const base = siteConfig.url
-  const now = new Date()
-  const both = (path: string, priority: number, lastModified: Date = now) =>
-    ["", "/ar"].map((prefix) => ({ url: `${base}${prefix}${path}`, lastModified, changeFrequency: "monthly" as const, priority }))
+  const both = (path: string, priority: number, lastModified?: Date) =>
+    ["", "/ar"].map((prefix) => ({ url: `${base}${prefix}${path}`, ...(lastModified ? { lastModified } : {}), alternates: { languages: { en: `${base}${path}`, ar: `${base}/ar${path}` } }, changeFrequency: "monthly" as const, priority }))
 
   return [
     ...both("/", 1),
@@ -26,6 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })),
     ...both("/about/", 0.7),
-    { url: `${base}/apps/marathon/privacy/`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.2 },
+    { url: `${base}/apps/marathon/privacy/`, changeFrequency: "yearly" as const, priority: 0.2 },
   ]
 }

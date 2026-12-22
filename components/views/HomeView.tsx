@@ -59,6 +59,15 @@ export default async function HomeView({ locale }: { locale: Locale }) {
                   </li>
                 ))}
               </ul>
+              {/* The rest of the apps by icon only. */}
+              <div className="mt-4 flex flex-wrap gap-2" aria-hidden>
+                {otherApps
+                  .filter((a) => !homeApps.includes(a))
+                  .map((app) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={app.slug} src={app.icon} alt="" className="app-icon h-9 w-9" />
+                  ))}
+              </div>
               <span className={`${more} mt-auto self-start pt-7 text-accent`}>
                 {d.apps.all} <Arrow size={16} className="nudge-x" />
               </span>

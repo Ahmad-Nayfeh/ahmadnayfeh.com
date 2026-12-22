@@ -3,7 +3,7 @@ title: "التنبؤ بقدرة الرياح"
 slug: "wind-power-forecasting"
 lang: "ar"
 date: "2025-04-24"
-coverImage: "/images/projects/wind-power-forecasting.jpg"
+coverImage: "/images/projects/wind-power-forecasting.webp"
 tags: ["Deep Learning", "Time Series", "Energy"]
 excerpt: "التنبؤ بالقدرة الخارجة من توربين رياح: نموذج LSTM مباشر في مواجهة مسار من مرحلتين LSTM → الغابة العشوائية (Random Forest). النموذج المباشر يخفض الخطأ إلى النصف."
 category: "Lab"
@@ -66,14 +66,14 @@ result: "نموذج LSTM المباشر: RMSE يساوي 375 kW، مقابل 720
 
 | LSTM المباشر                                                             | LSTM غير المباشر                                                               |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| ![منحنيات تعلّم LSTM المباشر](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.png) | ![منحنيات تعلّم LSTM غير المباشر](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.png) |
+| ![منحنيات تعلّم LSTM المباشر](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp) | ![منحنيات تعلّم LSTM غير المباشر](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp) |
 |                                                                         |                                                                             |
 
 ### أمثلة على المخرجات: الفعلي مقابل المتنبأ به (مجموعة الاختبار)
 
 | LSTM المباشر                                                                            | RF غير المباشر                                                                        |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![المباشر: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.png) | ![RF: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.png) |
+| ![المباشر: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp) | ![RF: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp) |
 
 
 ## الخطوات التالية

@@ -1,0 +1,73 @@
+// Makes the picture shown when a page is shared (WhatsApp, LinkedIn, X): public/og/<locale>/<key>.jpg,
+// 1200 x 630, one per page and language, from the built site. Also public/apple-touch-icon.png.
+//
+//   pnpm build && NODE_PATH=$(npm root -g) node scripts/og.mjs && pnpm build
+//
+// Run it by hand after adding an app, project or entry, or changing a title. A page without its own
+// card uses the home card, so forgetting this never breaks anything. Needs Playwright on the machine
+// (not a dependency of the site).
+import { createRequire } from "node:module"
+import { readdirSync, readFileSync, mkdirSync, existsSync } from "node:fs"
+import { extname, join } from "node:path"
+
+const { chromium } = createRequire(process.env.NODE_PATH ? join(process.env.NODE_PATH, "x.js") : import.meta.url)("playwright")
+const data = (file) => {
+  const type = { ".woff2": "font/woff2", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" }[extname(file)]
+  return `data:${type};base64,${readFileSync(file).toString("base64")}`
+}
+const font = (name, file, weight) => `@font-face{font-family:${name};font-weight:${weight};src:url(${data(`app/font-files/${file}`)})}`
+const css = `${font("Bri", "bricolage-600-800.woff2", "600 800")}${font("Alx", "alexandria-600-800.woff2", "600 800")}${font("Int", "inter-100-900.woff2", "100 900")}${font("PlA", "plex-arabic-500.woff2", 500)}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;color:#fff;font:500 29px/1.45 PlA,Int;background:radial-gradient(70% 90% at 100% 110%,#5470ff66,transparent),linear-gradient(135deg,#1B3BDB,#142CA8);display:flex}
+[lang=en]{font-family:Int}.t{flex:1;padding:60px 64px;display:flex;flex-direction:column;min-width:0}.k{display:flex;align-items:center;gap:14px;font-size:24px;opacity:.9}
+.m{margin:auto 0}h1{font:800 84px/1 Bri,Alx;letter-spacing:-.035em;text-wrap:balance}[lang=ar] h1{font-family:Alx,Bri;letter-spacing:0;line-height:1.3}h1.l{font-size:60px;line-height:1.07}[lang=ar] h1.l{font-size:50px;line-height:1.4}
+p{margin-top:24px;max-width:21em;color:#ffffffdd;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.i{width:104px;height:104px;border-radius:24px;margin-bottom:26px;display:block}
+.p{width:470px;margin:60px 0;border-radius:28px 0 0 28px;background:#fff top center/cover;box-shadow:0 30px 70px #0006}[lang=ar] .p{border-radius:0 28px 28px 0}.o{font:800 74px/1.1 Alx;color:#6f88f5}[lang=ar] .o{font-family:Bri;letter-spacing:-.03em}`
+const esc = (s) => s.replace(/[&<]/g, (c) => (c === "&" ? "&amp;" : "&lt;"))
+const unesc = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+
+const jobs = []
+for (const locale of ["en", "ar"]) {
+  const base = locale === "ar" ? "out/ar" : "out"
+  const add = (key, dir, extra = {}) => {
+    const file = join(base, dir, "index.html")
+    if (!existsSync(file)) return
+    const html = readFileSync(file, "utf8")
+    const h1 = html.match(/<h1([^>]*)>([\s\S]*?)<\/h1>/)
+    const lang = h1[1].match(/lang="(\w+)"/)?.[1] ?? locale
+    const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
+    jobs.push({ out: `public/og/${locale}/${key}.jpg`, lang, title: unesc(h1[2].replace(/<[^>]+>/g, "")).trim(), desc: unesc(desc), ...extra(html) })
+  }
+  const none = () => ({})
+  add("home", ".", () => ({ other: locale === "en" ? "أحمد نايفه" : "Ahmad Nayfeh" }))
+  for (const k of ["apps", "projects", "notebook", "about"]) add(k, k, none)
+  const slugs = (d) => readdirSync(join(base, d), { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(base, d, e.name, "index.html"))).map((e) => e.name)
+  const picture = (html, re) => { const m = html.match(re)?.[1]; return m && existsSync(join("public", m)) ? join("public", m) : undefined }
+  for (const s of slugs("apps")) {
+    const icon = ["png", "svg"].map((e) => `public/images/apps/icons/${s}.${e}`).find(existsSync)
+    // A "card" picture has its own title in it, so the app's home screen is shown instead when there is one.
+    const pic = [`${s}/home`, `${s}/main`, `${s}-shot`, `${s}-card`].map((e) => `public/images/apps/${e}.webp`).find(existsSync)
+    add(`app-${s}`, `apps/${s}`, () => ({ icon, pic }))
+  }
+  for (const s of slugs("projects")) add(`project-${s}`, `projects/${s}`, (h) => ({ pic: picture(h, /src="(\/images\/projects\/[^"]+)"/) }))
+  for (const s of slugs("notebook")) add(`post-${s}`, `notebook/${s}`, none)
+  mkdirSync(`public/og/${locale}`, { recursive: true })
+}
+
+const browser = await chromium.launch()
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
+    for (let j; (j = jobs.shift()); ) {
+      const text = j.icon || j.pic ? j.desc.length < 200 : true
+      await page.setContent(
+        `<!doctype html><html lang="${j.lang}" dir="${j.lang === "ar" ? "rtl" : "ltr"}"><style>${css}</style><div class="t"><div class="k" dir="ltr" style="justify-content:${j.lang === "ar" ? "flex-end" : "flex-start"}">ahmadnayfeh.com</div><div class="m">${j.icon ? `<img class="i" src="${data(j.icon)}">` : ""}${j.other ? `<div class="o">${j.other}</div>` : ""}<h1 class="${j.title.length > 16 ? "l" : ""}">${esc(j.title)}</h1>${text ? `<p style="${j.pic ? "" : "max-width:31em"}">${esc(j.desc)}</p>` : ""}</div></div>${j.pic ? `<div class="p" style="background-image:url(${data(j.pic)})"></div>` : ""}</html>`,
+      )
+      await page.evaluate(() => document.fonts.ready)
+      await page.screenshot({ path: j.out, type: "jpeg", quality: 82 })
+    }
+  }),
+)
+const icon = await browser.newPage({ viewport: { width: 180, height: 180 } })
+await icon.setContent(`<style>*{margin:0}img{width:180px;height:180px;display:block}body{background:#1B3BDB}</style><img src="${data("app/icon.svg")}">`)
+await icon.screenshot({ path: "public/apple-touch-icon.png" })
+await browser.close()

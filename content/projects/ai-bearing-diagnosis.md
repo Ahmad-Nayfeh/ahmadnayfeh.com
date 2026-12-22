@@ -2,7 +2,7 @@
 title: "Bearing Fault Diagnosis with a 1D CNN"
 slug: "ai-bearing-diagnosis"
 date: "2025-06-09"
-coverImage: "/images/projects/ai-bearing-diagnosis.jpg"
+coverImage: "/images/projects/ai-bearing-diagnosis.webp"
 tags: ["Deep Learning", "Signal Processing", "Predictive Maintenance"]
 excerpt: "A 1D CNN that classifies bearing faults from raw vibration signals (CWRU dataset), tested on an unseen motor load and under added noise, with a Streamlit app for uploading a signal."
 category: "Research"
@@ -48,7 +48,7 @@ result: "100% on an unseen motor load; 87% with 50% added noise"
 - **Noise is where it breaks.** At 50% noise, ball faults are mostly mistaken for inner-race faults (BF recall 9%). At 75%, almost everything is called an inner-race fault. A real sensor in a noisy plant would need noise augmentation in training, or denoising before the model.
 - **The app handles real-length signals.** Inputs shorter than a window are extended by reflection padding; longer ones are cut into overlapping windows, and the class probabilities are averaged across them.
 
-![The Streamlit app](/images/projects/ai-bearing-diagnosis/demo.png)
+![The Streamlit app](/images/projects/ai-bearing-diagnosis/demo.webp)
 
 ## Built with
 

@@ -2,7 +2,7 @@
 title: "Frequency Decomposition Explorer"
 slug: "frequency-decomposition-explorer"
 date: "2025-04-29"
-coverImage: "/images/projects/frequency-decomposition-explorer.jpg"
+coverImage: "/images/projects/frequency-decomposition-explorer.webp"
 tags: ["Signal Processing", "Image Processing"]
 excerpt: "An interactive Streamlit app to visualize, isolate, and reconstruct 1D or 2D signals based on their frequency bands using FFT and IFFT."
 category: "Lab"
@@ -52,7 +52,7 @@ Frequency decomposition is fundamental in signal processing, but rarely visualiz
 - Exposed noise and sharp edge contributions by isolating high-frequency bands
 
 
-![Streamlit UI Demo](/images/projects/frequency-decomposition-explorer/demo1.png)
+![Streamlit UI Demo](/images/projects/frequency-decomposition-explorer/demo1.webp)
 
 ## Reflection
 

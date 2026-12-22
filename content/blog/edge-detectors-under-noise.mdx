@@ -4,7 +4,7 @@ slug: "edge-detectors-under-noise"
 date: "2026-10-24"
 tags: ["Image Processing", "Computer Vision", "OpenCV"]
 excerpt: "Four edge detectors scored against edges known to the pixel, from a clean image to heavy noise. Sobel and Scharr are practically the same detector; what decides the result is smoothing before the gradient and thinning after it, which is exactly what Canny adds."
-coverImage: "/images/blog/edge-detectors-noise/f1-vs-noise.png"
+coverImage: "/images/blog/edge-detectors-noise/f1-vs-noise.webp"
 featured: false
 ---
 
@@ -28,7 +28,7 @@ To score an edge detector you need to know where the true edges are. In a photog
 - **Real-looking edges:** each scene is drawn at four times the size and then shrunk, so the edges are soft over a pixel, like in a real photo.
 - **True edges:** wherever two regions meet. The gradient background has no edges, so a detector that fires on it is wrong.
 
-**Noise:** Gaussian noise with a standard deviation of 0 to 60 grey levels, on a 0–255 scale. At 60 the image is very noisy, though the shapes are still clear to the eye.
+**Noise:** Gaussian noise with a standard deviation of 0 to 60 grey levels, on a 0-255 scale. At 60 the image is very noisy, though the shapes are still clear to the eye.
 
 **The score:** F1, which combines two questions.
 
@@ -61,7 +61,7 @@ canny = cv2.Canny(cv2.GaussianBlur(img, (0, 0), 1.5).astype(np.uint8), 255 * t /
 
 ## Results
 
-![Edge F1 against noise, mean and standard deviation over 30 test scenes](/images/blog/edge-detectors-noise/f1-vs-noise.png)
+![Edge F1 against noise, mean and standard deviation over 30 test scenes](/images/blog/edge-detectors-noise/f1-vs-noise.webp)
 
 | Noise (sd) | Sobel | Scharr | Blur + Sobel | Canny |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ canny = cv2.Canny(cv2.GaussianBlur(img, (0, 0), 1.5).astype(np.uint8), 255 * t /
 
 And what the detectors produce at noise 30:
 
-![One test scene, clean and with noise of sd 30, and three detectors' output on the noisy one](/images/blog/edge-detectors-noise/examples.png)
+![One test scene, clean and with noise of sd 30, and three detectors' output on the noisy one](/images/blog/edge-detectors-noise/examples.webp)
 
 ## What the numbers say
 

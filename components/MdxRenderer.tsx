@@ -4,7 +4,7 @@
 // Pipeline:
 //   - remark-gfm        : GitHub-flavored markdown (tables, task lists, autolinks)
 //   - remark-math       : recognize $...$ (inline) and $$...$$ (block) as math
-//   - rehype-katex      : render math via KaTeX (CSS imported in app/layout.tsx)
+//   - rehype-katex      : render math via KaTeX (CSS imported here, so only entries load it)
 //   - rehype-pretty-code: syntax highlight via Shiki (server-rendered tokens)
 //
 // rehype-raw is intentionally NOT included: MDX already supports JSX, so raw
@@ -16,6 +16,8 @@ import remarkMath from "remark-math"
 import rehypeKatex from "rehype-katex"
 import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
+import "katex/dist/katex.min.css"
+import { TableScroll, TableHead } from "@/components/ProseTable"
 import type { Options as PrettyCodeOptions } from "rehype-pretty-code"
 
 const prettyCodeOptions: PrettyCodeOptions = {
@@ -27,6 +29,17 @@ const prettyCodeOptions: PrettyCodeOptions = {
   },
   keepBackground: false,
   defaultLang: "plaintext",
+}
+
+/** Wide formulas scroll sideways inside their own box; make that box reachable with the keyboard. */
+type HastNode = { type: string; properties?: Record<string, unknown>; children?: HastNode[] }
+function rehypeFocusableMath() {
+  const walk = (node: HastNode) => {
+    const cls = node.properties?.className
+    if (Array.isArray(cls) && cls.includes("katex-display")) node.properties = { ...node.properties, tabIndex: 0 }
+    node.children?.forEach(walk)
+  }
+  return (tree: HastNode) => walk(tree)
 }
 
 interface MdxRendererProps {
@@ -44,11 +57,14 @@ export default function MdxRenderer({ source }: MdxRendererProps) {
             rehypePlugins: [
               rehypeSlug,
               rehypeKatex,
+              rehypeFocusableMath,
               [rehypePrettyCode, prettyCodeOptions],
             ],
           },
         }}
         components={{
+          table: TableScroll,
+          th: TableHead,
           a: (props) => {
             const href = props.href || ""
             if (href.startsWith("http") || href.startsWith("//")) {

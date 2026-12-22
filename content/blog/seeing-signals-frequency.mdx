@@ -6,17 +6,17 @@ tags: ["Signal Processing", "Computer Vision"]
 excerpt: "Discover how frequency analysis forms the backbone of modern technology, from image processing to medical imaging, and how understanding frequencies offers a philosophical lens into the nature of reality itself."
 readTime: "22 min read"
 featured: true
-coverImage: "/images/blog/frequency-shapes-world.jpg"
+coverImage: "/images/blog/frequency-shapes-world.webp"
 ---
 # Seeing Signals: How Frequency Shapes the World Around Us
 
 ## The Hidden Language of Reality
 
-Have you ever stood on a shoreline, watching waves crash against the rocks? Or perhaps you've felt the gentle vibration of a buzzing phone in your pocket? These experiences, seemingly disconnected, share a profound commonality – they are expressions of frequency, nature's fundamental language that governs everything from the smallest quantum vibrations to the largest cosmic oscillations.
+Have you ever stood on a shoreline, watching waves crash against the rocks? Or perhaps you've felt the gentle vibration of a buzzing phone in your pocket? These experiences, seemingly disconnected, share a profound commonality - they are expressions of frequency, nature's fundamental language that governs everything from the smallest quantum vibrations to the largest cosmic oscillations.
 
 What if I told you that your entire perception of reality is, in essence, your brain's interpretation of frequencies?
 
-The colors you see, the sounds you hear, the textures you feel – all are manifestations of waves with different frequencies. Even more fascinating is that mathematics has given us the tools to speak this language, to decode these patterns, and in the process, to unveil realities invisible to our biological senses.
+The colors you see, the sounds you hear, the textures you feel - all are manifestations of waves with different frequencies. Even more fascinating is that mathematics has given us the tools to speak this language, to decode these patterns, and in the process, to unveil realities invisible to our biological senses.
 
 As an electrical engineer working at the intersection of signal processing and artificial intelligence, I've come to see frequency analysis as more than just a technical tool. It's a philosophical lens through which we can understand how information flows through systems, whether those systems are digital computers, human brains, or the natural world around us.
 
@@ -26,11 +26,11 @@ Let us embark on a journey to understand how frequency shapes our world, and how
 
 ## The Art of Signal Decomposition
 
-Consider the sound of the ocean. When we listen at the shore, we don't hear a single undifferentiated sound – instead, our ears and brain automatically separate the deep rumble of waves from the high-pitched splashing of water droplets. 
+Consider the sound of the ocean. When we listen at the shore, we don't hear a single undifferentiated sound - instead, our ears and brain automatically separate the deep rumble of waves from the high-pitched splashing of water droplets. 
 
 Each component occupies its own frequency range, contributes its own pattern of vibrations, and together they form a complex whole.
 
-This remarkable ability to decompose complex signals into their constituent frequencies isn't just a human talent – it's a fundamental property of mathematics, beautifully formalized through Fourier analysis. 
+This remarkable ability to decompose complex signals into their constituent frequencies isn't just a human talent - it's a fundamental property of mathematics, beautifully formalized through Fourier analysis. 
 
 > Named after the French mathematician Jean-Baptiste Joseph Fourier, this approach suggests that any signal, no matter how complex, can be represented as a sum of simple sine waves of different frequencies, amplitudes, and phases.
 
@@ -87,7 +87,7 @@ plt.show()
 
 This code generates a composite signal containing three frequency components (10 Hz, 50 Hz, and 120 Hz), then uses the Fast Fourier Transform to decompose it back into its constituent frequencies.
 
-![snip1](/images/blog/blog1/time_freq_domain.png)
+![snip1](/images/blog/blog1/time_freq_domain.webp)
 
 The beauty of this decomposition becomes evident in the lower plot. What appears as a complex waveform in the time domain reveals itself as three distinct peaks in the frequency domain, each corresponding to one of our original frequency components.
 
@@ -96,7 +96,7 @@ The beauty of this decomposition becomes evident in the lower plot. What appears
 - The height of each peak shows the amplitude of that component
 - The structure perfectly reveals what we built: the 10Hz component has the highest amplitude, the 50Hz component half as much, and the 120Hz component a quarter of the amplitude
 
-This ability to decompose signals isn't just mathematically elegant—it's the foundation for countless technologies:
+This ability to decompose signals isn't just mathematically elegant - it's the foundation for countless technologies:
 
 1. **Communication systems** that separate desired signals from unwanted interference
 2. **Medical devices** that filter out noise from biological signals
@@ -183,13 +183,13 @@ plt.show()
 
 This code takes an image, converts it to the frequency domain using the 2D FFT, visualizes the frequency spectrum, and demonstrates frequency filtering by creating a low-pass filter that removes high-frequency components (fine details), effectively blurring the image.
 
-![snip2](/images/blog/blog1/image_frequency_analysis.png)
+![snip2](/images/blog/blog1/image_frequency_analysis.webp)
 
 When we examine the frequency domain representation (the top-right image), we see a fascinating pattern:
 
 **What does the frequency spectrum reveal?**
-- The bright center represents low frequencies – broad, slowly varying features
-- As we move outward, we encounter higher frequencies – finer details, edges, textures
+- The bright center represents low frequencies - broad, slowly varying features
+- As we move outward, we encounter higher frequencies - finer details, edges, textures
 - The brightness indicates the strength of each frequency component
 - Natural images typically have most energy concentrated in the lower frequencies
 
@@ -207,9 +207,9 @@ The power of frequency analysis extends far beyond these academic examples. Let'
 
 ### Medical Imaging
 
-In medical imaging, frequency domain manipulation is at the heart of technologies like MRI and CT scans. These techniques don't just capture static images – they acquire data in the frequency domain and then transform it into spatial representations that physicians can interpret.
+In medical imaging, frequency domain manipulation is at the heart of technologies like MRI and CT scans. These techniques don't just capture static images - they acquire data in the frequency domain and then transform it into spatial representations that physicians can interpret.
 
-For example, MRI scanners measure the radio frequency signals emitted by hydrogen atoms in the body when placed in a strong magnetic field. The raw data exists in what's called "k-space" – essentially the frequency domain – and must be transformed using inverse Fourier transforms to create the anatomical images doctors use for diagnosis.
+For example, MRI scanners measure the radio frequency signals emitted by hydrogen atoms in the body when placed in a strong magnetic field. The raw data exists in what's called "k-space" - essentially the frequency domain - and must be transformed using inverse Fourier transforms to create the anatomical images doctors use for diagnosis.
 
 ```python
 # Example of examining MRI k-space and reconstruction
@@ -273,11 +273,11 @@ plt.show()
 
 This example demonstrates how MRI data analysis works with frequency domain processing. We visualize both the spatial domain (the actual MRI image) and the k-space representation (frequency domain). The filtering example shows how manipulating frequencies can affect the final image, similar to how MRI technicians might process scan data to enhance specific features.
 
-![snip3](/images/blog/blog1/mri_processing.png)
+![snip3](/images/blog/blog1/mri_processing.webp)
 
 ### Compression: Finding Essence in Frequency
 
-Another remarkable application of frequency analysis is data compression. Consider the JPEG image format, which uses the Discrete Cosine Transform (DCT) – a close relative of the Fourier Transform – to represent images more efficiently.
+Another remarkable application of frequency analysis is data compression. Consider the JPEG image format, which uses the Discrete Cosine Transform (DCT) - a close relative of the Fourier Transform - to represent images more efficiently.
 
 The power of DCT comes from the observation that most natural images have their energy concentrated in low frequencies, with relatively little information in high frequencies. By quantizing or discarding some high-frequency components, we can dramatically reduce file size while maintaining perceptual quality.
 
@@ -381,7 +381,7 @@ plt.show()
 
 This code demonstrates how the DCT transforms image blocks into frequency coefficients, and how we can achieve compression by selectively removing coefficients, starting with those carrying the least perceptual information.
 
-![snip4](/images/blog/blog1/dct_compression.png)
+![snip4](/images/blog/blog1/dct_compression.webp)
 
 As we increase the compression factor, more coefficients are zeroed out, resulting in a loss of detail. Yet remarkably, even with 75% of the coefficients removed, the image remains recognizable. This is because the DCT concentrates the most perceptually important information in a small number of coefficients, typically in the upper-left corner representing low frequencies.
 
@@ -389,7 +389,7 @@ As we increase the compression factor, more coefficients are zeroed out, resulti
 
 As we conclude this exploration, I find myself returning to the philosophical question posed at the beginning: what does it mean that frequency shapes our perception of reality?
 
-The Fourier perspective suggests something profound – that complexity emerges from simplicity, that seemingly chaotic systems can be understood as the superposition of simple, rhythmic patterns. This isn't just a mathematical convenience; it offers a glimpse into the underlying structure of the universe.
+The Fourier perspective suggests something profound - that complexity emerges from simplicity, that seemingly chaotic systems can be understood as the superposition of simple, rhythmic patterns. This isn't just a mathematical convenience; it offers a glimpse into the underlying structure of the universe.
 
 ### The Fundamental Nature of Reality
 
@@ -408,7 +408,7 @@ Even our sensory systems are fundamentally frequency analyzers:
 - Our visual system has cells that respond to specific spatial frequencies and orientations
 - Our sense of touch detects vibrations across a range of frequencies
 
-This connection between mathematics and biology is not coincidental—it reflects a deep harmony between our perception and the structure of reality itself.
+This connection between mathematics and biology is not coincidental - it reflects a deep harmony between our perception and the structure of reality itself.
 
 ### Extending Our Senses Through Technology
 
@@ -423,7 +423,7 @@ This capacity to transcend biological constraints through mathematical understan
 
 ### The Convergence of Perception and Computation
 
-As we continue to advance these technologies, the line between perception and computation grows increasingly blurred. The algorithms we've explored aren't just mathematical abstractions—they're lenses through which we can view the world:
+As we continue to advance these technologies, the line between perception and computation grows increasingly blurred. The algorithms we've explored aren't just mathematical abstractions - they're lenses through which we can view the world:
 
 - Extracting meaning from complexity
 - Finding patterns in noise
@@ -431,8 +431,8 @@ As we continue to advance these technologies, the line between perception and co
 
 In the words of Heinrich Hertz, who first experimentally confirmed the existence of electromagnetic waves: "I do not think that the wireless waves I have discovered will have any practical application." 
 
-How wrong he was – and how fortunate we are to live in an age where we can not only detect these invisible frequencies but speak their language, harnessing their power to transform our understanding of the world and ourselves.
+How wrong he was - and how fortunate we are to live in an age where we can not only detect these invisible frequencies but speak their language, harnessing their power to transform our understanding of the world and ourselves.
 
 ---
 
-The next time you look at a digital image, hear the sound of the ocean, or use your smartphone, remember that you're experiencing the fruit of humanity's long journey to understand and manipulate frequency – nature's own language, hidden in plain sight, shaping everything we perceive and create.
+The next time you look at a digital image, hear the sound of the ocean, or use your smartphone, remember that you're experiencing the fruit of humanity's long journey to understand and manipulate frequency - nature's own language, hidden in plain sight, shaping everything we perceive and create.

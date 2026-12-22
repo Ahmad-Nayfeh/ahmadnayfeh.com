@@ -2,7 +2,7 @@
 title: "MRI Brain Tumor Segmentation"
 slug: "mri-tumor-segmentation"
 date: "2025-06-14"
-coverImage: "/images/projects/mri-tumor-segmentation.jpg"
+coverImage: "/images/projects/mri-tumor-segmentation.webp"
 tags: ["Deep Learning", "Medical Imaging", "Computer Vision"]
 excerpt: "Three U-Net variants compared for brain tumor segmentation on 2D slices of BraTS-Africa MRI (four modalities), with a Streamlit app to compare predictions with the ground truth."
 category: "Research"
@@ -23,7 +23,7 @@ result: "Pretrained-encoder U-Net: 0.963 test Dice (slice-level split)"
 
 [Open the app](https://mri-tumor-segmentation-nahmad.streamlit.app/)
 
-![The four MRI modalities and the tumor mask, slice by slice](/images/projects/mri-tumor-segmentation/dataset.gif)
+<video controls loop muted playsinline preload="none" width="1200" height="720" poster="/images/projects/mri-tumor-segmentation/dataset-poster.webp" src="/images/projects/mri-tumor-segmentation/dataset.mp4" aria-label="The four MRI modalities and the tumor mask, slice by slice"></video>
 
 ## Setup
 
@@ -44,7 +44,7 @@ result: "Pretrained-encoder U-Net: 0.963 test Dice (slice-level split)"
 | BaselineUNet (from scratch) | 0.506 |
 | TransUNet (simplified) | 0.069 |
 
-![Training loss per model](/images/projects/mri-tumor-segmentation/loss_plot.png)
+![Training loss per model](/images/projects/mri-tumor-segmentation/loss_plot.webp)
 
 ## What the numbers actually say
 
@@ -53,7 +53,7 @@ result: "Pretrained-encoder U-Net: 0.963 test Dice (slice-level split)"
 - **The test score is optimistic.** The split was made per slice, not per patient, so neighbouring slices of the same patient appear in both training and test sets, and they look almost identical. The test also contains only slices with tumor, so false alarms on healthy slices are not measured. A per-patient split, with healthy slices included, is the honest next step and would likely give a lower score.
 - **This is a learning project, not a clinical tool.** Nothing here has been validated for medical use.
 
-![Comparing a prediction with the ground truth in the app](/images/projects/mri-tumor-segmentation/demo.png)
+![Comparing a prediction with the ground truth in the app](/images/projects/mri-tumor-segmentation/demo.webp)
 
 ## Built with
 

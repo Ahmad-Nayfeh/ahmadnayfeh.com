@@ -11,7 +11,7 @@
 import { z } from "zod"
 
 // A flexible date string. Frontmatter dates are usually "YYYY-MM-DD" but we
-// don't want to fight the user over zero-padding etc. — JS Date parsing is
+// don't want to fight the user over zero-padding etc. - JS Date parsing is
 // the real test. coerce.date() converts the string and refines on parse.
 const dateString = z
   .string()
@@ -22,7 +22,7 @@ const dateString = z
 
 const tags = z.array(z.string()).default([])
 
-// Paper reference — populated by the AI-papers stream when a post is auto-
+// Paper reference - populated by the AI-papers stream when a post is auto-
 // generated from one or more arXiv / HF Daily papers.
 export const PaperRef = z.object({
   title: z.string(),
@@ -78,7 +78,7 @@ export const ProjectFrontmatter = z.object({
   // Optional presentation fields (Oct 2026 redesign).
   status: z.string().optional(), // e.g. "Live", "In use", "Archived"
   gallery: z.array(z.string()).default([]), // screenshot paths
-  highlights: z.array(z.string()).default([]), // 2–4 short facts for cards
+  highlights: z.array(z.string()).default([]), // 2-4 short facts for cards
   role: z.string().optional(), // my part, for the summary box
   result: z.string().optional(), // the outcome in one line, for the summary box
 })

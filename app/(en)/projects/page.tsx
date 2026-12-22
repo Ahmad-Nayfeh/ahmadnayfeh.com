@@ -1,13 +1,12 @@
 import type { Metadata } from "next"
 import ProjectsIndexView from "@/components/views/ProjectsIndexView"
 import { t } from "@/i18n"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: t("en").nav.projects,
-  description: t("en").projectsPage.lead,
-  alternates: { canonical: "/projects/", languages: { en: "/projects/", ar: "/ar/projects/" } },
-}
+const d = t("en")
 
-export default function ProjectsPage() {
+export const metadata: Metadata = pageMeta({ locale: "en", path: "/projects/", title: d.nav.projects, description: d.projectsPage.lead, og: "projects" })
+
+export default function Page() {
   return <ProjectsIndexView locale="en" />
 }

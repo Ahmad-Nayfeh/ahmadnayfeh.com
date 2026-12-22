@@ -3,11 +3,10 @@
 // Markdown renderer for non-blog content: about-story, project descriptions,
 // home intro. Blog posts use components/MdxRenderer.tsx instead.
 //
-// rehype-raw stays — some project .md files contain raw HTML (e.g. <div class=
+// rehype-raw stays - some project .md files contain raw HTML (e.g. <div class=
 // "...">) that the project pages depend on. Those files are not migrated to
 // MDX in Layer B; if Layer C migrates them, this file can drop rehype-raw.
-"use client"
-
+import { TableScroll, TableHead } from "@/components/ProseTable"
 import ReactMarkdown from "react-markdown"
 import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
@@ -23,6 +22,8 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw]}
         components={{
+          table: ({ node, ...props }) => <TableScroll {...props} />,
+          th: ({ node, ...props }) => <TableHead {...props} />,
           a: ({ node, ...props }) => {
             if (props.href && (props.href.startsWith("http") || props.href.startsWith("//"))) {
               return <a {...props} target="_blank" rel="noopener noreferrer" />

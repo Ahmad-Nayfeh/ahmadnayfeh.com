@@ -2,7 +2,7 @@
 title: "DIP-Lib: Interactive Digital Image Processing Toolkit"
 slug: "digital-image-processing-lib"
 date: "2025-04-30"
-coverImage: "/images/projects/digital-image-processing-lib.jpg"
+coverImage: "/images/projects/digital-image-processing-lib.webp"
 tags: ["Image Processing", "Computer Vision"]
 excerpt: "A Streamlit app for learning classical image processing: nine modules with live parameters, stacked into a pipeline that shows the image after every step."
 category: "Lab"
@@ -40,9 +40,9 @@ Upload an image, pick a module, adjust its parameters, and preview the effect. A
 
 ## Screens
 
-![Uploading an image and choosing a module](/images/projects/digital-image-processing-lib/demo1.png)
-![Previewing an enhancement with before-and-after colour histograms](/images/projects/digital-image-processing-lib/demo2.png)
-![A two-step pipeline with the image after each step and final PSNR and SSIM](/images/projects/digital-image-processing-lib/demo3.png)
+![Uploading an image and choosing a module](/images/projects/digital-image-processing-lib/demo1.webp)
+![Previewing an enhancement with before-and-after colour histograms](/images/projects/digital-image-processing-lib/demo2.webp)
+![A two-step pipeline with the image after each step and final PSNR and SSIM](/images/projects/digital-image-processing-lib/demo3.webp)
 
 ## Built with
 

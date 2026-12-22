@@ -8,7 +8,7 @@ now:
   - label: "Education"
     detail: "M.Sc. Electrical Engineering, KFUPM (in progress) · B.Sc. Electrical Engineering, KFUPM"
   - label: "Built and released"
-    detail: "Shadhra (web and Google Play), Khatwa and Reading Marathon (Android)"
+    detail: "Shadhra (web and Google Play), Voxa, Munazara, Khatwa and more free apps"
 ---
 
 The fields above drive the home page hero and its "At a glance" facts.

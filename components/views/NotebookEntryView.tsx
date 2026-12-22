@@ -20,6 +20,12 @@ function longDate(dateString: string, lang: Locale) {
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(d)
 }
 
+/** The reading time in the page's language ("7 min read"). */
+function readTimeIn(readTime: string, locale: Locale) {
+  const n = readTime.match(/\d+/)?.[0]
+  return n ? (locale === "ar" ? `${n} د للقراءة` : `${n} min read`) : readTime
+}
+
 /** One notebook entry. The page frame follows the site language; the piece keeps its own. */
 export default async function NotebookEntryView({ slug, locale }: { slug: string; locale: Locale }) {
   const d = t(locale)
@@ -39,7 +45,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
         size="md"
         contentLang={post.lang}
         eyebrow={
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <a href={localePath(locale, "/notebook/")} className="link-grow inline-flex items-center gap-2 pb-0.5 hover:text-white">
               <Back size={14} /> {d.notebookPage.back}
             </a>
@@ -54,7 +60,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
             <span aria-hidden className="opacity-40">
               /
             </span>
-            <span lang={post.lang} dir={dir}>{post.readTime}</span>
+            <span>{readTimeIn(post.readTime, locale)}</span>
           </span>
         }
         title={post.title}

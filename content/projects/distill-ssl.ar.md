@@ -2,7 +2,7 @@
 title: "Distill-SSL: معلّمون بالتعلّم الذاتي الإشراف، وطلاب صغار"
 slug: "distill-ssl"
 date: "2025-11-18"
-coverImage: "/images/projects/distill-ssl.jpg"
+coverImage: "/images/projects/distill-ssl.webp"
 tags: ["Deep Learning", "Self-Supervised Learning", "Knowledge Distillation"]
 excerpt: "دراسة من 25 تجربة على STL-10: تدريب مسبق لنماذج معلّمة من نوع ResNet-18 باستخدام SimCLR و BYOL و DINO، ثم تقطيرها في نموذج طالب من نوع MobileNetV3-Small بثلاث استراتيجيات: معلّم واحد، وتجميع معلّمين (ensemble)، وتقطير تدريجي."
 category: "Research"
@@ -32,7 +32,7 @@ lang: "ar"
 
 ## النتائج
 
-![جميع تجارب الطالب](/images/projects/distill-ssl/all-runs.jpg)
+![جميع تجارب الطالب](/images/projects/distill-ssl/all-runs.webp)
 
 - الطالب المدرَّب منفردًا بلغ دقة top-1 مقدارها **47.1%**.
 - أفضل طالب مقطَّر (تدريجي، SimCLR → DINO → BYOL) بلغ **53.7%**، أي بزيادة 6.6 نقطة.

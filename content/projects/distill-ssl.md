@@ -2,7 +2,7 @@
 title: "Distill-SSL: Self-Supervised Teachers, Small Students"
 slug: "distill-ssl"
 date: "2025-11-18"
-coverImage: "/images/projects/distill-ssl.jpg"
+coverImage: "/images/projects/distill-ssl.webp"
 tags: ["Deep Learning", "Self-Supervised Learning", "Knowledge Distillation"]
 excerpt: "A 25-experiment study on STL-10: pretrain ResNet-18 teachers with SimCLR, BYOL, and DINO, then distill them into a MobileNetV3-Small student with single, ensemble, and progressive strategies."
 category: "Research"
@@ -31,7 +31,7 @@ A course project for **CHE 567 (AI in Chemical Engineering)** at KFUPM. Full cod
 
 ## Results
 
-![All student runs](/images/projects/distill-ssl/all-runs.jpg)
+![All student runs](/images/projects/distill-ssl/all-runs.webp)
 
 - The student trained alone reached **47.1%** top-1 accuracy.
 - The best distilled student (progressive, SimCLR → DINO → BYOL) reached **53.7%**, a gain of 6.6 points.

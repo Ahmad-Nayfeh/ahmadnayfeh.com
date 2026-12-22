@@ -2,7 +2,7 @@
 title: "Wind Power Forecasting"
 slug: "wind-power-forecasting"
 date: "2025-04-24"
-coverImage: "/images/projects/wind-power-forecasting.jpg"
+coverImage: "/images/projects/wind-power-forecasting.webp"
 tags: ["Deep Learning", "Time Series", "Energy"]
 excerpt: "Forecasting a wind turbine's power output: a direct LSTM against a two-stage LSTM → Random Forest pipeline. The direct model halves the error."
 category: "Lab"
@@ -65,14 +65,14 @@ MAE, RMSE and SDE are in kW; MAPE is in percent.
 
 | Direct LSTM                                                             | Indirect LSTM                                                               |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| ![Direct LSTM Learning](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.png) | ![Indirect LSTM Learning](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.png) |
+| ![Direct LSTM Learning](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp) | ![Indirect LSTM Learning](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp) |
 |                                                                         |                                                                             |
 
 ### Output Examples: Actual vs Predicted (Test Set)
 
 | Direct LSTM                                                                            | Indirect RF                                                                        |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![Direct Actual vs Predicted](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.png) | ![RF Actual vs Predicted](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.png) |
+| ![Direct Actual vs Predicted](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp) | ![RF Actual vs Predicted](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp) |
 
 
 ## Next

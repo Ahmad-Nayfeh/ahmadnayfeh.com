@@ -4,7 +4,7 @@ slug: "bearing-faults-fft-vs-cnn"
 date: "2026-10-24"
 tags: ["Signal Processing", "Deep Learning", "Predictive Maintenance"]
 excerpt: "On the CWRU bearing data both methods score 100% on an unseen motor load, even with four training examples per class. Add noise and the FFT model falls to chance, for a reason that has nothing to do with bearings. Fix that, and the CNN still wins clearly."
-coverImage: "/images/blog/bearing-fft-vs-cnn/accuracy-vs-noise.png"
+coverImage: "/images/blog/bearing-fft-vs-cnn/accuracy-vs-noise.webp"
 featured: true
 ---
 
@@ -36,7 +36,7 @@ Each class was recorded at four motor loads (0 to 3 horsepower).
 
 The split by load matters. Splitting windows at random would put overlapping pieces of the same recording in both training and test, and inflate the score.
 
-![One window of each class and its spectrum](/images/blog/bearing-fft-vs-cnn/classes.png)
+![One window of each class and its spectrum](/images/blog/bearing-fft-vs-cnn/classes.webp)
 
 The time signals already show the story: the outer-race fault strikes in a clean, regular rhythm; the inner-race fault less so; the ball fault is buried in the rest of the vibration.
 
@@ -71,7 +71,7 @@ Training sets are drawn at random with **4, 8, 16, 32, 64 or 160 windows per cla
 
 ## Result 1: on clean signals, there is nothing to compare
 
-Both methods reach **100% on the unseen loads**, at every training size, **even with 4 windows per class**. (The single exception is the CNN on the 0–4 kHz input with 4 windows: 99.7%.)
+Both methods reach **100% on the unseen loads**, at every training size, **even with 4 windows per class**. (The single exception is the CNN on the 0-4 kHz input with 4 windows: 99.7%.)
 
 That says more about the dataset than about the methods. These faults were machined into the bearings by electro-discharge, and each one makes a strong, distinctive signature. CWRU is a good teaching dataset and a poor benchmark: anything sensible scores 100% on it.
 
@@ -98,13 +98,13 @@ The normal windows carry 16 to 554 times more of their energy in that band than 
 
 White noise has equal power at every frequency, so it fills that band in every window. To a model that learned "energy near 6 kHz means normal", every noisy window looks normal.
 
-**The fix:** use only 0–4 kHz. For the FFT model, that means using only the spectrum up to 3.75 kHz, averaged into 64 narrower bands. For the CNN, the input is low-pass filtered at 4 kHz, in training and in testing. The dashed lines below are these versions.
+**The fix:** use only 0-4 kHz. For the FFT model, that means using only the spectrum up to 3.75 kHz, averaged into 64 narrower bands. For the CNN, the input is low-pass filtered at 4 kHz, in training and in testing. The dashed lines below are these versions.
 
 ## The fair comparison
 
-![Test accuracy against noise, for 16 and 160 training windows per class](/images/blog/bearing-fft-vs-cnn/accuracy-vs-noise.png)
+![Test accuracy against noise, for 16 and 160 training windows per class](/images/blog/bearing-fft-vs-cnn/accuracy-vs-noise.webp)
 
-| Test noise | FFT + LR, 0–4 kHz | 1D CNN, 0–4 kHz |
+| Test noise | FFT + LR, 0-4 kHz | 1D CNN, 0-4 kHz |
 |---|---|---|
 | clean | 100% | 100% |
 | 10 dB | 80.7% | 100% |
@@ -118,15 +118,15 @@ Without the giveaway band, the FFT model behaves sensibly, but it degrades stead
 
 The CNN loses almost nothing until −5 dB. There, it still recognizes normal, inner race and outer race perfectly, but gets only **10%** of the ball faults right. That matches the waveforms above: the ball fault has the weakest, least regular strikes, so it is the first to sink under noise.
 
-Note that low-pass filtering also removes a third of the added white noise (everything between 4 and 6 kHz). So the 0–4 kHz versions face a slightly easier test than the 0–6 kHz ones. That advantage is the same for both methods.
+Note that low-pass filtering also removes a third of the added white noise (everything between 4 and 6 kHz). So the 0-4 kHz versions face a slightly easier test than the 0-6 kHz ones. That advantage is the same for both methods.
 
 ## And with less data?
 
-![Accuracy at 0 dB test noise against the number of training windows](/images/blog/bearing-fft-vs-cnn/accuracy-vs-data.png)
+![Accuracy at 0 dB test noise against the number of training windows](/images/blog/bearing-fft-vs-cnn/accuracy-vs-data.webp)
 
 At 0 dB noise, the band-limited CNN already reaches **99.2% with 8 windows per class**, and **100% from 16**. With only 4, it averages 90.7%, but varies a lot from one random draw to another (±11 points).
 
-The FFT model stays near 50–56% whatever the training size. More data does not help, because its problem is not too few examples. Its 64 averaged bands simply do not keep the information that survives the noise.
+The FFT model stays near 50-56% whatever the training size. More data does not help, because its problem is not too few examples. Its 64 averaged bands simply do not keep the information that survives the noise.
 
 The CNN's advantage is in **time**. A fault is a train of short impacts, and a convolution filter that matches one impact still finds it under heavy noise; this is the same idea as a matched filter. Averaging the spectrum into wide bands throws that timing away.
 
@@ -141,7 +141,7 @@ The CNN's advantage is in **time**. A fault is a train of short impacts, and a c
 
 1. **CWRU is too easy to rank methods on clean data.** Both methods hit 100% with 4 examples per class. Test under noise, or on a harder dataset.
 2. **Look at the spectra before training anything.** The FFT model learned a difference in recording equipment, not in bearings, and only noise exposed it. A random train/test split would never have caught it.
-3. **Against noise, the CNN won clearly**, keeping 100% at 0 dB where the generic FFT model managed 51.5%, while needing only 8–16 labelled windows per class.
+3. **Against noise, the CNN won clearly**, keeping 100% at 0 dB where the generic FFT model managed 51.5%, while needing only 8-16 labelled windows per class.
 
 ## Run it yourself
 
@@ -155,5 +155,5 @@ python experiment.py      # downloads 16 CWRU files (~70 MB) on the first run
 ## Sources
 
 - Case Western Reserve University Bearing Data Center: [engineering.case.edu/bearingdatacenter](https://engineering.case.edu/bearingdatacenter).
-- W. A. Smith and R. B. Randall, "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study," *Mechanical Systems and Signal Processing*, 64–65, 2015: a careful analysis of the dataset and of envelope-based diagnosis.
+- W. A. Smith and R. B. Randall, "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study," *Mechanical Systems and Signal Processing*, 64-65, 2015: a careful analysis of the dataset and of envelope-based diagnosis.
 - W. Zhang et al., "A new deep learning model for fault diagnosis with good anti-noise and domain adaptation ability on raw vibration signals," *Sensors*, 17(2), 2017: the wide-first-kernel CNN (WDCNN) design used here.

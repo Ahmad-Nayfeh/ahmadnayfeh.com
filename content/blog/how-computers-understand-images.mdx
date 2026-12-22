@@ -3,32 +3,32 @@ title: "How Computers Understand Images: A Beginner’s Tour of Image Processing
 slug: "beginner-image-processing"
 date: "2025-05-01"
 tags: ["Computer Vision", "Image Processing"]
-excerpt: "Explore how computers interpret and manipulate images — from pixels and filters to denoising and contrast enhancement — in this beginner-friendly introduction to digital image processing."
+excerpt: "Explore how computers interpret and manipulate images - from pixels and filters to denoising and contrast enhancement - in this beginner-friendly introduction to digital image processing."
 readTime: "29 min read"
 featured: false
-coverImage: "/images/blog/how_computers_understand_images.jpg"
+coverImage: "/images/blog/how_computers_understand_images.webp"
 ---
 
 
 # How Computers Understand Images: A Beginner's Tour of Computer Vision and AI
 
-We live in a world saturated with images. Each day, we process countless visual stimuli—faces of loved ones, text on screens, clouds drifting across skies, and cars navigating busy streets. For humans, this visual processing happens so naturally that we rarely pause to consider the magnificent complexity behind it. Our brains interpret depth, recognize patterns, and extract meaning from light in ways that feel effortless.
+We live in a world saturated with images. Each day, we process countless visual stimuli - faces of loved ones, text on screens, clouds drifting across skies, and cars navigating busy streets. For humans, this visual processing happens so naturally that we rarely pause to consider the magnificent complexity behind it. Our brains interpret depth, recognize patterns, and extract meaning from light in ways that feel effortless.
 
 But how do machines "see"? How do we teach computers to make sense of the visual world? 
 
-This question lies at the fascinating intersection of neuroscience, mathematics, and artificial intelligence. When a computer processes an image, it's not "seeing" in any human sense—it's analyzing numerical data, detecting patterns, and applying algorithms. Yet through this fundamentally different approach, we've created systems that can diagnose diseases from medical scans, drive vehicles, and recognize faces in photographs.
+This question lies at the fascinating intersection of neuroscience, mathematics, and artificial intelligence. When a computer processes an image, it's not "seeing" in any human sense - it's analyzing numerical data, detecting patterns, and applying algorithms. Yet through this fundamentally different approach, we've created systems that can diagnose diseases from medical scans, drive vehicles, and recognize faces in photographs.
 
-Let's embark on a journey through the landscape of computer vision and AI—exploring how machines interpret the visual world, the core techniques that make this possible, and what this means for our shared future.
+Let's embark on a journey through the landscape of computer vision and AI - exploring how machines interpret the visual world, the core techniques that make this possible, and what this means for our shared future.
 
 ## The Digital Canvas: How Computers Represent Images
 
-When you look at an image, you perceive a continuous scene with countless details. But to a computer, an image is a grid of discrete values—a matrix of numbers. This fundamental difference shapes everything that follows in computer vision.
+When you look at an image, you perceive a continuous scene with countless details. But to a computer, an image is a grid of discrete values - a matrix of numbers. This fundamental difference shapes everything that follows in computer vision.
 
 > "To a human, a picture is worth a thousand words. To a computer, a picture is worth a million numbers."
 
 ### Pixels: The Atomic Units of Digital Images
 
-Every digital image consists of pixels (short for "picture elements")—tiny squares of color that, when arranged in a grid, create the images we see on our screens. Each pixel stores specific values:
+Every digital image consists of pixels (short for "picture elements") - tiny squares of color that, when arranged in a grid, create the images we see on our screens. Each pixel stores specific values:
 
 - In a **grayscale image**, each pixel represents brightness with a single number (typically from 0 to 255, where 0 is black and 255 is white)
 - In a **color image**, each pixel typically contains three values representing the intensity of red, green, and blue channels (RGB)
@@ -72,7 +72,7 @@ plt.savefig("coins_representation.png", dpi=300)
 plt.close()
 ```
 
-![snip1](/images/blog/blog2/snip1.png)
+![snip1](/images/blog/blog2/snip1.webp)
 
 This code loads a sample image of coins from scikit-image and displays it alongside a small section of its numerical representation. What you see as a clear image of coins, the computer sees as a matrix of numbers, each representing the brightness at that position. The higher numbers (closer to 255) correspond to lighter areas, while lower numbers represent darker regions.
 
@@ -80,7 +80,7 @@ This code loads a sample image of coins from scikit-image and displays it alongs
 
 Most digital images use the RGB color model, where each pixel contains three channels: Red, Green, and Blue. By mixing these primary colors at different intensities, we can represent millions of colors.
 
-Below is a simple 5×5 synthetic example. We randomly generate three small matrices—one for each color channel—and stack them into a color image. We also isolate each channel visually and show their corresponding numeric values.
+Below is a simple 5×5 synthetic example. We randomly generate three small matrices - one for each color channel - and stack them into a color image. We also isolate each channel visually and show their corresponding numeric values.
 
 ```python
 import numpy as np
@@ -115,7 +115,7 @@ plt.savefig("random_rgb_5x5.png", dpi=300)
 plt.show()
 ```
 
-![snip2](/images/blog/blog2/snip2.png)
+![snip2](/images/blog/blog2/snip2.webp)
 
 This example demonstrates how a color image is composed of three separate channels. When we isolate each channel, we can see how they combine to create the full-color image.
 
@@ -125,7 +125,7 @@ This example demonstrates how a color image is composed of three separate channe
 > \text{RGB}_{\text{avg}}[i,j] = \frac{R[i,j] + G[i,j] + B[i,j]}{3}
 > $$
 >
-> This averaging gives us a grayscale representation of the pixel's overall brightness, staying within the 0–255 display range.
+> This averaging gives us a grayscale representation of the pixel's overall brightness, staying within the 0-255 display range.
 
 The shape of the RGB array reveals its three-dimensional nature:
 - Height × Width × Channels → `5 × 5 × 3` in this case.
@@ -137,7 +137,7 @@ While pixels provide the raw material for computer vision, they're just the begi
 
 ### Edge Detection: Finding Boundaries
 
-One of the most fundamental operations in computer vision is edge detection—identifying the boundaries between different objects or regions in an image. Edges typically occur where there's a significant change in pixel intensity.
+One of the most fundamental operations in computer vision is edge detection - identifying the boundaries between different objects or regions in an image. Edges typically occur where there's a significant change in pixel intensity.
 
 ```python
 from skimage import feature, filters
@@ -169,7 +169,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![snip3](/images/blog/blog2/snip3.png)
+![snip3](/images/blog/blog2/snip3.webp)
 
 This code demonstrates two popular edge detection algorithms:
 
@@ -264,11 +264,11 @@ plt.savefig('images/blog/blog2/cifar10_pixel_distribution.png', bbox_inches='tig
 plt.show()
 ```
 
-![cifar10_samples](/images/blog/blog2/cifar10_samples.png)
+![cifar10_samples](/images/blog/blog2/cifar10_samples.webp)
 
 These are sample images from each of the 10 classes in the CIFAR-10 dataset. As you can see, the images are quite small (32x32 pixels) and represent common objects. Despite their small size, they contain enough information for classification algorithms to distinguish between different categories.
 
-![cifar10_pixel_distribution](/images/blog/blog2/cifar10_pixel_distribution.png)
+![cifar10_pixel_distribution](/images/blog/blog2/cifar10_pixel_distribution.webp)
 
 The histograms above show the distribution of pixel values across each color channel in the dataset. This gives us insight into the dataset's characteristics - notably, the pixels are well-distributed across the 0-255 range, with slight variations between channels.
 
@@ -382,19 +382,19 @@ for i, (imagenet_id, label, score) in enumerate(decoded_preds):
     print(f"{i+1}: {label.replace('_', ' ')} ({score:.2%})")
 ```
 
-![chelsea_original](/images/blog/blog2/chelsea_original.png)
+![chelsea_original](/images/blog/blog2/chelsea_original.webp)
 
 This is our input image, "Chelsea the Cat" from scikit-image's sample data collection. It's a color photograph of a tabby cat, which we'll use to test our pre-trained CNN.
 
-![chelsea_resized](/images/blog/blog2/chelsea_resized.png)
+![chelsea_resized](/images/blog/blog2/chelsea_resized.webp)
 
 The image has been resized to 160×160 pixels to make processing faster while still providing enough detail for accurate classification.
 
-![chelsea_predictions](/images/blog/blog2/chelsea_predictions.png)
+![chelsea_predictions](/images/blog/blog2/chelsea_predictions.webp)
 
 The bar chart shows the top 5 predictions made by the model. MobileNetV2 correctly identifies the image as containing a tabby cat with high confidence. The model was pre-trained on ImageNet, a dataset with over 1 million images across 1,000 classes, demonstrating how transfer learning allows us to leverage existing knowledge.
 
-![feature_maps](/images/blog/blog2/feature_maps.png)
+![feature_maps](/images/blog/blog2/feature_maps.webp)
 
 These visualizations show a sample of activation maps from the first convolutional layer of MobileNetV2. Each map represents how a specific filter responds to the input image. Some filters detect edges, others respond to textures or specific colors. These low-level features are combined in deeper layers to recognize more complex patterns.
 
@@ -408,7 +408,7 @@ Convolutional Neural Networks consist of several types of layers:
 
 What makes CNNs so powerful is that they learn their own features from data, rather than relying on human-designed feature extractors. Earlier layers learn simple features like edges and corners, while deeper layers combine these to recognize complex patterns like eyes, wheels, or text.
 
-As we saw in the feature maps visualization above, the first layer of filters detects basic visual elements. Each colored activation map shows how strongly a particular filter responds to different parts of the image. Some filters highlight edges, others respond to specific textures or color transitions. These feature detectors are not programmed explicitly—they emerge naturally through training on thousands of images.
+As we saw in the feature maps visualization above, the first layer of filters detects basic visual elements. Each colored activation map shows how strongly a particular filter responds to different parts of the image. Some filters highlight edges, others respond to specific textures or color transitions. These feature detectors are not programmed explicitly - they emerge naturally through training on thousands of images.
 
 The deeper we go into the network, the more abstract and complex these features become. Middle layers might detect combinations like "furry texture," "pointy ears," or "whiskers," while the final layers identify entire objects like "tabby cat" or "Egyptian cat." This hierarchical feature extraction is remarkably similar to how the human visual cortex processes information.
 
@@ -468,7 +468,7 @@ As we continue to develop more sophisticated vision systems, several trends are 
 
 ### Multimodal Understanding
 
-Future systems will increasingly integrate vision with other modalities like language, audio, and tactile information—much as humans use multiple senses to understand the world.
+Future systems will increasingly integrate vision with other modalities like language, audio, and tactile information - much as humans use multiple senses to understand the world.
 
 ### Self-Supervised Learning
 
@@ -486,8 +486,8 @@ Developing more efficient architectures will be crucial for deploying vision sys
 
 Computer vision represents one of humanity's most ambitious projects: teaching machines to interpret the visual world. While the pixels-and-algorithms approach differs fundamentally from our biological vision system, the parallels are striking. Both transform raw visual data into increasingly abstract representations that support understanding and action.
 
-As computer vision continues to evolve, the gap between human and machine perception may narrow—not because machines will see exactly as we do, but because they'll develop their own powerful ways of extracting meaning from images. This collaboration between human and artificial intelligence opens possibilities that neither could achieve alone.
+As computer vision continues to evolve, the gap between human and machine perception may narrow - not because machines will see exactly as we do, but because they'll develop their own powerful ways of extracting meaning from images. This collaboration between human and artificial intelligence opens possibilities that neither could achieve alone.
 
 The next time you unlock your phone with your face, search for images without text, or watch an autonomous vehicle navigate traffic, take a moment to appreciate the remarkable journey from pixels to understanding that makes these technologies possible.
 
-And perhaps most fascinating of all: our efforts to teach machines to see have taught us more about our own vision—how we perceive depth, recognize patterns, and construct meaning from light. In building artificial vision, we've gained new insights into one of nature's most remarkable creations: the human visual system.
+And perhaps most fascinating of all: our efforts to teach machines to see have taught us more about our own vision - how we perceive depth, recognize patterns, and construct meaning from light. In building artificial vision, we've gained new insights into one of nature's most remarkable creations: the human visual system.

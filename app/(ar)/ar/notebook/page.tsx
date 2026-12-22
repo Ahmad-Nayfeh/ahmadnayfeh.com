@@ -1,13 +1,12 @@
 import type { Metadata } from "next"
 import NotebookIndexView from "@/components/views/NotebookIndexView"
 import { t } from "@/i18n"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: t("ar").nav.notebook,
-  description: t("ar").notebook.description,
-  alternates: { canonical: "/ar/notebook/", languages: { en: "/notebook/", ar: "/ar/notebook/" } },
-}
+const d = t("ar")
 
-export default function NotebookPage() {
+export const metadata: Metadata = pageMeta({ locale: "ar", path: "/notebook/", title: d.nav.notebook, description: d.notebook.description, og: "notebook" })
+
+export default function Page() {
   return <NotebookIndexView locale="ar" />
 }

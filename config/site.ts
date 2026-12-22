@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Ahmad Nayfeh",
-  title: "Ahmad Nayfeh — Electrical Design Engineer & AI Automation",
+  title: "Ahmad Nayfeh - Electrical Design Engineer & AI Automation",
   role: "Electrical Design Engineer",
   description:
     "Electrical design engineer in medium-voltage switchgear who builds AI-assisted tools and ships complete software products.",

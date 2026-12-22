@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * TableOfContents — sticky in-page navigation for long blog posts.
+ * TableOfContents - sticky in-page navigation for long blog posts.
  *
  * Receives headings extracted server-side (title + slug-id pairs) and uses
  * IntersectionObserver to highlight whichever section is currently on screen.

@@ -99,7 +99,7 @@ export function FlagshipRow({ app, locale }: { app: AppEntry; locale: Locale }) 
       <div>
         <div className="flex items-center gap-4">
           <Image src={app.icon} alt="" width={64} height={64} className="app-icon h-14 w-14 md:h-16 md:w-16" />
-          <span className="inline-block rounded-full bg-hot px-2.5 py-1 text-[12px] font-semibold text-white shadow-[0_6px_16px_-6px_hsl(14_100%_55%/0.8)]">{d.flagship.kicker}</span>
+          <span className="inline-block rounded-full bg-hot px-2.5 py-1 text-[12px] font-semibold text-[#0B0D14] shadow-[0_6px_16px_-6px_hsl(14_100%_55%/0.8)]">{d.flagship.kicker}</span>
         </div>
         <h3 className="font-display mt-5 text-[2.4rem] leading-none md:text-[3.25rem] rtl:leading-[1.35]">
           <a href={localePath(locale, `/apps/${app.slug}/`)} className="transition-colors hover:text-[#8FA2FF]">

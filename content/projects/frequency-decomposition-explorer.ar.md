@@ -3,7 +3,7 @@ title: "مستكشف التحليل الترددي"
 slug: "frequency-decomposition-explorer"
 lang: "ar"
 date: "2025-04-29"
-coverImage: "/images/projects/frequency-decomposition-explorer.jpg"
+coverImage: "/images/projects/frequency-decomposition-explorer.webp"
 tags: ["Signal Processing", "Image Processing"]
 excerpt: "تطبيق Streamlit تفاعلي لعرض الإشارات أحادية أو ثنائية الأبعاد وعزلها وإعادة بنائها بحسب نطاقاتها الترددية باستخدام FFT و IFFT."
 category: "Lab"
@@ -53,7 +53,7 @@ result: "تطبيق يعمل على الإنترنت لترشيح النطاقا
 - كشف مساهمات الضجيج والحواف الحادة بعزل النطاقات عالية التردد
 
 
-![عرض لواجهة Streamlit](/images/projects/frequency-decomposition-explorer/demo1.png)
+![عرض لواجهة Streamlit](/images/projects/frequency-decomposition-explorer/demo1.webp)
 
 ## تأملات
 

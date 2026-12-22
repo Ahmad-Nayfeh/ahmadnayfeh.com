@@ -71,7 +71,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
             </a>
           )}
         </div>
-        <ul className="mt-7 flex flex-wrap gap-2" dir="ltr">
+        <ul className="mt-7 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li key={tag} className="chip-on-dark !font-normal">
               {tag}

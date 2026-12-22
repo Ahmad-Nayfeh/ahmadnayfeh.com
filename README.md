@@ -130,7 +130,30 @@ The cases worth covering: no key, a refused key (401), a good key, the list of e
 
 ## Design
 
-The look is called "Two Scripts": one blue (cobalt `#1B3BDB`), ink (`#0B0D14`) and white, large display type in Bricolage Grotesque with the same word in Arabic in Alexandria beside it, and a blue block at the top of every page. The colours and primitives are in `app/globals.css`, the fonts in `app/fonts.ts`.
+The look is called "Two Scripts": one blue (cobalt `#1B3BDB`), ink (`#0B0D14`) and white, large display type in Bricolage Grotesque with the same word in Arabic in Alexandria beside it, and a blue block at the top of every page. The colours and primitives are in `app/globals.css`, the fonts in `app/fonts.ts`, `app/fonts-en.ts` and `app/fonts-ar.ts`.
+
+### The improvement round (22 December 2026)
+
+A full check of every page (58 pages, light and dark) found and fixed:
+
+| Area | Before | Now |
+|---|---|---|
+| Direction | An English entry opened from the Arabic site was aligned to the right | Text inside writings uses `start`/`end`, so it follows the writing's own direction. Do not add `[dir="rtl"] .prose` rules again |
+| Weight | The MRI project page loaded 24 MB, some entries 4 MB; all 16 font files were preloaded on every page | Pictures of projects and entries are WebP, at most 1600 px wide; the GIF is a video; English pages preload 2 fonts, Arabic pages 7 (`app/fonts.ts`, `app/fonts-en.ts`, `app/fonts-ar.ts`) |
+| JavaScript | About and project pages sent a Markdown engine to the browser (about 330 KB) | `components/MarkdownRenderer.tsx` is a server component |
+| Accessibility | 7 kinds of axe findings (contrast, tables the keyboard could not scroll) | None. `components/ProseTable.tsx` wraps tables; app accents are dark enough for text |
+| Unknown address | A bare white page | A designed page in both languages. `scripts/finish-404.mjs` puts `/page-not-found/` in place of `out/404.html` |
+| Search and sharing | No structured data; Arabic pages had no sharing picture | `lib/seo.ts` builds the metadata of every page; `components/JsonLd.tsx` adds schema.org data; each page has its own card |
+| Projects list | Text only | Cover and measured result on each row |
+| Code | 48 unused interface components and 40 unused packages from the first template | Removed |
+
+New: `/feed.xml` (RSS of the notebook) and `public/apple-touch-icon.png`.
+
+**Sharing cards.** `public/og/<locale>/<key>.jpg` are made by `scripts/og.mjs` from the built site. Run it after adding an app, project or entry, or after changing a title (the command is at the top of the script). A page without a card uses the home card.
+
+**New pictures.** Save them as WebP, at most 1600 px wide. The site has no server that could shrink them.
+
+**Punctuation.** Use "-" in all text, not a long dash.
 
 ### The polish pass (November 2026)
 

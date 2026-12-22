@@ -2,7 +2,7 @@
 title: "تجزئة أورام الدماغ في صور الرنين المغناطيسي (MRI)"
 slug: "mri-tumor-segmentation"
 date: "2025-06-14"
-coverImage: "/images/projects/mri-tumor-segmentation.jpg"
+coverImage: "/images/projects/mri-tumor-segmentation.webp"
 tags: ["Deep Learning", "Medical Imaging", "Computer Vision"]
 excerpt: "مقارنة بين ثلاث صيغ من U-Net لتجزئة أورام الدماغ على شرائح ثنائية الأبعاد من صور الرنين المغناطيسي (MRI) في BraTS-Africa (أربعة أنماط تصوير)، مع تطبيق Streamlit لمقارنة التنبؤات بالقناع المرجعي (ground truth)."
 category: "Research"
@@ -24,7 +24,7 @@ lang: "ar"
 
 [افتح التطبيق](https://mri-tumor-segmentation-nahmad.streamlit.app/)
 
-![أنماط MRI الأربعة وقناع الورم، شريحة بعد شريحة](/images/projects/mri-tumor-segmentation/dataset.gif)
+<video controls loop muted playsinline preload="none" width="1200" height="720" poster="/images/projects/mri-tumor-segmentation/dataset-poster.webp" src="/images/projects/mri-tumor-segmentation/dataset.mp4" aria-label="أنماط MRI الأربعة وقناع الورم، شريحة بعد شريحة"></video>
 
 ## الإعداد
 
@@ -45,7 +45,7 @@ lang: "ar"
 | BaselineUNet (من الصفر) | 0.506 |
 | TransUNet (مبسّط) | 0.069 |
 
-![خسارة التدريب لكل نموذج](/images/projects/mri-tumor-segmentation/loss_plot.png)
+![خسارة التدريب لكل نموذج](/images/projects/mri-tumor-segmentation/loss_plot.webp)
 
 ## ما الذي تقوله الأرقام فعلًا
 
@@ -54,7 +54,7 @@ lang: "ar"
 - **نتيجة الاختبار متفائلة.** أُجري التقسيم على مستوى الشريحة لا على مستوى المريض، ولذلك تظهر شرائح متجاورة من المريض نفسه في مجموعتي التدريب والاختبار معًا، وهي تكاد تكون متطابقة في مظهرها. كما أن الاختبار لا يحتوي إلا على شرائح فيها ورم، ولذلك لا تُقاس الإنذارات الكاذبة على الشرائح السليمة. التقسيم على مستوى المريض، مع تضمين الشرائح السليمة، هو الخطوة التالية الأدق، ومن المرجّح أن يعطي نتيجة أدنى.
 - **هذا مشروع تعليمي وليس أداة سريرية.** لم يُتحقق من صلاحية أي شيء هنا للاستخدام الطبي.
 
-![مقارنة تنبؤ بالقناع المرجعي داخل التطبيق](/images/projects/mri-tumor-segmentation/demo.png)
+![مقارنة تنبؤ بالقناع المرجعي داخل التطبيق](/images/projects/mri-tumor-segmentation/demo.webp)
 
 ## الأدوات المستخدمة
 

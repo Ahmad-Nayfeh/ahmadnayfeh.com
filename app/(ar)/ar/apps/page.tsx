@@ -1,13 +1,12 @@
 import type { Metadata } from "next"
 import AppsIndexView from "@/components/views/AppsIndexView"
 import { t } from "@/i18n"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: t("ar").nav.apps,
-  description: t("ar").appPage.lead,
-  alternates: { canonical: "/ar/apps/", languages: { en: "/apps/", ar: "/ar/apps/" } },
-}
+const d = t("ar")
 
-export default function AppsPage() {
+export const metadata: Metadata = pageMeta({ locale: "ar", path: "/apps/", title: d.nav.apps, description: d.appPage.lead, og: "apps" })
+
+export default function Page() {
   return <AppsIndexView locale="ar" />
 }

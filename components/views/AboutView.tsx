@@ -29,7 +29,7 @@ function period(start: string, end: string, locale: Locale) {
     }
     return s
   }
-  return start === end ? fmt(start) : `${fmt(start)} – ${fmt(end)}`
+  return start === end ? fmt(start) : `${fmt(start)} - ${fmt(end)}`
 }
 
 const wrap = "mx-auto w-full max-w-[1240px] px-5 md:px-10"

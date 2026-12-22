@@ -4,7 +4,7 @@ slug: "lms-vs-nlms-ecg"
 date: "2026-10-24"
 tags: ["Signal Processing", "Adaptive Filters", "Biomedical"]
 excerpt: "Two adaptive filters and a plain notch filter clean 60 seconds of a real ECG while the interference suddenly gets four times louder. The step size that works before the jump makes LMS fall apart after it; NLMS keeps working. And the notch filter beats both."
-coverImage: "/images/blog/lms-vs-nlms/snr-over-time.png"
+coverImage: "/images/blog/lms-vs-nlms/snr-over-time.webp"
 featured: true
 ---
 
@@ -84,7 +84,7 @@ Both algorithms have one knob, the step size $\mu$. Too small and the filter lea
 
 To keep the comparison fair, I picked each algorithm's best $\mu$ using **only the first 30 seconds**. That is all an engineer tuning the device would have seen before the interference changed. Then I let both run through the jump.
 
-![Output SNR against step size, before and after the jump](/images/blog/lms-vs-nlms/step-size-sweep.png)
+![Output SNR against step size, before and after the jump](/images/blog/lms-vs-nlms/step-size-sweep.webp)
 
 The left panel is the core of the story:
 
@@ -98,7 +98,7 @@ NLMS (right panel) has the same shape before the jump, and after it the curve ch
 
 With each algorithm on its tuned step size (LMS 0.01, NLMS 0.05):
 
-![The recorded signal and both outputs around the jump; the clean ECG is drawn in grey underneath](/images/blog/lms-vs-nlms/waveforms.png)
+![The recorded signal and both outputs around the jump; the clean ECG is drawn in grey underneath](/images/blog/lms-vs-nlms/waveforms.webp)
 
 | | SNR, first 30 s | SNR, last 30 s | Improvement, last 30 s |
 |---|---|---|---|
@@ -111,7 +111,7 @@ Before the jump, the two adaptive filters are practically equal: 25.4 dB against
 
 The one-second SNR over the whole minute shows the same thing:
 
-![Output SNR for each second of the recording](/images/blog/lms-vs-nlms/snr-over-time.png)
+![Output SNR for each second of the recording](/images/blog/lms-vs-nlms/snr-over-time.webp)
 
 NLMS is not perfect after the jump either. Its SNR moves around much more than before, and it dips to about 1 dB near t = 52 s. The likely reason is simple: the filter always lags the drifting phase a little. With the hum four times larger, the same lag leaves four times more residue.
 

@@ -3,7 +3,7 @@ title: "DIP-Lib: مجموعة أدوات تفاعلية لمعالجة الصو�
 slug: "digital-image-processing-lib"
 lang: "ar"
 date: "2025-04-30"
-coverImage: "/images/projects/digital-image-processing-lib.jpg"
+coverImage: "/images/projects/digital-image-processing-lib.webp"
 tags: ["Image Processing", "Computer Vision"]
 excerpt: "تطبيق Streamlit لتعلّم معالجة الصور الكلاسيكية: تسع وحدات بمعاملات تتغير مباشرة، تُرصّ في سلسلة معالجة (pipeline) تعرض الصورة بعد كل خطوة."
 category: "Lab"
@@ -41,9 +41,9 @@ result: "تطبيق يعمل على الإنترنت بتسع وحدات لمع�
 
 ## لقطات من التطبيق
 
-![رفع صورة واختيار وحدة](/images/projects/digital-image-processing-lib/demo1.png)
-![معاينة التحسين مع المدرجات التكرارية اللونية قبله وبعده](/images/projects/digital-image-processing-lib/demo2.png)
-![سلسلة معالجة من خطوتين مع الصورة بعد كل خطوة وقيم PSNR و SSIM النهائية](/images/projects/digital-image-processing-lib/demo3.png)
+![رفع صورة واختيار وحدة](/images/projects/digital-image-processing-lib/demo1.webp)
+![معاينة التحسين مع المدرجات التكرارية اللونية قبله وبعده](/images/projects/digital-image-processing-lib/demo2.webp)
+![سلسلة معالجة من خطوتين مع الصورة بعد كل خطوة وقيم PSNR و SSIM النهائية](/images/projects/digital-image-processing-lib/demo3.webp)
 
 ## الأدوات المستخدمة
 

@@ -2,7 +2,7 @@
 title: "تشخيص أعطال المحامل بشبكة عصبية التفافية أحادية البعد (1D CNN)"
 slug: "ai-bearing-diagnosis"
 date: "2025-06-09"
-coverImage: "/images/projects/ai-bearing-diagnosis.jpg"
+coverImage: "/images/projects/ai-bearing-diagnosis.webp"
 tags: ["Deep Learning", "Signal Processing", "Predictive Maintenance"]
 excerpt: "شبكة عصبية التفافية أحادية البعد (1D CNN) تصنّف أعطال المحامل من إشارات الاهتزاز الخام (مجموعة بيانات CWRU)، اختُبرت على حمل محرك لم تره من قبل ومع ضجيج مضاف، ومعها تطبيق Streamlit ترفع إليه إشارتك."
 category: "Research"
@@ -49,7 +49,7 @@ lang: "ar"
 - **ينهار النموذج عند الضجيج.** عند ضجيج 50%، تُصنَّف أعطال الكرات في معظمها خطأً على أنها أعطال في الحلقة الداخلية (الاستدعاء (recall) لصنف BF يساوي 9%). وعند 75%، يُصنَّف كل شيء تقريبًا على أنه عطل في الحلقة الداخلية. وأي حسّاس حقيقي في مصنع كثير الضجيج سيحتاج إلى تعزيز بيانات التدريب بالضجيج (noise augmentation)، أو إلى إزالة الضجيج قبل النموذج.
 - **التطبيق يتعامل مع إشارات بأطوال واقعية.** المدخلات الأقصر من نافذة واحدة تُمدَّد بالحشو الانعكاسي (reflection padding)؛ والأطول تُقطَّع إلى نوافذ متداخلة، ثم يُحسب متوسط احتمالات الأصناف عبرها.
 
-![تطبيق Streamlit](/images/projects/ai-bearing-diagnosis/demo.png)
+![تطبيق Streamlit](/images/projects/ai-bearing-diagnosis/demo.webp)
 
 ## الأدوات المستخدمة
 
