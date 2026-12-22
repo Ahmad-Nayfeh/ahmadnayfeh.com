@@ -340,8 +340,8 @@ export const detail: AppDetail = {
     {
       q: { en: "How do I update?", ar: "كيف أحدّث؟" },
       a: {
-        en: "From inside the app: Settings → Check for updates. One press downloads the latest version and installs it; the app closes for a moment and opens again. Or run the computer installer again with the newer file. Your data stays as it is. One exception: versions up to 1.10.1 look for updates at an old address that no longer works, so install the next version by hand once, from this page.",
-        ar: "من داخل التطبيق: «الإعدادات ← فحص التحديثات». ضغطة واحدة تنزّل أحدث إصدار وتثبّته، ويُغلق التطبيق لحظة ثم يُفتح من جديد. أو شغّل مثبّت الحاسوب من جديد بالملف الأحدث. بياناتك تبقى كما هي. واستثناء واحد: الإصدارات حتى 1.10.1 تبحث عن التحديثات في عنوان قديم لم يعد يعمل، فثبّت الإصدار التالي يدوياً مرة واحدة من هذه الصفحة.",
+        en: "From inside the app: Settings → Check for updates. One press downloads the latest version and installs it; the app closes for a moment and opens again. Or run the computer installer again with the newer file. Your data stays as it is. One exception: versions up to 1.10.1 look for updates at an old address that no longer works, so install the current version by hand once, from this page.",
+        ar: "من داخل التطبيق: «الإعدادات ← فحص التحديثات». ضغطة واحدة تنزّل أحدث إصدار وتثبّته، ويُغلق التطبيق لحظة ثم يُفتح من جديد. أو شغّل مثبّت الحاسوب من جديد بالملف الأحدث. بياناتك تبقى كما هي. واستثناء واحد: الإصدارات حتى 1.10.1 تبحث عن التحديثات في عنوان قديم لم يعد يعمل، فثبّت الإصدار الحالي يدوياً مرة واحدة من هذه الصفحة.",
       },
     },
     {
