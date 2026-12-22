@@ -82,6 +82,20 @@ export const detail: AppDetail = {
       },
     },
     {
+      title: { en: "See what the result hangs on", ar: "اعرف ما يتوقف عليه الحكم" },
+      body: {
+        en: "The balance shows how much of each argument stands and names the points that would change the outcome if they fell. It is worked out from the rules alone, with no opinion in it. The map draws every argument with its premises, and tapping one takes you to it.",
+        ar: "يبيّن «ميزان المناظرة» كم ثبت من كل حجة، ويسمّي المسائل التي لو سقطت لتغيّرت النتيجة. وهو محسوب من القواعد وحدها، لا رأي فيه. وترسم الخريطة كل حجة بمقدماتها، وبضغطة تنتقل إليها.",
+      },
+    },
+    {
+      title: { en: "Review, keep and share", ar: "راجع واحفظ وشارك" },
+      body: {
+        en: "When a debate is decided you see why it ended that way, what you did well and what to do differently next time. Copy the whole debate as text, print it, or share a link to a single premise. What you are writing is kept on your device until you send it.",
+        ar: "حين تُحسم المناظرة ترى لماذا انتهت هكذا، وما أحسنتَ فيه وما تفعله في المرة القادمة. انسخ المناظرة كلها نصاً، أو اطبعها، أو شارك رابطاً إلى مقدمة بعينها. وما تكتبه محفوظ على جهازك حتى ترسله.",
+      },
+    },
+    {
       title: { en: "Learn as you debate", ar: "تتعلّم وأنت تناظر" },
       body: {
         en: "Practise against a bot first, at a beginner or advanced level. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
@@ -108,8 +122,13 @@ export const detail: AppDetail = {
       shape: "phone",
     },
     {
+      src: "/images/apps/munazara/balance.webp",
+      caption: { en: "The balance: what stands, and what the result hangs on", ar: "ميزان المناظرة: ما ثبت، وما يتوقف عليه الحكم" },
+      shape: "phone",
+    },
+    {
       src: "/images/apps/munazara/map.webp",
-      caption: { en: "The debate map: every argument and what answered it", ar: "خريطة المناظرة: كل حجة وما أُقيم عليها" },
+      caption: { en: "The debate map: every argument, its premises and what answered it", ar: "خريطة المناظرة: كل حجة ومقدماتها وما أُقيم عليها" },
       shape: "phone",
     },
     {
@@ -119,7 +138,7 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/munazara/won.webp",
-      caption: { en: "A practice win, with the coach explaining why", ar: "فوز في التدريب، والمدرّب يشرح السبب" },
+      caption: { en: "A decided debate, and why it ended that way", ar: "مناظرة حُسمت، ولماذا انتهت هكذا" },
       shape: "phone",
     },
     {
