@@ -7,8 +7,7 @@ tags: ["Signal Processing", "Image Processing"]
 excerpt: "An interactive Streamlit app to visualize, isolate, and reconstruct 1D or 2D signals based on their frequency bands using FFT and IFFT."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/Frequency-Decomposition-Explorer"
-# The hosted demo stopped starting (found 2026-12-22). Uncomment when it runs again.
-# liveDemoUrl: "https://frequency-decomposition-explorer-nahmad.streamlit.app/"
+liveDemoUrl: "https://frequency-decomposition-explorer-nahmad.streamlit.app/"
 featured: false
 result: "Interactive app for FFT band filtering of signals and images"
 ---

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, type CSSProperties } from "react"
+import { useState, useEffect, type CSSProperties, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { Menu, X, FileDown, ArrowUpRight } from "lucide-react"
 import ThemeToggle from "@/components/ThemeToggle"
@@ -22,6 +22,7 @@ function isActivePath(pathname: string, path: string) {
  */
 export default function Navbar({ locale }: { locale: Locale }) {
   const [isOpen, setIsOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const d = t(locale)
@@ -51,7 +52,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
   // While the menu is open: Escape closes it and the page behind does not scroll.
   useEffect(() => {
     if (!isOpen) return
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      setIsOpen(false)
+      menuButton.current?.focus()
+    }
     const wide = window.matchMedia("(min-width: 1024px)")
     const onWide = () => wide.matches && setIsOpen(false)
     const root = document.documentElement
@@ -102,6 +107,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             )}
             onClick={() => setIsOpen((o) => !o)}
             aria-expanded={isOpen}
+            ref={menuButton}
             aria-controls="mobile-nav"
             aria-label={isOpen ? d.menuClose : d.menuOpen}
           >

@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { imageSize } from "@/lib/imageSize"
 import { ArrowUpRight, Download, Play, ArrowRight, ArrowLeft } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
 import BiHeading from "@/components/BiHeading"
@@ -148,7 +149,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
               {wides.map((s) => (
                 <figure key={s.src} data-reveal>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt={s.caption[locale]} loading="lazy" className="shot w-full" />
+                  <img src={s.src} alt={s.caption[locale]} {...imageSize(s.src)} loading="lazy" className="shot h-auto w-full" />
                   <figcaption className="mt-3 text-[14.5px] leading-snug text-muted-foreground">{s.caption[locale]}</figcaption>
                 </figure>
               ))}
@@ -159,7 +160,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
               {phones.map((s) => (
                 <figure key={s.src} data-reveal>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt={s.caption[locale]} loading="lazy" className="shot w-full !rounded-[22px]" />
+                  <img src={s.src} alt={s.caption[locale]} {...imageSize(s.src)} loading="lazy" className="shot h-auto w-full !rounded-[22px]" />
                   <figcaption className="mt-3 text-[14.5px] leading-snug text-muted-foreground">{s.caption[locale]}</figcaption>
                 </figure>
               ))}

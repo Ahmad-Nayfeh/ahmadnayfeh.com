@@ -8,8 +8,7 @@ tags: ["Image Processing", "Computer Vision"]
 excerpt: "تطبيق Streamlit لتعلّم معالجة الصور الكلاسيكية: تسع وحدات بمعاملات تتغير مباشرة، تُرصّ في سلسلة معالجة (pipeline) تعرض الصورة بعد كل خطوة."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/Digital-Image-Processing-Library"
-# The hosted demo stopped starting (found 2026-12-22). Uncomment when it runs again.
-# liveDemoUrl: "https://digital-image-processing-library-nahmad.streamlit.app/"
+liveDemoUrl: "https://digital-image-processing-library-nahmad.streamlit.app/"
 featured: false
 highlights:
   - "تسع وحدات كلاسيكية لمعالجة الصور"

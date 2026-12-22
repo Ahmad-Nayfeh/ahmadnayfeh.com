@@ -17,6 +17,7 @@ import rehypeKatex from "rehype-katex"
 import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 import "katex/dist/katex.min.css"
+import { imageSize } from "@/lib/imageSize"
 import { TableScroll, TableHead } from "@/components/ProseTable"
 import type { Options as PrettyCodeOptions } from "rehype-pretty-code"
 
@@ -64,7 +65,7 @@ export default function MdxRenderer({ source }: MdxRendererProps) {
         }}
         components={{
           // eslint-disable-next-line @next/next/no-img-element
-          img: ({ alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...props} />,
+          img: ({ alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />,
           table: TableScroll,
           th: TableHead,
           a: (props) => {

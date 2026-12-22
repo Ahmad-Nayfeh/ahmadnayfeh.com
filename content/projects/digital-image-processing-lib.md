@@ -7,8 +7,7 @@ tags: ["Image Processing", "Computer Vision"]
 excerpt: "A Streamlit app for learning classical image processing: nine modules with live parameters, stacked into a pipeline that shows the image after every step."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/Digital-Image-Processing-Library"
-# The hosted demo stopped starting (found 2026-12-22). Uncomment when it runs again.
-# liveDemoUrl: "https://digital-image-processing-library-nahmad.streamlit.app/"
+liveDemoUrl: "https://digital-image-processing-library-nahmad.streamlit.app/"
 featured: false
 highlights:
   - "Nine classical image processing modules"

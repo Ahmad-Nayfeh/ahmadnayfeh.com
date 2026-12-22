@@ -25,7 +25,7 @@ export default function SiteShell({ locale, fonts, children }: { locale: Locale;
           </a>
           <div className="relative flex min-h-screen flex-col">
             <Navbar locale={locale} />
-            <main id="main" className="flex-1">
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
               {children}
             </main>
             <Footer locale={locale} />

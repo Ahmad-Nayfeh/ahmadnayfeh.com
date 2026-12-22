@@ -6,6 +6,7 @@
 // rehype-raw stays - some project .md files contain raw HTML (e.g. <div class=
 // "...">) that the project pages depend on. Those files are not migrated to
 // MDX in Layer B; if Layer C migrates them, this file can drop rehype-raw.
+import { imageSize } from "@/lib/imageSize"
 import { TableScroll, TableHead } from "@/components/ProseTable"
 import ReactMarkdown from "react-markdown"
 import rehypeRaw from "rehype-raw"
@@ -23,7 +24,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         rehypePlugins={[rehypeRaw]}
         components={{
           // eslint-disable-next-line @next/next/no-img-element
-          img: ({ node, alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...props} />,
+          img: ({ node, alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />,
           table: ({ node, ...props }) => <TableScroll {...props} />,
           th: ({ node, ...props }) => <TableHead {...props} />,
           a: ({ node, ...props }) => {
