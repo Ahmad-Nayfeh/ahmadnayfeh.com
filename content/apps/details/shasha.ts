@@ -27,7 +27,7 @@ export const detail: AppDetail = {
       release: "tv",
       kind: "apk",
       primary: true,
-      version: "1.11.1",
+      version: "1.11.2",
       size: "31.8 MB",
       note: {
         en: "Google TV and Android TV (Android 7.1 or newer), and Amazon Fire TV (Fire OS 6 or newer)",
@@ -39,7 +39,7 @@ export const detail: AppDetail = {
       href: "shasha-mobile.apk",
       release: "mobile",
       kind: "apk",
-      version: "1.11.1",
+      version: "1.11.2",
       size: "3.9 MB",
       note: { en: "Android 8 or newer", ar: "أندرويد 8 فأحدث" },
     },
