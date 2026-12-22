@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 7df59ff). References to other project files are shown as plain text.</header>
+<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 8a274e4). References to other project files are shown as plain text.</header>
 <h1>Decision log</h1>
 <p>Format: <strong>D-NNN — title</strong> (date). Context → Decision → Alternatives rejected → Evidence → Reversibility.</p>
 <h2>D-001 — Work on branch <code>claude/new-session-k41b2n</code> (2026-11-13)</h2>
@@ -1401,6 +1401,19 @@
 <li><strong>Decisions on the owner&#39;s behalf:</strong> operating is a mode of the same page, not a new page; the position buttons use the colours of the front&#39;s window; on a computer the buttons stand in the side column so the model keeps the stage; a refused operation can always be pressed (it teaches), never greyed out; the front now prints «حلقة 1» and «حلقة 2» like the page (it printed unit numbers 1 to 3).</li>
 <li><strong>How it moves:</strong> the moving parts stay merged with their part and only their vertices move (<code>Built.move</code>), so operating adds no draw call per part; the glow is one mesh.</li>
 <li><strong>Simplified:</strong> the interlock text says so where the model decides (low gas blocks every manual operation). The task is not an isolation procedure: the page says so and links to «الميدان».</li>
+</ul>
+<h2>D-112 - «الورشة», stage (c): «ابنِ شبكتك», a small network to build, run and break (2026-12-22, owner request)</h2>
+<ul>
+<li><strong>What:</strong> <code>#/workshop/net</code>, a board with a grid substation (two feeders) and six plots. The learner places substations (500, 1000 or 1500 kVA), lays cables between ring ports, puts them in service, changes loads, makes faults (a cable between phases or to earth, a transformer, or a cable in a hidden place), isolates, restores and repairs.</li>
+<li><strong>No second engine:</strong> switches and refusals from <code>switchgear.ts</code>, currents from the load flow, fault currents from the short-circuit engine, trip times from the relay curves, the fuse from the transformer-protection lab, values from <code>src/data/params.ts</code>. <code>src/workshop/netBoard.ts</code> only joins them.</li>
+<li><strong>Behaviour that follows from the engines:</strong> an open ring loses one feeder on a cable fault, a closed ring loses both, one after the other; a transformer fault blows its own fuses only, before relay or indicators react; a cable above 300 A is warned about although the relay (400 A) does not see it; indicators light along the fault current&#39;s way only.</li>
+<li><strong>First task (10 steps):</strong> from an empty board to a ring that is rescued from a fault with everyone restored before the repair. A step is done when its condition holds, however the learner got there.</li>
+<li><strong>Decisions on the owner&#39;s behalf:</strong> a new page and card, not a fourth mode of the unit; cables lie in open trenches so that they are seen; switches at the kerb are drawn as large three-colour levers; one card shows the operations of whatever is touched (under the board on phones, beside it on computers); «أدخله في الخدمة» runs the whole sequence and leaves one end open when both sides are live; undo everywhere; phones view the board from above, computers from the side.</li>
+<li><strong>Without 3D:</strong> the same page on a flat plan (<code>NetPlan.tsx</code>), by touch or keyboard.</li>
+<li><strong>Simplified, and said on the page:</strong> taking out and putting in service shorten a full procedure (no voltage test, lock or permit step); cable lengths follow the board&#39;s scale (0.035 km per unit, an assumption); relay and indicator settings are assumptions.</li>
+<li><strong>A phone held sideways:</strong> both 3D pages of the Workshop now use the side column there; the operating buttons had covered the model.</li>
+<li><strong>Storage:</strong> new key <code>gs.workshop.net</code> (board without its faults, task done); on import the newer board is kept and the task counts if done on either device.</li>
+<li><strong>Tests:</strong> <code>tests/unit/netboard.test.ts</code>, <code>tests/e2e/workshop-net.spec.ts</code>.</li>
 </ul>
 
 </main>

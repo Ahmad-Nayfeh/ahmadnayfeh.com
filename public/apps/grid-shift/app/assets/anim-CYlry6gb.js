@@ -1,0 +1,1 @@
+function r(n,t,a,u){return u||t>=n||n<=.15?n:n*(.75+.25*Math.sin(a*2*Math.PI*2.5))}function s(n,t){return t?2.4:1.2+1.4*(.5+.5*Math.sin(n*6))}function i(n,t){return t||Math.sin(n*9)>0?6:.2}export{i as a,r as b,s as f};
