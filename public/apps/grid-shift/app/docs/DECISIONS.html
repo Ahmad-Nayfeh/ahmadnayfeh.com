@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision cdc8680). References to other project files are shown as plain text.</header>
+<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 7df59ff). References to other project files are shown as plain text.</header>
 <h1>Decision log</h1>
 <p>Format: <strong>D-NNN — title</strong> (date). Context → Decision → Alternatives rejected → Evidence → Reversibility.</p>
 <h2>D-001 — Work on branch <code>claude/new-session-k41b2n</code> (2026-11-13)</h2>
@@ -1390,6 +1390,17 @@
 <li><strong>Storage:</strong> no key changes, nothing migrates.</li>
 <li><strong>Tests:</strong> <code>tests/unit/robustness.test.ts</code>, <code>tests/e2e/robustness.spec.ts</code>.</li>
 <li><strong>Not verified:</strong> a real phone (background return on real GPUs, an incoming call, the update over an installed APK); the texts of the twelve labs were not re-read in this round.</li>
+</ul>
+<h2>D-111 - «الورشة», stage (b): operating the ring main unit against its interlocks (2026-12-22, owner request)</h2>
+<ul>
+<li><strong>What:</strong> a third mode, «شغّل», on <code>#/workshop/rmu</code>. The unit starts in service (ring 1 fed from the network). A tap on an operating socket, a cable cover or the breaker&#39;s buttons, or the dock&#39;s buttons, asks for an operation; the engine (<code>src/engine/switchgear.ts</code>, unchanged) allows it or refuses it with its reason. The model answers: the lever goes in and turns, the blades are thrown, the window on the front turns red, green or yellow, the shutter covers the socket the position does not allow, the lamps and an orange glow show what is live, the cover comes off and lies on the floor, the gas needle falls to the red.</li>
+<li><strong>Also:</strong> padlocks on both shafts; a fault at the transformer (the relay opens the breaker, or a fuse&#39;s striker opens the switch); replacing the fuses; low gas. After each operation the message names what lost and what got voltage.</li>
+<li><strong>First task (8 steps):</strong> isolate the ring 2 cable, reach it and put it back, meeting two interlocks on purpose. Eight reasons for refusal can be found across the two tee-off versions; each one met is kept (<code>gs.workshop.op</code>, new key, merged on import as a union).</li>
+<li><strong>Fuse version:</strong> a second earthing point on the cable side of the fuses was added to the model and to the part&#39;s text.</li>
+<li><strong>No contradiction by construction:</strong> the refusal texts moved to <code>src/rmu/refusals.ts</code>, used by the RMU exhibit and the Workshop.</li>
+<li><strong>Decisions on the owner&#39;s behalf:</strong> operating is a mode of the same page, not a new page; the position buttons use the colours of the front&#39;s window; on a computer the buttons stand in the side column so the model keeps the stage; a refused operation can always be pressed (it teaches), never greyed out; the front now prints «حلقة 1» and «حلقة 2» like the page (it printed unit numbers 1 to 3).</li>
+<li><strong>How it moves:</strong> the moving parts stay merged with their part and only their vertices move (<code>Built.move</code>), so operating adds no draw call per part; the glow is one mesh.</li>
+<li><strong>Simplified:</strong> the interlock text says so where the model decides (low gas blocks every manual operation). The task is not an isolation procedure: the page says so and links to «الميدان».</li>
 </ul>
 
 </main>
