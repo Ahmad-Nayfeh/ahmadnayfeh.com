@@ -63,6 +63,8 @@ export default function MdxRenderer({ source }: MdxRendererProps) {
           },
         }}
         components={{
+          // eslint-disable-next-line @next/next/no-img-element
+          img: ({ alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...props} />,
           table: TableScroll,
           th: TableHead,
           a: (props) => {

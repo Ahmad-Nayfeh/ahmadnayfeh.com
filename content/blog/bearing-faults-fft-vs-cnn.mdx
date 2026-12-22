@@ -19,7 +19,7 @@ The two usual approaches:
 
 On the standard dataset, both are reported near 100%. So this article asks the two questions that matter in a plant: **what if you have very little labelled data, and what if the signal is noisy?**
 
-The full script is in [notebook-code/bearing-fft-vs-cnn](https://github.com/Ahmad-Nayfeh/portfolio-website/tree/main/notebook-code/bearing-fft-vs-cnn). Every number below is from one run of it, about 90 seconds on a laptop CPU.
+The full script is in [notebook-code/bearing-fft-vs-cnn](https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com/tree/main/notebook-code/bearing-fft-vs-cnn). Every number below is from one run of it, about 90 seconds on a laptop CPU.
 
 ## The data
 
@@ -146,8 +146,8 @@ The CNN's advantage is in **time**. A fault is a train of short impacts, and a c
 ## Run it yourself
 
 ```bash
-git clone https://github.com/Ahmad-Nayfeh/portfolio-website
-cd portfolio-website/notebook-code/bearing-fft-vs-cnn
+git clone https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com
+cd ahmadnayfeh.com/notebook-code/bearing-fft-vs-cnn
 pip install numpy scipy scikit-learn torch matplotlib
 python experiment.py      # downloads 16 CWRU files (~70 MB) on the first run
 ```

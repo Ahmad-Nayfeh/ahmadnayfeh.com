@@ -71,6 +71,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
             </a>
           )}
         </div>
+        {hasLink(project.liveDemoUrl) && project.liveDemoUrl.includes(".streamlit.app") && <p className="mt-4 max-w-[34rem] text-[14px] leading-relaxed text-white/75">{d.projectsPage.asleep}</p>}
         <ul className="mt-7 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li key={tag} className="chip-on-dark !font-normal">

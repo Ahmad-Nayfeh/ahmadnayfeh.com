@@ -108,7 +108,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             <Menu size={18} className={cn("absolute transition duration-300", isOpen ? "rotate-90 scale-50 opacity-0" : "opacity-100")} />
             <X size={18} className={cn("absolute transition duration-300", isOpen ? "opacity-100" : "-rotate-90 scale-50 opacity-0")} />
           </button>
-        <a href={home} dir="ltr" className="group text-[15px] font-bold tracking-tight">
+        <a href={home} dir="ltr" className="group py-2.5 text-[15px] font-bold tracking-tight">
           ahmadnayfeh
           <span className="opacity-60 transition-opacity group-hover:opacity-100">.com</span>
         </a>

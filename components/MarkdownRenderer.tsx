@@ -22,6 +22,8 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw]}
         components={{
+          // eslint-disable-next-line @next/next/no-img-element
+          img: ({ node, alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...props} />,
           table: ({ node, ...props }) => <TableScroll {...props} />,
           th: ({ node, ...props }) => <TableHead {...props} />,
           a: ({ node, ...props }) => {

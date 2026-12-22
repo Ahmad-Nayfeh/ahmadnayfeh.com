@@ -149,6 +149,8 @@ A full check of every page (58 pages, light and dark) found and fixed:
 
 New: `/feed.xml` (RSS of the notebook) and `public/apple-touch-icon.png`.
 
+**Bug hunt, same day.** Every link, anchor, download, size and SHA-256 was checked, and the layout at 320 to 1440 px in both languages. Fixed: the language button on the 404 and admin pages led to missing pages; the articles sent readers to the retired repository for their code; the Shasha page promised in-app updates that 1.10.1 cannot get (it reads the retired hub); two Streamlit demos no longer start, so their buttons are hidden (`liveDemoUrl` is commented out in the project files; the fix waits on a branch in those repositories); Eastern digits in one app text; pictures inside writings load when they come near. When Shasha publishes a version above 1.10.1, remove the notes about it from `content/apps/details/shasha.ts`.
+
 **Sharing cards.** `public/og/<locale>/<key>.jpg` are made by `scripts/og.mjs` from the built site. Run it after adding an app, project or entry, or after changing a title (the command is at the top of the script). A page without a card uses the home card.
 
 **New pictures.** Save them as WebP, at most 1600 px wide. The site has no server that could shrink them.

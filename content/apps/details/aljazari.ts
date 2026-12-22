@@ -10,7 +10,7 @@ export const detail: AppDetail = {
   },
   intro: {
     en: "A mechanical puzzle game about twelve machines from al-Jazari's book of 1206: the whistling boat, the tipping bucket with the wine servant, the Elephant Clock, the alternating fountain, the two-cylinder pump, the peacock basin, the scribe's beaker clock, the water train of the castle clock, the perpetual flute with two buckets, the swordsman's candle clock, the animal-driven ladle machines and the pitcher of hot, cold and mixed water. You set a hole, an axle, a gear or a weight, then watch the water do what the calculation says.",
-    ar: "لعبة ألغاز ميكانيكية عن اثنتي عشرة آلة من كتاب الجزري (٦٠٢هـ / ١٢٠٦م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين، وفنكان السيّاف (ساعة الشمعة)، والمغرفة التي تديرها دابّة، وإبريق الماء الحار والبارد والممتزج. تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
+    ar: "لعبة ألغاز ميكانيكية عن اثنتي عشرة آلة من كتاب الجزري (602هـ / 1206م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين، وفنكان السيّاف (ساعة الشمعة)، والمغرفة التي تديرها دابّة، وإبريق الماء الحار والبارد والممتزج. تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
   },
   facts: [
     { en: "Free game", ar: "لعبة مجانية" },
@@ -51,7 +51,7 @@ export const detail: AppDetail = {
       title: { en: "Physics you can check", ar: "فيزياء يمكن التحقق منها" },
       body: {
         en: "The simulation is tested against hand calculations (124 automated checks) and gives the same result on every run.",
-        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (١٢٤ فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
+        ar: "المحاكاة مختبَرة مقابل حسابات يدوية (124 فحصًا آليًا) وتعطي النتيجة نفسها في كل مرة.",
       },
     },
     {

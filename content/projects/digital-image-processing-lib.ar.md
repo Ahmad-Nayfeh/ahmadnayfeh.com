@@ -8,20 +8,19 @@ tags: ["Image Processing", "Computer Vision"]
 excerpt: "تطبيق Streamlit لتعلّم معالجة الصور الكلاسيكية: تسع وحدات بمعاملات تتغير مباشرة، تُرصّ في سلسلة معالجة (pipeline) تعرض الصورة بعد كل خطوة."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/Digital-Image-Processing-Library"
-liveDemoUrl: "https://digital-image-processing-library-nahmad.streamlit.app/"
+# The hosted demo stopped starting (found 2026-12-22). Uncomment when it runs again.
+# liveDemoUrl: "https://digital-image-processing-library-nahmad.streamlit.app/"
 featured: false
 highlights:
   - "تسع وحدات كلاسيكية لمعالجة الصور"
   - "رُصّ الخطوات في سلسلة معالجة وشاهد كل مرحلة"
   - "OpenCV و scikit-image خلف واجهة Streamlit"
-result: "تطبيق يعمل على الإنترنت بتسع وحدات لمعالجة الصور"
+result: "تطبيق تفاعلي بتسع وحدات لمعالجة الصور"
 ---
 
 # DIP-Lib
 
 > مكان ترى فيه ما تفعله عملية معالجة الصور بتحريك منزلق، بدلًا من القراءة عنها.
-
-[افتح التطبيق](https://digital-image-processing-library-nahmad.streamlit.app/)
 
 ## كيف يعمل
 

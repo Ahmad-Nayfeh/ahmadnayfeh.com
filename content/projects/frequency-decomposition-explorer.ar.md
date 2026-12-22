@@ -8,9 +8,10 @@ tags: ["Signal Processing", "Image Processing"]
 excerpt: "تطبيق Streamlit تفاعلي لعرض الإشارات أحادية أو ثنائية الأبعاد وعزلها وإعادة بنائها بحسب نطاقاتها الترددية باستخدام FFT و IFFT."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/Frequency-Decomposition-Explorer"
-liveDemoUrl: "https://frequency-decomposition-explorer-nahmad.streamlit.app/"
+# The hosted demo stopped starting (found 2026-12-22). Uncomment when it runs again.
+# liveDemoUrl: "https://frequency-decomposition-explorer-nahmad.streamlit.app/"
 featured: false
-result: "تطبيق يعمل على الإنترنت لترشيح النطاقات الترددية للإشارات والصور باستخدام FFT"
+result: "تطبيق تفاعلي لترشيح النطاقات الترددية للإشارات والصور باستخدام FFT"
 ---
 
 # مستكشف التحليل الترددي

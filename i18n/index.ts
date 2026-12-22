@@ -14,7 +14,12 @@ export function localePath(locale: Locale, path: string): string {
 }
 
 /** The same page in the other language. */
+/** Sections that exist in both languages. Elsewhere (unknown address, admin page) the switch goes to the home page. */
+const shared = ["", "apps", "projects", "notebook", "about"]
+
 export function otherLocalePath(locale: Locale, pathname: string): string {
+  const section = pathname.replace(/^\/ar(?=\/|$)/, "").split("/")[1] ?? ""
+  if (!shared.includes(section)) return locale === "en" ? "/ar/" : "/"
   const clean = pathname.endsWith("/") ? pathname : `${pathname}/`
   if (locale === "en") return clean === "/" ? "/ar/" : `/ar${clean}`
   const stripped = clean.replace(/^\/ar/, "")
@@ -54,7 +59,7 @@ const en = {
     details: "Details",
   },
   appPage: {
-    lead: "Free apps I designed, built and released: apps for both web and phone, Android apps, and apps that run in the browser.",
+    lead: "Free apps I designed, built and released: some run on both web and phone, the rest are for Android.",
     sync: "Web and phone",
     syncNote: "Each runs in the browser and as a phone app. Those with an account keep your work in sync between devices.",
     android: "Android",
@@ -80,7 +85,8 @@ const en = {
     result: "Result",
     tools: "Tools",
     links: "Links",
-    live: "Live",
+    live: "Live demo",
+    asleep: "The demo sleeps when nobody uses it. If you see \"This app has gone to sleep\", press the button there and wait about a minute.",
     source: "Source",
     newer: "Newer",
     older: "Older",
@@ -180,7 +186,7 @@ const ar: Dict = {
     details: "التفاصيل",
   },
   appPage: {
-    lead: "تطبيقات مجانية صمّمتها وبنيتها وأصدرتها: تطبيقات للويب والجوال معًا، وتطبيقات أندرويد، وتطبيقات تعمل في المتصفح.",
+    lead: "تطبيقات مجانية صمّمتها وبنيتها وأصدرتها: بعضها يعمل على الويب والجوال معًا، والباقي لأندرويد.",
     sync: "ويب وجوال",
     syncNote: "كلٌّ منها يعمل في المتصفح وتطبيقًا على الجوال. وما له حساب منها ينتقل عملك فيه معك من جهاز إلى آخر.",
     android: "أندرويد",
@@ -207,6 +213,7 @@ const ar: Dict = {
     tools: "الأدوات",
     links: "روابط",
     live: "جرّبه",
+    asleep: "تنام التجربة حين لا يستعملها أحد. إن ظهرت رسالة This app has gone to sleep فاضغط الزر الذي تحتها وانتظر نحو دقيقة.",
     source: "الشيفرة المصدرية",
     newer: "الأحدث",
     older: "الأقدم",

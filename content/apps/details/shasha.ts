@@ -333,8 +333,8 @@ export const detail: AppDetail = {
     {
       q: { en: "How do I update?", ar: "كيف أحدّث؟" },
       a: {
-        en: "From inside the app: Settings → Check for updates. One press downloads the latest version and installs it; the app closes for a moment and opens again. Or run the computer installer again with the newer file. Your data stays as it is.",
-        ar: "من داخل التطبيق: «الإعدادات ← فحص التحديثات». ضغطة واحدة تنزّل أحدث إصدار وتثبّته، ويُغلق التطبيق لحظة ثم يُفتح من جديد. أو شغّل مثبّت الحاسوب من جديد بالملف الأحدث. بياناتك تبقى كما هي.",
+        en: "From inside the app: Settings → Check for updates. One press downloads the latest version and installs it; the app closes for a moment and opens again. Or run the computer installer again with the newer file. Your data stays as it is. One exception: versions up to 1.10.1 look for updates at an old address that no longer works, so install the next version by hand once, from this page.",
+        ar: "من داخل التطبيق: «الإعدادات ← فحص التحديثات». ضغطة واحدة تنزّل أحدث إصدار وتثبّته، ويُغلق التطبيق لحظة ثم يُفتح من جديد. أو شغّل مثبّت الحاسوب من جديد بالملف الأحدث. بياناتك تبقى كما هي. واستثناء واحد: الإصدارات حتى 1.10.1 تبحث عن التحديثات في عنوان قديم لم يعد يعمل، فثبّت الإصدار التالي يدوياً مرة واحدة من هذه الصفحة.",
       },
     },
     {
@@ -354,8 +354,8 @@ export const detail: AppDetail = {
   ],
   notes: [
     {
-      en: "Installation is done once only. After that the app updates from inside itself.",
-      ar: "التثبيت مرة واحدة فقط. بعدها يتحدّث التطبيق من داخله.",
+      en: "After the first install the app updates from inside itself (versions up to 1.10.1 need one more install by hand; see the question on updating below).",
+      ar: "بعد التثبيت الأول يتحدّث التطبيق من داخله (الإصدارات حتى 1.10.1 تحتاج تثبيتاً يدوياً واحداً آخر؛ راجع سؤال التحديث أدناه).",
     },
     {
       en: "Last published: 2026-11-07. Each new version installs over the previous one, and your data and settings stay as they are.",
