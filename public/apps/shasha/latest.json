@@ -1,24 +1,24 @@
 {
   "tv": {
-    "versionCode": 1171,
-    "versionName": "1.11.1",
-    "url": "https://ahmadnayfeh.com/apps/shasha/shasha-tv.apk?v=1171",
-    "sha256": "42810924485051b1f56ed5d4ce2b6ce6224e4b8fb6722b8744d3ab4de005c2f8",
-    "size": 33357788,
-    "notes": "شاشة 1.11.1"
+    "versionCode": 1172,
+    "versionName": "1.11.2",
+    "url": "https://ahmadnayfeh.com/apps/shasha/shasha-tv.apk?v=1172",
+    "sha256": "219802cf2a92aae041684d6fa77db39635e463b239165478a079ed59a21f1916",
+    "size": 33374780,
+    "notes": "شاشة 1.11.2"
   },
   "mobile": {
-    "versionCode": 1171,
-    "versionName": "1.11.1",
-    "url": "https://ahmadnayfeh.com/apps/shasha/shasha-mobile.apk?v=1171",
-    "sha256": "7a0e5adc0aee44c201711a1217c1d8a98932665525edc43672caa7a9cf74e335",
+    "versionCode": 1172,
+    "versionName": "1.11.2",
+    "url": "https://ahmadnayfeh.com/apps/shasha/shasha-mobile.apk?v=1172",
+    "sha256": "b7292f90df870586ba1ae36206f1f99bc12fccbfe8e2a50652d410dbc56b715c",
     "size": 4066758,
-    "notes": "شاشة 1.11.1"
+    "notes": "شاشة 1.11.2"
   },
   "kit": {
-    "url": "https://ahmadnayfeh.com/apps/shasha/shasha-setup.zip?v=1171",
-    "sha256": "b6bd9ca9533df0d4c6481c48f7dd842a72936c491d4d666835b352641ad6bc43",
-    "size": 57993387
+    "url": "https://ahmadnayfeh.com/apps/shasha/shasha-setup.zip?v=1172",
+    "sha256": "b88b2d90d61005155c4c89037115d3a35797ce6842e81a431fdca1ad2b92ec79",
+    "size": 57995054
   },
   "published": "2026-12-22"
 }
