@@ -90,8 +90,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Review, keep and share", ar: "راجع واحفظ وشارك" },
       body: {
-        en: "When a debate is decided you see why it ended that way, what you did well and what to do differently next time. Copy the whole debate as text, print it, or share a link to a single premise. What you are writing is kept on your device until you send it.",
-        ar: "حين تُحسم المناظرة ترى لماذا انتهت هكذا، وما أحسنتَ فيه وما تفعله في المرة القادمة. انسخ المناظرة كلها نصاً، أو اطبعها، أو شارك رابطاً إلى مقدمة بعينها. وما تكتبه محفوظ على جهازك حتى ترسله.",
+        en: "When a debate is decided you see why it ended that way, what you did well and what to do differently next time. Watch any debate step by step, as it stood after each move. Copy the whole debate as text, print it, or share a link to a single premise. What you are writing is kept on your device until you send it.",
+        ar: "حين تُحسم المناظرة ترى لماذا انتهت هكذا، وما أحسنتَ فيه وما تفعله في المرة القادمة. وشاهد أي مناظرة خطوة بخطوة، كما كانت بعد كل ردّ. انسخ المناظرة كلها نصاً، أو اطبعها، أو شارك رابطاً إلى مقدمة بعينها. وما تكتبه محفوظ على جهازك حتى ترسله.",
       },
     },
     {
