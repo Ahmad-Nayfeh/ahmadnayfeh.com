@@ -8,7 +8,7 @@ export const detail: AppDetail = {
   slug: "voxa",
   tagline: {
     en: "Turn audio into text",
-    ar: "تحويل الصوت إلى نص",
+    ar: "من الصوت إلى النص",
   },
   intro: {
     en: "WhatsApp voice notes, meetings, lectures and YouTube clips become organised text that shows who said what, with summaries, translation and export. It works without an account; signing in syncs your library between the browser and the Android app.",
@@ -60,31 +60,31 @@ export const detail: AppDetail = {
       },
     },
     {
-      title: { en: "Timestamps that take you to the audio", ar: "توقيت يفتح الصوت من موضعه" },
+      title: { en: "Timestamps that take you to the audio", ar: "توقيت ينقل إلى الصوت" },
       body: {
         en: "Tap the timestamp of any line to play the audio from there, edit the text with a tap, and search inside it and across your whole library.",
-        ar: "الضغط على توقيت أي سطر يبدأ الصوت منه، مع تعديل النص بنقرة، والبحث داخله وفي المكتبة كلها.",
+        ar: "الضغط على توقيت أي سطر يبدأ الصوت منه، والتعديل بنقرة، والبحث داخل النص وفي المكتبة كلها.",
       },
     },
     {
       title: { en: "Summary, translation and questions", ar: "تلخيص وترجمة وأسئلة" },
       body: {
         en: "A summary with the key points and tasks, line-by-line translation, and you can ask the recording any question and get an answer from its content, with the times it refers to as links that jump to the audio.",
-        ar: "ملخص بأهم النقاط والمهام، ترجمة سطراً بسطر، وسؤال التسجيل أي سؤال فتأتي الإجابة من محتواه، مع الأوقات التي تستند إليها روابطَ تفتح الصوت من موضعه.",
+        ar: "ملخص بأهم النقاط والمهام، وترجمة سطراً بسطر، وإجابة عن أي سؤال من محتوى التسجيل، مع الأوقات التي تستند إليها كروابط تنقل إلى الصوت.",
       },
     },
     {
       title: { en: "Keeps working with the screen off", ar: "يكمل العمل والشاشة مطفأة" },
       body: {
-        en: "On Android, long transcriptions and recordings continue while the phone is locked. If the free daily quota runs out or the internet drops, the work waits and resumes by itself; on mobile data it asks before uploading audio.",
-        ar: "على أندرويد يستمر التفريغ الطويل والتسجيل والهاتف مقفل. وإذا نفدت الحصة اليومية المجانية أو انقطع الإنترنت ينتظر العمل ثم يستأنف وحده، وعلى بيانات الجوال يسأل قبل رفع الصوت.",
+        en: "On Android, long transcriptions and recordings continue while the phone is locked. If the free daily quota runs out or the internet drops, the work waits and resumes by itself; on mobile data it asks before uploading audio. A recording cut off by a sudden close is back in the library when the app opens.",
+        ar: "على أندرويد يستمر التفريغ الطويل والتسجيل والهاتف مقفل. وإذا نفدت الحصة اليومية المجانية أو انقطع الإنترنت ينتظر العمل ثم يستأنف وحده، وعلى بيانات الجوال يظهر سؤال قبل رفع الصوت. والتسجيل الذي انقطع بإغلاق التطبيق فجأة يعود إلى المكتبة عند فتحه.",
       },
     },
     {
       title: { en: "A careful editor", ar: "محرّر دقيق" },
       body: {
         en: "Follow the audio word by word, split and merge lines, replace across the text, mark lines and add notes. Polish and add diacritics without changing your words, keep a glossary of names and terms, and detect Quran verses to place them in their exact text with the surah and verse number.",
-        ar: "متابعة الصوت كلمة بكلمة، وتقسيم الأسطر ودمجها، والاستبدال في النص كله، وتظليل الأسطر وإضافة الملاحظات. وتنقيح النص وتشكيله دون تغيير كلماته، وقاموس للأسماء والمصطلحات، واكتشاف الآيات القرآنية لتُكتب بنصها المضبوط مع اسم السورة ورقم الآية.",
+        ar: "متابعة الصوت كلمة بكلمة، وتقسيم الأسطر ودمجها، والاستبدال في النص كله، والتظليل والملاحظات. وتنقيح النص وتشكيله دون تغيير كلماته، وقاموس للأسماء والمصطلحات، واكتشاف الآيات القرآنية لتُكتب بنصها المضبوط مع اسم السورة ورقم الآية.",
       },
     },
     {
@@ -95,17 +95,17 @@ export const detail: AppDetail = {
       },
     },
     {
-      title: { en: "Find it by meaning, then cut the clip", ar: "البحث بالمعنى ثم قصّ المقطع" },
+      title: { en: "Find it by meaning, then cut the clip", ar: "بحث بالمعنى ثم قصّ المقطع" },
       body: {
         en: "Describe an idea in your own words and Voxa shows where it was discussed, even if it was said differently. Play from there, or cut that part as audio, or from the original video.",
-        ar: "تُكتب الفكرة بأي كلمات فيبيّن Voxa أين نوقشت، حتى لو قيلت بكلمات أخرى. ثم الاستماع من موضعها، أو قصّ ذلك الجزء صوتاً، أو فيديو من الملف الأصلي.",
+        ar: "تُكتب الفكرة بأي كلمات فيُظهر Voxa أين نوقشت، حتى لو قيلت بكلمات أخرى. ثم الاستماع من موضعها، أو قصّ ذلك الجزء صوتاً، أو فيديو من الملف الأصلي.",
       },
     },
     {
-      title: { en: "Organise and listen", ar: "التنظيم والاستماع" },
+      title: { en: "Organise and listen", ar: "تنظيم واستماع" },
       body: {
         en: "Put tags on recordings and filter the library by them, see how much each speaker talked, skip long silences, repeat one part until you have it, and continue a long lecture from where you stopped. Choose several recordings at once to tag, export or delete them, and a search opens the recording at the very words.",
-        ar: "وسوم على التسجيلات وتصفية المكتبة بها، ومعرفة كم تحدّث كل متحدث، وتخطّي فترات الصمت الطويلة، وتكرار مقطع حتى إتقانه، وإكمال المحاضرة الطويلة من موضع التوقّف. وتحديد عدة تسجيلات معاً لوسمها أو تصديرها أو حذفها، والبحث يفتح التسجيل عند الكلمات نفسها.",
+        ar: "وسوم للتسجيلات وتصفية المكتبة بها، ومدة حديث كل متحدث، وتخطي فترات الصمت الطويلة، وتكرار مقطع حتى إتقانه، ومتابعة المحاضرة الطويلة من موضع التوقف. وتحديد عدة تسجيلات معاً لوسمها أو تصديرها أو حذفها، والبحث يفتح التسجيل عند الكلمات نفسها.",
       },
     },
     {
@@ -126,7 +126,7 @@ export const detail: AppDetail = {
       title: { en: "One library on the browser and the phone", ar: "مكتبة واحدة على المتصفح والهاتف" },
       body: {
         en: "Sign in with Google or with an e-mail and password, and your library, its audio and your keys follow you between the website and the Android app. Signing in is optional.",
-        ar: "بتسجيل الدخول بحساب Google أو ببريد وكلمة مرور، تنتقل المكتبة وصوتها والمفاتيح بين الموقع وتطبيق أندرويد. تسجيل الدخول اختياري.",
+        ar: "تسجيل الدخول بحساب Google أو ببريد وكلمة مرور ينقل المكتبة وصوتها والمفاتيح بين الموقع وتطبيق أندرويد. وهو اختياري.",
       },
     },
   ],
@@ -138,17 +138,17 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/voxa/summary.webp",
-      caption: { en: "At a glance, under Rewrite: a short summary, the key points and chapters that jump to the audio", ar: "«نظرة سريعة» في تبويب «إعادة كتابة»: خلاصة قصيرة وأهم النقاط وفصول تفتح الصوت من موضعها" },
+      caption: { en: "At a glance, under Rewrite: a short summary, the key points and chapters that jump to the audio", ar: "«نظرة سريعة» في تبويب «إعادة كتابة»: خلاصة قصيرة وأهم النقاط وفصول تنقل إلى الصوت" },
       shape: "phone",
     },
     {
       src: "/images/apps/voxa/ask.webp",
-      caption: { en: "The Ask tab: a question about the recording, answered with the times it refers to", ar: "تبويب «اسأل»: سؤال عن التسجيل وإجابة تذكر الأوقات التي تستند إليها" },
+      caption: { en: "The Ask tab: a question about the recording, answered with the times it refers to", ar: "تبويب «أسئلة»: سؤال عن التسجيل وإجابة تذكر الأوقات التي تستند إليها" },
       shape: "phone",
     },
     {
       src: "/images/apps/voxa/transcribe.webp",
-      caption: { en: "Transcription: choose files, record with the microphone, or paste a YouTube link", ar: "تفريغ صوتي: اختيار ملفات، أو تسجيل بالميكروفون، أو لصق رابط يوتيوب" },
+      caption: { en: "Transcription: choose files, record with the microphone, or paste a YouTube link", ar: "تفريغ صوتي: ملفات، أو تسجيل بالميكروفون، أو رابط يوتيوب" },
       shape: "phone",
     },
     {
@@ -172,28 +172,28 @@ export const detail: AppDetail = {
       title: { en: "Open Voxa", ar: "فتح Voxa" },
       body: {
         en: "Straight in the browser, or download the APK file and open it on Android. If you are asked to \"allow installing from this source\", allow it.",
-        ar: "في المتصفح مباشرة، أو بتنزيل ملف APK وفتحه على أندرويد. إن طُلب «السماح بالتثبيت من هذا المصدر» فالمطلوب الموافقة.",
+        ar: "في المتصفح مباشرة، أو بتنزيل ملف APK وفتحه على أندرويد. إن طُلب «السماح بالتثبيت من هذا المصدر» فتلزم الموافقة عليه.",
       },
     },
     {
       title: { en: "Add the free Gemini key", ar: "إضافة مفتاح Gemini المجاني" },
       body: {
         en: "Create it at aistudio.google.com/apikey with a Google account, no card needed, then paste it in \"Settings\" and press \"Save and test\".",
-        ar: "يُنشأ من aistudio.google.com/apikey بحساب Google، بلا بطاقة، ثم يُلصق في «الإعدادات»، ثم زر «حفظ واختبار».",
+        ar: "يُنشأ من aistudio.google.com/apikey بحساب Google، بلا بطاقة، ثم يُلصق في «الإعدادات» مع الضغط على «حفظ واختبار».",
       },
     },
     {
       title: { en: "Upload your first recording", ar: "رفع أول تسجيل" },
       body: {
         en: "In \"Transcription\", choose a file or record. In the browser, keep the tab open until it finishes; the Android app carries on with the screen off. On Android: in WhatsApp, press and hold the voice note, then Share, then Voxa.",
-        ar: "من «تفريغ صوتي»: اختيار ملف أو التسجيل مباشرة. في المتصفح تبقى الصفحة مفتوحة حتى يكتمل، أما تطبيق أندرويد فيكمل والشاشة مطفأة. على أندرويد: من واتساب: ضغط مطوّل على الملاحظة الصوتية ← مشاركة ← Voxa.",
+        ar: "من «تفريغ صوتي» باختيار ملف أو تسجيل جديد. في المتصفح تبقى الصفحة مفتوحة حتى يكتمل، أما تطبيق أندرويد فيكمل والشاشة مطفأة. على أندرويد: من واتساب بالضغط المطوّل على الملاحظة الصوتية ← مشاركة ← Voxa.",
       },
     },
     {
       title: { en: "Sign in if you want sync (optional)", ar: "تسجيل الدخول للمزامنة (اختياري)" },
       body: {
         en: "In \"Settings\", continue with Google or use an e-mail and password, then sign in with the same account on your other device. In the Android app, Google sign-in opens your phone's browser and one tap brings you back to the app.",
-        ar: "من «الإعدادات»: المتابعة بحساب Google أو ببريد وكلمة مرور، ثم تسجيل الدخول بالحساب نفسه على الجهاز الآخر. في تطبيق أندرويد يفتح تسجيل الدخول بحساب Google متصفح الهاتف، ثم الرجوع إلى التطبيق بضغطة.",
+        ar: "من «الإعدادات» بحساب Google أو ببريد وكلمة مرور، ثم بالحساب نفسه على الجهاز الآخر. في تطبيق أندرويد يفتح تسجيل الدخول بحساب Google متصفح الهاتف، ثم تكون العودة إلى التطبيق بضغطة.",
       },
     },
   ],
@@ -223,7 +223,7 @@ export const detail: AppDetail = {
       q: { en: "Do I need an account?", ar: "هل أحتاج إلى حساب؟" },
       a: {
         en: "No. Without an account everything stays on the device you use, and each device has its own library. Signing in, with Google or an e-mail and password, adds sync between the website and the Android app.",
-        ar: "لا. بلا حساب يبقى كل شيء على الجهاز المستخدَم، ولكل جهاز مكتبته. تسجيل الدخول، بحساب Google أو ببريد وكلمة مرور، يضيف المزامنة بين الموقع وتطبيق أندرويد.",
+        ar: "لا. بلا حساب يبقى كل شيء على الجهاز نفسه، ولكل جهاز مكتبته. تسجيل الدخول، بحساب Google أو ببريد وكلمة مرور، يضيف المزامنة بين الموقع وتطبيق أندرويد.",
       },
     },
     {
@@ -248,10 +248,10 @@ export const detail: AppDetail = {
       },
     },
     {
-      q: { en: "How do I update the Android app?", ar: "كيف أحدّث تطبيق أندرويد؟" },
+      q: { en: "How do I update the Android app?", ar: "كيف يُحدَّث تطبيق أندرويد؟" },
       a: {
         en: "The app checks for a newer version when it opens and offers to download and install it; Android asks you to confirm. You can also check from \"Settings\". If that does not work, download the latest APK file from this page and install it over the old one. Your data stays.",
-        ar: "يتحقق التطبيق من وجود نسخة أحدث عند فتحه ويعرض تنزيلها وتثبيتها، ويطلب أندرويد الموافقة. ويمكن التحقق أيضاً من «الإعدادات». إن لم ينجح ذلك فالحل تنزيل ملف APK الأحدث من هذه الصفحة وتثبيته فوق القديم، وتبقى البيانات.",
+        ar: "يتحقق التطبيق من وجود نسخة أحدث عند فتحه ويعرض تنزيلها وتثبيتها، ويطلب أندرويد الموافقة. ويمكن التحقق أيضاً من «الإعدادات». إن لم ينجح ذلك فيُنزَّل ملف APK الأحدث من هذه الصفحة ويُثبَّت فوق القديم، وتبقى البيانات.",
       },
     },
   ],
