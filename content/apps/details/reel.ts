@@ -109,7 +109,28 @@ export const detail: AppDetail = {
       },
     },
   ],
-  screenshots: [],
+  screenshots: [
+    {
+      src: "/images/apps/reel/folders.webp",
+      caption: { en: "Your videos by folder (sample library)", ar: "فيديوهاتك حسب المجلدات (مكتبة للعرض)" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/reel/dark.webp",
+      caption: { en: "Inside a folder, in the dark theme: length, quality and where you stopped", ar: "داخل مجلد بالسمة الداكنة: المدة والجودة وأين توقفت" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/reel/sound.webp",
+      caption: { en: "Sound settings in plain words", ar: "ضبط الصوت بكلمات بسيطة" },
+      shape: "phone",
+    },
+    {
+      src: "/images/apps/reel/player.webp",
+      caption: { en: "The player with its controls (a drawn landscape stands in for the video)", ar: "المشغّل وأزراره (منظر مرسوم مكان الفيديو)" },
+      shape: "wide",
+    },
+  ],
   sections: [
     {
       title: { en: "Why Reel?", ar: "لماذا Reel؟" },
