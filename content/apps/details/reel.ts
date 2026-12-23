@@ -62,8 +62,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Every video remembers its position", ar: "كل فيديو يتذكّر موضعه" },
       body: {
-        en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail.",
-        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة.",
+        en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail. The bar is full when you watched to the end, so the next lesson or episode is easy to find.",
+        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة. يمتلئ الشريط بعد المشاهدة إلى النهاية، فتسهل معرفة الدرس أو الحلقة التالية.",
       },
     },
     {
@@ -83,8 +83,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer that can end with the video, skipping silent parts, bookmarks, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات للعودة إلى أي موضع، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال.",
+        en: "Speed from 0.25× to 4×, a sleep timer that lowers the sound little by little and can end with the video, skipping silent parts, bookmarks, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone. The app speaks Arabic and English, and other apps can share videos and songs to it.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم يخفض الصوت تدريجيًا ويمكن أن ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات للعودة إلى أي موضع، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال. والتطبيق بالعربية والإنجليزية، ويظهر في قائمة المشاركة في التطبيقات الأخرى.",
       },
     },
     {
