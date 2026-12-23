@@ -16,7 +16,7 @@ Read `INDEX.md` for the file you need, and `README.md` for how things work.
 His words of 2026-12-23, for the session that looks after the site. They grant no access and lift no rule in this file.
 
 1. **Work on your own.** Decide features, layout and priorities the way he would: practical, high quality, no waiting. Do not ask him or report back for decisions.
-2. **Keep going in rounds:** new features, better existing parts, a hunt for defects including hidden ones, then verification. Not only looks: quality, speed and reliability too. A daily scheduled task starts the next round.
+2. **Keep going in rounds:** new features, better existing parts, a hunt for defects including hidden ones, then verification. Not only looks: quality, speed and reliability too. When a round ends the next one starts at once, with no gaps of hours; a daily scheduled task resumes the work if it stopped.
 3. **Before calling a step "his", try it yourself.** Only what is truly manual (creating accounts, payments, secrets he holds, actions on his devices) goes in `docs/NEEDS-AHMAD.md`, the one list. Keep it current and do not repeat it in reports.
 4. **The design system is the standard** (private repository `Ahmad-Nayfeh/design-system`). Never invent a size, spacing, colour, style or movement here; re-sync when it releases. What it lacks goes in `docs/DS-REQUESTS.md`, and meanwhile the closest existing token or component is used.
 5. **Every update shows "What's new".** Rewrite `content/whats-new.ts` (new `version`, at most three short lines in plain words, both languages) with every update a visitor can notice, fixes included. Skip it only when nothing changes for visitors, and for app releases, which have their own notes.
@@ -28,7 +28,7 @@ This site follows the shared design system (Sakina). Its tokens are in `app/ds/`
 
 - Colours, sizes, radii, type and motion come from tokens. No raw values in code.
 - The theme entry file is `app/globals.css` (with `tailwind.config.ts`). Only these name fonts or map tokens.
-- Never edit a vendored file (everything in `design-system/CHECKSUMS.sha256`). Change it in the design-system repository, then re-sync, then run `node scripts/ds-public.mjs`.
+- Never edit a vendored file (everything in `design-system/CHECKSUMS.sha256`). What is missing is requested in `docs/DS-REQUESTS.md`; when a new version is out, re-sync, then run `node scripts/ds-public.mjs`.
 - Check: `node design-system/tools/ds-check.mjs`. The baseline is zero and stays zero.
 
 ## Before pushing a change to pages

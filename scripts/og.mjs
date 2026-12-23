@@ -47,7 +47,7 @@ for (const locale of ["en", "ar"]) {
   const slugs = (d) => readdirSync(join(base, d), { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(base, d, e.name, "index.html"))).map((e) => e.name)
   const picture = (html, re) => { const m = html.match(re)?.[1]; return m && existsSync(join("public", m)) ? join("public", m) : undefined }
   for (const s of slugs("apps")) {
-    const icon = ["png", "svg"].map((e) => `public/images/apps/icons/${s}.${e}`).find(existsSync)
+    const icon = ["png", "webp", "svg"].map((e) => `public/images/apps/icons/${s}.${e}`).find(existsSync)
     // A "card" picture has its own title in it, so the app's home screen is shown instead when there is one.
     const pic = [`${s}/home`, `${s}/main`, `${s}-shot`, `${s}-card`].map((e) => `public/images/apps/${e}.webp`).find(existsSync)
     add(`app-${s}`, `apps/${s}`, () => ({ icon, pic }))

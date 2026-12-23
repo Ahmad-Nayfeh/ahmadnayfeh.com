@@ -1,6 +1,7 @@
 import type React from "react"
 import "@/app/globals.css"
 import Navbar from "@/components/layout/Navbar"
+import Zoom from "@/components/Zoom"
 import Footer from "@/components/layout/Footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { dirOf, t, type Locale } from "@/i18n"
@@ -43,6 +44,7 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
             </main>
             <Footer locale={locale} />
           </div>
+          <Zoom locale={locale} />
         </ThemeProvider>
       </body>
     </html>

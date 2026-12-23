@@ -9,6 +9,7 @@
 import { imageSize } from "@/lib/imageSize"
 import { TableScroll, TableHead } from "@/components/ProseTable"
 import ReactMarkdown from "react-markdown"
+import ZoomLink from "@/components/ZoomLink"
 import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
 
@@ -23,8 +24,12 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw]}
         components={{
-          // eslint-disable-next-line @next/next/no-img-element
-          img: ({ node, alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />,
+          img: ({ node, alt, ...props }) => (
+            <ZoomLink src={props.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
+            </ZoomLink>
+          ),
           table: ({ node, ...props }) => <TableScroll {...props} />,
           th: ({ node, ...props }) => <TableHead {...props} />,
           a: ({ node, ...props }) => {

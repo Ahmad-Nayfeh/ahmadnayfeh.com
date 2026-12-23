@@ -10,6 +10,7 @@ The design system (`Ahmad-Nayfeh/design-system`) is the standard for every look 
 | 2026-12-23 | Website navigation. N-02 asks for a bottom bar or a rail; PATTERNS 8 speaks of a header on the public website, and no section describes one | a header with the links from 1200, a menu below that |
 | 2026-12-23 | Control fills on a raised surface (menu, dialog). In dark, `bg.sunken` and `bg.raised` are the same colour, so a secondary button disappears | `bg.hover`, one step on (`.on-raised`) |
 | 2026-12-23 | A row of screenshots that scrolls sideways below 600. Only the chip row is described | the chip row's behaviour, 86 % or 62 % of the width per picture |
+| 2026-12-23 | A viewer for pictures that open large. No section describes one | a full-window dialog on `bg.raised` with icon buttons |
 | 2026-12-23 | The "What's new" note: rule X-31 is a draft, and a dialog's body is "one or two sentences" | the dialog (section 21) with at most three lines |
 | 2026-12-23 | Does the app bar stay still when the screen changes? MOTION.md moves "the screen" | it stays still |
 | 2026-12-23 | Two values for one thing: dialogs, menus and snackbars enter with 16 px and `slow` in MOTION.md, 8 px and `base` in COMPONENTS.md; inputs are 48 in L-05, 40 with a pointer in COMPONENTS.md | MOTION.md (newer) and L-05 |

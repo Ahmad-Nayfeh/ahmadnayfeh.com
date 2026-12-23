@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, Mail, Minus, Play, Plus, ArrowRight, ArrowLeft 
 import PageHeader from "@/components/PageHeader"
 import PhoneCode from "@/components/PhoneCode"
 import ShareButton from "@/components/ShareButton"
+import ZoomLink from "@/components/ZoomLink"
 import SectionTitle from "@/components/SectionTitle"
 import { AppGrid } from "@/components/apps/AppRow"
 import { apps } from "@/content/apps"
@@ -284,8 +285,10 @@ function Shots({ shots, locale, wide, className }: { shots: AppShot[]; locale: L
     >
       {shots.map((s) => (
         <figure key={s.src} className={`card p-4 ${strip ? `shrink-0 snap-center sm:w-auto ${wide ? "w-[86%]" : "w-[62%]"}` : ""}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.src} alt={s.caption[locale]} {...imageSize(s.src)} loading="lazy" className="h-auto w-full rounded-control" />
+          <ZoomLink src={s.src}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={s.src} alt={s.caption[locale]} {...imageSize(s.src)} loading="lazy" className="h-auto w-full rounded-control" />
+          </ZoomLink>
           <figcaption className="mt-2 text-ds-ui text-ds-fg-secondary">{s.caption[locale]}</figcaption>
         </figure>
       ))}

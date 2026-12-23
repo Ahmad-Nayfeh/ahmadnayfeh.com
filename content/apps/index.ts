@@ -73,7 +73,7 @@ export const allApps: AppEntry[] = [
       en: "Calm YouTube for the family TV and phone: no ads, with full protection for children.",
       ar: "يوتيوب هادئ لتلفاز البيت والجوال: بلا إعلانات، وبحماية كاملة للأطفال.",
     },
-    icon: img("icons/shasha.png"),
+    icon: img("icons/shasha.webp"),
     thumb: img("shasha-card.webp"),
   },
   {

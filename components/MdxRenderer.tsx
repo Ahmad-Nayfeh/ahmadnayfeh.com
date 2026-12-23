@@ -11,6 +11,7 @@
 // HTML passthrough is unnecessary and would conflict with JSX parsing.
 
 import { MDXRemote } from "next-mdx-remote/rsc"
+import ZoomLink from "@/components/ZoomLink"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import rehypeKatex from "rehype-katex"
@@ -64,8 +65,12 @@ export default function MdxRenderer({ source }: MdxRendererProps) {
           },
         }}
         components={{
-          // eslint-disable-next-line @next/next/no-img-element
-          img: ({ alt, ...props }) => <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />,
+          img: ({ alt, ...props }) => (
+            <ZoomLink src={props.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
+            </ZoomLink>
+          ),
           table: TableScroll,
           th: TableHead,
           a: (props) => {
