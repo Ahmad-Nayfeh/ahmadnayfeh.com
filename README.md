@@ -131,7 +131,7 @@ The cases worth covering: no key, a refused key (401), a good key, the list of e
 
 ## Design
 
-The site follows the owner's shared design system, **Sakina** (repository `Ahmad-Nayfeh/design-system`, private). Adopted on 23 December 2026. In short: warm grey neutrals, one blue control per page, soft surfaces instead of lines and shadows, one display face for both scripts, and no decoration.
+The site follows the owner's shared design system, **Sakina** (repository `Ahmad-Nayfeh/STANDARDS`, private). Adopted on 23 December 2026. In short: warm grey neutrals, one blue control per page, soft surfaces instead of lines and shadows, one display face for both scripts, and no decoration.
 
 | Piece | Where |
 |---|---|
@@ -158,11 +158,11 @@ The site follows the owner's shared design system, **Sakina** (repository `Ahmad
 
 **Motion** (design system 1.3.1, all in `app/globals.css`, section "Motion", no library). A theme change is a circle that grows from the pressed control (`components/ThemeToggle.tsx`); a new page fades in and travels 16 px in the reading direction, and from the other side when going back; the menu and the search box rise and leave with a short fade; controls answer a press with colour. Only opacity, movement and a clip on a snapshot are animated. With "reduce motion" every movement is a short fade.
 
-**Site icon.** The letter noon, from the design system (`app/icon.svg`; `scripts/og.mjs` makes `public/apple-touch-icon.png` from it, because the PNG files of version 1.3.1 are broken). App icons come from each app.
+**Site icon.** The letter noon, from the design system (`app/icon.svg`; `scripts/og.mjs` makes `public/apple-touch-icon.png` from it, because the PNG files of the design system are broken). App icons come from each app.
 
 **Theme.** System, light or dark, with system as the default (`components/ThemeToggle.tsx`). It is in the header, in the phone menu and at the end of every page.
 
-**Updating the design system.** With a checkout of the design-system repository beside this one:
+**Updating the design system.** With a checkout of `Ahmad-Nayfeh/STANDARDS` in a folder named `design-system` beside this one:
 
 ```bash
 node ../design-system/tools/ds-sync.mjs --app-root . && node scripts/ds-public.mjs

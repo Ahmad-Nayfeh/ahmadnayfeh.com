@@ -1,6 +1,6 @@
 # Requests to the design system
 
-The design system (`Ahmad-Nayfeh/design-system`) is the standard for every look and movement here; nothing is invented in this repository. This is the list of what the site needs from it: things it does not define, or defines in two ways. "Meanwhile" is what the site does until then, always built from existing tokens. A row is removed when the answer has arrived here.
+The design system (`Ahmad-Nayfeh/STANDARDS`) is the standard for every look and movement here; nothing is invented in this repository. This is the list of what the site needs from it: things it does not define, or defines in two ways. "Meanwhile" is what the site does until then, always built from existing tokens. A row is removed when the answer has arrived here.
 
 | Date | Need | Meanwhile |
 |---|---|---|

@@ -7,9 +7,9 @@ import { search, type SearchEntry } from "@/lib/search"
 import { dirOf, resultsLabel, t, type Locale } from "@/i18n"
 
 /**
- * Search across apps, projects and the notebook, in a dialog. Opens from the header, or with "/" or
- * Ctrl K. The list is one small file per language, fetched the first time the dialog opens; nothing
- * the visitor types leaves the browser.
+ * Search across apps, projects and the notebook, in a dialog. Opens from the header, or with Ctrl K
+ * (no single-key shortcut: voice control would trip on it, WCAG 2.1.4). The list is one small file per
+ * language, fetched the first time the dialog opens; nothing the visitor types leaves the browser.
  */
 export default function SiteSearch({ locale }: { locale: Locale }) {
   const d = t(locale).search
@@ -38,8 +38,7 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
-      if ((e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || (e.code === "KeyK" && (e.ctrlKey || e.metaKey))) {
+      if (e.code === "KeyK" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault()
         openRef.current()
       }
