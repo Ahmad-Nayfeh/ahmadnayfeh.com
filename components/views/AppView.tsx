@@ -1,13 +1,15 @@
 import Image from "next/image"
 import { imageSize } from "@/lib/imageSize"
-import { ArrowUpRight, Download, Minus, Play, Plus, ArrowRight, ArrowLeft } from "lucide-react"
+import { ArrowUpRight, Download, Mail, Minus, Play, Plus, ArrowRight, ArrowLeft } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
+import ShareButton from "@/components/ShareButton"
 import SectionTitle from "@/components/SectionTitle"
 import { AppGrid } from "@/components/apps/AppRow"
 import { apps } from "@/content/apps"
 import { appDetails } from "@/content/apps/details"
 import type { AppDownload, AppShot, AppTextItem } from "@/content/apps/types"
 import { formatSize, readRelease } from "@/lib/releases"
+import { siteConfig } from "@/config/site"
 import { localePath, t, type Locale } from "@/i18n"
 
 /** Files and the running app live at /apps/<slug>/ in both languages. */
@@ -74,6 +76,10 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
   const wides = detail.screenshots.filter((s) => s.shape === "wide")
   const others = apps.filter((a) => a.slug !== slug && !a.flagship).slice(0, 3)
 
+  // The version in the subject saves asking for it.
+  const versions = [...new Set(detail.downloads.map((x) => (x.release ? readRelease(slug, x.release)?.versionName : undefined)).filter(Boolean))]
+  const mailSubject = [app.name[locale], ...versions].join(" ")
+
   const section = "wrap pt-16 md:pt-24"
 
   return (
@@ -101,6 +107,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
           {detail.downloads.map((dl) => (
             <DownloadButton key={dl.href} d={dl} slug={slug} locale={locale} />
           ))}
+          <ShareButton title={app.name[locale]} locale={locale} />
         </div>
         <ul className="mt-6 flex flex-wrap gap-2">
           {[app.kind, ...detail.facts].map((f) => (
@@ -223,6 +230,18 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
           )}
         </section>
       )}
+
+      <section id="help" className={`no-print ${section}`}>
+        <div className="card flex flex-col items-start justify-between gap-4 p-4 md:flex-row md:items-center md:p-6">
+          <div>
+            <h2 className="text-ds-heading">{d.appPage.help}</h2>
+            <p className="mt-1 text-ds-body text-ds-fg-secondary">{d.appPage.helpText}</p>
+          </div>
+          <a href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(mailSubject)}`} className="btn btn-text">
+            <Mail size={16} aria-hidden /> {d.appPage.helpButton}
+          </a>
+        </div>
+      </section>
 
       <section className={`no-print ${section}`}>
         <SectionTitle

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
 import SectionTitle from "@/components/SectionTitle"
+import ShareButton from "@/components/ShareButton"
 import RelatedPosts from "@/components/RelatedPosts"
 import TableOfContents from "@/components/TableOfContents"
 import MdxRenderer from "@/components/MdxRenderer"
@@ -86,6 +87,9 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
             {ownerName[post.lang]} · {longDate(post.date, post.lang)}
           </p>
         </article>
+        <div className="no-print mt-4">
+          <ShareButton title={post.title} locale={locale} />
+        </div>
 
         {related.length > 0 && (
           <section className="no-print mt-16 md:mt-24">

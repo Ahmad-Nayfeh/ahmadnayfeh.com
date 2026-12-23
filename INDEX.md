@@ -16,6 +16,7 @@
 | `components/home/`, `components/apps/`, `components/admin/` | Parts of the home page, app cards, the admin panel |
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
+| `components/ShareButton.tsx` | Share sheet on phones, copy link on computers |
 | `components/BlogCard.tsx`, `components/BlogGrid.tsx`, `components/ProjectRow.tsx` | Notebook cards and filters; a project row |
 | `components/MarkdownRenderer.tsx`, `components/MdxRenderer.tsx`, `components/ProseTable.tsx` | Text of projects and entries |
 | `i18n/index.ts` | All interface wording, both languages |
@@ -25,6 +26,7 @@
 | `scripts/og.mjs` | Makes the sharing cards in `public/og/` |
 | `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
 | `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |
+| `scripts/app-shots/`, `.github/workflows/app-shots.yml` | Takes the pictures of Reel's page in an Android emulator (run by hand from Actions) |
 | `scripts/notebook/` | Article drafts (switched off) |
 | `ds.config.json`, `design-system/`, `public/fonts/` | Design system: configuration, check tool, fonts |
 | `public/apps/<app>/` | Downloads, update files and running web apps, published by each app |
