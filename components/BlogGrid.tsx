@@ -5,6 +5,7 @@ import { Check } from "lucide-react"
 import SearchField from "@/components/SearchField"
 import SectionTitle from "@/components/SectionTitle"
 import BlogCard from "@/components/BlogCard"
+import { plain, queryWords } from "@/lib/search"
 import type { Post } from "@/types"
 import { entriesLabel, t, type Locale } from "@/i18n"
 
@@ -39,9 +40,10 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
   const kinds = KIND_ORDER.filter((k) => posts.some((p) => p.kind === k))
   const inKind = posts.filter((p) => (kind ? p.kind === kind : true))
   const allTags = Array.from(new Set(inKind.flatMap((p) => p.tags))).sort()
-  const q = query.trim().toLowerCase()
+  const words = queryWords(query)
+  const q = words.length > 0
   const filtered = inKind.filter(
-    (p) => (q === "" || p.title.toLowerCase().includes(q) || (p.excerpt ?? "").toLowerCase().includes(q)) && (tag ? p.tags.includes(tag) : true),
+    (p) => words.every((w) => plain([p.title, p.excerpt, ...p.tags].join(" ")).includes(w)) && (tag ? p.tags.includes(tag) : true),
   )
 
   const clear = () => {
@@ -104,14 +106,14 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
           {KIND_ORDER.map((k) => {
             const items = filtered.filter((p) => p.kind === k)
             if (items.length === 0) return null
-            const plain = !tag && !q
+            const whole = !tag && !q
             return (
               <section key={k} id={k === "article" ? "articles" : "essays"}>
                 <SectionTitle title={d.kinds[k]} action={<span className="label">{entriesLabel(locale, items.length)}</span>} />
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {/* The newest entry of a group leads as a large card while the list is not filtered. */}
                   {items.map((post, i) => (
-                    <BlogCard key={post.slug} post={post} locale={locale} featured={plain && i === 0 && (k === "article" || items.length % 2 === 1)} />
+                    <BlogCard key={post.slug} post={post} locale={locale} featured={whole && i === 0 && (k === "article" || items.length % 2 === 1)} />
                   ))}
                 </div>
               </section>

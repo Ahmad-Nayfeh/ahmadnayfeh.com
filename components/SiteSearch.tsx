@@ -61,6 +61,14 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
         aria-label={d.open}
         // A click on the dimmed page (the dialog's own backdrop) closes it.
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+        // The arrows walk from the box through the results and back.
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return
+          const stops = [input.current!, ...e.currentTarget.querySelectorAll<HTMLElement>("li a")]
+          const next = stops[stops.indexOf(document.activeElement as HTMLInputElement) + (e.key === "ArrowDown" ? 1 : -1)]
+          e.preventDefault()
+          next?.focus()
+        }}
         className="dialog on-raised mt-4 sm:mt-16"
       >
         <div className="flex max-h-[80dvh] flex-col p-6">

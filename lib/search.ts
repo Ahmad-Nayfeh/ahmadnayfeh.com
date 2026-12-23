@@ -18,9 +18,20 @@ export function plain(s: string) {
     .replace(/ى/g, "ي")
 }
 
+/**
+ * The words of a query, ready to compare. "الصوت" also finds "صوت": the article is dropped when a word
+ * of three letters or more is left.
+ */
+export function queryWords(query: string): string[] {
+  return plain(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w.replace(/^(?:[وفبك]?ال|لل)(?=[\u0621-\u064A]{3,}$)/, ""))
+}
+
 /** Every word must appear somewhere; a match in the title comes first. */
 export function search(entries: SearchEntry[], query: string): SearchEntry[] {
-  const words = plain(query).split(/\s+/).filter(Boolean)
+  const words = queryWords(query)
   if (words.length === 0) return []
   return entries
     .map((entry) => {
