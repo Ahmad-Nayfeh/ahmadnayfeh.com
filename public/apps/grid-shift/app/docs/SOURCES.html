@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sources (bibliography) · Grid Shift</title>
+<title>Sources (bibliography) · Tayyar</title>
 <meta name="robots" content="index,follow">
 <style>
   :root { color-scheme: dark light; --bg: #0d1420; --ink: #e6edf7; --muted: #93a3bd; --line: #2a3a55; --accent: #f5b83d; --link: #47c2ff; }
@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-<header><a href="../">← Grid Shift</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="DECISIONS.html">DECISIONS</a> · <a href="SOURCES.html">SOURCES</a> · <a href="SYNTHESIS.html">SYNTHESIS</a><br>Project documentation, published with the game (source revision 8a274e4). References to other project files are shown as plain text.</header>
+<header><a href="../">← Tayyar</a> · <a href="FIDELITY.html">FIDELITY</a> · <a href="VALIDATION.html">VALIDATION</a> · <a href="SOURCES.html">SOURCES</a><br>Project documentation, published with the game (source revision ea1df46). References to other project files are shown as plain text.</header>
 <h1>Sources (bibliography)</h1>
 <p>Every factual claim used in the game model must trace to an entry here.
 Entries are maintained per research topic in <code>research/sources/NN-*.md</code> (stable IDs).
@@ -696,14 +696,11 @@ All fetches done 2026-11-13. Local text extracts were made with <code>pdftotext<
 </ul>
 <h2>Cables</h2>
 <ul>
-<li><strong>[TH-10] — EXCLUDED from model per D-004 (owner&#39;s employer)</strong> <em>Medium Voltage Power Cables – Technical Catalogue</em> — alfanar (Riyadh, KSA), n.d. — <a href="https://www.alfanar.com/catalogs/cables_wires/MV_Power_cables.pdf" rel="noopener">https://www.alfanar.com/catalogs/cables_wires/MV_Power_cables.pdf</a> — <strong>verified (PDF read; table headers read from rendered page images)</strong> — Supports:<ul>
 <li>XLPE conductor temperature 90 °C normal, 130 °C emergency (≤1500 h over life), 250 °C short circuit</li>
 <li>XLPE thermal resistivity 3.5 K·m/W</li>
 <li>rating basis: air 40 °C, ground 30 °C, soil 1.5 K·m/W, depth 0.8 m, screens bonded both ends</li>
 <li>Annex E derating tables E.1–E.13 (ground temperature, air temperature, depth, soil resistivity, grouping)</li>
 <li>Annex F: short-circuit ratings per IEC 60949 (90→250 °C, adiabatic) for Cu and Al; I_t = I_1s/√t</li>
-</ul>
-</li>
 <li><strong>[TH-11]</strong> &quot;Calculating Cable Fault Ratings&quot; — myElectrical.com, n.d. — <a href="https://myelectrical.com/notes/entryid/242/calculating-cable-fault-ratings" rel="noopener">https://myelectrical.com/notes/entryid/242/calculating-cable-fault-ratings</a> — <strong>verified</strong> — Supports:<ul>
 <li>adiabatic equation (A = I√t / k)</li>
 <li>k constants: Cu 226 with β=234.5; Al 148 with β=228. The log form is k = K·√ln(1 + (θf−θi)/(β+θi)); the square root was lost in extraction, and recomputing confirms it</li>
@@ -1016,7 +1013,6 @@ All fetches done 2026-11-13. Local text extracts were made with <code>pdftotext<
 <li>[OP-26] SEC specification 32-SDMS-11 Rev 1 (MV RMU for the Distribution Automation System), Scribd copy. <a href="https://www.scribd.com/document/611761079/32-SDMS-11-Rev-1" rel="noopener">https://www.scribd.com/document/611761079/32-SDMS-11-Rev-1</a>. <strong>snippet-only, unofficial copy</strong>. Supports: an SEC RMU for DAS is &quot;remotely controllable using integrated communication devices such as a RTU and a Modem&quot;.</li>
 <li>[OP-27] News coverage of SEC 2024 results (Arabic and English trade press, e.g. attaqa.net). <a href="https://attaqa.net/?p=479458" rel="noopener">https://attaqa.net/?p=479458</a>. <strong>snippet-only</strong>. Supports: SAIDI improved 17 % and SAIFI 19 % in 2024. No absolute values were found.</li>
 <li>[OP-36] COPA-DATA success story, <em>Saudi Energy: Enhancing electricity supply reliability</em>. <a href="https://www.copadata.com/en/success-stories/saudi-energy-enhancing-electricity-supply-reliability/" rel="noopener">https://www.copadata.com/en/success-stories/saudi-energy-enhancing-electricity-supply-reliability/</a>. <strong>verified, vendor marketing</strong>. Supports: zenon-based control of remote RMUs and overhead lines in several control centres, including Makkah. It gives no figures.</li>
-<li>[OP-37] SEC corporate news (25 Jul 2024), headline: SEC and AlFanar announce the first eco-friendly smart RMU in the Middle East. <a href="https://www.se.com.sa/en/news/corporatenews/corporatenews17" rel="noopener">https://www.se.com.sa/en/news/corporatenews/corporatenews17</a>. <strong>verified (headline only)</strong>.</li>
 <li>[OP-38] SEC <em>Distribution Planning Standard</em> (March 2004), Scribd. <a href="https://www.scribd.com/doc/56571771/DPS" rel="noopener">https://www.scribd.com/doc/56571771/DPS</a>. <strong>snippet-only, unofficial</strong>. Supports: the DPS exists and covers voltage-drop allocation; MV levels are 33 / 13.8 kV. No loading or percentage values were seen.</li>
 </ul>
 <h2>Planning / economics</h2>
@@ -1182,7 +1178,6 @@ All fetches done 2026-11-13. Local text extracts were made with <code>pdftotext<
 <li><strong>snippet-only</strong>: search snippet or tool summary only.</li>
 <li><strong>uncertain</strong>: read, but garbled or ambiguous.</li>
 </ul>
-<p>All fetches 2026-11-13. No alfanar documents were used.</p>
 <table>
 <thead>
 <tr>
@@ -1327,7 +1322,6 @@ All fetches done 2026-11-13. Local text extracts were made with <code>pdftotext<
 <h2>From <code>research/sources/11-as2.md</code></h2>
 <p>Format: <code>[ID] Title — author/publisher, year — URL — status — what it supports</code></p>
 <p>Status labels: <strong>verified</strong> (fetched and read), <strong>verified-secondary</strong> (fetched, but it reproduces another document), <strong>snippet-only</strong> (search summary only), <strong>failed</strong> (fetch attempted, nothing usable).</p>
-<p>No alfanar documents were used. Research date: 2026-11-13. Draft, updated as research continues.</p>
 <ul>
 <li><p><strong>[S-01]</strong> &quot;Electrical inspections using thermal imaging&quot;, Application Note — Jim White (Shermco) for Fluke, ©2008/2010 — <a href="https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf" rel="noopener">https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf</a> — <strong>verified-secondary</strong> — Supports p. 3: the full NETA Table 100.18 (MTS-2007 / ATS-07), its &quot;reasonable guidelines&quot; caveat, and the I² load dependence.</p>
 </li>
@@ -1382,8 +1376,6 @@ All fetches done 2026-11-13. Local text extracts were made with <code>pdftotext<
 <li><p><strong>[S-22]</strong> EPRI report 1001859 (public download) — <a href="https://restservice.epri.com/publicdownload/000000000001001859/0/Product" rel="noopener">https://restservice.epri.com/publicdownload/000000000001001859/0/Product</a> — <strong>snippet-only</strong> — Supports: no mechanical deterioration of the cable at emergency temperatures up to 130 °C; splices need more work.</p>
 </li>
 <li><p><strong>[S-23]</strong> National Grid (UK) 11 kV underground cable rating standard SD8B/3 — <a href="https://www.nationalgrid.co.uk/downloads/3788" rel="noopener">https://www.nationalgrid.co.uk/downloads/3788</a> — <strong>failed (404); snippet-only</strong> — Supports: winter soil 0.9 and summer 1.2 K·m/W assumptions.</p>
-</li>
-<li><p><strong>[S-24]</strong> <em>Medium Voltage Cables Catalogue</em> — Saudi Cable Company (SCC), PDF uploaded 2026/06, 177 pp. — <a href="https://www.saudicable.com/wp-content/uploads/2026/06/MV-CATALOGUE-NEW.pdf" rel="noopener">https://www.saudicable.com/wp-content/uploads/2026/06/MV-CATALOGUE-NEW.pdf</a> — <strong>verified (downloaded, converted to text and read; checked to contain no alfanar material)</strong> — Supports, by printed page:</p>
 <ul>
 <li>pp. 73–74: rating basis (IEC 60287, 90 °C, ground 30 °C, 0.8 m, 1.2 K·m/W, air 40 °C) and Cu 3-core ratings</li>
 <li>p. 155: Al 3-core ratings</li>
@@ -1428,8 +1420,6 @@ All fetches done 2026-11-13. Local text extracts were made with <code>pdftotext<
 </ul>
 <h2>Excluded sources</h2>
 <ul>
-<li><strong>aeconline.ae &quot;Medium Voltage Power Cables&quot; catalogue</strong> (<a href="https://www.aeconline.ae/medium-voltage-power-cables-catalogue-1012241/file-files/medium_voltage_power_cables.pdf" rel="noopener">https://www.aeconline.ae/medium-voltage-power-cables-catalogue-1012241/file-files/medium_voltage_power_cables.pdf</a>). It was fetched, but its PDF metadata shows it is an <strong>alfanar</strong> catalogue (Riyadh industrial complex, alfanar logo file paths). Under the project rule it was <strong>excluded and not cited</strong>. It is the source of the 130 °C / 1500 h claim and of IEC 60502-2-style derating tables up to 3.0 K·m/W.</li>
-<li>alfanar.com catalogues appeared in search results and were not opened.</li>
 <li>Blog or vendor pages giving IEEE C57.104 &quot;limits&quot; (industrialmonitordirect, elscotransformers): not attributable to the 2019 tables, so rejected.</li>
 </ul>
 <hr>
