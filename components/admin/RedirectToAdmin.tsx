@@ -8,7 +8,7 @@ export default function RedirectToAdmin() {
     window.location.replace("/admin/")
   }, [])
   return (
-    <div className="mx-auto w-full max-w-[45rem] px-4 py-24">
+    <div className="mx-auto w-full max-w-[var(--ds-size-content-max)] px-4 py-16">
       {/* Works without JavaScript too. */}
       <meta httpEquiv="refresh" content="0; url=/admin/" />
       <p className="text-ds-body" dir="rtl" lang="ar">

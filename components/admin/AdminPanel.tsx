@@ -118,7 +118,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
 
   if (phase === "loading" || phase === "checking") {
     return (
-      <p role="status" className="py-10 text-ds-body text-ds-fg-secondary">
+      <p role="status" className="py-12 text-ds-body text-ds-fg-secondary">
         {phase === "checking" ? "أتحقق من المفتاح مع GitHub..." : "..."}
       </p>
     )
@@ -155,7 +155,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
             {keyError}
           </p>
         )}
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap gap-3">
           <button type="button" onClick={() => void verify(keyInput.trim(), true)} disabled={!keyInput.trim()} className="btn btn-primary">
             احفظ المفتاح على هذا الجهاز
           </button>
@@ -171,7 +171,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
           )}
         </div>
 
-        <h3 className="mt-9 text-ds-body font-semibold">كيف أنشئ المفتاح؟</h3>
+        <h3 className="mt-8 text-ds-body font-semibold">كيف أنشئ المفتاح؟</h3>
         <ol className="mt-3 list-decimal space-y-2 ps-6 text-ds-body text-ds-fg-secondary">
           <li>
             افتح من الحاسوب:{" "}

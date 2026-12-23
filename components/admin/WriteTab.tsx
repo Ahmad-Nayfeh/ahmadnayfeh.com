@@ -105,7 +105,7 @@ export default function WriteTab({
 
   const dir = draft.lang === "ar" ? "rtl" : "ltr"
   return (
-    <form onSubmit={save} className="space-y-7">
+    <form onSubmit={save} className="space-y-8">
       {editing && (
         <div className="flex flex-wrap items-center justify-between gap-3 card p-4">
           <p className="text-ds-body">
@@ -187,7 +187,7 @@ export default function WriteTab({
         <p className={hint}>يظهر تحت العنوان في قائمة الدفتر. إن تركته فارغاً أُخذ من أول النص.</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="admin-tags" className={labelCls}>
             المواضيع، بينها فواصل (اختياري)

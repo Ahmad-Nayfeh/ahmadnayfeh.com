@@ -22,16 +22,18 @@
   html {
     scroll-behavior: smooth;
     /* In-page links and focused controls stop below the sticky header. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: calc(var(--ds-size-top-bar) + var(--ds-space-4));
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
   /* Neutral controls (secondary buttons, chips, fields, switches) step away from what is under them:
-     white on the page, grey inside a card. --ctl is that fill; surfaces below change it. */
+     white on the page, grey inside a card (rule C-17). --ctl is that fill and --ctl-hover its next step;
+     --hover is the hover of things that have no fill. Surfaces below change them. */
   :root {
     --ctl: var(--ds-bg-surface);
+    --ctl-hover: var(--ds-bg-sunken);
     --ctl-field: var(--ds-bg-surface);
-    --ctl-on: var(--ds-bg-selected);
+    --hover: var(--ds-bg-sunken);
   }
   body {
     background: var(--ds-bg-canvas);
@@ -111,6 +113,17 @@
   :is(.btn, .card-link, .row-link, .chip, .chip-filter, .nav-link, .link-quiet, .segments label):active {
     @apply duration-fast;
   }
+  /* 12 on the side of an icon, 16 on the side of the text. */
+  .btn:not(.btn-icon):has(> .lucide:first-child) {
+    padding-inline-start: var(--ds-space-3);
+  }
+  .btn:not(.btn-icon):has(> .lucide:last-child) {
+    padding-inline-end: var(--ds-space-3);
+  }
+  .btn .lucide {
+    width: var(--ds-size-icon-md);
+    height: var(--ds-size-icon-md);
+  }
   .btn:disabled {
     background: var(--ds-bg-disabled);
     color: var(--ds-text-disabled);
@@ -123,18 +136,30 @@
     background: var(--ctl);
   }
   .btn-secondary:hover {
-    background: var(--ds-bg-hover);
+    background: var(--ctl-hover);
   }
   .btn-secondary:active {
     background: var(--ds-bg-pressed);
   }
   .btn-text {
-    @apply -mx-3 px-3 font-medium text-ds-accent-text hover:bg-ds-hover active:bg-ds-pressed;
+    @apply -mx-3 px-3 font-medium text-ds-accent-text active:bg-ds-pressed;
+  }
+  .btn-text:hover:not(:active),
+  .btn-icon:hover:not(:active),
+  .row-link:hover:not(:active) {
+    background: var(--hover);
   }
   .btn-icon {
-    @apply rounded-full p-0 text-ds-fg-tertiary hover:bg-ds-hover hover:text-ds-fg;
+    @apply rounded-full text-ds-fg-tertiary hover:text-ds-fg active:bg-ds-pressed;
     width: var(--ds-size-control-sm);
     min-width: 0;
+  }
+  .btn.btn-icon {
+    padding: 0;
+  }
+  .btn-icon:not(.in-field) .lucide {
+    width: var(--ds-size-icon-lg);
+    height: var(--ds-size-icon-lg);
   }
   .btn-icon::after {
     inset-inline: calc(var(--ds-space-1) * -1.25);
@@ -148,6 +173,7 @@
   .card,
   .on-surface {
     --ctl: var(--ds-bg-sunken);
+    --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-canvas);
   }
   .card-link {
@@ -155,11 +181,13 @@
   }
   /* A row inside a surface that is itself a link. */
   .row-link {
-    @apply rounded-control hover:bg-ds-sunken active:bg-ds-pressed;
+    @apply rounded-control active:bg-ds-pressed;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-chip px-2 py-1 text-ds-caption text-ds-fg-secondary;
+    @apply inline-flex items-center gap-1 px-2 text-ds-caption font-medium text-ds-fg;
+    min-height: var(--ds-space-6);
+    border-radius: var(--ds-radius-xs);
     background: var(--ctl);
   }
   .card-link:hover .chip,
@@ -167,23 +195,22 @@
     background: var(--ds-bg-hover);
   }
   a.chip:hover {
-    background: var(--ds-bg-hover);
-    color: var(--ds-text-primary);
+    background: var(--ctl-hover);
   }
   /* A chip that filters: a comfortable touch size. */
   .chip-filter {
-    @apply relative inline-flex items-center rounded-chip px-3 py-1 text-ds-ui text-ds-fg;
+    @apply relative inline-flex shrink-0 items-center rounded-chip px-3 py-1 text-ds-ui text-ds-fg;
     background: var(--ctl);
     min-height: var(--ds-space-8);
   }
   .chip-filter::after {
     content: "";
     position: absolute;
-    inset-block: calc(var(--ds-space-1) * -1);
+    inset-block: calc(var(--ds-space-2) * -1);
     inset-inline: 0;
   }
   .chip-filter:hover {
-    background: var(--ds-bg-hover);
+    background: var(--ctl-hover);
   }
   .chip-filter:active {
     background: var(--ds-bg-pressed);
@@ -202,12 +229,30 @@
     border-color: var(--ds-border-strong);
   }
 
-  /* A row to swipe on phones; the pages turn it into a grid from 600 px (sm:grid). It reaches the
-     screen's edges, so a cut picture shows that there is more. */
-  .shot-strip {
-    @apply -mx-4 flex snap-x snap-mandatory overflow-x-auto px-4 pb-2 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0;
-    scroll-padding-inline: 1rem;
+  /* Search: known by its icon, so it has no outline. */
+  .field-search {
+    padding-inline: var(--ds-space-12);
+    padding-inline-start: calc(var(--ds-space-3) + var(--ds-size-icon-md) + var(--ds-space-2));
+  }
+  .field-search,
+  .field-search:hover {
+    border-color: transparent;
+  }
+
+  /* A row that scrolls sideways below 600 px (filters, screenshots). It reaches the screen's edges,
+     so a cut item shows that there is more. */
+  .strip {
+    @apply -mx-4 flex overflow-x-auto px-4 py-2 sm:mx-0 sm:overflow-visible sm:p-0;
+    scroll-padding-inline: var(--ds-space-screen);
     scrollbar-width: none;
+  }
+
+  /* The box of every dialog. */
+  .dialog {
+    @apply mx-auto rounded-sheet bg-ds-raised p-0 text-ds-fg shadow-ds-overlay backdrop:bg-ds-scrim;
+    width: calc(100% - var(--ds-space-8));
+    max-width: var(--ds-size-dialog-max);
+    max-height: calc(100dvh - var(--ds-space-8));
   }
 
   /* The clear mark the browser draws in search boxes: Escape and the buttons beside the box do this. */
@@ -224,7 +269,7 @@
   }
 
   .app-icon {
-    border-radius: 23%; /* the launcher icon shape, not a system radius */
+    border-radius: calc(100% * 24 / 108); /* the tile shape of the system's own icons (docs/ICONS.md) */
   }
 
   /* A picture of an app or a document. */
@@ -236,18 +281,22 @@
   .segments {
     @apply relative inline-grid grid-cols-3 rounded-control p-1;
     background: var(--ctl);
-    border: 1px solid transparent;
+    min-height: var(--ds-size-touch-min);
+  }
+  @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+    .segments {
+      min-height: var(--ds-size-control-sm);
+    }
   }
   .segments label {
     @apply relative inline-flex cursor-pointer items-center justify-center gap-2 px-3 text-ds-ui text-ds-fg-secondary;
-    min-height: var(--ds-space-8);
     border-radius: calc(var(--ds-radius-control) - var(--ds-space-1));
   }
-  /* 48 to the finger. */
+  /* The finger may land on the track's edge too. */
   .segments label::after {
     content: "";
     position: absolute;
-    inset-block: calc(var(--ds-space-2) * -1);
+    inset-block: calc(var(--ds-space-1) * -1);
     inset-inline: 0;
   }
   .segments label:hover {
@@ -263,7 +312,7 @@
     width: calc((100% - var(--ds-space-2)) / 3);
     transform: translateX(calc(100% * var(--at) * var(--ds-dir)));
     border-radius: calc(var(--ds-radius-control) - var(--ds-space-1));
-    background: var(--ctl-on);
+    background: var(--ds-bg-canvas);
   }
   .segments label:has(:focus-visible) {
     outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
@@ -273,11 +322,19 @@
   /* The menu and the search box lie on a raised surface. */
   .on-raised {
     --ctl: var(--ds-bg-hover);
+    --ctl-hover: var(--ds-bg-pressed);
     --ctl-field: var(--ds-bg-canvas);
+    --hover: var(--ds-bg-hover);
   }
 
   .site-header {
     @apply sticky top-0 z-sticky w-full bg-ds-canvas;
+  }
+  .site-bar {
+    min-height: var(--ds-size-top-bar);
+  }
+  .site-menu {
+    max-height: calc(100dvh - var(--ds-size-top-bar));
   }
   /* The page you are on: heavier text and a small dot. */
   .nav-link {
@@ -446,7 +503,8 @@ code[data-theme] span {
 
 /* =========================================================================
  * Motion (design system 1.3.1): quick start, soft landing. Only opacity, movement and a clip on a
- * snapshot are animated. With "reduce motion" everything below is off.
+ * snapshot are animated. With "reduce motion" the durations shrink to 100 ms at most (tokens.css) and
+ * every movement becomes a fade.
  * ========================================================================= */
 @keyframes fade {
   from {
@@ -478,70 +536,70 @@ code[data-theme] span {
     clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .fade-in {
-    animation: fade var(--ds-motion-duration-slow) var(--ds-motion-easing-standard) backwards;
-  }
-  .rise-in,
-  dialog[open] {
-    animation: rise var(--ds-motion-duration-slow) var(--ds-motion-easing-enter) backwards;
-  }
-  dialog[open]::backdrop {
-    animation: fade var(--ds-motion-duration-slow) var(--ds-motion-easing-standard) backwards;
-  }
-  /* Leaving is a short fade; the dialog stays in place until it ends. */
-  dialog,
-  dialog::backdrop {
-    opacity: 0;
-    transition:
-      opacity var(--ds-motion-duration-fast) var(--ds-motion-easing-exit),
-      display var(--ds-motion-duration-fast) allow-discrete,
-      overlay var(--ds-motion-duration-fast) allow-discrete;
-  }
-  dialog[open],
-  dialog[open]::backdrop {
-    opacity: 1;
-  }
-  .is-leaving > * {
-    animation: fade-out var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) forwards;
-  }
+.fade-in {
+  animation: fade var(--ds-motion-duration-slow) var(--ds-motion-easing-standard) backwards;
+}
+.rise-in,
+dialog[open] {
+  animation: rise var(--ds-motion-duration-slow) var(--ds-motion-easing-enter) backwards;
+}
+dialog[open]::backdrop {
+  animation: fade var(--ds-motion-duration-slow) var(--ds-motion-easing-standard) backwards;
+}
+/* Leaving is a short fade; the dialog stays in place until it ends. */
+dialog,
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--ds-motion-duration-fast) var(--ds-motion-easing-exit),
+    display var(--ds-motion-duration-fast) allow-discrete,
+    overlay var(--ds-motion-duration-fast) allow-discrete;
+}
+dialog[open],
+dialog[open]::backdrop {
+  opacity: 1;
+}
+.is-leaving > * {
+  animation: fade-out var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) forwards;
+}
 
-  /* From page to page: the new one fades in and travels along the reading direction; back comes from
-     the other side (components/layout/SiteShell.tsx names it). The header stays still. */
-  @view-transition {
-    navigation: auto;
-  }
-  html:not(.theme-reveal) .site-header {
-    view-transition-name: site-header;
-  }
-  :root:active-view-transition-type(back) {
-    --way: -1;
-  }
-  ::view-transition-old(root) {
-    animation: fade-out var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) both;
-  }
-  ::view-transition-new(root) {
-    animation: screen var(--ds-motion-duration-slow) var(--ds-motion-easing-enter) both;
-  }
+/* From page to page: the new one fades in and travels along the reading direction; back comes from
+   the other side (components/layout/SiteShell.tsx names it). The header stays still. */
+@view-transition {
+  navigation: auto;
+}
+html:not(.theme-reveal) .site-header {
+  view-transition-name: site-header;
+}
+:root:active-view-transition-type(back) {
+  --way: -1;
+}
+::view-transition-old(root) {
+  animation: fade-out var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) both;
+}
+::view-transition-new(root) {
+  animation: screen var(--ds-motion-duration-slow) var(--ds-motion-easing-enter) both;
+}
 
-  /* The theme: the new one is uncovered by a circle that grows from the pressed control. */
-  .theme-reveal::view-transition-old(root) {
-    animation: none;
-  }
-  .theme-reveal::view-transition-new(root) {
-    animation: reveal var(--ds-motion-duration-slower) var(--ds-motion-easing-standard) both;
-    mix-blend-mode: normal;
-  }
+/* The theme: the new one is uncovered by a circle that grows from the pressed control. */
+.theme-reveal::view-transition-old(root) {
+  animation: none;
+}
+.theme-reveal::view-transition-new(root) {
+  animation: reveal var(--ds-motion-duration-slower) var(--ds-motion-easing-standard) both;
+  mix-blend-mode: normal;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  .rise-in,
+  dialog[open],
+  ::view-transition-new(root) {
+    animation-name: fade;
+  }
+  .segments-thumb {
+    transition: none;
   }
 }
 

@@ -40,7 +40,7 @@ export function AppCard({ app, locale, wide = false }: { app: AppEntry; locale: 
   return (
     <a href={localePath(locale, `/apps/${app.slug}/`)} className={cn("card card-link flex flex-col", wide && "md:col-span-2 md:grid md:grid-cols-2 md:items-stretch")}>
       <Media app={app} sizes={wide ? "(max-width: 840px) 100vw, 576px" : "(max-width: 840px) 100vw, 560px"} className={cn("aspect-[16/9]", wide && "md:aspect-auto md:min-h-72")} />
-      <div className={cn("flex flex-1 flex-col p-4 md:p-6", wide && "md:justify-center md:p-8")}>
+      <div className={cn("flex flex-1 flex-col p-4", wide && "md:justify-center")}>
         <div className="flex items-center gap-3">
           <Image src={app.icon} alt="" width={40} height={40} className="app-icon h-10 w-10" />
           <h3 className="title flex-1">{app.name[locale]}</h3>
@@ -61,7 +61,7 @@ export function AppCard({ app, locale, wide = false }: { app: AppEntry; locale: 
 export function AppGrid({ apps, locale }: { apps: AppEntry[]; locale: Locale }) {
   const odd = apps.length % 2 === 1
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {apps.map((app, i) => (
         <AppCard key={app.slug} app={app} locale={locale} wide={odd && i === 0} />
       ))}
@@ -73,11 +73,11 @@ export function AppGrid({ apps, locale }: { apps: AppEntry[]; locale: Locale }) 
 export function FlagshipRow({ app, locale }: { app: AppEntry; locale: Locale }) {
   const d = t(locale)
   return (
-    <div className="card mb-4 grid grid-cols-1 md:mb-6 md:grid-cols-2">
+    <div className="card mb-3 grid grid-cols-1 md:grid-cols-2">
       <div className="media aspect-[1200/630] md:order-last md:aspect-auto md:min-h-80">
         <Image src={app.thumb!} alt="" fill sizes="(max-width: 840px) 100vw, 576px" className="object-cover" />
       </div>
-      <div className="p-4 md:p-8">
+      <div className="p-4">
         <div className="flex flex-wrap items-center gap-3">
           <Image src={app.icon} alt="" width={56} height={56} className="app-icon h-12 w-12" />
           <span className="chip !bg-ds-highlight-soft !text-ds-highlight-text">{d.flagship.kicker}</span>

@@ -132,7 +132,7 @@ export default function NotebookTab({
       </div>
 
       {problem && (
-        <p role="alert" className="mt-5 rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text">
+        <p role="alert" className="mt-4 rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text">
           {problem}
         </p>
       )}
@@ -146,7 +146,7 @@ export default function NotebookTab({
             const hidden = !!post && remote.settings.hidden.posts.includes(post.slug)
             const working = busy === entry.path
             return (
-              <li key={entry.path} data-file={entry.name} className="py-5">
+              <li key={entry.path} data-file={entry.name} className="py-4">
                 <h2 dir="auto" lang={post?.lang} className={`text-ds-heading font-semibold ${hidden ? "text-ds-fg-secondary" : ""}`}>
                   {post?.title ?? entry.name}
                 </h2>

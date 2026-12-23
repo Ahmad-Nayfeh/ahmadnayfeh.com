@@ -11,7 +11,7 @@ export default function WorkSection({ work, locale, compact = false }: { work: W
   const d = t(locale)
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight
   return (
-    <section id="work" className="wrap pt-16 md:pt-24">
+    <section id="work" className="wrap pt-16">
       <SectionTitle title={d.experience.kicker} />
       <div className="grid grid-cols-1 gap-x-12 gap-y-4 md:grid-cols-2">
         <h3 className="title">{work.title}</h3>
@@ -44,7 +44,7 @@ export default function WorkSection({ work, locale, compact = false }: { work: W
           ))}
         </ol>
       )}
-      {!compact && work.automation && <p className="card mt-12 max-w-4xl p-4 text-ds-body md:p-6">{work.automation}</p>}
+      {!compact && work.automation && <p className="card mt-12 max-w-4xl p-4 text-ds-body">{work.automation}</p>}
     </section>
   )
 }

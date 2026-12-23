@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Check, Search } from "lucide-react"
+import { Check } from "lucide-react"
+import SearchField from "@/components/SearchField"
 import SectionTitle from "@/components/SectionTitle"
 import BlogCard from "@/components/BlogCard"
 import type { Post } from "@/types"
@@ -43,18 +44,20 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
     (p) => (q === "" || p.title.toLowerCase().includes(q) || (p.excerpt ?? "").toLowerCase().includes(q)) && (tag ? p.tags.includes(tag) : true),
   )
 
+  const clear = () => {
+    setTag(null)
+    setKind(null)
+    setQuery("")
+  }
+
   return (
     <div>
       <div className="mb-12 space-y-4">
-        <div className="relative max-w-xl">
-          <label htmlFor="search-posts" className="label mb-2 block">
-            {d.search}
-          </label>
-          <Search size={20} aria-hidden className="pointer-events-none absolute bottom-3 start-3 text-ds-fg-tertiary" />
-          <input id="search-posts" type="search" placeholder={d.searchHint} className="field ps-10" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <div className="max-w-xl">
+          <SearchField aria-label={d.search} placeholder={d.searchHint} clearLabel={d.clearSearch} value={query} onValue={setQuery} />
         </div>
         {kinds.length > 1 && (
-          <div role="group" aria-label={d.kindLabel} className="flex flex-wrap gap-2">
+          <div role="group" aria-label={d.kindLabel} className="strip gap-2 sm:flex-wrap">
             <Filter active={kind === null} onClick={() => setKind(null)}>
               {d.all}
             </Filter>
@@ -68,7 +71,10 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
         {allTags.length > 0 && (
           <div role="group" aria-label={d.topics}>
             <p className="label mb-2">{d.topics}</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="strip gap-2 sm:flex-wrap">
+              <Filter active={tag === null} onClick={() => setTag(null)}>
+                {d.all}
+              </Filter>
               {allTags.map((x) => (
                 <Filter key={x} active={tag === x} onClick={() => setTag(tag === x ? null : x)}>
                   {x}
@@ -78,16 +84,12 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
           </div>
         )}
         <div aria-live="polite" className="text-ds-ui text-ds-fg-secondary">
-          {(tag || query || kind) && (
+          {(tag || query || kind) && filtered.length > 0 && (
             <span className="flex flex-wrap items-center gap-x-4">
               {entriesLabel(locale, filtered.length)}
               <button
                 type="button"
-                onClick={() => {
-                  setTag(null)
-                  setKind(null)
-                  setQuery("")
-                }}
+                onClick={clear}
                 className="btn btn-text mx-0"
               >
                 {d.clear}
@@ -106,7 +108,7 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
             return (
               <section key={k} id={k === "article" ? "articles" : "essays"}>
                 <SectionTitle title={d.kinds[k]} action={<span className="label">{entriesLabel(locale, items.length)}</span>} />
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {/* The newest entry of a group leads as a large card while the list is not filtered. */}
                   {items.map((post, i) => (
                     <BlogCard key={post.slug} post={post} locale={locale} featured={plain && i === 0 && (k === "article" || items.length % 2 === 1)} />
@@ -117,7 +119,12 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
           })}
         </div>
       ) : (
-        <p className="text-ds-body text-ds-fg-secondary">{d.none}</p>
+        <div role="status" className="mx-auto max-w-80 space-y-3 pt-8 text-center">
+          <p className="text-ds-heading [overflow-wrap:anywhere]">{q ? d.noneFor(query.trim()) : d.none}</p>
+          <button type="button" onClick={clear} className="btn btn-secondary">
+            {q ? d.clearSearch : d.clear}
+          </button>
+        </div>
       )}
     </div>
   )

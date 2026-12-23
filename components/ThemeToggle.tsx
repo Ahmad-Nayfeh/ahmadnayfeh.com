@@ -24,7 +24,7 @@ function reveal(apply: () => void, control: Element) {
   if (still) return apply()
   if (typeof document.startViewTransition !== "function") {
     apply()
-    document.body.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: motion.duration.base, easing: "ease-out" })
+    document.body.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: motion.duration.base, easing: `cubic-bezier(${motion.easing.standard.join(",")})` })
     return
   }
   const box = control.getBoundingClientRect()
@@ -72,7 +72,7 @@ export default function ThemeToggle({ locale, compact = false, className }: { lo
       {choices.map(({ id, Icon }) => (
         <label key={id} title={compact ? d[id] : undefined} className={compact ? "!px-2" : undefined}>
           <input type="radio" name={name} value={id} checked={mounted && theme === id} onChange={(e) => choose(id, e.currentTarget.parentElement ?? e.currentTarget)} className="sr-only" />
-          <Icon size={16} aria-hidden className="relative" />
+          <Icon size={20} aria-hidden className="relative" />
           <span className={compact ? "sr-only" : "relative"}>{d[id]}</span>
         </label>
       ))}

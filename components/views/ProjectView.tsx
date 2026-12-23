@@ -47,7 +47,6 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
   return (
     <>
       <PageHeader
-        size="md"
         contentLang={lang}
         eyebrow={
           <a href={localePath(locale, "/projects/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
@@ -85,7 +84,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
       </PageHeader>
 
       <div className="wrap">
-        <div className="card p-4 md:p-6">
+        <div className="card p-4">
           <dl className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-3">
             {facts.map((f) => (
               <div key={f.label}>
@@ -111,16 +110,16 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
           </div>
         )}
 
-        <article className="mt-12 max-w-[45rem]" dir={contentDir} lang={lang}>
+        <article className="mt-12 max-w-[var(--ds-size-content-max)]" dir={contentDir} lang={lang}>
           {project.content && <MarkdownRenderer content={stripLeadingH1(project.content)} />}
         </article>
 
         {(prev || next) && (
-          <nav aria-label={d.nav.projects} className="no-print mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <nav aria-label={d.nav.projects} className="no-print mt-16 grid grid-cols-1 gap-3 md:grid-cols-2">
             {[prev && { p: prev, label: d.projectsPage.newer }, next && { p: next, label: d.projectsPage.older }].map(
               (x) =>
                 x && (
-                  <a key={x.p.slug} href={localePath(locale, `/projects/${x.p.slug}/`)} className="card card-link p-4 md:p-6">
+                  <a key={x.p.slug} href={localePath(locale, `/projects/${x.p.slug}/`)} className="card card-link p-4">
                     <span className="label block">{x.label}</span>
                     <span className="mt-1 block text-ds-heading" lang={x.p.lang === "ar" ? "ar" : "en"}>
                       {splitTitle(x.p.title).name}

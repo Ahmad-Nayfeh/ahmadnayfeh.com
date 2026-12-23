@@ -5,11 +5,6 @@ import dsPreset from "./app/ds/preset.cjs"
  * Colours, radii, type styles, motion and breakpoints (600 / 840 / 1200) come from the design system
  * preset (names starting with "ds-"). Only what the system does not cover is added here.
  */
-const display = (size: string): [string, { lineHeight: string; fontWeight: string }] => [
-  size,
-  { lineHeight: "var(--ds-type-display-line-height)", fontWeight: "var(--ds-type-display-font-weight)" },
-]
-
 const config: Config = {
   presets: [dsPreset as unknown as Partial<Config>],
   darkMode: ["class"],
@@ -19,12 +14,6 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--ds-font-family-ui)"],
         mono: ["var(--ds-font-family-mono)"],
-      },
-      // The site's display ramp: sizes above the system's largest style, for page titles only.
-      fontSize: {
-        "display-xl": display("clamp(2.75rem, 9vw, 6rem)"),
-        "display-lg": display("clamp(2.25rem, 6vw, 4rem)"),
-        "display-md": display("clamp(2.125rem, 4.5vw, 3rem)"),
       },
       typography: {
         DEFAULT: {

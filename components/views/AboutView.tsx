@@ -52,10 +52,10 @@ export default async function AboutView({ locale }: { locale: Locale }) {
       </PageHeader>
 
       <section className="wrap grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="max-w-[45rem]">
+        <div className="max-w-[var(--ds-size-content-max)]">
           <MarkdownRenderer content={about.bio} />
         </div>
-        <dl className="card space-y-4 self-start p-4 md:p-6">
+        <dl className="card space-y-4 self-start p-4">
           <div>
             <dt className="label">{d.hero.basedIn}</dt>
             <dd className="mt-1 text-ds-body">{d.hero.location}</dd>
@@ -70,7 +70,7 @@ export default async function AboutView({ locale }: { locale: Locale }) {
       {/* The current job in full: products, the four steps and the automation note (the home page shows a short version). */}
       {work && <WorkSection work={work} locale={locale} />}
 
-      <section className="wrap pt-16 md:pt-24">
+      <section className="wrap pt-16">
         <SectionTitle title={d.aboutPage.timeline} />
         <ol className="space-y-8">
           {entries.map((e) => (
@@ -92,11 +92,11 @@ export default async function AboutView({ locale }: { locale: Locale }) {
       </section>
 
       {about.skillGroups.length > 0 && (
-        <section className="wrap pt-16 md:pt-24">
+        <section className="wrap pt-16">
           <SectionTitle title={d.aboutPage.skills} />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             {about.skillGroups.map((g) => (
-              <section key={g.name} className="card p-4 md:p-6">
+              <section key={g.name} className="card p-4">
                 <h3 className="text-ds-heading">{g.name}</h3>
                 <ul className="mt-3 space-y-3 text-ds-body text-ds-fg-secondary">
                   {g.items.map((item) => (

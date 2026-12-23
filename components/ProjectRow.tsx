@@ -18,7 +18,7 @@ export default function ProjectRow({ project, locale, showExcerpt = false }: { p
       href={localePath(locale, `/projects/${project.slug}/`)}
       dir={ar ? "rtl" : "ltr"}
       lang={ar ? "ar" : "en"}
-      className={cn("card card-link grid grid-cols-1 gap-x-8 gap-y-4 p-4 md:p-6", cover && "md:grid-cols-[minmax(0,1fr)_16rem]")}
+      className={cn("card card-link grid grid-cols-1 gap-x-8 gap-y-4 p-4", cover && "md:grid-cols-[minmax(0,1fr)_16rem]")}
     >
       <div>
         <h3 className="title">{name}</h3>

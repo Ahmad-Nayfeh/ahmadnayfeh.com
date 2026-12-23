@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import SearchField from "@/components/SearchField"
 import { Search, X } from "lucide-react"
 import { search, type SearchEntry } from "@/lib/search"
 import { dirOf, resultsLabel, t, type Locale } from "@/i18n"
@@ -20,7 +21,7 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
   const [query, setQuery] = useState("")
 
   const open = () => {
-    if (!dialog.current || dialog.current.open) return
+    if (!dialog.current || document.querySelector("dialog[open]")) return
     dialog.current.showModal()
     input.current?.select()
     if (entries || loading.current) return
@@ -53,27 +54,25 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
   return (
     <>
       <button type="button" onClick={open} className="btn btn-icon" aria-label={d.open} title={d.open}>
-        <Search size={20} aria-hidden />
+        <Search size={24} aria-hidden />
       </button>
       <dialog
         ref={dialog}
         aria-label={d.open}
         // A click on the dimmed page (the dialog's own backdrop) closes it.
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        className="on-raised mx-auto mt-4 w-[calc(100%-2rem)] max-w-[40rem] rounded-sheet bg-ds-raised p-0 text-ds-fg shadow-ds-overlay backdrop:bg-ds-scrim sm:mt-24"
+        className="dialog on-raised mt-4 sm:mt-16"
       >
-        <div className="flex max-h-[80dvh] flex-col p-4">
+        <div className="flex max-h-[80dvh] flex-col p-6">
           <div className="flex items-center gap-2">
-            <div className="relative flex-1">
-              <Search size={20} aria-hidden className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ds-fg-tertiary" />
-              <input
-                ref={input}
-                type="search"
-                className="field ps-10"
+            <div className="flex-1">
+              <SearchField
+                inputRef={input}
                 aria-label={d.open}
                 placeholder={d.hint}
+                clearLabel={d.clear}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onValue={setQuery}
                 onKeyDown={(e) => {
                   // In a search box Escape first empties it; here it always closes.
                   if (e.key === "Escape") {
@@ -85,17 +84,17 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
               />
             </div>
             <button type="button" onClick={() => dialog.current?.close()} className="btn btn-icon" aria-label={d.close}>
-              <X size={20} aria-hidden />
+              <X size={24} aria-hidden />
             </button>
           </div>
-          <p role="status" className="px-3 pt-3 text-ds-ui text-ds-fg-secondary">
-            {failed ? d.failed : !asked ? d.start : !entries ? "" : results.length > 0 ? resultsLabel(locale, results.length) : d.none}
+          <p role="status" className="pt-3 text-ds-ui text-ds-fg-secondary">
+            {failed ? d.failed : !asked ? d.start : !entries ? "" : results.length > 0 ? resultsLabel(locale, results.length) : d.none(query.trim())}
           </p>
           {results.length > 0 && (
-            <ul className="mt-2 overflow-y-auto">
+            <ul className="-mx-3 mt-2 overflow-y-auto px-3">
               {results.map((r) => (
                 <li key={r.href}>
-                  <a href={r.href} className="row-link block px-3 py-3 focus-visible:-outline-offset-2">
+                  <a href={r.href} className="row-link -mx-3 block px-3 py-2 focus-visible:-outline-offset-2">
                     <span lang={r.lang} dir={r.lang ? dirOf(r.lang) : undefined} className="block text-ds-body font-medium">
                       {r.title}
                     </span>

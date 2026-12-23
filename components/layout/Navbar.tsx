@@ -77,7 +77,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
   return (
     <header className="site-header">
-      <div className="wrap flex h-16 items-center justify-between gap-4">
+      <div className="site-bar wrap flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 lg:gap-8">
           <button
             type="button"
@@ -88,7 +88,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             aria-controls="mobile-nav"
             aria-label={isOpen ? d.menuClose : d.menuOpen}
           >
-            {isOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+            {isOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
           </button>
           <a href={localePath(locale, "/")} dir="ltr" className="inline-flex min-h-12 items-center text-ds-label font-semibold">
             ahmadnayfeh<span className="font-normal text-ds-fg-tertiary">.com</span>
@@ -119,7 +119,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
       {(isOpen || shown) && (
         <div className={cn("lg:hidden", !isOpen && "is-leaving pointer-events-none")} inert={!isOpen}>
           <button type="button" tabIndex={-1} aria-hidden onClick={() => setIsOpen(false)} className="fade-in absolute inset-x-0 top-full h-screen w-full cursor-default bg-ds-scrim" />
-          <nav id="mobile-nav" className="on-raised rise-in absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
+          <nav id="mobile-nav" className="on-raised rise-in absolute inset-x-0 top-full site-menu overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
             <ul className="wrap pb-6 pt-2">
               {nav.map((item) => {
                 const active = isActivePath(pathname, item.path)

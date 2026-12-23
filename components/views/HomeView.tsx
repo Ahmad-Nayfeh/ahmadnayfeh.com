@@ -61,12 +61,12 @@ export default async function HomeView({ locale }: { locale: Locale }) {
 
       {/* The home page introduces and points the way: one feature card, then three short lists. */}
       {lists.length > 0 && (
-        <section id="explore" className="wrap pt-16 md:pt-24">
+        <section id="explore" className="wrap pt-16">
           <SectionTitle title={d.explore} />
           {show("apps") && flagshipApp && <FlagshipRow app={flagshipApp} locale={locale} />}
-          <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
             {lists.map((l) => (
-              <section key={l.key} aria-labelledby={`home-${l.key}`} className="card flex flex-col px-4 py-6 md:px-6">
+              <section key={l.key} aria-labelledby={`home-${l.key}`} className="card flex flex-col p-4">
                 <h3 id={`home-${l.key}`} className="title">
                   {l.title} <span className="font-normal text-ds-fg-tertiary">{l.count}</span>
                 </h3>
@@ -94,7 +94,7 @@ export default async function HomeView({ locale }: { locale: Locale }) {
       {show("work") && work && <WorkSection work={work} locale={locale} compact />}
 
       {show("contact") && (
-        <section id="contact" className="wrap pt-16 md:pt-24">
+        <section id="contact" className="wrap pt-16">
           <SectionTitle title={d.contact.title} note={d.contact.body} />
           <a href={`mailto:${siteConfig.contact.email}`} dir="ltr" className="text-ds-heading font-medium text-ds-link underline-offset-4 [overflow-wrap:anywhere] hover:underline">
             {siteConfig.contact.email}

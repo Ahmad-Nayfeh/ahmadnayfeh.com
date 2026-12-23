@@ -152,10 +152,11 @@ The site follows the owner's shared design system, **Sakina** (repository `Ahmad
 - Colours and sizes come from the tokens. The check fails on a raw colour or size.
 - Layout changes only at 600, 840 and 1200 px (`sm`, `md`, `lg`).
 - `start`/`end`, never `left`/`right`. Arrows that point sideways get `rtl:-scale-x-100`. A writing keeps its own direction, whatever the page's.
+- Text sizes are the system's own styles only (page titles: `type.display`, 34). Cards have 16 inside and 12 between them. What the system does not define is listed in `docs/DS-REQUESTS.md`.
 - Headings in the display face only at 18 px or larger; no letter-spacing on Arabic.
 - App pages all use the site's look. The own-colour pages of Voxa, Tayyar and Munazara were removed with the adoption.
 
-**Motion** (design system 1.3.1, all in `app/globals.css`, section "Motion", no library). A theme change is a circle that grows from the pressed control (`components/ThemeToggle.tsx`); a new page fades in and travels 16 px in the reading direction, and from the other side when going back; the menu and the search box rise and leave with a short fade; controls answer a press with colour. Only opacity, movement and a clip on a snapshot are animated. "Reduce motion" switches all of it off.
+**Motion** (design system 1.3.1, all in `app/globals.css`, section "Motion", no library). A theme change is a circle that grows from the pressed control (`components/ThemeToggle.tsx`); a new page fades in and travels 16 px in the reading direction, and from the other side when going back; the menu and the search box rise and leave with a short fade; controls answer a press with colour. Only opacity, movement and a clip on a snapshot are animated. With "reduce motion" every movement is a short fade.
 
 **Site icon.** The letter noon, from the design system (`app/icon.svg`; `scripts/og.mjs` makes `public/apple-touch-icon.png` from it, because the PNG files of version 1.3.1 are broken). App icons come from each app.
 

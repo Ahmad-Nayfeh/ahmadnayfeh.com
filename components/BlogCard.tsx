@@ -31,7 +31,7 @@ export default function BlogCard({ post, locale = "en", featured = false }: { po
           <Image src={cover} alt="" fill sizes="(max-width: 840px) 100vw, 576px" className="object-contain p-4" />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-4 md:p-6">
+      <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ds-ui text-ds-fg-secondary">
           <bdi lang={locale} dir={uiDir} className="font-medium text-ds-fg">
             {d.kindOne[post.kind]}

@@ -55,7 +55,7 @@ function DownloadButton({ d, slug, locale }: { d: AppDownload; slug: string; loc
 
 function Rows({ items, locale }: { items: AppTextItem[]; locale: Locale }) {
   return (
-    <div className="card space-y-6 p-4 md:p-6">
+    <div className="card space-y-6 p-4">
       {items.map((it) => (
         <div key={it.title.en} className="grid grid-cols-1 gap-x-8 gap-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <h3 className="text-ds-heading">{it.title[locale]}</h3>
@@ -80,7 +80,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
   const versions = [...new Set(detail.downloads.map((x) => (x.release ? readRelease(slug, x.release)?.versionName : undefined)).filter(Boolean))]
   const mailSubject = [app.name[locale], ...versions].join(" ")
 
-  const section = "wrap pt-16 md:pt-24"
+  const section = "wrap pt-16"
 
   return (
     <>
@@ -92,7 +92,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
         }
         title={
           <span className="flex flex-wrap items-center gap-4">
-            <Image src={app.icon} alt="" width={96} height={96} className="app-icon h-16 w-16 md:h-20 md:w-20" />
+            <Image src={app.icon} alt="" width={96} height={96} className="app-icon h-16 w-16" />
             {app.name[locale]}
           </span>
         }
@@ -232,7 +232,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
       )}
 
       <section id="help" className={`no-print ${section}`}>
-        <div className="card flex flex-col items-start justify-between gap-4 p-4 md:flex-row md:items-center md:p-6">
+        <div className="card flex flex-col items-start justify-between gap-4 p-4 md:flex-row md:items-center">
           <div>
             <h2 className="text-ds-heading">{d.appPage.help}</h2>
             <p className="mt-1 text-ds-body text-ds-fg-secondary">{d.appPage.helpText}</p>
@@ -267,10 +267,10 @@ function Shots({ shots, locale, wide, className }: { shots: AppShot[]; locale: L
   return (
     <div
       {...(strip ? { role: "group", tabIndex: 0, "aria-label": t(locale).appPage.screens } : {})}
-      className={`${strip ? "shot-strip sm:grid" : "grid"} items-start gap-4 md:gap-6 ${className}`}
+      className={`${strip ? "strip snap-x snap-mandatory sm:grid" : "grid"} items-start gap-3 ${className}`}
     >
       {shots.map((s) => (
-        <figure key={s.src} className={`card p-2 md:p-4 ${strip ? `shrink-0 snap-center sm:w-auto ${wide ? "w-[86%]" : "w-[62%]"}` : ""}`}>
+        <figure key={s.src} className={`card p-4 ${strip ? `shrink-0 snap-center sm:w-auto ${wide ? "w-[86%]" : "w-[62%]"}` : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={s.src} alt={s.caption[locale]} {...imageSize(s.src)} loading="lazy" className="h-auto w-full rounded-control" />
           <figcaption className="mt-2 text-ds-ui text-ds-fg-secondary">{s.caption[locale]}</figcaption>

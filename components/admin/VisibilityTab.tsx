@@ -217,7 +217,7 @@ export default function VisibilityTab({
           </div>
         )}
 
-        <div className="mt-6 grid grid-cols-2 gap-4 pt-5">
+        <div className="mt-6 grid grid-cols-2 gap-4 pt-4">
           {(
             [
               ["homeProjects", "عدد المشاريع"],

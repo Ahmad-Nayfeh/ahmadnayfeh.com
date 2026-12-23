@@ -45,7 +45,6 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
   return (
     <>
       <PageHeader
-        size="md"
         contentLang={post.lang}
         eyebrow={
           <a href={localePath(locale, "/notebook/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
@@ -77,8 +76,8 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
               <Image src={post.coverImage} alt="" fill className="object-contain p-2" priority sizes="(max-width: 896px) 100vw, 896px" />
             </div>
           )}
-          <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,45rem)_15rem]">
-            <div className="article-body min-w-0 max-w-[45rem]">{post.content && <MdxRenderer source={stripLeadingH1(post.content)} />}</div>
+          <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,var(--ds-size-content-max))_15rem]">
+            <div className="article-body min-w-0 max-w-[var(--ds-size-content-max)]">{post.content && <MdxRenderer source={stripLeadingH1(post.content)} />}</div>
             <div className="no-print hidden lg:block">
               <TableOfContents headings={toc} label={t(post.lang).notebookPage.contents} />
             </div>
@@ -92,7 +91,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
         </div>
 
         {related.length > 0 && (
-          <section className="no-print mt-16 md:mt-24">
+          <section className="no-print mt-16">
             <SectionTitle title={d.notebookPage.keep} />
             <RelatedPosts posts={related} locale={locale} />
           </section>
