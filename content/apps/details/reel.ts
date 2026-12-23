@@ -83,8 +83,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and dark, black AMOLED or light themes.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، وسمة داكنة أو سوداء AMOLED أو فاتحة.",
+        en: "Speed from 0.25× to 4×, a sleep timer, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع جوالك.",
       },
     },
     {
