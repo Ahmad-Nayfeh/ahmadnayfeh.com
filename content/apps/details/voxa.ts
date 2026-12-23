@@ -1,6 +1,7 @@
 // Voxa: page data for /apps/voxa/. First carried over from the app's original Arabic information
 // page; revised on 2026-11-20 against the app's source (sign-in, sync, cloud allowances, in-app updates),
-// and on 2026-11-27 for the new design and the features added since (pictures retaken).
+// and on 2026-11-27 for the new design and the features added since (pictures retaken),
+// and on 2026-12-23 for the shared design system (pictures and video retaken).
 import type { AppDetail } from "../types"
 
 export const detail: AppDetail = {
@@ -103,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Organise and listen", ar: "نظّم واستمع" },
       body: {
-        en: "Put tags on recordings and filter the library by them, see how much each speaker talked, skip long silences, and continue a long lecture from where you stopped.",
-        ar: "ضع وسوماً على تسجيلاتك وصفِّ المكتبة بها، واعرف كم تحدّث كل متحدث، وتخطَّ فترات الصمت الطويلة، وأكمل المحاضرة الطويلة من حيث توقفت.",
+        en: "Put tags on recordings and filter the library by them, see how much each speaker talked, skip long silences, repeat one part until you have it, and continue a long lecture from where you stopped. Choose several recordings at once to tag, export or delete them, and a search opens the recording at the very words.",
+        ar: "ضع وسوماً على تسجيلاتك وصفِّ المكتبة بها، واعرف كم تحدّث كل متحدث، وتخطَّ فترات الصمت الطويلة، وكرّر مقطعاً حتى تتقنه، وأكمل المحاضرة الطويلة من حيث توقفت. وحدّد عدة تسجيلات معاً لوسمها أو تصديرها أو حذفها، والبحث يفتح التسجيل عند الكلمات نفسها.",
       },
     },
     {
@@ -152,7 +153,7 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/voxa/library.webp",
-      caption: { en: "The library: search in titles and texts, and filter by tool", ar: "المكتبة: بحث في العناوين والنصوص، وتصفية بحسب الأداة" },
+      caption: { en: "The library: search in titles and texts, filter by tool or tag, and choose several recordings at once", ar: "المكتبة: بحث في العناوين والنصوص، وتصفية بحسب الأداة أو الوسم، وتحديد عدة تسجيلات معاً" },
       shape: "phone",
     },
     {
