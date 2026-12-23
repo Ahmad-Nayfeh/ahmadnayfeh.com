@@ -97,8 +97,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Learn as you debate", ar: "التعلّم أثناء المناظرة" },
       body: {
-        en: "Practise against a bot first, at a beginner or advanced level. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
-        ar: "البداية تدريب مع خصم آلي بمستويين. وفي المناظرات الحقيقية يشرح المدرّب المطلوب ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
+        en: "Start with a quick exercise, “Where is the flaw?”, then practise against a bot at a beginner or advanced level. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
+        ar: "البداية تمرين سريع بعنوان «أين الخلل؟»، ثم تدريب مع خصم آلي بمستويين. وفي المناظرات الحقيقية يشرح المدرّب المطلوب ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
       },
     },
     {
