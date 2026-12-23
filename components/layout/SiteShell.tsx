@@ -24,6 +24,12 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
         ))}
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/fonts/fonts.css" />
+        {/* Paper is white: the dark theme steps aside while printing. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,s,d){addEventListener("beforeprint",function(){d=c.contains("dark");if(d){c.replace("dark","light");s.colorScheme="light"}});addEventListener("afterprint",function(){if(d){c.replace("light","dark");s.colorScheme="dark"}})})(document.documentElement.classList,document.documentElement.style)`,
+          }}
+        />
         {/* Going back in the history: the page arrives from the other side (globals.css, Motion). */}
         <script
           dangerouslySetInnerHTML={{

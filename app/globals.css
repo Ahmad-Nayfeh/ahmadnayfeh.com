@@ -614,7 +614,24 @@ html:not(.theme-reveal) .site-header {
 
 @media print {
   .site-header,
-  .no-print {
+  .no-print,
+  .btn {
     display: none;
+  }
+  * {
+    transition: none !important;
+  }
+  /* Paper cannot scroll: long code wraps, and nothing is cut across two pages when it fits in one. */
+  .prose pre code,
+  .prose pre code * {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  figure,
+  .prose :where(pre, img, tr, blockquote) {
+    break-inside: avoid;
+  }
+  :where(h1, h2, h3, h4) {
+    break-after: avoid;
   }
 }
