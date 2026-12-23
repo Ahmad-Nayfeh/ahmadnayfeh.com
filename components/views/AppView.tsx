@@ -2,13 +2,14 @@ import Image from "next/image"
 import { imageSize } from "@/lib/imageSize"
 import { ArrowUpRight, Download, Mail, Minus, Play, Plus, ArrowRight, ArrowLeft } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
+import PhoneCode from "@/components/PhoneCode"
 import ShareButton from "@/components/ShareButton"
 import SectionTitle from "@/components/SectionTitle"
 import { AppGrid } from "@/components/apps/AppRow"
 import { apps } from "@/content/apps"
 import { appDetails } from "@/content/apps/details"
 import type { AppDownload, AppShot, AppTextItem } from "@/content/apps/types"
-import { formatSize, readRelease } from "@/lib/releases"
+import { formatSize, readRelease, releasedOn } from "@/lib/releases"
 import { siteConfig } from "@/config/site"
 import { localePath, t, type Locale } from "@/i18n"
 
@@ -26,7 +27,7 @@ function DownloadButton({ d, slug, locale }: { d: AppDownload; slug: string; loc
   const size = release?.size ? formatSize(release.size) : d.size
   const hasMeta = Boolean(version || size)
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex max-w-80 flex-col items-start gap-2">
       <a
         href={fileHref(slug, d.href)}
         {...(d.kind === "external" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -76,6 +77,8 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
   const wides = detail.screenshots.filter((s) => s.shape === "wide")
   const others = apps.filter((a) => a.slug !== slug && !a.flagship).slice(0, 3)
 
+  const updated = releasedOn(slug)
+
   // The version in the subject saves asking for it.
   const versions = [...new Set(detail.downloads.map((x) => (x.release ? readRelease(slug, x.release)?.versionName : undefined)).filter(Boolean))]
   const mailSubject = [app.name[locale], ...versions].join(" ")
@@ -103,19 +106,29 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
           </>
         }
       >
-        <div className="flex flex-wrap items-start gap-x-3 gap-y-4">
-          {detail.downloads.map((dl) => (
-            <DownloadButton key={dl.href} d={dl} slug={slug} locale={locale} />
-          ))}
-          <ShareButton title={app.name[locale]} locale={locale} />
+        <div className="flex items-start justify-between gap-8">
+          <div>
+            <div className="flex flex-wrap items-start gap-x-3 gap-y-4">
+              {detail.downloads.map((dl) => (
+                <DownloadButton key={dl.href} d={dl} slug={slug} locale={locale} />
+              ))}
+              <ShareButton title={app.name[locale]} locale={locale} />
+            </div>
+            {updated && (
+              <p className="mt-4 text-ds-ui text-ds-fg-secondary">
+                {d.appPage.updated} <time dateTime={updated}>{new Intl.DateTimeFormat(locale === "ar" ? "ar-u-ca-gregory-nu-latn" : "en-US", { dateStyle: "long", timeZone: "Asia/Riyadh" }).format(new Date(updated))}</time>
+              </p>
+            )}
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {[app.kind, ...detail.facts].map((f) => (
+                <li key={f.en} className="chip">
+                  {f[locale]}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {detail.downloads.some((x) => x.kind === "apk") && <PhoneCode url={`${siteConfig.url}${localePath(locale, `/apps/${slug}/`)}`} locale={locale} />}
         </div>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {[app.kind, ...detail.facts].map((f) => (
-            <li key={f.en} className="chip">
-              {f[locale]}
-            </li>
-          ))}
-        </ul>
       </PageHeader>
 
       {detail.video && (

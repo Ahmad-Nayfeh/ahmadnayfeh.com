@@ -6,11 +6,11 @@ export const detail: AppDetail = {
   slug: "aljazari",
   tagline: {
     en: "Rebuild al-Jazari's machines with real physics",
-    ar: "أعِد بناء آلات الجزري بفيزياء حقيقية",
+    ar: "إعادة بناء آلات الجزري بفيزياء حقيقية",
   },
   intro: {
     en: "A mechanical puzzle game about twelve machines from al-Jazari's book of 1206: the whistling boat, the tipping bucket with the wine servant, the Elephant Clock, the alternating fountain, the two-cylinder pump, the peacock basin, the scribe's beaker clock, the water train of the castle clock, the perpetual flute with two buckets, the swordsman's candle clock, the animal-driven ladle machines and the pitcher of hot, cold and mixed water. You set a hole, an axle, a gear or a weight, then watch the water do what the calculation says.",
-    ar: "لعبة ألغاز ميكانيكية عن اثنتي عشرة آلة من كتاب الجزري (602هـ / 1206م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين، وفنكان السيّاف (ساعة الشمعة)، والمغرفة التي تديرها دابّة، وإبريق الماء الحار والبارد والممتزج. تضبط ثقبًا أو محورًا أو ترسًا أو ثقلًا، ثم ترى الماء يفعل ما تقوله الحسابات.",
+    ar: "لعبة ألغاز ميكانيكية عن اثنتي عشرة آلة من كتاب الجزري (602هـ / 1206م): الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل، والفوّارة المتبدّلة، والمضخّة ذات الأسطوانتين، وطاووس الوضوء، وساعة الكأس والكاتب، وقطار الماء في ساعة القلعة، والزمر الدائم بكفّتين، وفنكان السيّاف (ساعة الشمعة)، والمغرفة التي تديرها دابّة، وإبريق الماء الحار والبارد والممتزج. يُضبط ثقب أو محور أو ترس أو ثقل، فيفعل الماء ما تقوله الحسابات.",
   },
   facts: [
     { en: "Free game", ar: "لعبة مجانية" },
@@ -20,14 +20,14 @@ export const detail: AppDetail = {
   ],
   downloads: [
     {
-      label: { en: "Play in the browser", ar: "العب في المتصفح" },
+      label: { en: "Play in the browser", ar: "اللعب في المتصفح" },
       href: "app/",
       kind: "open",
       primary: true,
       note: { en: "Made for a phone held upright; works on a computer too.", ar: "مصمّمة للجوال بالوضع الرأسي، وتعمل على الحاسوب أيضًا." },
     },
     {
-      label: { en: "Download the app (APK)", ar: "نزّل التطبيق (APK)" },
+      label: { en: "Download the app (APK)", ar: "تنزيل التطبيق (APK)" },
       href: "aljazari.apk",
       release: ".",
       kind: "apk",
@@ -44,7 +44,7 @@ export const detail: AppDetail = {
       title: { en: "Twelve machines, forty-nine levels", ar: "اثنتا عشرة آلة وتسع وأربعون مرحلة" },
       body: {
         en: "Make a boat sink exactly on the hour, make a bucket tip at one hundred dirhams, balance a serpent so the Elephant Clock resets itself, choose the crank and gear that lift water twenty cubits, shape a beaker so the water falls evenly every hour; then take a commission for each machine and design it yourself.",
-        ar: "اجعل زورقًا يغوص عند تمام الساعة، وكفّةً تنقلب عند مئة درهم، ووازن ثعبانًا حتى تعيد ساعة الفيل نفسها بنفسها، واختر ذراعًا وترسًا يرفعان الماء عشرين ذراعًا، وشكّل كأسًا ينزل ماؤها بالتساوي كل ساعة؛ ثم خذ تكليفًا لكل آلة وصمّمها بنفسك.",
+        ar: "زورق يغوص عند تمام الساعة، وكفّة تنقلب عند مئة درهم، وثعبان يُوازَن حتى تعيد ساعة الفيل نفسها بنفسها، وذراع وترس يرفعان الماء عشرين ذراعًا، وكأس ينزل ماؤها بالتساوي كل ساعة؛ ثم تكليف لكل آلة بتصميم حر.",
       },
     },
     {
@@ -63,7 +63,7 @@ export const detail: AppDetail = {
     },
   ],
   screenshots: [
-    { src: "/images/apps/aljazari/boat.webp", caption: { en: "The whistling boat: set the hole so it sinks on the hour", ar: "الزورق الصافر: اضبط الثقب ليغوص عند تمام الساعة" }, shape: "phone" },
+    { src: "/images/apps/aljazari/boat.webp", caption: { en: "The whistling boat: set the hole so it sinks on the hour", ar: "الزورق الصافر: ضبط الثقب ليغوص عند تمام الساعة" }, shape: "phone" },
     { src: "/images/apps/aljazari/elephant.webp", caption: { en: "The Elephant Clock", ar: "ساعة الفيل" }, shape: "phone" },
     { src: "/images/apps/aljazari/fountain.webp", caption: { en: "The alternating fountain", ar: "الفوّارة المتبدّلة" }, shape: "phone" },
     { src: "/images/apps/aljazari/pump.webp", caption: { en: "The two-cylinder pump driven by a water wheel", ar: "المضخّة ذات الأسطوانتين يديرها دولاب الماء" }, shape: "phone" },

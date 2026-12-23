@@ -5,11 +5,11 @@ export const detail: AppDetail = {
   slug: "marathon",
   tagline: {
     en: "Your own books, and groups that celebrate them",
-    ar: "كتبك أنت، ومجموعاتك تحتفل بها",
+    ar: "كتاب لكل قارئ، ومجموعة تحتفل به",
   },
   intro: {
     en: "Pick the book you are reading and log your time in it with one tap. On your own shelf, or with your friends and family on one book. Every minute is logged against a book. You log once, and it is saved on your shelf and counted in every group you are in.",
-    ar: "اختر الكتاب الذي تقرؤه، وسجّل وقتك فيه بلمسة واحدة. وحدك على رفّك، أو مع أصدقائك وعائلتك على كتاب واحد. كل دقيقة تُسجَّل في كتاب. تسجّل مرة واحدة، فتُحفظ على رفّك وتُحسب في كل مجموعة أنت فيها.",
+    ar: "تسجيل وقت القراءة في أي كتاب بلمسة واحدة: قراءة فردية على الرف الخاص، أو مع الأصدقاء والعائلة على كتاب واحد. كل دقيقة تُسجَّل في كتاب، والتسجيل مرة واحدة يكفي للرف ولكل المجموعات.",
   },
   facts: [
     { en: "Free", ar: "مجاني" },
@@ -19,7 +19,7 @@ export const detail: AppDetail = {
   ],
   downloads: [
     {
-      label: { en: "Download the app (APK)", ar: "نزّل التطبيق (APK)" },
+      label: { en: "Download the app (APK)", ar: "تنزيل التطبيق (APK)" },
       href: "reading-marathon.apk",
       release: ".",
       kind: "apk",
@@ -34,14 +34,14 @@ export const detail: AppDetail = {
       title: { en: "One-tap logging", ar: "تسجيل بلمسة" },
       body: {
         en: "Each book you are reading has a card with 15, 30, 45 and 60 minutes, and an \"Undo\". You can also edit any day in the last two weeks.",
-        ar: "لكل كتاب تقرؤه بطاقة فيها 15 و30 و45 و60 دقيقة، مع «تراجع». وتعديل أي يوم من آخر أسبوعين.",
+        ar: "لكل كتاب قيد القراءة بطاقة فيها 15 و30 و45 و60 دقيقة، مع «تراجع». وتعديل أي يوم من آخر أسبوعين.",
       },
     },
     {
-      title: { en: "Your shelf and your timer", ar: "رفّك ومؤقتك" },
+      title: { en: "Your shelf and your timer", ar: "الرف والمؤقت" },
       body: {
         en: "Your books: reading now, finished, want to read. A timer for each book that you stop from the notification, and an evening reminder you can log from without opening the app.",
-        ar: "كتبك: أقرؤها الآن، أتممتها، أريد قراءتها. ومؤقت لكل كتاب توقفه من الإشعار، وتذكير مساء تسجّل منه دون فتح التطبيق.",
+        ar: "الكتب في ثلاث قوائم: أقرؤها الآن، أتممتها، أريد قراءتها. ومؤقت لكل كتاب يُوقَف من الإشعار، وتذكير مسائي يتيح التسجيل دون فتح التطبيق.",
       },
     },
     {
@@ -55,21 +55,21 @@ export const detail: AppDetail = {
       title: { en: "A shared book", ar: "كتاب مشترك" },
       body: {
         en: "You pick it from one unified book catalog and its author comes with it. Then you get the group ranking, who read today, and who finished the book.",
-        ar: "تختاره من فهرس كتب موحّد فيأتي مؤلفه معه، ثم ترتيب المجموعة، ومن قرأ اليوم، ومن أتمّ الكتاب.",
+        ar: "يُختار من فهرس كتب موحّد فيأتي مؤلفه معه، ثم ترتيب المجموعة، ومن قرأ اليوم، ومن أتمّ الكتاب.",
       },
     },
     {
       title: { en: "Points and ranking", ar: "نقاط وترتيب" },
       body: {
         en: "One point for every 10 minutes and 50 for finishing the book, unless the group sets other numbers. The group also chooses what counts: all of its members' reading, or the shared book only. Share the ranking as text, on WhatsApp for example, with one tap.",
-        ar: "نقطة لكل 10 دقائق و50 لإتمام الكتاب، ما لم تختر المجموعة أرقاماً أخرى. والمجموعة تختار أيضاً ما يُحسب: كل قراءة الأعضاء أو الكتاب المشترك وحده. شارك الترتيب نصاً، في واتساب مثلاً، بلمسة.",
+        ar: "نقطة لكل 10 دقائق و50 لإتمام الكتاب، ما لم تختر المجموعة أرقاماً أخرى. والمجموعة تختار أيضاً ما يُحسب: كل قراءة الأعضاء أو الكتاب المشترك وحده. ويُشارَك الترتيب نصاً، في واتساب مثلاً، بلمسة.",
       },
     },
     {
-      title: { en: "Your goal and your numbers", ar: "هدفك وأرقامك" },
+      title: { en: "Your goal and your numbers", ar: "الهدف والأرقام" },
       body: {
         en: "A personal daily goal, days in a row, hours this month and this year, and your reading map.",
-        ar: "هدف يومي شخصي، أيام متتالية، ساعات الشهر والعام، وخريطة قراءتك.",
+        ar: "هدف يومي شخصي، أيام متتالية، ساعات الشهر والعام، وخريطة القراءة.",
       },
     },
   ],
@@ -78,7 +78,7 @@ export const detail: AppDetail = {
       src: "/images/apps/marathon/home.webp",
       caption: {
         en: "Home: today's reading and a card for each book you are reading",
-        ar: "الرئيسية: قراءة اليوم وبطاقة لكل كتاب تقرؤه",
+        ar: "الرئيسية: قراءة اليوم وبطاقة لكل كتاب قيد القراءة",
       },
       shape: "phone",
     },
@@ -144,25 +144,25 @@ export const detail: AppDetail = {
       title: { en: "How it works", ar: "كيف يعمل" },
       intro: {
         en: "Half an hour every day with friends who are reading the same book is easier than a whole book on your own. And the easier logging is, the longer people keep going. That is why one tap is enough.",
-        ar: "نصف ساعة كل يوم مع أصدقاء يقرؤون الكتاب نفسه أسهل من كتاب كامل وحدك. وكلما سهُل التسجيل، استمرّ الناس. لذلك يكفيه لمسة واحدة.",
+        ar: "نصف ساعة كل يوم مع أصدقاء يقرؤون الكتاب نفسه أسهل من كتاب كامل بلا رفقة. وكلما سهُل التسجيل، استمرّ الناس. لذلك يكفيه لمسة واحدة.",
       },
       items: [
         {
-          title: { en: "Sign in and choose your name", ar: "ادخل واختر اسمك" },
+          title: { en: "Sign in and choose your name", ar: "الدخول واختيار الاسم" },
           body: {
             en: "With a Google account, then set your daily goal.",
-            ar: "بحساب Google، ثم هدفك اليومي.",
+            ar: "بحساب Google، ثم تحديد الهدف اليومي.",
           },
         },
         {
-          title: { en: "Create a group or join one", ar: "أنشئ مجموعة أو انضم إليها" },
+          title: { en: "Create a group or join one", ar: "إنشاء مجموعة أو الانضمام إليها" },
           body: {
             en: "Share the invite code or its link, and choose the shared book and how long it runs.",
-            ar: "شارك رمز الدعوة أو رابطها، واختر الكتاب المشترك ومدته.",
+            ar: "مشاركة رمز الدعوة أو رابطها، واختيار الكتاب المشترك ومدته.",
           },
         },
         {
-          title: { en: "Pick your book and log every day", ar: "اختر كتابك وسجّل كل يوم" },
+          title: { en: "Pick your book and log every day", ar: "اختيار الكتاب والتسجيل كل يوم" },
           body: {
             en: "From the catalog or by searching, then with one tap, with the timer, or from the notification. The ranking and the activity update for everyone right away.",
             ar: "من الفهرس أو بالبحث، ثم بلمسة أو بالمؤقت أو من الإشعار. الترتيب والنشاط يتحدّثان للجميع فوراً.",
@@ -199,24 +199,24 @@ export const detail: AppDetail = {
   ],
   install: [
     {
-      title: { en: "Download the file", ar: "نزّل الملف" },
+      title: { en: "Download the file", ar: "تنزيل الملف" },
       body: {
         en: "Tap \"Download the app\" on an Android phone.",
-        ar: "اضغط «نزّل التطبيق» من هاتف أندرويد.",
+        ar: "زر «تنزيل التطبيق» من هاتف أندرويد.",
       },
     },
     {
-      title: { en: "Open it", ar: "افتحه" },
+      title: { en: "Open it", ar: "فتح الملف" },
       body: {
         en: "From the notifications or the Downloads folder. If you are asked to \"allow installing from this source\", allow it for the browser.",
-        ar: "من الإشعارات أو مجلد التنزيلات. إن طُلب «السماح بالتثبيت من هذا المصدر» فاسمح به للمتصفح.",
+        ar: "من الإشعارات أو مجلد التنزيلات. إن طُلب «السماح بالتثبيت من هذا المصدر» فالمطلوب السماح به للمتصفح.",
       },
     },
     {
       title: { en: "If Play Protect appears", ar: "إن ظهر Play Protect" },
       body: {
         en: "Choose \"More details\", then \"Install anyway\". The app is not on the Play Store yet, which is why this warning appears.",
-        ar: "اختر «تفاصيل إضافية» ثم «التثبيت على أي حال». التطبيق ليس على متجر Play بعد، لذلك يظهر هذا التنبيه.",
+        ar: "الخيار «تفاصيل إضافية» ثم «التثبيت على أي حال». التطبيق ليس على متجر Play بعد، لذلك يظهر هذا التنبيه.",
       },
     },
   ],
@@ -239,7 +239,7 @@ export const detail: AppDetail = {
       },
       a: {
         en: "No. You log once, and your minutes count in all of your groups.",
-        ar: "لا. تسجّل مرة واحدة، وتُحسب دقائقك في كل مجموعاتك.",
+        ar: "لا. يكفي التسجيل مرة واحدة، وتُحسب الدقائق في كل المجموعات.",
       },
     },
     {
@@ -249,14 +249,14 @@ export const detail: AppDetail = {
       },
       a: {
         en: "Add it from the book selection screen and you can use it right away, or tap \"Wrong title or author?\" under the book. We review every suggestion so the catalog stays consistent.",
-        ar: "أضفه من شاشة اختيار الكتاب ويمكنكم استخدامه فوراً، أو اضغط «خطأ في العنوان أو المؤلف؟» تحت الكتاب. نراجع كل اقتراح ليبقى الفهرس موحّداً.",
+        ar: "تمكن إضافته من شاشة اختيار الكتاب واستخدامه فوراً، أو الإبلاغ بزر «خطأ في العنوان أو المؤلف؟» تحت الكتاب. نراجع كل اقتراح ليبقى الفهرس موحّداً.",
       },
     },
     {
       q: { en: "How do I update the app?", ar: "كيف أحدّث التطبيق؟" },
       a: {
         en: "Download the new version from this page and install it over the old one.",
-        ar: "نزّل الإصدار الجديد من هذه الصفحة وثبّته فوق القديم.",
+        ar: "بتنزيل الإصدار الجديد من هذه الصفحة وتثبيته فوق القديم.",
       },
     },
   ],
@@ -296,7 +296,7 @@ export const detail: AppDetail = {
       },
       {
         en: "Export your reading log and shelf as CSV, or delete your account and everything in it, from inside the app",
-        ar: "تصدير سجل قراءتك ورفّك بصيغة CSV، أو حذف حسابك بكل ما فيه، من داخل التطبيق",
+        ar: "تصدير سجل القراءة والرف بصيغة CSV، أو حذف الحساب بكل ما فيه، من داخل التطبيق",
       },
     ],
   },

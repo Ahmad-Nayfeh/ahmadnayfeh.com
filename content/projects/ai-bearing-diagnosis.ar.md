@@ -4,7 +4,7 @@ slug: "ai-bearing-diagnosis"
 date: "2025-06-09"
 coverImage: "/images/projects/ai-bearing-diagnosis.webp"
 tags: ["Deep Learning", "Signal Processing", "Predictive Maintenance"]
-excerpt: "شبكة عصبية التفافية أحادية البعد (1D CNN) تصنّف أعطال المحامل من إشارات الاهتزاز الخام (مجموعة بيانات CWRU)، اختُبرت على حمل محرك لم تره من قبل ومع ضجيج مضاف، ومعها تطبيق Streamlit ترفع إليه إشارتك."
+excerpt: "شبكة عصبية التفافية أحادية البعد (1D CNN) تصنّف أعطال المحامل من إشارات الاهتزاز الخام (مجموعة بيانات CWRU)، اختُبرت على حمل محرك لم تره من قبل ومع ضجيج مضاف، ومعها تطبيق Streamlit تُرفع إليه الإشارة."
 category: "Research"
 githubLink: "https://github.com/Ahmad-Nayfeh/AI-Bearing-Diagnosis"
 liveDemoUrl: "https://ai-bearing-diagnosis-nahmad.streamlit.app/"
@@ -22,7 +22,7 @@ lang: "ar"
 
 > هل تستطيع شبكة عصبية التفافية أحادية البعد (1D CNN) صغيرة أن تميّز المحمل السليم من ثلاثة أنواع من الأعطال اعتمادًا على إشارة الاهتزاز الخام وحدها، وإلى أي حد يمكن الوثوق بها؟
 
-[شاهد العرض المرئي](https://youtu.be/F31jicRn_A8) · [افتح التطبيق](https://ai-bearing-diagnosis-nahmad.streamlit.app/)
+[العرض المرئي](https://youtu.be/F31jicRn_A8) · [فتح التطبيق](https://ai-bearing-diagnosis-nahmad.streamlit.app/)
 
 ## الإعداد
 

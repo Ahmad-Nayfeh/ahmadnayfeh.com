@@ -128,10 +128,10 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
     return (
       <div className={panel}>
         <h2 className="font-ds-display text-ds-title" lang="ar">
-          الصق مفتاحك
+          مفتاح الدخول
         </h2>
         <p className="mt-3 text-ds-body text-ds-fg-secondary">
-          هذه اللوحة لك وحدك. الصق مفتاح GitHub الخاص بهذا الموقع مرة واحدة. يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub.
+          هذه اللوحة لصاحب الموقع وحده. يُلصق مفتاح GitHub الخاص بهذا الموقع مرة واحدة. يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub.
         </p>
 
         <label htmlFor="admin-key" className={`${labelCls} mt-6`}>
@@ -157,12 +157,12 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
         )}
         <div className="mt-4 flex flex-wrap gap-3">
           <button type="button" onClick={() => void verify(keyInput.trim(), true)} disabled={!keyInput.trim()} className="btn btn-primary">
-            احفظ المفتاح على هذا الجهاز
+            حفظ المفتاح على هذا الجهاز
           </button>
           {stored && (
             <>
               <button type="button" onClick={retryStored} className="btn btn-secondary">
-                جرّب المفتاح المحفوظ مرة أخرى
+                تجربة المفتاح المحفوظ مرة أخرى
               </button>
               <button type="button" onClick={forgetKey} className="btn btn-secondary">
                 انسَ المفتاح المحفوظ
@@ -171,25 +171,25 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
           )}
         </div>
 
-        <h3 className="mt-8 text-ds-body font-semibold">كيف أنشئ المفتاح؟</h3>
+        <h3 className="mt-8 text-ds-body font-semibold">طريقة إنشاء المفتاح</h3>
         <ol className="mt-3 list-decimal space-y-2 ps-6 text-ds-body text-ds-fg-secondary">
           <li>
-            افتح من الحاسوب:{" "}
+            من الحاسوب:{" "}
             <a className="font-semibold text-ds-link underline underline-offset-4" dir="ltr" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
               github.com/settings/personal-access-tokens/new
             </a>
           </li>
           <li>
-            في <span dir="ltr">Repository access</span> اختر <span dir="ltr">Only select repositories</span> ثم المستودع <span dir="ltr">ahmadnayfeh.com</span> وحده.
+            في <span dir="ltr">Repository access</span>: اختيار <span dir="ltr">Only select repositories</span> ثم المستودع <span dir="ltr">ahmadnayfeh.com</span> وحده.
           </li>
           <li>
-            في <span dir="ltr">Repository permissions</span> اجعل <span dir="ltr">Contents</span> على <span dir="ltr">Read and write</span>، واترك الباقي كما هو.
+            في <span dir="ltr">Repository permissions</span>: ضبط <span dir="ltr">Contents</span> على <span dir="ltr">Read and write</span>، والباقي كما هو.
           </li>
           <li>
-            اضغط <span dir="ltr">Generate token</span> وانسخ المفتاح (يبدأ بـ <span dir="ltr">github_pat_</span>) ثم الصقه هنا. يعرضه GitHub مرة واحدة فقط.
+            زر <span dir="ltr">Generate token</span>، ثم نسخ المفتاح (يبدأ بـ <span dir="ltr">github_pat_</span>) ولصقه هنا. يعرضه GitHub مرة واحدة فقط.
           </li>
         </ol>
-        <p className={hint}>للمفتاح مدة صلاحية تختارها عند إنشائه. إذا انتهت أنشئ مفتاحاً جديداً بالخطوات نفسها.</p>
+        <p className={hint}>للمفتاح مدة صلاحية تُحدَّد عند إنشائه. إذا انتهت يُنشأ مفتاح جديد بالخطوات نفسها.</p>
       </div>
     )
   }

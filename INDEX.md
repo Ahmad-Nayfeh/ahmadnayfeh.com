@@ -19,6 +19,7 @@
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
 | `content/whats-new.ts`, `components/WhatsNew.tsx` | The "What's new" window: its text, and when it shows (once per version, to returning visitors) |
+| `components/PhoneCode.tsx` | The QR code on app pages, wide screens only |
 | `components/SearchField.tsx` | The search field (site search, notebook) |
 | `components/ShareButton.tsx` | Share sheet on phones, copy link on computers |
 | `components/BlogCard.tsx`, `components/BlogGrid.tsx`, `components/ProjectRow.tsx` | Notebook cards and filters; a project row |

@@ -1,3 +1,4 @@
+import { execFileSync } from "child_process"
 import fs from "fs"
 import path from "path"
 
@@ -29,4 +30,23 @@ export function readRelease(slug: string, key: string): Release | null {
 /** File size the way the pages show it, e.g. "4.2 MB". */
 export function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+/**
+ * The day an app's release file last changed, from the git history ("2026-12-23T10:00:00+03:00").
+ * Null in a copy without history, where every file would seem to be from the last commit.
+ */
+export function releasedOn(slug: string): string | null {
+  if (!dates.has(slug)) dates.set(slug, fromHistory(`public/apps/${slug}/latest.json`))
+  return dates.get(slug) ?? null
+}
+const dates = new Map<string, string | null>()
+
+function fromHistory(file: string): string | null {
+  const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim()
+  try {
+    return git("rev-parse", "--is-shallow-repository") === "false" ? git("log", "-1", "--format=%cI", "--", file) || null : null
+  } catch {
+    return null
+  }
 }

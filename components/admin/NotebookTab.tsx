@@ -15,7 +15,7 @@ interface Entry {
 }
 
 const KIND_LABEL = { essay: "مقال أو خاطرة", article: "مقال تقني" } as const
-const CHANGED = "تغيّر ملف الإعدادات على GitHub للتو من جهاز آخر، فقرأته من جديد ولم أغيّر شيئاً. اضغط مرة أخرى."
+const CHANGED = "تغيّر ملف الإعدادات على GitHub للتو من جهاز آخر، فقرأته من جديد ولم أغيّر شيئاً. يلزم الضغط مرة أخرى."
 
 /** Every file of content/blog/, newest first: edit, hide or show, delete. */
 export default function NotebookTab({
@@ -127,7 +127,7 @@ export default function NotebookTab({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-ds-body text-ds-fg-secondary">كل نصوص الدفتر كما هي الآن على GitHub، الأحدث أولاً.</p>
         <button type="button" onClick={() => void load()} disabled={loading} className={smallBtn}>
-          {loading ? "أقرأ..." : "حدّث القائمة"}
+          {loading ? "أقرأ..." : "تحديث القائمة"}
         </button>
       </div>
 
@@ -164,17 +164,17 @@ export default function NotebookTab({
                     )}
                   </p>
                 ) : (
-                  <p className="mt-2 text-ds-ui text-ds-danger-text">تعذّرت قراءة رأس هذا الملف. عدّله من GitHub مباشرة.</p>
+                  <p className="mt-2 text-ds-ui text-ds-danger-text">تعذّرت قراءة رأس هذا الملف. تعديله من GitHub مباشرة.</p>
                 )}
 
                 {confirming === entry.path ? (
                   <div role="alertdialog" aria-label="تأكيد الحذف" className="mt-4 rounded-card bg-ds-danger-soft p-4">
                     <p className="text-ds-body font-medium">
-                      هل تريد حذف «<span dir="auto">{post?.title ?? entry.name}</span>» نهائياً من الموقع؟
+                      حذف «<span dir="auto">{post?.title ?? entry.name}</span>» نهائياً من الموقع؟ لا يمكن التراجع.
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button type="button" onClick={() => void remove(entry)} className={`${smallBtn} !bg-ds-danger !text-ds-on-danger`}>
-                        نعم، احذفه
+                        حذف
                       </button>
                       <button type="button" onClick={() => setConfirming("")} className={smallBtn}>
                         تراجع

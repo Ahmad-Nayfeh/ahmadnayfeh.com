@@ -7,6 +7,7 @@ Read `INDEX.md` for the file you need, and `README.md` for how things work.
 - **From an app's repository:** touch only your own folder under `public/apps/<app>/`, and your app's page in `content/apps/details/<app>.ts` and `public/images/apps/<app>/` when its text or pictures change. `git pull --rebase` right before pushing to `main`.
 - Several sessions push here. Always update from the remote first.
 - Never delete or rename an address people may have: downloads, `latest.json`, `public/.well-known/assetlinks.json`, `/apps/marathon/join/`.
+- Arabic addresses the reader without gender: verbal nouns or the passive ("تنزيل التطبيق"، "يُرجى التحقق"), never "نزّل" or "اضغط" (owner's decision, 2026-12-23). A label quoted from inside an app stays as the app shows it.
 - Text: plain words, "-" instead of a long dash, both languages for every page (`*.ar.*`). Nothing sensitive about the owner's employer, no money figures.
 - Update `INDEX.md` in the same commit as any file you add, move or delete outside `public/apps/`.
 

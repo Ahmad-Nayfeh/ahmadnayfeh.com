@@ -5,11 +5,11 @@ export const detail: AppDetail = {
   slug: "shadhra",
   tagline: {
     en: "What stops you while you read will not get lost again",
-    ar: "ما يستوقفك وأنت تقرأ لا يضيع بعد اليوم",
+    ar: "ما يستوقف القارئ لا يضيع بعد اليوم",
   },
   intro: {
     en: "Shadhra is one library for your quotes and your reflections: photograph the page or type the text, and save it with its book, its author and what it made you think. Then group what is similar, link ideas together, and write your essays and books from them.",
-    ar: "شذرة مكتبة واحدة لاقتباساتك وتأمّلاتك: صوّر الصفحة أو اكتب النص، واحفظه مع كتابه ومؤلفه وما خطر لك فيه. ثم اجمع المتشابه، واربط بين الأفكار، واكتب منها مقالاتك وكتبك.",
+    ar: "شذرة مكتبة واحدة للاقتباسات والتأمّلات: تصوير الصفحة أو كتابة النص، وحفظه مع كتابه ومؤلفه وما خطر للقارئ فيه. ثم جمع المتشابه، والربط بين الأفكار، وكتابة المقالات والكتب منها.",
   },
   facts: [
     { en: "Free", ar: "مجاني" },
@@ -18,58 +18,58 @@ export const detail: AppDetail = {
   ],
   downloads: [
     {
-      label: { en: "Open shadhra.app", ar: "افتح shadhra.app" },
+      label: { en: "Open shadhra.app", ar: "فتح shadhra.app" },
       href: "https://shadhra.app",
       kind: "external",
       primary: true,
     },
     {
-      label: { en: "Get it on Google Play", ar: "نزّله من Google Play" },
+      label: { en: "Get it on Google Play", ar: "تنزيله من Google Play" },
       href: "https://play.google.com/store/apps/details?id=app.shadhra",
       kind: "external",
     },
   ],
   features: [
     {
-      title: { en: "Capture it in the moment", ar: "التقط في لحظتها" },
+      title: { en: "Capture it in the moment", ar: "التقاط في لحظتها" },
       body: {
         en: "Photograph the book page and the Arabic or English text is extracted, or type it yourself, and write your reflection with it in the same step.",
-        ar: "صوّر صفحة الكتاب فيُستخرج النص العربي أو الإنجليزي، أو اكتبه بنفسك، واكتب تأمّلك معه في الخطوة نفسها.",
+        ar: "تصوير صفحة الكتاب يستخرج النص العربي أو الإنجليزي، والكتابة باليد متاحة أيضًا، ومعها التأمّل في الخطوة نفسها.",
       },
     },
     {
       title: { en: "One place", ar: "مكان واحد" },
       body: {
         en: "All your quotes with their books, their authors and your reflections, sorted and grouped by book, author, tag, language or period.",
-        ar: "كل اقتباساتك مع كتبها ومؤلفيها وتأمّلاتك، مرتّبة ومجمّعة حسب الكتاب أو المؤلف أو الوسم أو اللغة أو الفترة.",
+        ar: "كل الاقتباسات مع كتبها ومؤلفيها وتأمّلاتها، مرتّبة ومجمّعة حسب الكتاب أو المؤلف أو الوسم أو اللغة أو الفترة.",
       },
     },
     {
       title: { en: "Links and patterns", ar: "الصلات والأنساق" },
       body: {
         en: "Link two quotes and name the connection between them, and let Shadhra gather quotes that are close in meaning into patterns.",
-        ar: "اربط بين اقتباسين وسمِّ الصلة بينهما، ودَع شذرة تجمع ما تقارب في المعنى في أنساق.",
+        ar: "الربط بين اقتباسين مع تسمية الصلة بينهما، وتجمع شذرة ما تقارب في المعنى في أنساق.",
       },
     },
     {
-      title: { en: "Search by meaning", ar: "ابحث بالمعنى" },
+      title: { en: "Search by meaning", ar: "بحث بالمعنى" },
       body: {
         en: "Find a quote even if you have forgotten its wording, and ask your library a question: it answers only from your own quotes, reflections and essays, and shows its sources.",
-        ar: "اعثر على الاقتباس وإن نسيت لفظه، واسأل مكتبتك فتجيبك من اقتباساتك وتأمّلاتك ومقالاتك أنت فقط، مع ذكر المصادر.",
+        ar: "العثور على الاقتباس وإن نُسي لفظه، وسؤال المكتبة فتجيب من اقتباسات صاحبها وتأمّلاته ومقالاته فقط، مع ذكر المصادر.",
       },
     },
     {
-      title: { en: "Write from them", ar: "اكتب منها" },
+      title: { en: "Write from them", ar: "الكتابة منها" },
       body: {
         en: "Build your essay from your quotes, writing it yourself or starting from an AI draft, export it as a PDF, then collect your essays into a print-ready book.",
-        ar: "ابنِ مقالك من اقتباساتك، تكتبه بنفسك أو تبدأ من مسودة يقترحها الذكاء الاصطناعي، وصدّره PDF، ثم اجمع مقالاتك في كتاب جاهز للطباعة.",
+        ar: "بناء المقال من الاقتباسات، كتابةً كاملة أو بدءًا من مسودة يقترحها الذكاء الاصطناعي، وتصديره PDF، ثم جمع المقالات في كتاب جاهز للطباعة.",
       },
     },
     {
       title: { en: "Today's Shadhra", ar: "شذرة اليوم" },
       body: {
         en: "Every day a quote from your library comes back to you: on the home page, in the Android home-screen widget, or in a morning notification at the time you choose.",
-        ar: "كل يوم اقتباس من مكتبتك يعود إليك: في الصفحة الرئيسية، أو في أداة الشاشة الرئيسية على أندرويد، أو في إشعار صباحي في الوقت الذي تختاره.",
+        ar: "كل يوم يعود اقتباس من المكتبة: في الصفحة الرئيسية، أو في أداة الشاشة الرئيسية على أندرويد، أو في إشعار صباحي في الوقت المختار.",
       },
     },
   ],
@@ -106,7 +106,7 @@ export const detail: AppDetail = {
       src: "/images/apps/shadhra/talk-to-library.webp",
       caption: {
         en: "Further down the home page: Talk to your library, your counts and On this day",
-        ar: "أسفل الصفحة الرئيسية: حاور مكتبتك، وأعدادك، وفي مثل هذا اليوم",
+        ar: "أسفل الصفحة الرئيسية: محاورة المكتبة، والأعداد، وفي مثل هذا اليوم",
       },
       shape: "phone",
     },
@@ -123,21 +123,21 @@ export const detail: AppDetail = {
       q: { en: "Can other people see my quotes?", ar: "هل اقتباساتي ظاهرة للناس؟" },
       a: {
         en: "You decide. A new account is private until you choose, and every quote and reflection has its own setting: public, anonymous, or only for you. An essay stays private until you publish it.",
-        ar: "القرار لك. الحساب الجديد خاص إلى أن تختار، ولكل اقتباس وتأمّل إعداده: عام، أو بلا اسم، أو لك وحدك. والمقال يبقى خاصًا إلى أن تنشره.",
+        ar: "القرار لصاحب الحساب. الحساب الجديد خاص ما لم يُغيَّر ذلك، ولكل اقتباس وتأمّل إعداده: عام، أو بلا اسم، أو خاص. والمقال يبقى خاصًا إلى أن يُنشر.",
       },
     },
     {
       q: { en: "Does it work without internet?", ar: "هل يعمل بلا إنترنت؟" },
       a: {
         en: "Yes, on Android: your whole library is on your device to read and search, and the quotes you add, edit or delete are synced when the connection comes back. Features that need the server, such as photo to text and the AI features, need a connection.",
-        ar: "نعم على أندرويد: مكتبتك كاملة على جهازك للقراءة والبحث، وما تضيفه أو تعدّله أو تحذفه من الاقتباسات يُزامَن حين يعود الاتصال. أما ما يحتاج إلى الخادم، كاستخراج النص من الصورة ومزايا الذكاء الاصطناعي، فيلزمه اتصال.",
+        ar: "نعم على أندرويد: المكتبة كاملة على الجهاز للقراءة والبحث، وما يُضاف أو يُعدَّل أو يُحذف من الاقتباسات يُزامَن حين يعود الاتصال. أما ما يحتاج إلى الخادم، كاستخراج النص من الصورة ومزايا الذكاء الاصطناعي، فيلزمه اتصال.",
       },
     },
     {
       q: { en: "Can I export my library?", ar: "هل أستطيع تصدير مكتبتي؟" },
       a: {
         en: "Yes, at any time: as an Excel sheet of your quotes and their reflections, a full backup in one JSON file, Markdown files, plain text or a PDF.",
-        ar: "نعم، في أي وقت: جدول Excel فيه اقتباساتك وتأمّلاتها، أو نسخة احتياطية كاملة في ملف JSON واحد، أو ملفات Markdown، أو نص عادي، أو PDF.",
+        ar: "نعم، في أي وقت: جدول Excel فيه الاقتباسات وتأمّلاتها، أو نسخة احتياطية كاملة في ملف JSON واحد، أو ملفات Markdown، أو نص عادي، أو PDF.",
       },
     },
   ],

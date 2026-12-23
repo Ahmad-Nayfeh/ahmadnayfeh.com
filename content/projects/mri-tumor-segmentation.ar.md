@@ -22,7 +22,7 @@ lang: "ar"
 
 > ما مدى أهمية المشفِّر (encoder) المدرَّب مسبقًا عند تجزئة أورام الدماغ من مجموعة بيانات MRI صغيرة؟
 
-[افتح التطبيق](https://mri-tumor-segmentation-nahmad.streamlit.app/)
+[فتح التطبيق](https://mri-tumor-segmentation-nahmad.streamlit.app/)
 
 <video controls loop muted playsinline preload="none" width="1200" height="720" poster="/images/projects/mri-tumor-segmentation/dataset-poster.webp" src="/images/projects/mri-tumor-segmentation/dataset.mp4" aria-label="أنماط MRI الأربعة وقناع الورم، شريحة بعد شريحة"></video>
 

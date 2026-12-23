@@ -7,7 +7,7 @@ import type { Editing } from "./AdminPanel"
 import { field, hint, labelCls, smallBtn, type Status } from "./ui"
 
 const KINDS: { id: Kind; label: string; hint: string }[] = [
-  { id: "essay", label: "مقال أو خاطرة", hint: "نص من كتابتك" },
+  { id: "essay", label: "مقال أو خاطرة", hint: "رأي أو تأمّل" },
   { id: "article", label: "مقال تقني", hint: "شرح أو تجربة هندسية" },
 ]
 
@@ -62,7 +62,7 @@ export default function WriteTab({
   async function save(e: React.FormEvent) {
     e.preventDefault()
     if (!draftHasText(draft)) {
-      setProblem("اكتب العنوان والنص.")
+      setProblem("العنوان والنص مطلوبان.")
       return
     }
     const title = draft.title.trim()
@@ -93,8 +93,8 @@ export default function WriteTab({
       let text = explain(err)
       if (err instanceof GitHubError && (err.status === 409 || err.status === 422)) {
         text = editing
-          ? "تغيّر هذا الملف على GitHub بعد أن فتحته، فلم أحفظ. انسخ نصك، ثم افتح الملف من جديد من تبويب «الدفتر»."
-          : "يوجد نص بهذا الاسم في هذا التاريخ. غيّر العنوان قليلاً ثم انشر."
+          ? "تغيّر هذا الملف على GitHub بعد فتحه هنا، فلم أحفظ. الحل نسخ النص، ثم فتح الملف من جديد من تبويب «الدفتر»."
+          : "يوجد نص بهذا الاسم في هذا التاريخ. يلزم تغيير العنوان قليلاً."
       }
       setProblem(text)
       onStatus({ tone: "error", text })
@@ -171,10 +171,10 @@ export default function WriteTab({
           className={`${field} ${draft.raw ? "font-mono text-ds-ui" : ""}`}
         />
         {draft.raw ? (
-          <p className={hint}>هذا النص مكتوب بصيغة MDX (فيه صور أو معادلات أو عناصر خاصة)، فيُعرض هنا ويُحفظ كما هو تماماً. عدّل الكلمات وحدها ولا تغيّر الرموز.</p>
+          <p className={hint}>هذا النص مكتوب بصيغة MDX (فيه صور أو معادلات أو عناصر خاصة)، فيُعرض هنا ويُحفظ كما هو تماماً. التعديل للكلمات وحدها، دون الرموز.</p>
         ) : (
           <p className={hint}>
-            اترك سطراً فارغاً بين الفقرات. يمكنك استخدام صيغة Markdown: <bdi>**غامق**</bdi>، <bdi>## عنوان</bdi>، <bdi>- قائمة</bdi>.
+            بين الفقرات سطر فارغ. ويمكن استخدام صيغة Markdown: <bdi>**غامق**</bdi>، <bdi>## عنوان</bdi>، <bdi>- قائمة</bdi>.
           </p>
         )}
       </div>
@@ -209,7 +209,7 @@ export default function WriteTab({
       )}
 
       <button type="submit" disabled={saving} className="btn btn-primary w-full sm:w-auto">
-        {saving ? "أحفظ..." : editing ? "احفظ التعديل" : "انشر"}
+        {saving ? "أحفظ..." : editing ? "حفظ التعديل" : "نشر"}
       </button>
     </form>
   )

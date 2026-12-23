@@ -120,7 +120,7 @@ export default function VisibilityTab({
     } catch (e) {
       const text =
         e instanceof SettingsConflict
-          ? "تغيّر ملف الإعدادات على GitHub من جهاز آخر بعد أن فتحت هذه الصفحة، فلم أحفظ شيئاً. قرأته من جديد وهذه محتوياته الآن: راجع الاختيارات ثم اضغط «حفظ»."
+          ? "تغيّر ملف الإعدادات على GitHub من جهاز آخر بعد فتح هذه الصفحة، فلم أحفظ شيئاً. قرأته من جديد وهذه محتوياته الآن: تلزم مراجعة الاختيارات ثم زر «حفظ»."
           : explain(e)
       if (e instanceof SettingsConflict) onRemote(e.fresh, true)
       onStatus({ tone: "error", text })
@@ -206,7 +206,7 @@ export default function VisibilityTab({
         {form.homeApps.length === 0 && <p className="mt-3 text-ds-body text-ds-fg-secondary">لا تطبيقات مختارة.</p>}
         {homeChoices.some((a) => !form.homeApps.includes(a.slug)) && (
           <div className="mt-4 flex flex-wrap items-center gap-2 pt-4">
-            <span className="text-ds-body text-ds-fg-secondary">أضف:</span>
+            <span className="text-ds-body text-ds-fg-secondary">إضافة:</span>
             {homeChoices
               .filter((a) => !form.homeApps.includes(a.slug))
               .map((a) => (
@@ -254,7 +254,7 @@ export default function VisibilityTab({
         <button type="button" onClick={() => void reread()} disabled={saving || reading} className="btn btn-secondary">
           {reading ? "أقرأ..." : "اقرأ من GitHub من جديد"}
         </button>
-        <span className="text-ds-body text-ds-fg-secondary">{dirty ? "لديك تغييرات لم تُحفظ." : "لا تغييرات."}</span>
+        <span className="text-ds-body text-ds-fg-secondary">{dirty ? "توجد تغييرات لم تُحفظ." : "لا تغييرات."}</span>
       </div>
     </div>
   )

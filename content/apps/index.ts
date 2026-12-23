@@ -35,7 +35,7 @@ export const allApps: AppEntry[] = [
     kind: { en: "Web app · Android", ar: "تطبيق ويب · أندرويد" },
     desc: {
       en: "Keep the quotes that stop you and your reflections in one library, link them, and write essays and books from them.",
-      ar: "احفظ الاقتباسات التي تستوقفك وتأمّلاتك في مكتبة واحدة، واربط بينها، واكتب منها مقالاتك وكتبك.",
+      ar: "مكتبة واحدة لحفظ الاقتباسات والتأمّلات، والربط بينها، وكتابة المقالات والكتب منها.",
     },
     icon: img("icons/shadhra.png"),
     thumb: img("shadhra-card.webp"),
@@ -47,7 +47,7 @@ export const allApps: AppEntry[] = [
     kind: { en: "Android app", ar: "تطبيق أندرويد" },
     desc: {
       en: "Counts your steps, locks your phone until you walk, and turns walking into a game.",
-      ar: "يعدّ خطواتك، ويقفل جوالك حتى تمشي، ويحوّل المشي إلى لعبة.",
+      ar: "يعدّ الخطوات، ويقفل الجوال حتى يكتمل المشي، ويحوّله إلى لعبة.",
     },
     icon: img("icons/khatwa.png"),
     thumb: img("khatwa-card.webp"),
@@ -59,7 +59,7 @@ export const allApps: AppEntry[] = [
     kind: { en: "Android app", ar: "تطبيق أندرويد" },
     desc: {
       en: "Log your reading time in your own books with one tap, and read a shared book with your group, with points and a ranking.",
-      ar: "سجّل وقت قراءتك في كتبك بلمسة، واقرأ كتاباً مشتركاً مع مجموعتك، بنقاط وترتيب.",
+      ar: "تسجيل وقت القراءة بلمسة، وقراءة كتاب مشترك مع مجموعة، بنقاط وترتيب.",
     },
     icon: img("icons/marathon.svg"),
     thumb: img("marathon-card.webp"),
@@ -107,7 +107,7 @@ export const allApps: AppEntry[] = [
     kind: { en: "Web game · Android", ar: "لعبة ويب · أندرويد" },
     desc: {
       en: "Be the duty control engineer: locate the cable fault and restore power to customers safely.",
-      ar: "كن مهندس التحكم المناوب: حدّد عطل الكابل، وأعِد الكهرباء للمشتركين بأمان.",
+      ar: "لعبة في مقعد مهندس التحكم المناوب: تحديد عطل الكابل وإعادة الكهرباء للمشتركين بأمان.",
     },
     icon: img("icons/grid-shift.svg"),
     thumb: img("grid-shift-shot.webp"),
@@ -119,7 +119,7 @@ export const allApps: AppEntry[] = [
     kind: { en: "Android app", ar: "تطبيق أندرويد" },
     desc: {
       en: "Ad-free video and music player that plays AC3 and DTS audio and remembers where you stopped.",
-      ar: "مشغّل فيديو وموسيقى بلا إعلانات، يشغّل صوت AC3 و DTS ويتذكّر أين توقفت.",
+      ar: "مشغّل فيديو وموسيقى بلا إعلانات، يشغّل صوت AC3 و DTS ويتذكّر موضع التوقّف.",
     },
     icon: img("icons/reel.svg"),
   },
@@ -130,7 +130,7 @@ export const allApps: AppEntry[] = [
     kind: { en: "Web game · Android", ar: "لعبة ويب · أندرويد" },
     desc: {
       en: "Rebuild al-Jazari's water machines of 1206 with real physics: a mechanical puzzle game.",
-      ar: "أعِد بناء آلات الجزري المائية بفيزياء حقيقية: لعبة ألغاز ميكانيكية.",
+      ar: "إعادة بناء آلات الجزري المائية بفيزياء حقيقية: لعبة ألغاز ميكانيكية.",
     },
     icon: img("icons/aljazari.svg"),
     thumb: img("aljazari-shot.webp"),

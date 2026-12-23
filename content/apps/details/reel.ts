@@ -5,7 +5,7 @@ export const detail: AppDetail = {
   slug: "reel",
   tagline: {
     en: "A video and music player with no ads. It plays everything, and remembers where you stopped.",
-    ar: "مشغّل فيديو وموسيقى بلا إعلانات. يشغّل كل شيء، ويتذكّر أين توقفت.",
+    ar: "مشغّل فيديو وموسيقى بلا إعلانات. يشغّل كل شيء، ويتذكّر موضع التوقّف.",
   },
   intro: {
     en: "A lightweight alternative to MX Player: no ads, no tracking, no accounts. It plays the movies that show up without sound in other players (AC3, E-AC3 and DTS) without any extra pack.",
@@ -20,7 +20,7 @@ export const detail: AppDetail = {
   ],
   downloads: [
     {
-      label: { en: "Download Reel (APK)", ar: "نزّل Reel (APK)" },
+      label: { en: "Download Reel (APK)", ar: "تنزيل Reel (APK)" },
       href: "reel.apk",
       release: ".",
       kind: "apk",
@@ -35,35 +35,35 @@ export const detail: AppDetail = {
       title: { en: "Sound for every movie", ar: "صوت لكل الأفلام" },
       body: {
         en: "Built-in FFmpeg decoders for Dolby and DTS audio, which kick in automatically when your phone does not support them.",
-        ar: "محلّلات FFmpeg مدمجة لصوت Dolby و DTS، تعمل تلقائيًا عندما لا يدعمها جوالك.",
+        ar: "محلّلات FFmpeg مدمجة لصوت Dolby و DTS، تعمل تلقائيًا عندما لا يدعمها الجوال.",
       },
     },
     {
       title: { en: "Smooth seeking", ar: "تقديم سلس" },
       body: {
         en: "Drag the progress bar and watch the picture move with your finger, or swipe horizontally on the screen to go forward and back.",
-        ar: "اسحب شريط التقدّم وترى الصورة تتحرك مع إصبعك، أو اسحب أفقيًا على الشاشة للتقديم والإرجاع.",
+        ar: "سحب شريط التقدّم يحرّك الصورة مع الإصبع، والسحب أفقيًا على الشاشة للتقديم والإرجاع.",
       },
     },
     {
-      title: { en: "Turn the screen off and the sound keeps going", ar: "أطفئ الشاشة والصوت يستمر" },
+      title: { en: "Turn the screen off and the sound keeps going", ar: "الصوت يستمر والشاشة مطفأة" },
       body: {
         en: "A neat lock-screen widget with a frame from the video. Choose \"play/pause only\" to prevent seeking by mistake.",
-        ar: "ويدجت أنيق على شاشة القفل بلقطة من الفيديو. اختر «تشغيل/إيقاف فقط» لمنع التقديم بالخطأ.",
+        ar: "ويدجت أنيق على شاشة القفل بلقطة من الفيديو. وخيار «تشغيل/إيقاف فقط» لمنع التقديم بالخطأ.",
       },
     },
     {
       title: { en: "Organised by folders", ar: "مرتّب بالمجلدات" },
       body: {
         en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. Show them as a grid or a list, and pinch with two fingers to resize the tiles.",
-        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات. أنشئ مجلدًا، غيّر اسمه، انقل إليه الملفات، أو احذفه. اعرضها كشبكة أو قائمة، وكبّر العناصر أو صغّرها بإصبعين.",
+        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات. إنشاء مجلد، وتغيير اسمه، ونقل الملفات إليه، وحذفه. والعرض شبكة أو قائمة، مع تكبير العناصر وتصغيرها بإصبعين.",
       },
     },
     {
       title: { en: "Every video remembers its position", ar: "كل فيديو يتذكّر موضعه" },
       body: {
         en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail.",
-        ar: "تبدأ من حيث توقفت، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة.",
+        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة.",
       },
     },
     {
@@ -77,14 +77,14 @@ export const detail: AppDetail = {
       title: { en: "Subtitles and audio tracks", ar: "ترجمة وصوتيات" },
       body: {
         en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time. Or choose one folder for your subtitles, and the file named like the video loads by itself.",
-        ar: "اختر مسار الصوت والترجمة، أو حمّل ‎.srt و‎.ass و‎.vtt، وتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف الذي تحمّله يعود مع الفيديو في المرة القادمة. أو اختر مجلدًا واحدًا لترجماتك، فيُحمَّل الملف الذي يحمل اسم الفيديو وحده.",
+        ar: "اختيار مسار الصوت والترجمة، أو تحميل ‎.srt و‎.ass و‎.vtt، والتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف المحمَّل يعود مع الفيديو في المرة القادمة. ويمكن تحديد مجلد واحد للترجمات، فيُحمَّل الملف الذي يحمل اسم الفيديو وحده.",
       },
     },
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
         en: "Speed from 0.25× to 4×, a sleep timer that can end with the video, skipping silent parts, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع جوالك.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال.",
       },
     },
     {
@@ -98,26 +98,26 @@ export const detail: AppDetail = {
       title: { en: "Subtitle delay", ar: "تأخير الترجمة" },
       body: {
         en: "Adjust the subtitle timing from −10 to +10 seconds until it matches the speech.",
-        ar: "اضبط توقيت الترجمة من −10 إلى +10 ثوانٍ حتى تتطابق مع الكلام.",
+        ar: "ضبط توقيت الترجمة من −10 إلى +10 ثوانٍ حتى تتطابق مع الكلام.",
       },
     },
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
         en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Long recordings continue from where you stopped.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. والمقاطع الطويلة تكمل من حيث توقفت.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. والمقاطع الطويلة تكمل من موضع التوقّف.",
       },
     },
   ],
   screenshots: [
     {
       src: "/images/apps/reel/folders.webp",
-      caption: { en: "Your videos by folder (sample library)", ar: "فيديوهاتك حسب المجلدات (مكتبة للعرض)" },
+      caption: { en: "Your videos by folder (sample library)", ar: "الفيديوهات حسب المجلدات (مكتبة للعرض)" },
       shape: "phone",
     },
     {
       src: "/images/apps/reel/dark.webp",
-      caption: { en: "Inside a folder, in the dark theme: length, quality and where you stopped", ar: "داخل مجلد بالسمة الداكنة: المدة والجودة وأين توقفت" },
+      caption: { en: "Inside a folder, in the dark theme: length, quality and where you stopped", ar: "داخل مجلد بالسمة الداكنة: المدة والجودة وموضع التوقّف" },
       shape: "phone",
     },
     {
@@ -188,28 +188,28 @@ export const detail: AppDetail = {
       title: { en: "Download", ar: "التنزيل" },
       body: {
         en: "Tap the download button above from your phone.",
-        ar: "اضغط زر التنزيل أعلاه من جوالك.",
+        ar: "من زر التنزيل أعلاه، على الجوال نفسه.",
       },
     },
     {
       title: { en: "Open the file", ar: "فتح الملف" },
       body: {
         en: "Open the file, and if Android asks, allow \"installing from this source\".",
-        ar: "افتح الملف، وإذا طلب أندرويد ذلك فاسمح بـ«التثبيت من هذا المصدر».",
+        ar: "عند الفتح قد يطلب أندرويد السماح بـ«التثبيت من هذا المصدر»، والمطلوب الموافقة.",
       },
     },
     {
       title: { en: "Allow access", ar: "السماح بالوصول" },
       body: {
         en: "Open Reel and allow it to access your video and music.",
-        ar: "افتح Reel واسمح له بالوصول إلى الفيديو والموسيقى.",
+        ar: "عند فتح Reel أول مرة، السماح له بالوصول إلى الفيديو والموسيقى.",
       },
     },
   ],
   notes: [
     {
       en: "Google Play Protect may show a warning because the app is not published on the store. The app contains no ads and sends no data about you or your phone. It uses the internet for two things only: to play a link you open yourself and, from version 1.1, to check ahmadnayfeh.com for a new version of the app (at most once a day, and when you tap \"Check for updates\"). An update is downloaded and installed only after you agree.",
-      ar: "قد يعرض Google Play Protect تحذيرًا لأن التطبيق غير منشور في المتجر. التطبيق لا يحتوي إعلانات ولا يرسل أي بيانات عنك أو عن هاتفك. يستخدم الإنترنت لأمرين فقط: تشغيل رابط تفتحه أنت، والبحث في ahmadnayfeh.com عن إصدار جديد من التطبيق ابتداءً من الإصدار 1.1 (مرة واحدة في اليوم على الأكثر، وعندما تضغط «البحث عن تحديث»). لا يُنزَّل التحديث ولا يُثبَّت إلا بعد موافقتك.",
+      ar: "قد يعرض Google Play Protect تحذيرًا لأن التطبيق غير منشور في المتجر. التطبيق لا يحتوي إعلانات ولا يرسل أي بيانات عن المستخدم أو هاتفه. يستخدم الإنترنت لأمرين فقط: تشغيل رابط يفتحه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد من التطبيق ابتداءً من الإصدار 1.1 (مرة واحدة في اليوم على الأكثر، وعند الضغط على «البحث عن تحديث»). لا يُنزَّل التحديث ولا يُثبَّت إلا بعد الموافقة.",
     },
   ],
 }
