@@ -47,3 +47,8 @@ failure-body.md
 # handoff / agent notes
 HANDOFF_NOTES.md
 .claude/
+
+# Private design-system guides: never publish them here (see scripts/ds-public.mjs)
+/design-system/AGENTS.md
+/design-system/CHANGELOG.md
+/design-system/docs/

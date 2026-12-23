@@ -1,0 +1,52 @@
+{
+  "target": "website",
+  "docs": "design-system",
+  "install": [
+    {
+      "from": "css/tokens.css",
+      "to": "app/ds/tokens.css"
+    },
+    {
+      "from": "css/tokens.channels.css",
+      "to": "app/ds/tokens.channels.css"
+    },
+    {
+      "from": "tailwind/preset.cjs",
+      "to": "app/ds/preset.cjs"
+    },
+    {
+      "from": "ts/tokens.ts",
+      "to": "app/ds/tokens.ts"
+    },
+    {
+      "from": "contrast.md",
+      "to": "design-system/contrast.md"
+    },
+    {
+      "from": "fonts/web",
+      "to": "public/fonts"
+    },
+    {
+      "from": "fonts/LICENSES",
+      "to": "public/fonts/LICENSES"
+    }
+  ],
+  "check": {
+    "include": [
+      "app",
+      "components",
+      "tailwind.config.ts"
+    ],
+    "exclude": [],
+    "paletteFiles": [],
+    "themeFiles": [
+      "app/globals.css",
+      "tailwind.config.ts"
+    ],
+    "rules": {
+      "motion-literal": "warn"
+    },
+    "baseline": "design-system/ds-baseline.json"
+  },
+  "dsVersion": "1.0.1"
+}
