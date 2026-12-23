@@ -297,7 +297,7 @@ export const detail: AppDetail = {
       title: { en: "Allow the computer (on the TV)", ar: "السماح للحاسوب (التلفاز)" },
       body: {
         en: "\"Allow USB debugging?\" appears: tick \"Always allow from this computer\", then OK.",
-        ar: "تظهر Allow USB debugging?: وضع علامة على Always allow from this computer ثم OK.",
+        ar: "تظهر Allow USB debugging?: ووضع علامة على Always allow from this computer ثم OK.",
       },
     },
     {

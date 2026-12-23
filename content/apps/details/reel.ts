@@ -46,17 +46,17 @@ export const detail: AppDetail = {
       },
     },
     {
-      title: { en: "Turn the screen off and the sound keeps going", ar: "الصوت يستمر والشاشة مطفأة" },
+      title: { en: "Turn the screen off and the sound keeps going", ar: "الصوت يستمر بعد إطفاء الشاشة" },
       body: {
         en: "A neat lock-screen widget with a frame from the video. Choose \"play/pause only\" to prevent seeking by mistake.",
-        ar: "ويدجت أنيق على شاشة القفل بلقطة من الفيديو. وخيار «تشغيل/إيقاف فقط» لمنع التقديم بالخطأ.",
+        ar: "ويدجت أنيق على شاشة القفل بلقطة من الفيديو. وخيار «تشغيل/إيقاف فقط» يمنع التقديم بالخطأ.",
       },
     },
     {
       title: { en: "Organised by folders", ar: "مرتّب بالمجلدات" },
       body: {
         en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. Show them as a grid or a list, and pinch with two fingers to resize the tiles.",
-        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات. إنشاء مجلد، وتغيير اسمه، ونقل الملفات إليه، وحذفه. والعرض شبكة أو قائمة، مع تكبير العناصر وتصغيرها بإصبعين.",
+        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وحذفها. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين.",
       },
     },
     {
@@ -83,8 +83,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer that can end with the video, skipping silent parts, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال.",
+        en: "Speed from 0.25× to 4×, a sleep timer that can end with the video, skipping silent parts, bookmarks, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات للعودة إلى أي موضع، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال.",
       },
     },
     {
@@ -188,21 +188,21 @@ export const detail: AppDetail = {
       title: { en: "Download", ar: "التنزيل" },
       body: {
         en: "Tap the download button above from your phone.",
-        ar: "من زر التنزيل أعلاه، على الجوال نفسه.",
+        ar: "الضغط على زر التنزيل أعلاه من الجوال.",
       },
     },
     {
       title: { en: "Open the file", ar: "فتح الملف" },
       body: {
         en: "Open the file, and if Android asks, allow \"installing from this source\".",
-        ar: "عند الفتح قد يطلب أندرويد السماح بـ«التثبيت من هذا المصدر»، والمطلوب الموافقة.",
+        ar: "فتح الملف، والسماح بـ«التثبيت من هذا المصدر» إذا طلب أندرويد ذلك.",
       },
     },
     {
       title: { en: "Allow access", ar: "السماح بالوصول" },
       body: {
         en: "Open Reel and allow it to access your video and music.",
-        ar: "عند فتح Reel أول مرة، السماح له بالوصول إلى الفيديو والموسيقى.",
+        ar: "فتح Reel والسماح له بالوصول إلى الفيديو والموسيقى.",
       },
     },
   ],
