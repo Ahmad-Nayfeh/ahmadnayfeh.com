@@ -2,6 +2,7 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
+import SectionTitle from "@/components/SectionTitle"
 import RelatedPosts from "@/components/RelatedPosts"
 import TableOfContents from "@/components/TableOfContents"
 import MdxRenderer from "@/components/MdxRenderer"
@@ -38,48 +39,27 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
   const Back = locale === "ar" ? ArrowRight : ArrowLeft
   const dir = post.lang === "ar" ? "rtl" : "ltr"
 
+  const facts = [d.notebookPage.kindOne[post.kind], longDate(post.date, locale), readTimeIn(post.readTime, locale)].filter(Boolean)
+
   return (
     <>
       <PageHeader
-        locale={locale}
         size="md"
         contentLang={post.lang}
         eyebrow={
-          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <a href={localePath(locale, "/notebook/")} className="link-grow inline-flex items-center gap-2 pb-0.5 hover:text-white">
-              <Back size={14} /> {d.notebookPage.back}
-            </a>
-            <span aria-hidden className="opacity-40">
-              /
-            </span>
-            <span>{d.notebookPage.kindOne[post.kind]}</span>
-            <span aria-hidden className="opacity-40">
-              /
-            </span>
-            <time dateTime={post.date}>{longDate(post.date, locale)}</time>
-            <span aria-hidden className="opacity-40">
-              /
-            </span>
-            <span>{readTimeIn(post.readTime, locale)}</span>
-          </span>
+          <a href={localePath(locale, "/notebook/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
+            <Back size={16} aria-hidden /> {d.notebookPage.back}
+          </a>
         }
         title={post.title}
-        lead={
-          post.excerpt ? (
-            <span lang={post.lang} dir={dir} className="block">
-              {post.excerpt}
-            </span>
-          ) : undefined
-        }
+        lead={post.excerpt || undefined}
       >
+        <p className="text-ds-ui text-ds-fg-secondary">{facts.join(" · ")}</p>
         {post.tags.length > 0 && (
-          <ul className="flex flex-wrap gap-2" dir={dir}>
+          <ul className="mt-4 flex flex-wrap gap-2" dir={dir}>
             {post.tags.map((tag) => (
               <li key={tag}>
-                <a
-                  href={`${localePath(locale, "/notebook/")}?tag=${encodeURIComponent(tag)}`}
-                  className="chip-on-dark !font-normal"
-                >
+                <a href={`${localePath(locale, "/notebook/")}?tag=${encodeURIComponent(tag)}`} className="chip">
                   {tag}
                 </a>
               </li>
@@ -88,29 +68,28 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
         )}
       </PageHeader>
 
-      <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 md:px-10 md:pb-28">
+      <div className="wrap">
         <article lang={post.lang} dir={dir}>
           {hasCover && (
-            <div className="media-tile relative mx-auto mt-10 aspect-[16/9] max-w-[1080px] !rounded-[22px]">
-              <Image src={post.coverImage} alt="" fill className="object-contain p-2" priority sizes="(max-width: 1080px) 100vw, 1080px" />
+            // Covers are charts on white paper, in both themes.
+            <div className="media mb-12 aspect-[16/9] max-w-4xl rounded-card !bg-white">
+              <Image src={post.coverImage} alt="" fill className="object-contain p-2" priority sizes="(max-width: 896px) 100vw, 896px" />
             </div>
           )}
-
-          <div className="mx-auto mt-12 grid max-w-[1080px] grid-cols-1 gap-x-12 xl:grid-cols-[minmax(0,760px)_240px] xl:justify-center">
-            <div className="article-body min-w-0">{post.content && <MdxRenderer source={stripLeadingH1(post.content)} />}</div>
-            <div className="hidden xl:block">
-              <TableOfContents headings={toc} />
+          <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,45rem)_15rem]">
+            <div className="article-body min-w-0 max-w-[45rem]">{post.content && <MdxRenderer source={stripLeadingH1(post.content)} />}</div>
+            <div className="no-print hidden lg:block">
+              <TableOfContents headings={toc} label={t(post.lang).notebookPage.contents} />
             </div>
           </div>
-
-          <p className="label mx-auto mt-16 max-w-[1080px] border-t border-border pt-6">
+          <p className="label mt-12">
             {ownerName[post.lang]} · {longDate(post.date, post.lang)}
           </p>
         </article>
 
         {related.length > 0 && (
-          <section className="mx-auto mt-20 max-w-[1080px]">
-            <h2 data-reveal className="font-display pb-5 text-[clamp(1.75rem,4vw,2.5rem)] leading-none rtl:leading-[1.4]">{d.notebookPage.keep}</h2>
+          <section className="no-print mt-16 md:mt-24">
+            <SectionTitle title={d.notebookPage.keep} />
             <RelatedPosts posts={related} locale={locale} />
           </section>
         )}

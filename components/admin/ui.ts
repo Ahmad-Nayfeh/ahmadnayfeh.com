@@ -1,13 +1,12 @@
 /** Shared looks and types of the admin page. Sizes are chosen for a thumb on a phone. */
 
-export const field =
-  "w-full rounded-[14px] border border-border bg-background px-4 py-3 text-[16px] outline-none transition-colors focus:border-foreground"
-export const labelCls = "mb-2 block text-[15px] font-semibold"
-export const hint = "mt-2 text-[14px] leading-relaxed text-muted-foreground"
-export const smallBtn =
-  "inline-flex min-h-[46px] items-center justify-center rounded-full border border-border px-4 text-[15px] font-semibold transition-colors hover:border-foreground disabled:opacity-40"
-export const panel = "rounded-[22px] bg-card p-5 md:p-7"
-export const check = "h-6 w-6 shrink-0 accent-[hsl(var(--brand))]"
+export const field = "field"
+export const labelCls = "mb-2 block text-ds-label"
+export const hint = "mt-2 text-ds-ui text-ds-fg-secondary"
+export const smallBtn = "btn btn-secondary"
+export const panel = "card p-4 md:p-6"
+export const check = "h-6 w-6 shrink-0 accent-[var(--ds-accent-solid)]"
+export const errorBox = "rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text"
 
 /** The line shown after each save. */
 export interface Status {

@@ -2,25 +2,32 @@ import type React from "react"
 import "@/app/globals.css"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
-import Motion from "@/components/Motion"
 import { ThemeProvider } from "@/components/theme-provider"
 import { dirOf, t, type Locale } from "@/i18n"
 
+/** The two faces of the first screen, fetched early. The others load when a page uses them. */
+const preload: Record<Locale, string[]> = {
+  en: ["fustat-200-800-latin", "ibm-plex-sans-arabic-400-latin"],
+  ar: ["fustat-200-800-arabic", "ibm-plex-sans-arabic-400-arabic"],
+}
+
 /** The whole page frame for one language: <html>, header, main, footer. */
-export default function SiteShell({ locale, fonts, children }: { locale: Locale; fonts: string; children: React.ReactNode }) {
+export default function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const d = t(locale)
   return (
-    <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning className={fonts}>
+    <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="TRmiP4XM7rQHNMBz7LJs_ZTRzVb46pLD0LJlJ-hz8QU" />
+        {preload[locale].map((file) => (
+          <link key={file} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={`/fonts/${file}.woff2`} />
+        ))}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/fonts/fonts.css" />
         <link rel="alternate" type="application/rss+xml" title="Ahmad Nayfeh - Notebook" href="/feed.xml" />
       </head>
-      <body className="font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          <a
-            href="#main"
-            className="sr-only left-0 top-0 rtl:left-auto rtl:right-0 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-foreground focus:px-3 focus:py-2 focus:text-background"
-          >
+      <body className="antialiased">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-toast">
             {d.skip}
           </a>
           <div className="relative flex min-h-screen flex-col">
@@ -30,7 +37,6 @@ export default function SiteShell({ locale, fonts, children }: { locale: Locale;
             </main>
             <Footer locale={locale} />
           </div>
-          <Motion />
         </ThemeProvider>
       </body>
     </html>

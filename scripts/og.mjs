@@ -15,13 +15,16 @@ const data = (file) => {
   const type = { ".woff2": "font/woff2", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" }[extname(file)]
   return `data:${type};base64,${readFileSync(file).toString("base64")}`
 }
-const font = (name, file, weight) => `@font-face{font-family:${name};font-weight:${weight};src:url(${data(`app/font-files/${file}`)})}`
-const css = `${font("Bri", "bricolage-600-800.woff2", "600 800")}${font("Alx", "alexandria-600-800.woff2", "600 800")}${font("Int", "inter-100-900.woff2", "100 900")}${font("PlA", "plex-arabic-500.woff2", 500)}
-*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;color:#fff;font:500 29px/1.45 PlA,Int;background:radial-gradient(70% 90% at 100% 110%,#5470ff66,transparent),linear-gradient(135deg,#1B3BDB,#142CA8);display:flex}
-[lang=en]{font-family:Int}.t{flex:1;padding:60px 64px;display:flex;flex-direction:column;min-width:0}.k{display:flex;align-items:center;gap:14px;font-size:24px;opacity:.9}
-.m{margin:auto 0}h1{font:800 84px/1 Bri,Alx;letter-spacing:-.035em;text-wrap:balance}[lang=ar] h1{font-family:Alx,Bri;letter-spacing:0;line-height:1.3}h1.l{font-size:60px;line-height:1.07}[lang=ar] h1.l{font-size:50px;line-height:1.4}
-p{margin-top:24px;max-width:21em;color:#ffffffdd;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.i{width:104px;height:104px;border-radius:24px;margin-bottom:26px;display:block}
-.p{width:470px;margin:60px 0;border-radius:28px 0 0 28px;background:#fff top center/cover;box-shadow:0 30px 70px #0006}[lang=ar] .p{border-radius:0 28px 28px 0}.o{font:800 74px/1.1 Alx;color:#6f88f5}[lang=ar] .o{font-family:Bri;letter-spacing:-.03em}`
+const font = (name, file, weight) => `@font-face{font-family:${name};font-weight:${weight};src:url(${data(`public/fonts/${file}.woff2`)})}`
+// The light theme's colours, from the design system.
+const color = (name) => readFileSync("app/ds/tokens.ts", "utf8").match(new RegExp(`${name}: "(#\\w+)"`))[1]
+const [canvas, surface, ink, quiet, faint, accent] = ["bgCanvas", "bgSunken", "textPrimary", "textSecondary", "textTertiary", "accentSolid"].map(color)
+const css = `${font("FuL", "fustat-200-800-latin", "200 800")}${font("FuA", "fustat-200-800-arabic", "200 800")}${font("PlL", "ibm-plex-sans-arabic-400-latin", 400)}${font("PlA", "ibm-plex-sans-arabic-400-arabic", 400)}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;color:${ink};font:400 28px/1.45 PlL,PlA;background:${canvas};display:flex}
+.t{flex:1;padding:56px 64px;display:flex;flex-direction:column;min-width:0}.k{display:flex;align-items:center;gap:12px;font-size:24px;color:${quiet}}.k i{width:12px;height:12px;border-radius:50%;background:${accent}}
+.m{margin:auto 0}h1{font:700 88px/1.1 FuL,FuA;text-wrap:balance}[lang=ar] h1{line-height:1.3}h1.l{font-size:58px;line-height:1.15}[lang=ar] h1.l{font-size:50px;line-height:1.4}
+p{margin-top:24px;max-width:21em;color:${quiet};display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.i{width:104px;height:104px;border-radius:24px;margin-bottom:24px;display:block}
+.p{width:470px;margin:56px 0;border-radius:14px 0 0 14px;background:${surface} top center/cover}[lang=ar] .p{border-radius:0 14px 14px 0}.o{font:700 56px/1.3 FuL,FuA;color:${faint};margin-top:4px}`
 const esc = (s) => s.replace(/[&<]/g, (c) => (c === "&" ? "&amp;" : "&lt;"))
 const unesc = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
 
@@ -33,7 +36,8 @@ for (const locale of ["en", "ar"]) {
     if (!existsSync(file)) return
     const html = readFileSync(file, "utf8")
     const h1 = html.match(/<h1([^>]*)>([\s\S]*?)<\/h1>/)
-    const lang = h1[1].match(/lang="(\w+)"/)?.[1] ?? locale
+    // The title of a writing sits in a block that carries its language (components/PageHeader.tsx).
+    const lang = html.match(/<div lang="(\w+)" dir="\w+"><h1/)?.[1] ?? locale
     const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
     jobs.push({ out: `public/og/${locale}/${key}.jpg`, lang, title: unesc(h1[2].replace(/<[^>]+>/g, "")).trim(), desc: unesc(desc), ...extra(html) })
   }
@@ -60,7 +64,7 @@ await Promise.all(
     for (let j; (j = jobs.shift()); ) {
       const text = j.icon || j.pic ? j.desc.length < 200 : true
       await page.setContent(
-        `<!doctype html><html lang="${j.lang}" dir="${j.lang === "ar" ? "rtl" : "ltr"}"><style>${css}</style><div class="t"><div class="k" dir="ltr" style="justify-content:${j.lang === "ar" ? "flex-end" : "flex-start"}">ahmadnayfeh.com</div><div class="m">${j.icon ? `<img class="i" src="${data(j.icon)}">` : ""}${j.other ? `<div class="o">${j.other}</div>` : ""}<h1 class="${j.title.length > 16 ? "l" : ""}">${esc(j.title)}</h1>${text ? `<p style="${j.pic ? "" : "max-width:31em"}">${esc(j.desc)}</p>` : ""}</div></div>${j.pic ? `<div class="p" style="background-image:url(${data(j.pic)})"></div>` : ""}</html>`,
+        `<!doctype html><html lang="${j.lang}" dir="${j.lang === "ar" ? "rtl" : "ltr"}"><style>${css}</style><div class="t"><div class="k" dir="ltr" style="justify-content:${j.lang === "ar" ? "flex-end" : "flex-start"}"><i></i>ahmadnayfeh.com</div><div class="m">${j.icon ? `<img class="i" src="${data(j.icon)}">` : ""}<h1 class="${j.title.length > 16 ? "l" : ""}">${esc(j.title)}</h1>${j.other ? `<div class="o">${j.other}</div>` : ""}${text ? `<p style="${j.pic ? "" : "max-width:31em"}">${esc(j.desc)}</p>` : ""}</div></div>${j.pic ? `<div class="p" style="background-image:url(${data(j.pic)})"></div>` : ""}</html>`,
       )
       await page.evaluate(() => document.fonts.ready)
       await page.screenshot({ path: j.out, type: "jpeg", quality: 82 })

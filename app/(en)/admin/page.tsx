@@ -19,8 +19,8 @@ export default function AdminPage() {
   const projects = listProjectsForAdmin()
   return (
     <>
-      <PageHeader locale="en" size="md" contentLang="ar" title="لوحة التحكم" lead="اكتب في الدفتر، وعدّل نصوصك، واختر ما يظهر في الموقع. كل حفظ يظهر على الموقع بعد دقيقتين تقريباً." />
-      <div dir="rtl" lang="ar" className="mx-auto w-full max-w-[860px] px-5 pb-16 pt-8 md:px-10 md:pt-12">
+      <PageHeader size="md" contentLang="ar" title="لوحة التحكم" lead="اكتب في الدفتر، وعدّل نصوصك، واختر ما يظهر في الموقع. كل حفظ يظهر على الموقع بعد دقيقتين تقريباً." />
+      <div dir="rtl" lang="ar" className="mx-auto w-full max-w-[45rem] px-4 pb-16 pt-8 md:pt-12">
         <AdminPanel apps={apps} projects={projects} />
       </div>
     </>

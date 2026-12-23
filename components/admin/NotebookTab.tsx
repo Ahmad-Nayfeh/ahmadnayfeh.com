@@ -125,19 +125,19 @@ export default function NotebookTab({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[15.5px] leading-[1.8] text-foreground/80">كل نصوص الدفتر كما هي الآن على GitHub، الأحدث أولاً.</p>
+        <p className="text-ds-body text-ds-fg-secondary">كل نصوص الدفتر كما هي الآن على GitHub، الأحدث أولاً.</p>
         <button type="button" onClick={() => void load()} disabled={loading} className={smallBtn}>
           {loading ? "أقرأ..." : "حدّث القائمة"}
         </button>
       </div>
 
       {problem && (
-        <p role="alert" className="mt-5 rounded-[14px] border border-destructive px-4 py-3 text-[15.5px] font-medium leading-[1.8] text-destructive">
+        <p role="alert" className="mt-5 rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text">
           {problem}
         </p>
       )}
-      {!entries && loading && <p className="mt-6 text-[15.5px] text-muted-foreground">أقرأ النصوص من GitHub...</p>}
-      {entries && entries.length === 0 && <p className="mt-6 text-[15.5px] text-muted-foreground">لا توجد نصوص بعد.</p>}
+      {!entries && loading && <p className="mt-6 text-ds-body text-ds-fg-secondary">أقرأ النصوص من GitHub...</p>}
+      {entries && entries.length === 0 && <p className="mt-6 text-ds-body text-ds-fg-secondary">لا توجد نصوص بعد.</p>}
 
       {entries && entries.length > 0 && (
         <ul className="mt-6" data-testid="post-list">
@@ -146,17 +146,17 @@ export default function NotebookTab({
             const hidden = !!post && remote.settings.hidden.posts.includes(post.slug)
             const working = busy === entry.path
             return (
-              <li key={entry.path} data-file={entry.name} className="rule-row py-5">
-                <h3 dir="auto" lang={post?.lang} className={`text-[18px] font-semibold leading-[1.6] ${hidden ? "text-muted-foreground" : ""}`}>
+              <li key={entry.path} data-file={entry.name} className="py-5">
+                <h2 dir="auto" lang={post?.lang} className={`text-ds-heading font-semibold ${hidden ? "text-ds-fg-secondary" : ""}`}>
                   {post?.title ?? entry.name}
-                </h3>
+                </h2>
                 {post ? (
-                  <p className="mt-2 flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
+                  <p className="mt-2 flex flex-wrap items-center gap-2 text-ds-ui text-ds-fg-secondary">
                     <span dir="ltr">{post.date}</span>
                     <span className="chip">{KIND_LABEL[post.kind]}</span>
                     <span className="chip">{post.lang === "ar" ? "عربي" : "إنجليزي"}</span>
                     {hidden ? (
-                      <span className="chip !border-foreground bg-foreground !text-background">
+                      <span className="chip !bg-ds-accent-soft !text-ds-accent-text">
                         مخفي
                       </span>
                     ) : (
@@ -164,16 +164,16 @@ export default function NotebookTab({
                     )}
                   </p>
                 ) : (
-                  <p className="mt-2 text-[14.5px] text-destructive">تعذّرت قراءة رأس هذا الملف. عدّله من GitHub مباشرة.</p>
+                  <p className="mt-2 text-ds-ui text-ds-danger-text">تعذّرت قراءة رأس هذا الملف. عدّله من GitHub مباشرة.</p>
                 )}
 
                 {confirming === entry.path ? (
-                  <div role="alertdialog" aria-label="تأكيد الحذف" className="mt-4 rounded-[16px] border-[1.5px] border-destructive p-4">
-                    <p className="text-[15.5px] font-medium leading-[1.8]">
+                  <div role="alertdialog" aria-label="تأكيد الحذف" className="mt-4 rounded-card bg-ds-danger-soft p-4">
+                    <p className="text-ds-body font-medium">
                       هل تريد حذف «<span dir="auto">{post?.title ?? entry.name}</span>» نهائياً من الموقع؟
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <button type="button" onClick={() => void remove(entry)} className={`${smallBtn} border-destructive bg-destructive text-white hover:border-destructive`}>
+                      <button type="button" onClick={() => void remove(entry)} className={`${smallBtn} !bg-ds-danger !text-ds-on-danger`}>
                         نعم، احذفه
                       </button>
                       <button type="button" onClick={() => setConfirming("")} className={smallBtn}>
@@ -193,7 +193,7 @@ export default function NotebookTab({
                         </button>
                       </>
                     )}
-                    <button type="button" disabled={working} onClick={() => setConfirming(entry.path)} className={`${smallBtn} text-destructive`}>
+                    <button type="button" disabled={working} onClick={() => setConfirming(entry.path)} className={`${smallBtn} text-ds-danger-text`}>
                       حذف
                     </button>
                   </div>

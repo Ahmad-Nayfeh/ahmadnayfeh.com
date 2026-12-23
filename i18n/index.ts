@@ -34,6 +34,8 @@ const en = {
   cvShort: "CV",
   switchLabel: "العربية",
   switchAria: "عرض الموقع بالعربية",
+  theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
+  search: { open: "Search the site", hint: "App, project or article", close: "Close", none: "Nothing matches. Try a shorter word.", failed: "Search could not load. Check your connection and try again.", start: "Search apps, projects and articles." },
   menuOpen: "Open menu",
   menuClose: "Close menu",
   skip: "Skip to content",
@@ -76,6 +78,7 @@ const en = {
     hostedElsewhere: "This app has its own site. Nothing is downloaded from here.",
   },
   projectsPage: {
+    related: "Similar projects",
     lead: "Engineering and research work: deep learning, signal processing and image processing, with measured results.",
     research: "Research and machine learning",
     lab: "Smaller projects",
@@ -93,6 +96,7 @@ const en = {
     english: "This write-up is in English.",
   },
   notebookPage: {
+    kindLabel: "Kind",
     lead: "Each piece stays in the language it was written in.",
     back: "Notebook",
     search: "Search",
@@ -161,6 +165,8 @@ const ar: Dict = {
   cvShort: "السيرة",
   switchLabel: "English",
   switchAria: "View the site in English",
+  search: { open: "ابحث في الموقع", hint: "تطبيق أو مشروع أو مقال", close: "إغلاق", none: "لا نتائج. جرّب كلمة أقصر.", failed: "تعذّر تحميل البحث. تحقّق من الاتصال ثم حاول مجددًا.", start: "ابحث في التطبيقات والمشاريع والمقالات." },
+  theme: { label: "المظهر", system: "النظام", light: "فاتح", dark: "داكن" },
   menuOpen: "افتح القائمة",
   menuClose: "أغلق القائمة",
   skip: "انتقل إلى المحتوى",
@@ -203,6 +209,7 @@ const ar: Dict = {
     hostedElsewhere: "لهذا التطبيق موقعه المستقل، ولا يُنزَّل شيء من هنا.",
   },
   projectsPage: {
+    related: "مشاريع مشابهة",
     lead: "أعمال هندسية وبحثية في التعلّم العميق ومعالجة الإشارات ومعالجة الصور، بنتائج مقيسة.",
     research: "البحث وتعلّم الآلة",
     lab: "مشاريع أصغر",
@@ -220,6 +227,7 @@ const ar: Dict = {
     english: "هذا الشرح مكتوب بالإنجليزية.",
   },
   notebookPage: {
+    kindLabel: "النوع",
     lead: "كل نص يبقى باللغة التي كُتب بها.",
     back: "الدفتر",
     search: "بحث",
@@ -297,4 +305,13 @@ export function entriesLabel(locale: Locale, n: number): string {
   if (last >= 3 && last <= 10) return `${n} نصوص`
   if (last >= 11) return `${n} نصًّا`
   return `${n} نص` // 100, 101, 102, 200 ...
+}
+
+export function resultsLabel(locale: Locale, n: number): string {
+  if (locale !== "ar") return `${n} ${n === 1 ? "result" : "results"}`
+  if (n === 1) return "نتيجة واحدة"
+  if (n === 2) return "نتيجتان"
+  const last = n % 100
+  if (last >= 3 && last <= 10) return `${n} نتائج`
+  return `${n} نتيجة`
 }

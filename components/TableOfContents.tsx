@@ -5,7 +5,7 @@
  *
  * Receives headings extracted server-side (title + slug-id pairs) and uses
  * IntersectionObserver to highlight whichever section is currently on screen.
- * Hidden below the xl breakpoint so it never crowds the reading column.
+ * Hidden below 1200 px so it never crowds the reading column.
  */
 
 import { useEffect, useState } from "react"
@@ -17,7 +17,7 @@ export interface TocHeading {
   level: 2 | 3
 }
 
-export default function TableOfContents({ headings }: { headings: TocHeading[] }) {
+export default function TableOfContents({ headings, label }: { headings: TocHeading[]; label: string }) {
   const [activeId, setActiveId] = useState<string>("")
 
   useEffect(() => {
@@ -42,19 +42,15 @@ export default function TableOfContents({ headings }: { headings: TocHeading[] }
   if (headings.length < 2) return null
 
   return (
-    <nav aria-label="Table of contents" className="panel sticky top-24 !rounded-[18px] p-5">
-      <ul className="space-y-0.5 border-s border-border">
+    <nav aria-label={label} className="sticky top-24">
+      <p className="label">{label}</p>
+      <ul className="mt-2">
         {headings.map(({ id, text, level }) => (
           <li key={id}>
             <a
               href={`#${id}`}
-              className={cn(
-                "-ms-px block border-s-2 py-1 text-[13.5px] leading-snug transition-colors",
-                level === 2 ? "ps-3" : "ps-6 text-[13px]",
-                activeId === id
-                  ? "border-s-accent text-foreground"
-                  : "border-s-transparent text-muted-foreground hover:text-foreground",
-              )}
+              aria-current={activeId === id ? "location" : undefined}
+              className={cn("block py-1 text-ds-ui transition-colors duration-fast hover:text-ds-fg", level === 3 && "ps-4", activeId === id ? "font-medium text-ds-fg" : "text-ds-fg-tertiary")}
             >
               {text}
             </a>

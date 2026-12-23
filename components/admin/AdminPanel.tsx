@@ -118,7 +118,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
 
   if (phase === "loading" || phase === "checking") {
     return (
-      <p role="status" className="py-10 text-[16px] text-muted-foreground">
+      <p role="status" className="py-10 text-ds-body text-ds-fg-secondary">
         {phase === "checking" ? "أتحقق من المفتاح مع GitHub..." : "..."}
       </p>
     )
@@ -127,10 +127,10 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
   if (phase === "nokey" || !key || !remote) {
     return (
       <div className={panel}>
-        <h2 className="font-display text-[1.5rem] leading-[1.4]" lang="ar">
+        <h2 className="font-ds-display text-ds-title" lang="ar">
           الصق مفتاحك
         </h2>
-        <p className="mt-3 text-[16px] leading-[1.9] text-foreground/80">
+        <p className="mt-3 text-ds-body text-ds-fg-secondary">
           هذه اللوحة لك وحدك. الصق مفتاح GitHub الخاص بهذا الموقع مرة واحدة. يُحفظ في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub.
         </p>
 
@@ -151,31 +151,31 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
           placeholder="github_pat_..."
         />
         {keyError && (
-          <p role="alert" className="mt-4 rounded-[14px] border border-destructive px-4 py-3 text-[15.5px] font-medium leading-[1.8] text-destructive">
+          <p role="alert" className="mt-4 rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text">
             {keyError}
           </p>
         )}
         <div className="mt-5 flex flex-wrap gap-3">
-          <button type="button" onClick={() => void verify(keyInput.trim(), true)} disabled={!keyInput.trim()} className="btn btn-primary disabled:opacity-50">
+          <button type="button" onClick={() => void verify(keyInput.trim(), true)} disabled={!keyInput.trim()} className="btn btn-primary">
             احفظ المفتاح على هذا الجهاز
           </button>
           {stored && (
             <>
-              <button type="button" onClick={retryStored} className="btn btn-ghost">
+              <button type="button" onClick={retryStored} className="btn btn-secondary">
                 جرّب المفتاح المحفوظ مرة أخرى
               </button>
-              <button type="button" onClick={forgetKey} className="btn btn-ghost">
+              <button type="button" onClick={forgetKey} className="btn btn-secondary">
                 انسَ المفتاح المحفوظ
               </button>
             </>
           )}
         </div>
 
-        <h3 className="mt-9 text-[16px] font-semibold">كيف أنشئ المفتاح؟</h3>
-        <ol className="mt-3 list-decimal space-y-2 ps-6 text-[15.5px] leading-[1.9] text-foreground/80">
+        <h3 className="mt-9 text-ds-body font-semibold">كيف أنشئ المفتاح؟</h3>
+        <ol className="mt-3 list-decimal space-y-2 ps-6 text-ds-body text-ds-fg-secondary">
           <li>
             افتح من الحاسوب:{" "}
-            <a className="font-semibold text-accent underline" dir="ltr" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
+            <a className="font-semibold text-ds-link underline underline-offset-4" dir="ltr" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">
               github.com/settings/personal-access-tokens/new
             </a>
           </li>
@@ -206,8 +206,8 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
             aria-selected={tab === x.id}
             aria-controls={`panel-${x.id}`}
             onClick={() => setTab(x.id)}
-            className={`min-h-[54px] rounded-full border-[1.5px] px-3 text-[17px] font-semibold transition-colors ${
-              tab === x.id ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground"
+            className={`min-h-12 rounded-control px-3 text-ds-label transition-colors duration-fast ${
+              tab === x.id ? "bg-ds-selected font-semibold" : "bg-ds-sunken text-ds-fg-secondary hover:bg-ds-hover"
             }`}
           >
             {x.label}
@@ -260,29 +260,29 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
       </div>
 
       {/* The result of the last save. It stays at the bottom of the screen while the panel is in view. */}
-      <div className="sticky bottom-0 z-10 -mx-5 mt-10 border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:-mx-0 md:px-0">
+      <div className="sticky bottom-0 z-sticky mt-12 bg-ds-canvas py-3">
         <p
           id="admin-status"
           role="status"
           aria-live="polite"
           data-tone={status?.tone ?? "idle"}
-          className={`text-[15px] leading-[1.8] ${status?.tone === "error" ? "font-medium text-destructive" : status ? "text-foreground" : "text-muted-foreground"}`}
+          className={`text-ds-body ${status?.tone === "error" ? "font-medium text-ds-danger-text" : status ? "text-ds-fg" : "text-ds-fg-secondary"}`}
         >
           {!status && "لم تحفظ شيئاً بعد في هذه الزيارة."}
           {status?.tone === "error" && status.text}
           {status?.tone === "ok" && (
             <>
-              <span className="lamp me-2 align-middle" aria-hidden />
+              <span className="me-2 inline-block h-2 w-2 rounded-full bg-ds-success align-middle" aria-hidden />
               <strong className="font-semibold">{status.text}</strong> يظهر التغيير على الموقع خلال دقيقتين تقريباً.{" "}
               {status.link && (
                 <>
-                  <a className="font-semibold text-accent underline" href={status.link.href}>
+                  <a className="font-semibold text-ds-link underline underline-offset-4" href={status.link.href}>
                     {status.link.label}
                   </a>
                   {" · "}
                 </>
               )}
-              <a className="font-semibold text-accent underline" href={ACTIONS_URL} target="_blank" rel="noreferrer">
+              <a className="font-semibold text-ds-link underline underline-offset-4" href={ACTIONS_URL} target="_blank" rel="noreferrer">
                 تابع البناء في صفحة Actions
               </a>
             </>

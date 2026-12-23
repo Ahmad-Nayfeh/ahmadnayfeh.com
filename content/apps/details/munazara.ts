@@ -3,7 +3,6 @@ import type { AppDetail } from "../types"
 
 export const detail: AppDetail = {
   slug: "munazara",
-  theme: "app-theme-munazara",
   tagline: {
     en: "Arguments that get decided, not lost",
     ar: "حجةٌ تُحسم، لا جدالٌ يضيع",

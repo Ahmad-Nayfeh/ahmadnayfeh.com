@@ -1,10 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Search } from "lucide-react"
+import { Check, Search } from "lucide-react"
+import SectionTitle from "@/components/SectionTitle"
 import BlogCard from "@/components/BlogCard"
 import type { Post } from "@/types"
-import { cn } from "@/lib/utils"
 import { entriesLabel, t, type Locale } from "@/i18n"
 
 type Kind = Post["kind"]
@@ -45,113 +45,88 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
 
   return (
     <div>
-      {kinds.length > 1 && (
-        <div className="mb-6 flex flex-wrap gap-2">
-          <Pill active={kind === null} onClick={() => setKind(null)} big>
-            {d.all}
-          </Pill>
-          {kinds.map((k) => (
-            <Pill key={k} active={kind === k} onClick={() => setKind(k)} big>
-              {d.kinds[k]}
-            </Pill>
-          ))}
-        </div>
-      )}
-
-      <div className="panel mb-8 grid grid-cols-1 gap-6 p-5 md:grid-cols-[minmax(240px,320px)_1fr] md:p-6">
-        <div>
+      <div className="mb-12 space-y-4">
+        <div className="relative max-w-xl">
           <label htmlFor="search-posts" className="label mb-2 block">
             {d.search}
           </label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              id="search-posts"
-              type="search"
-              placeholder={d.searchHint}
-              className="w-full rounded-full border border-border bg-background py-2.5 pe-4 ps-10 text-[15px] outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/60 focus:border-accent focus:shadow-[0_0_0_4px_hsl(var(--accent)/0.15)]"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
+          <Search size={20} aria-hidden className="pointer-events-none absolute bottom-3 start-3 text-ds-fg-tertiary" />
+          <input id="search-posts" type="search" placeholder={d.searchHint} className="field ps-10" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
+        {kinds.length > 1 && (
+          <div role="group" aria-label={d.kindLabel} className="flex flex-wrap gap-2">
+            <Filter active={kind === null} onClick={() => setKind(null)}>
+              {d.all}
+            </Filter>
+            {kinds.map((k) => (
+              <Filter key={k} active={kind === k} onClick={() => setKind(kind === k ? null : k)}>
+                {d.kinds[k]}
+              </Filter>
+            ))}
+          </div>
+        )}
         {allTags.length > 0 && (
-          <div>
-            <div className="label mb-2">{d.topics}</div>
-            <div className="flex flex-wrap gap-1.5">
-              <Pill active={tag === null} onClick={() => setTag(null)}>
-                {d.all}
-              </Pill>
+          <div role="group" aria-label={d.topics}>
+            <p className="label mb-2">{d.topics}</p>
+            <div className="flex flex-wrap gap-2">
               {allTags.map((x) => (
-                <Pill key={x} active={tag === x} onClick={() => setTag(x)}>
+                <Filter key={x} active={tag === x} onClick={() => setTag(tag === x ? null : x)}>
                   {x}
-                </Pill>
+                </Filter>
               ))}
             </div>
           </div>
         )}
+        <div aria-live="polite" className="text-ds-ui text-ds-fg-secondary">
+          {(tag || query || kind) && (
+            <span className="flex flex-wrap items-center gap-x-4">
+              {entriesLabel(locale, filtered.length)}
+              <button
+                type="button"
+                onClick={() => {
+                  setTag(null)
+                  setKind(null)
+                  setQuery("")
+                }}
+                className="btn btn-text mx-0"
+              >
+                {d.clear}
+              </button>
+            </span>
+          )}
+        </div>
       </div>
 
-      {(tag || query) && (
-        <div className="mb-2 flex items-center justify-between">
-          <span className="label">
-            {entriesLabel(locale, filtered.length)}
-            {tag ? ` · ${tag}` : ""}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              setTag(null)
-              setQuery("")
-            }}
-            className="link-grow pb-0.5 text-[14px] font-semibold text-accent"
-          >
-            {d.clear}
-          </button>
-        </div>
-      )}
-
       {filtered.length > 0 ? (
-        KIND_ORDER.map((k) => {
-          const items = filtered.filter((p) => p.kind === k)
-          if (items.length === 0) return null
-          const plain = !tag && !q
-          return (
-            <section key={k} id={k === "article" ? "articles" : "essays"} className="pt-10 first-of-type:pt-4 md:pt-14">
-              <div className="flex items-baseline justify-between gap-6 pb-6">
-                <h2 className="font-display text-[clamp(1.75rem,4vw,2.5rem)] leading-none rtl:leading-[1.4]">{d.kinds[k]}</h2>
-                <span className="label shrink-0">
-                  {entriesLabel(locale, items.length)}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-                {/* The newest entry of a group leads as a large card while the list is not filtered. */}
-                {items.map((post, i) => (
-                  <BlogCard key={post.slug} post={post} headingLevel={3} locale={locale} featured={plain && i === 0 && (k === "article" || items.length % 2 === 1)} />
-                ))}
-              </div>
-            </section>
-          )
-        })
+        <div className="space-y-16">
+          {KIND_ORDER.map((k) => {
+            const items = filtered.filter((p) => p.kind === k)
+            if (items.length === 0) return null
+            const plain = !tag && !q
+            return (
+              <section key={k} id={k === "article" ? "articles" : "essays"}>
+                <SectionTitle title={d.kinds[k]} action={<span className="label">{entriesLabel(locale, items.length)}</span>} />
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+                  {/* The newest entry of a group leads as a large card while the list is not filtered. */}
+                  {items.map((post, i) => (
+                    <BlogCard key={post.slug} post={post} locale={locale} featured={plain && i === 0 && (k === "article" || items.length % 2 === 1)} />
+                  ))}
+                </div>
+              </section>
+            )
+          })}
+        </div>
       ) : (
-        <p className="panel py-16 text-center text-muted-foreground">{d.none}</p>
+        <p className="text-ds-body text-ds-fg-secondary">{d.none}</p>
       )}
     </div>
   )
 }
 
-function Pill({ active, onClick, children, big }: { active: boolean; onClick: () => void; children: React.ReactNode; big?: boolean }) {
+function Filter({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        "press rounded-full border font-medium",
-        big ? "px-4 py-2 text-[14.5px]" : "px-3 py-1 text-[13px]",
-        active ? "border-foreground bg-foreground text-background" : "border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground",
-      )}
-    >
+    <button type="button" onClick={onClick} aria-pressed={active} className="chip-filter gap-1">
+      {active && <Check size={16} aria-hidden />}
       {children}
     </button>
   )

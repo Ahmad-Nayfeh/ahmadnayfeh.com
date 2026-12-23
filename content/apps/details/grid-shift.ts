@@ -3,7 +3,6 @@ import type { AppDetail } from "../types"
 
 export const detail: AppDetail = {
   slug: "grid-shift",
-  theme: "app-theme-tayyar",
   tagline: {
     en: "Be the control engineer on shift",
     ar: "كن مهندس التحكم المناوب",

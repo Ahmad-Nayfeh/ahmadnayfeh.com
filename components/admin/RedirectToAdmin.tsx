@@ -8,19 +8,19 @@ export default function RedirectToAdmin() {
     window.location.replace("/admin/")
   }, [])
   return (
-    <div className="mx-auto w-full max-w-[860px] px-5 py-24 md:px-10">
+    <div className="mx-auto w-full max-w-[45rem] px-4 py-24">
       {/* Works without JavaScript too. */}
       <meta httpEquiv="refresh" content="0; url=/admin/" />
-      <p className="text-[17px] leading-[1.9]" dir="rtl" lang="ar">
+      <p className="text-ds-body" dir="rtl" lang="ar">
         انتقلت صفحة الكتابة إلى{" "}
-        <a className="font-semibold text-accent underline" href="/admin/">
+        <a className="font-semibold text-ds-link underline underline-offset-4" href="/admin/">
           لوحة التحكم
         </a>
         .
       </p>
-      <p className="mt-2 text-[16px] text-muted-foreground">
+      <p className="mt-2 text-ds-body text-ds-fg-secondary">
         The writing page moved to{" "}
-        <a className="font-semibold text-accent underline" href="/admin/">
+        <a className="font-semibold text-ds-link underline underline-offset-4" href="/admin/">
           /admin/
         </a>
         .

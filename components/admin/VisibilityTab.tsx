@@ -129,17 +129,17 @@ export default function VisibilityTab({
     }
   }
 
-  const row = "flex min-h-[54px] cursor-pointer items-center gap-3 border-t border-border py-2 text-[16.5px] first:border-t-0"
-  const heading = "text-[18px] font-semibold"
+  const row = "flex min-h-12 cursor-pointer items-center gap-3 py-2 text-ds-body "
+  const heading = "text-ds-heading font-semibold"
 
   return (
     <div className="space-y-6">
-      <p className="rounded-[16px] border border-border px-4 py-3 text-[15px] leading-[1.9] text-foreground/80">
-        <strong className="font-semibold text-foreground">للعلم:</strong> الإخفاء يزيل العنصر من الموقع فقط. عند إخفاء تطبيق تختفي صفحته ونسخته العاملة في المتصفح، ويبقى ملف التحديث وملف التثبيت حتى لا تنقطع التحديثات عن التطبيق المثبّت. وملفات العنصر تبقى في مستودع GitHub العام ويستطيع أي أحد أن يراها هناك، فالإخفاء ليس وسيلة لحفظ سرّ.
+      <p className="card p-4 text-ds-body text-ds-fg-secondary">
+        <strong className="font-semibold text-ds-fg">للعلم:</strong> الإخفاء يزيل العنصر من الموقع فقط. عند إخفاء تطبيق تختفي صفحته ونسخته العاملة في المتصفح، ويبقى ملف التحديث وملف التثبيت حتى لا تنقطع التحديثات عن التطبيق المثبّت. وملفات العنصر تبقى في مستودع GitHub العام ويستطيع أي أحد أن يراها هناك، فالإخفاء ليس وسيلة لحفظ سرّ.
       </p>
 
       <section className={panel} data-group="apps">
-        <h3 className={heading}>التطبيقات</h3>
+        <h2 className={heading}>التطبيقات</h2>
         <p className={hint}>العلامة تعني أن التطبيق ظاهر. التطبيق المخفي لا يظهر في أي قائمة ولا تبقى له صفحة.</p>
         <div className="mt-3">
           {apps.map((a) => (
@@ -153,7 +153,7 @@ export default function VisibilityTab({
       </section>
 
       <section className={panel} data-group="projects">
-        <h3 className={heading}>المشاريع</h3>
+        <h2 className={heading}>المشاريع</h2>
         <div className="mt-3">
           {projects.map((p) => (
             <label key={p.slug} className={row}>
@@ -166,7 +166,7 @@ export default function VisibilityTab({
       </section>
 
       <section className={panel} data-group="sections">
-        <h3 className={heading}>أقسام الصفحة الرئيسية</h3>
+        <h2 className={heading}>أقسام الصفحة الرئيسية</h2>
         <div className="mt-3">
           {HOME_SECTIONS.map((s) => (
             <label key={s} className={row}>
@@ -179,22 +179,22 @@ export default function VisibilityTab({
       </section>
 
       <section className={panel} data-group="home">
-        <h3 className={heading}>تطبيقات الصفحة الرئيسية</h3>
+        <h2 className={heading}>تطبيقات الصفحة الرئيسية</h2>
         <p className={hint}>
           {apps.find((a) => a.flagship) ? `«${apps.find((a) => a.flagship)?.name}» يظهر أولاً دائماً. ` : ""}
           بعده تظهر هذه التطبيقات بهذا الترتيب. بقية التطبيقات تبقى في صفحة التطبيقات.
         </p>
         <ol className="mt-3" data-testid="home-apps">
           {form.homeApps.map((slug, i) => (
-            <li key={slug} data-slug={slug} className="flex min-h-[58px] items-center gap-2 border-t border-border py-2 text-[16.5px] first:border-t-0">
-              <span className="w-6 text-muted-foreground">{i + 1}</span>
+            <li key={slug} data-slug={slug} className="flex min-h-12 items-center gap-2 py-2 text-ds-body ">
+              <span className="w-6 text-ds-fg-secondary">{i + 1}</span>
               <span dir="auto" className="flex-1">
                 {nameOf(slug)}
               </span>
-              <button type="button" aria-label={`ارفع ${nameOf(slug)}`} disabled={i === 0} onClick={() => move(slug, -1)} className={`${smallBtn} w-[46px] px-0`}>
+              <button type="button" aria-label={`ارفع ${nameOf(slug)}`} disabled={i === 0} onClick={() => move(slug, -1)} className={`${smallBtn} px-3`}>
                 ↑
               </button>
-              <button type="button" aria-label={`أنزل ${nameOf(slug)}`} disabled={i === form.homeApps.length - 1} onClick={() => move(slug, 1)} className={`${smallBtn} w-[46px] px-0`}>
+              <button type="button" aria-label={`أنزل ${nameOf(slug)}`} disabled={i === form.homeApps.length - 1} onClick={() => move(slug, 1)} className={`${smallBtn} px-3`}>
                 ↓
               </button>
               <button type="button" aria-label={`أزل ${nameOf(slug)} من الصفحة الرئيسية`} onClick={() => setForm((f) => ({ ...f, homeApps: f.homeApps.filter((s) => s !== slug) }))} className={smallBtn}>
@@ -203,10 +203,10 @@ export default function VisibilityTab({
             </li>
           ))}
         </ol>
-        {form.homeApps.length === 0 && <p className="mt-3 text-[15px] text-muted-foreground">لا تطبيقات مختارة.</p>}
+        {form.homeApps.length === 0 && <p className="mt-3 text-ds-body text-ds-fg-secondary">لا تطبيقات مختارة.</p>}
         {homeChoices.some((a) => !form.homeApps.includes(a.slug)) && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-            <span className="text-[15px] text-muted-foreground">أضف:</span>
+          <div className="mt-4 flex flex-wrap items-center gap-2 pt-4">
+            <span className="text-ds-body text-ds-fg-secondary">أضف:</span>
             {homeChoices
               .filter((a) => !form.homeApps.includes(a.slug))
               .map((a) => (
@@ -217,7 +217,7 @@ export default function VisibilityTab({
           </div>
         )}
 
-        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-5">
+        <div className="mt-6 grid grid-cols-2 gap-4 pt-5">
           {(
             [
               ["homeProjects", "عدد المشاريع"],
@@ -228,7 +228,7 @@ export default function VisibilityTab({
               <label htmlFor={`admin-${name}`} className={labelCls}>
                 {label}
               </label>
-              <select id={`admin-${name}`} value={form[name]} onChange={(e) => setForm((f) => ({ ...f, [name]: Number(e.target.value) }))} className="h-[52px] w-full rounded-[14px] border border-border bg-background px-4 text-[17px]">
+              <select id={`admin-${name}`} value={form[name]} onChange={(e) => setForm((f) => ({ ...f, [name]: Number(e.target.value) }))} className="field">
                 {Array.from({ length: MAX_HOME_COUNT + 1 }, (_, n) => (
                   <option key={n} value={n}>
                     {n}
@@ -242,19 +242,19 @@ export default function VisibilityTab({
       </section>
 
       {notice && (
-        <p className="rounded-[14px] border border-border px-4 py-3 text-[15.5px] leading-[1.8]">
+        <p className="card p-4 text-ds-body">
           {notice}
         </p>
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="btn btn-primary min-w-[9rem] disabled:opacity-50">
+        <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="btn btn-primary min-w-[9rem]">
           {saving ? "أحفظ..." : "حفظ"}
         </button>
-        <button type="button" onClick={() => void reread()} disabled={saving || reading} className="btn btn-ghost">
+        <button type="button" onClick={() => void reread()} disabled={saving || reading} className="btn btn-secondary">
           {reading ? "أقرأ..." : "اقرأ من GitHub من جديد"}
         </button>
-        <span className="text-[15px] text-muted-foreground">{dirty ? "لديك تغييرات لم تُحفظ." : "لا تغييرات."}</span>
+        <span className="text-ds-body text-ds-fg-secondary">{dirty ? "لديك تغييرات لم تُحفظ." : "لا تغييرات."}</span>
       </div>
     </div>
   )

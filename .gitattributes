@@ -17,3 +17,8 @@
 *.ttf    binary
 *.eot    binary
 *.zip    binary
+
+# Vendored from the design system: keep the bytes as they are (checksums)
+app/ds/** -text
+design-system/** -text
+public/fonts/** -text

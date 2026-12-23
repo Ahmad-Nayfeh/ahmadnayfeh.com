@@ -1,839 +1,256 @@
+/* The theme entry file: it connects the design system's tokens (app/ds/, vendored, never edited here)
+   to the site. Fonts are declared in public/fonts/fonts.css and preloaded in components/layout/SiteShell.tsx. */
+@import "./ds/tokens.css";
+@import "./ds/tokens.channels.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Code syntax highlighting is handled by Shiki via rehype-pretty-code at build
- * time (see components/MdxRenderer.tsx). Shiki injects its own inline `style`
- * attributes for token colors, so no external highlight.js stylesheet is needed. */
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .text-pretty {
-    text-wrap: pretty;
-  }
-}
-
-/* =========================================================================
- * "Two Scripts" - design tokens (November 2026).
- *
- * A bold, typographic look built on the fact that the site speaks two
- * languages: one saturated blue, ink black, white, and very large type in
- * Latin and Arabic side by side. Lists are ruled rows rather than cards.
- * Light is the default; dark keeps the same blue and inverts ink and paper.
- * ========================================================================= */
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 227 29% 6%;          /* #0B0D14 ink */
-    --card: 225 25% 97%;               /* soft panel */
-    --card-foreground: 227 29% 6%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 227 29% 6%;
-
-    --primary: 227 29% 6%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 225 22% 94%;
-    --secondary-foreground: 227 29% 6%;
-
-    --muted: 225 22% 94%;
-    --muted-foreground: 224 12% 40%;
-
-    /* The blue. --brand never changes; --accent is the readable version for text and links. */
-    --brand: 230 78% 48%;              /* #1B3BDB */
-    --brand-deep: 229 82% 40%;
-    --brand-foreground: 0 0% 100%;
-    --accent: 230 78% 48%;
-    --accent-foreground: 0 0% 100%;
-
-    /* Small highlight (flagship badge) */
-    --hot: 14 100% 62%;                /* #FF6A3D */
-
-    --lamp: 142 64% 40%;
-    --phase-1: 230 78% 48%;
-    --phase-2: 227 29% 6%;
-    --phase-3: 224 10% 58%;
-
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 225 16% 88%;
-    --border-strong: 227 29% 6%;
-    --input: 225 16% 88%;
-    --ring: 230 78% 48%;
-    --radius: 16px;
-
-    --section-accent: var(--accent);
-    --section-glow: transparent;
-
-    /* Depth and motion (polish pass, November 2026). */
-    --shadow-sm: 0 1px 2px hsl(227 40% 12% / 0.06), 0 3px 8px -3px hsl(227 40% 12% / 0.1);
-    --shadow-md: 0 2px 4px hsl(227 40% 12% / 0.05), 0 14px 30px -14px hsl(227 45% 14% / 0.28);
-    --shadow-lg: 0 4px 10px hsl(227 40% 12% / 0.06), 0 30px 60px -28px hsl(230 60% 20% / 0.4);
-    --tint: 230 78% 48% / 0.055;       /* row hover wash */
-    --hairline: 227 29% 6% / 0.14;     /* light rule between rows */
-    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-    --chart-1: 230 78% 48%;
-    --chart-2: 14 100% 62%;
-    --chart-3: 227 29% 6%;
-    --chart-4: 224 10% 58%;
-    --chart-5: 142 64% 40%;
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 224 12% 40%;
-    --sidebar-primary: 227 29% 6%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 22% 94%;
-    --sidebar-accent-foreground: 227 29% 6%;
-    --sidebar-border: 225 16% 88%;
-    --sidebar-ring: 230 78% 48%;
-  }
-
-  .dark {
-    --background: 227 29% 6%;
-    --foreground: 225 40% 96%;
-    --card: 227 26% 11%;
-    --card-foreground: 225 40% 96%;
-    --popover: 227 26% 11%;
-    --popover-foreground: 225 40% 96%;
-
-    --primary: 225 40% 96%;
-    --primary-foreground: 227 29% 6%;
-
-    --secondary: 227 22% 15%;
-    --secondary-foreground: 225 40% 96%;
-
-    --muted: 227 22% 15%;
-    --muted-foreground: 224 16% 68%;
-
-    --accent: 229 100% 78%;            /* #8FA2FF, readable on ink */
-    --accent-foreground: 227 29% 6%;
-
-    --lamp: 142 70% 50%;
-    --phase-1: 229 100% 78%;
-    --phase-2: 225 40% 96%;
-    --phase-3: 224 12% 62%;
-
-    --destructive: 0 75% 60%;
-    --destructive-foreground: 227 29% 6%;
-
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 3px 8px -3px rgb(0 0 0 / 0.5);
-    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 14px 30px -14px rgb(0 0 0 / 0.7);
-    --shadow-lg: 0 4px 10px rgb(0 0 0 / 0.4), 0 30px 60px -28px rgb(0 0 0 / 0.8);
-    --tint: 229 100% 78% / 0.08;
-    --hairline: 225 40% 96% / 0.16;
-
-    --border: 227 18% 22%;
-    --border-strong: 225 40% 96%;
-    --input: 227 18% 22%;
-    --ring: 229 100% 78%;
-
-    --chart-1: 229 100% 78%;
-    --chart-2: 14 100% 66%;
-    --chart-3: 225 40% 96%;
-    --chart-4: 224 12% 62%;
-    --chart-5: 142 70% 50%;
-
-    --sidebar-background: 227 29% 6%;
-    --sidebar-foreground: 224 16% 68%;
-    --sidebar-primary: 225 40% 96%;
-    --sidebar-primary-foreground: 227 29% 6%;
-    --sidebar-accent: 227 22% 15%;
-    --sidebar-accent-foreground: 225 40% 96%;
-    --sidebar-border: 227 18% 22%;
-    --sidebar-ring: 229 100% 78%;
-  }
+/* Code only. The font pack has no mono face, so this one file is the site's own. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--ds-border-subtle);
   }
   html {
     scroll-behavior: smooth;
-    /* In-page links stop below the sticky header. */
-    scroll-padding-top: 88px;
+    /* In-page links and focused controls stop below the sticky header. */
+    scroll-padding-top: 5rem;
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground;
+    background: var(--ds-bg-canvas);
+    color: var(--ds-text-primary);
+    font-family: var(--ds-font-family-ui);
+    font-size: var(--ds-type-body-font-size);
+    line-height: var(--ds-type-body-line-height);
+    font-synthesis: none;
     /* The page itself never scrolls sideways; wide tables and code scroll in their own box. */
     overflow-x: clip;
   }
-
-  .font-display {
-    font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  /* Running text. --font-text is what the Tailwind class "font-sans" (set on <body>)
-     resolves to, so the language decides the face: Latin text is Inter; Arabic text is
-     IBM Plex Sans Arabic with Inter behind it for Latin letters and digits. */
-  :root,
-  [lang="en"] {
-    --font-text: var(--font-sans);
-  }
-  [lang="ar"],
-  [dir="rtl"] {
-    --font-text: var(--font-arabic), var(--font-sans);
-    font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-  }
-
   ::selection {
-    background-color: hsl(var(--brand) / 0.22);
-    color: hsl(var(--foreground));
+    background: var(--ds-misc-selection);
+    color: var(--ds-text-primary);
   }
-
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 3px;
-    border-radius: 6px;
+    outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-border-offset-focus);
   }
-  /* On the blue and ink blocks the ring is white so it stays visible. */
-  .brand-block :focus-visible,
-  .ink-block :focus-visible,
-  .on-brand :focus-visible {
-    outline-color: #fff;
+  .lucide {
+    stroke-width: 1.6;
+    flex-shrink: 0;
   }
 }
 
-/* =========================================================================
- * Primitives
- * ========================================================================= */
 @layer components {
-  /* Small quiet label for field names and kinds. */
-  .label {
-    @apply text-[13px] font-medium text-muted-foreground;
+  /* The page column. */
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--ds-space-screen);
   }
-
-  /* A panel: soft rounded surface for boxed content. */
-  .sheet {
-    position: relative;
-    overflow: hidden;
-    background: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-  }
-  .sheet-hover {
-    transition: border-color 200ms ease, transform 200ms ease;
-  }
-  .sheet-hover:hover {
-    border-color: hsl(var(--foreground));
-  }
-
-  /* Accent underline for links. */
-  .redline {
-    background-image: linear-gradient(hsl(var(--accent)), hsl(var(--accent)));
-    background-size: 0% 2px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .redline:hover,
-  .group:hover .redline,
-  .redline:focus-visible {
-    background-size: 100% 2px;
-  }
-
-  /* Status light */
-  .lamp {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: hsl(var(--lamp));
-    box-shadow: 0 0 0 3px hsl(var(--lamp) / 0.18);
-  }
-  .lamp-off {
-    background: hsl(var(--phase-3));
-    box-shadow: 0 0 0 3px hsl(var(--phase-3) / 0.15);
-  }
-
-  /* Buttons */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold;
-    border: 1.5px solid hsl(var(--foreground));
-    transition:
-      transform 220ms var(--ease-out),
-      box-shadow 220ms ease,
-      background-color 200ms ease,
-      border-color 200ms ease,
-      color 200ms ease;
-  }
-  @media (hover: hover) {
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+  @screen sm {
+    .wrap {
+      padding-inline: var(--ds-space-screen-wide);
     }
   }
-  .btn:active,
-  .press:active {
-    transform: translateY(0) scale(0.97);
-    box-shadow: none;
-    transition-duration: 90ms;
+
+  /* Headings in the display face, at 18 px or larger. */
+  .title-lg {
+    @apply font-ds-display text-ds-title-lg text-ds-fg;
   }
-  /* Small pills and round controls: a quick press, no lift. */
-  .press {
-    transition:
-      transform 200ms var(--ease-out),
-      background-color 200ms ease,
-      border-color 200ms ease,
-      color 200ms ease,
-      box-shadow 200ms ease;
+  .title {
+    @apply font-ds-display text-ds-title text-ds-fg;
+  }
+  .label {
+    @apply text-ds-label text-ds-fg-secondary;
+  }
+
+  /* Buttons: one primary per page; the others are secondary or text. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-4 py-2 text-center text-ds-label font-semibold transition-colors duration-fast ease-standard;
+    min-height: var(--ds-size-control-md);
+    border: 1px solid transparent;
+  }
+  .btn:disabled {
+    background: var(--ds-bg-disabled);
+    color: var(--ds-text-disabled);
   }
   .btn-primary {
-    background: hsl(var(--foreground));
-    color: hsl(var(--background));
+    @apply bg-ds-accent text-ds-on-accent hover:bg-ds-accent-hover active:bg-ds-accent-pressed;
   }
-  .btn-primary:hover {
-    background: hsl(var(--brand));
-    border-color: hsl(var(--brand));
-    color: hsl(var(--brand-foreground));
+  .btn-secondary {
+    @apply bg-ds-sunken text-ds-fg hover:bg-ds-hover active:bg-ds-pressed;
   }
-  .btn-ghost {
-    background: transparent;
-    color: hsl(var(--foreground));
+  .btn-text {
+    @apply -mx-3 px-3 font-medium text-ds-accent-text hover:bg-ds-hover active:bg-ds-pressed;
   }
-  .btn-ghost:hover {
-    border-color: hsl(var(--accent));
-    color: hsl(var(--accent));
-  }
-  /* Buttons that sit on the blue. */
-  .btn-on-brand {
-    background: #fff;
-    border-color: #fff;
-    color: hsl(var(--brand));
-    box-shadow: 0 10px 24px -14px rgb(4 10 60 / 0.7);
-  }
-  .btn-on-brand:hover {
-    background: hsl(var(--foreground));
-    border-color: hsl(var(--foreground));
-    color: #fff;
-  }
-  /* Dark theme: the main button on the navy block is the light periwinkle with ink text. */
-  .dark .btn-on-brand {
-    background: hsl(229 100% 78%);
-    border-color: hsl(229 100% 78%);
-    color: hsl(227 29% 6%);
-    box-shadow: 0 10px 28px -12px hsl(229 100% 70% / 0.55);
-  }
-  .dark .btn-on-brand:hover {
-    background: #fff;
-    border-color: #fff;
-    color: hsl(227 29% 6%);
-  }
-  .btn-on-brand-ghost {
-    background: transparent;
-    border-color: rgb(255 255 255 / 0.55);
-    color: #fff;
-  }
-  .btn-on-brand-ghost:hover {
-    border-color: #fff;
-    background: rgb(255 255 255 / 0.12);
+  .btn-icon {
+    @apply rounded-full p-0 text-ds-fg-tertiary hover:bg-ds-hover hover:text-ds-fg;
+    width: var(--ds-size-control-md);
   }
 
-  /* Tag chip */
+  /* A soft surface that groups related content. No line, no shadow. */
+  .card {
+    @apply relative overflow-hidden rounded-card bg-ds-surface;
+    border: 1px solid transparent;
+  }
+  .card-link {
+    @apply transition-colors duration-fast ease-standard hover:bg-ds-sunken active:bg-ds-pressed;
+  }
+  /* A row inside a surface that is itself a link. */
+  .row-link {
+    @apply rounded-control transition-colors duration-fast ease-standard hover:bg-ds-sunken active:bg-ds-pressed;
+  }
+
   .chip {
-    @apply inline-flex items-center rounded-full px-2.5 py-[3px] text-[12px] font-medium text-muted-foreground;
-    border: 1px solid hsl(var(--border));
-    background: hsl(var(--background));
-    transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+    @apply inline-flex items-center gap-1 rounded-chip bg-ds-sunken px-2 py-1 text-ds-caption text-ds-fg-secondary transition-colors duration-fast ease-standard;
   }
-  @media (hover: hover) {
-    .group:hover .chip {
-      border-color: hsl(var(--accent) / 0.35);
-    }
+  .card-link:hover .chip,
+  .row-link:hover .chip {
+    background: var(--ds-bg-hover);
   }
-  /* Chips that sit on the blue or ink blocks. */
-  .chip-on-dark {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-[13.5px] font-medium;
-    color: rgb(255 255 255 / 0.92);
-    border: 1px solid rgb(255 255 255 / 0.26);
-    background: rgb(255 255 255 / 0.07);
-    transition: border-color 200ms ease, background-color 200ms ease;
+  a.chip:hover {
+    background: var(--ds-bg-hover);
+    color: var(--ds-text-primary);
   }
-  a.chip-on-dark:hover {
-    border-color: #fff;
-    background: rgb(255 255 255 / 0.16);
+  /* A chip that filters: a comfortable touch size. */
+  .chip-filter {
+    @apply relative inline-flex items-center rounded-chip bg-ds-sunken px-3 py-1 text-ds-ui text-ds-fg transition-colors duration-fast ease-standard hover:bg-ds-hover;
+    min-height: var(--ds-space-8);
   }
-
-  /* The blue block (home hero, page headers): the cobalt, with a darker corner,
-     a faint drafting grid, a little grain and one soft glow for depth. */
-  .brand-block {
-    /* Light theme: bright cobalt. Dark theme (below): deep navy with a cobalt glow,
-       so the theme switch is visible on the first screen of every page. */
-    --bb-base: hsl(230 78% 48%);
-    --bb-corner: hsl(229 84% 36% / 0.85);
-    --bb-glow: hsl(230 90% 56% / 0);
-    --bb-strip: hsl(229 82% 34% / 0.72);
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background:
-      radial-gradient(85% 120% at 100% 0%, var(--bb-glow), transparent 64%),
-      radial-gradient(95% 85% at 0% 100%, var(--bb-corner), transparent 62%),
-      var(--bb-base);
-    color: hsl(var(--brand-foreground));
-    transition: --bb-base 110ms ease, --bb-corner 110ms ease, --bb-glow 110ms ease, --bb-strip 110ms ease;
-  }
-  [dir="rtl"] .brand-block {
-    background:
-      radial-gradient(85% 120% at 0% 0%, var(--bb-glow), transparent 64%),
-      radial-gradient(95% 85% at 100% 100%, var(--bb-corner), transparent 62%),
-      var(--bb-base);
-  }
-  .dark .brand-block {
-    --bb-base: hsl(231 58% 12%);
-    --bb-corner: hsl(232 62% 6% / 0.9);
-    --bb-glow: hsl(230 88% 54% / 0.62);
-    --bb-strip: hsl(232 62% 5% / 0.55);
-    box-shadow: inset 0 -1px 0 hsl(var(--border));
-  }
-  /* The band of facts under the home hero. */
-  .brand-strip {
-    background: var(--bb-strip);
-  }
-  .brand-block::before {
+  .chip-filter::after {
     content: "";
     position: absolute;
-    z-index: -1;
-    inset: 0;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
-      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-    background-size: 160px 160px, 56px 56px, 56px 56px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.35) 55%, transparent 100%);
-    pointer-events: none;
+    inset-block: calc(var(--ds-space-1) * -1);
+    inset-inline: 0;
   }
-  .brand-block::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: auto -10% -55% 35%;
-    height: 120%;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.17), transparent);
-    pointer-events: none;
-  }
-  [dir="rtl"] .brand-block::after {
-    inset: auto 35% -55% -10%;
+  .chip-filter[aria-pressed="true"] {
+    @apply bg-ds-accent-soft font-medium text-ds-accent-text;
   }
 
-  /* A ruled row in a list of apps, projects or writings. */
-  /* The list opens and closes with a strong ink rule; rows inside are divided by hairlines. */
-  .rule-row {
-    border-top: 1px solid hsl(var(--hairline));
+  .field {
+    @apply w-full rounded-control bg-ds-canvas px-3 py-2 text-ds-body text-ds-fg transition-colors duration-fast ease-standard placeholder:text-ds-fg-tertiary;
+    min-height: var(--ds-size-control-md);
+    border: 1px solid var(--ds-border-default);
   }
-  .rule-row:first-child {
-    border-top: 1.5px solid hsl(var(--foreground));
-  }
-  .rule-row:last-child {
-    border-bottom: 1px solid hsl(var(--hairline));
+  .field:hover {
+    border-color: var(--ds-border-strong);
   }
 
-  /* An app card: picture on top, text below. Lifts a little on hover. */
-  .app-card,
-  .note-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 24px;
-    background: hsl(var(--card));
-    box-shadow: 0 0 0 1px hsl(var(--hairline)), var(--shadow-sm);
-    transition: transform 320ms var(--ease-out), box-shadow 320ms ease;
-  }
-  @media (hover: hover) {
-    .app-card:hover,
-    .note-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 0 1px hsl(var(--accent) / 0.35), var(--shadow-lg);
-    }
-  }
-  .app-card:active,
-  .note-card:active {
-    transform: scale(0.985);
-    transition-duration: 100ms;
-  }
-  .app-media,
-  .note-cover {
-    position: relative;
-    overflow: hidden;
-    background:
-      linear-gradient(140deg, hsl(var(--brand) / 0.16), hsl(var(--brand) / 0.04) 60%),
-      hsl(var(--secondary));
-  }
-  /* Covers of writings are charts on white paper; keep the paper white in both themes. */
-  .note-cover {
-    background: #fff;
-    border-inline-start: 1px solid hsl(var(--hairline));
-  }
-  .app-media img,
-  .note-cover img {
-    transition: transform 560ms var(--ease-out);
-  }
-  @media (hover: hover) {
-    .group:hover .app-media img.zoom,
-    .group:hover .note-cover img.zoom {
-      transform: scale(1.045);
-    }
+  /* The clear mark the browser draws in search boxes: Escape and the buttons beside the box do this. */
+  .field::-webkit-search-cancel-button {
+    display: none;
   }
 
-  /* An essay card is quieter and more literary than an article card. */
-  .note-card-essay {
-    background: hsl(var(--background));
-    border-inline-start: 3px solid hsl(var(--accent));
+  /* Text links that stand alone, and links inside sentences. */
+  .link {
+    @apply font-medium text-ds-link underline-offset-4 hover:underline;
   }
-  .essay-title {
-    font-family: var(--font-serif), Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .essay-summary {
-    font-family: var(--font-serif), Georgia, serif;
-  }
-  /* Arabic essays use the Arabic faces, never the Latin serif. The card carries the
-     language of the piece, so this follows the piece and not the page. */
-  .note-card[lang="ar"] .essay-title {
-    font-family: var(--font-arabic-display), var(--font-display), var(--font-arabic), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
-    letter-spacing: 0;
-  }
-  .note-card[lang="ar"] .essay-summary {
-    font-family: var(--font-arabic), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  .link-quiet {
+    @apply text-ds-fg-secondary underline-offset-4 hover:text-ds-fg hover:underline;
   }
 
-  /* A line of the numbered projects index. Hairlines only; the number leads. */
-  .index-row {
-    border-top: 1px solid hsl(var(--hairline));
-  }
-  .index-row:last-child {
-    border-bottom: 1px solid hsl(var(--hairline));
-  }
-  .index-row-dark,
-  .index-row-dark:last-child {
-    border-color: rgb(255 255 255 / 0.16);
-  }
-  .index-num {
-    font-size: 1.5rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    opacity: 0.9;
-  }
-  @media (min-width: 768px) {
-    .index-num {
-      font-size: 3.4rem;
-      opacity: 0.55;
-      transition: opacity 240ms ease;
-    }
-    .group:hover .index-num {
-      opacity: 1;
-    }
-  }
-  /* The arrow of an index line shows on hover and keyboard focus; touch screens always show it. */
-  @media (hover: hover) {
-    .reveal-arrow {
-      opacity: 0;
-      translate: calc(-10px * var(--flip, 1)) 0;
-      transition: opacity 240ms ease, translate 280ms var(--ease-out);
-    }
-    .group:hover .reveal-arrow,
-    .group:focus-visible .reveal-arrow {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-  /* Rows that are links: a soft wash behind the row on hover and press. */
-  .row-hover {
-    position: relative;
-    isolation: isolate;
-  }
-  .row-hover::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 -14px;
-    border-radius: 18px;
-    background: hsl(var(--tint));
-    opacity: 0;
-    transition: opacity 240ms ease;
-    pointer-events: none;
-  }
-  @media (hover: hover) {
-    .row-hover:hover::before {
-      opacity: 1;
-    }
-  }
-  .row-hover:active::before,
-  .row-hover:focus-visible::before {
-    opacity: 1;
-  }
-  .row-hover-dark::before {
-    background: rgb(255 255 255 / 0.06);
-  }
-
-  /* Round arrow at the end of a row. Fills with the accent when the row is hovered. */
-  .arrow-dot {
-    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full;
-    border: 1px solid hsl(var(--border));
-    color: hsl(var(--muted-foreground));
-    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms var(--ease-out);
-  }
-  .arrow-dot-dark {
-    border-color: rgb(255 255 255 / 0.25);
-    color: rgb(255 255 255 / 0.7);
-  }
-  @media (hover: hover) {
-    .group:hover .arrow-dot {
-      background: hsl(var(--brand));
-      border-color: hsl(var(--brand));
-      color: #fff;
-    }
-    .group:hover .arrow-dot-dark {
-      background: #fff;
-      border-color: #fff;
-      color: hsl(227 29% 6%);
-    }
-    /* Arrows move a little in the direction they point. `translate` is used so the
-       RTL mirror (a transform) is left alone. */
-    .group:hover .nudge {
-      translate: 2px -2px;
-    }
-    [dir="rtl"] .group:hover .nudge {
-      translate: -2px -2px;
-    }
-    .group:hover .nudge-x {
-      translate: 4px 0;
-    }
-    [dir="rtl"] .group:hover .nudge-x {
-      translate: -4px 0;
-    }
-  }
-  .nudge,
-  .nudge-x {
-    transition: translate 240ms var(--ease-out);
-  }
-
-  /* Tinted tile behind a screenshot or picture: soft shadow, hairline edge, zoom on hover. */
-  .media-tile {
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    background:
-      linear-gradient(140deg, hsl(var(--brand) / 0.12), hsl(var(--brand) / 0.03) 60%),
-      hsl(var(--card));
-    box-shadow: 0 0 0 1px hsl(var(--hairline)), var(--shadow-sm);
-    transition: box-shadow 300ms ease;
-  }
-  .media-tile img {
-    transition: transform 520ms var(--ease-out);
-  }
-  @media (hover: hover) {
-    .group:hover .media-tile {
-      box-shadow: 0 0 0 1px hsl(var(--hairline)), var(--shadow-md);
-    }
-    .group:hover .media-tile img.zoom {
-      transform: scale(1.045);
-    }
-  }
-  /* A lone screenshot (app pages). */
-  .shot {
-    border-radius: 18px;
-    box-shadow: 0 0 0 1px hsl(var(--hairline)), var(--shadow-md);
-    transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
-  }
-  @media (hover: hover) {
-    figure:hover > .shot {
-      transform: translateY(-4px);
-      box-shadow: 0 0 0 1px hsl(var(--hairline)), var(--shadow-lg);
-    }
-  }
-  /* App icon: rounded like a launcher icon, with a soft drop shadow. */
   .app-icon {
-    border-radius: 23%;
-    box-shadow: 0 0 0 1px hsl(var(--hairline)), 0 8px 18px -9px hsl(227 45% 12% / 0.55);
+    border-radius: 23%; /* the launcher icon shape, not a system radius */
   }
-  /* Soft panel with depth (fact boxes, filter box, notes). */
-  .panel {
-    border-radius: 22px;
-    background: hsl(var(--card));
-    box-shadow: 0 0 0 1px hsl(var(--hairline)), var(--shadow-sm);
+
+  /* A picture of an app or a document. */
+  .media {
+    @apply relative overflow-hidden bg-ds-sunken;
   }
-  /* Underline that grows from the reading side, in the text colour. */
-  .link-grow {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1.5px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 280ms var(--ease-out), color 200ms ease;
+
+  /* Three or two choices side by side. The choices are real radio inputs. */
+  .segments {
+    @apply inline-flex rounded-control bg-ds-sunken p-1;
+    border: 1px solid transparent;
   }
-  [dir="rtl"] .link-grow {
-    background-position: 100% 100%;
+  .segments label {
+    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 px-3 text-ds-ui text-ds-fg-secondary transition-colors duration-fast ease-standard hover:bg-ds-hover;
+    min-height: var(--ds-size-control-sm);
+    border-radius: calc(var(--ds-radius-control) - var(--ds-space-1));
   }
-  .link-grow:hover,
-  .link-grow:focus-visible,
-  .link-grow[aria-current="page"] {
-    background-size: 100% 1.5px;
+  .segments label:has(:checked) {
+    @apply bg-ds-canvas font-semibold text-ds-fg;
   }
-  .phone {
-    position: relative;
-    border-radius: 22px;
-    padding: 6px;
-    background: hsl(var(--foreground));
-    box-shadow: 0 18px 40px -22px hsl(210 30% 10% / 0.45);
+  .segments label:has(:focus-visible) {
+    outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-border-offset-focus);
   }
-  .phone img {
-    border-radius: 16px;
-    display: block;
-    width: 100%;
-    height: auto;
+
+  /* On a raised surface (the menu) the sunken fill would not show in the dark theme. */
+  .on-raised .btn-secondary,
+  .on-raised .segments {
+    background: var(--ds-bg-hover);
+  }
+
+  .site-header {
+    @apply sticky top-0 z-sticky w-full bg-ds-canvas;
+  }
+  /* The page you are on: heavier text and a small dot. */
+  .nav-link {
+    @apply relative inline-flex items-center gap-2 text-ds-ui text-ds-fg-tertiary transition-colors duration-fast ease-standard hover:text-ds-fg;
+    min-height: var(--ds-size-control-md);
+  }
+  .nav-link[aria-current="page"] {
+    @apply font-semibold text-ds-fg;
+  }
+  .nav-dot {
+    @apply inline-block rounded-full bg-ds-accent;
+    width: 6px;
+    height: 6px;
   }
 }
 
 /* =========================================================================
- * Single-line diagram (hero) animation
+ * Writings and project pages
+ * Direction follows the writing itself, never an outer element: an English article inside the
+ * Arabic site stays left to right. So everything here uses start/end.
  * ========================================================================= */
-.sld-draw {
-  stroke-dasharray: var(--len, 1000);
-  stroke-dashoffset: var(--len, 1000);
-  animation: sldDraw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-@keyframes sldDraw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.sld-fade {
-  opacity: 0;
-  animation: sldFade 500ms ease forwards;
-}
-@keyframes sldFade {
-  to {
-    opacity: 1;
-  }
-}
-.sld-blade {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
-  transform: rotate(-32deg);
-  animation: sldClose 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-@keyframes sldClose {
-  to {
-    transform: rotate(0deg);
-  }
-}
-.sld-flow {
-  stroke-dasharray: 2 14;
-  animation: sldFlow 1.6s linear infinite;
-}
-@keyframes sldFlow {
-  to {
-    stroke-dashoffset: -32;
-  }
-}
-.sld-feeder {
-  cursor: pointer;
-}
-.sld-feeder .sld-hl {
-  transition: stroke 200ms ease;
-}
-.sld-feeder:hover .sld-hl,
-.sld-feeder:focus-visible .sld-hl {
-  stroke: hsl(var(--accent));
-}
-.sld-feeder:hover .sld-label,
-.sld-feeder:focus-visible .sld-label {
-  fill: hsl(var(--accent));
-}
-.sld-feeder:focus-visible {
-  outline: none;
-}
-
-/* =========================================================================
- * Prose (blog posts and project write-ups)
- * ========================================================================= */
-.prose code:not(pre code) {
-  @apply rounded-md px-[0.35em] py-[0.15em] font-mono text-[0.85em] font-medium text-foreground;
-  background: hsl(var(--muted));
-  border: 1px solid hsl(var(--border));
-}
-
-.prose pre {
-  @apply overflow-x-auto p-4;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  border-radius: 14px;
-}
-
-.prose pre code {
-  @apply block min-w-full border-none bg-transparent p-0 text-sm text-inherit;
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-.prose img {
-  border: 1px solid hsl(var(--border));
-  border-radius: 12px;
-}
-
-.prose table {
-  font-size: 0.92em;
-}
-
-.prose figure.editorial-figure {
-  margin: 2.5rem 0;
-}
-.prose figure.editorial-figure img {
-  @apply w-full object-cover;
-}
-.prose figure.editorial-figure figcaption,
-.prose figure.demo-figure figcaption {
-  @apply mt-2 text-[14px] text-muted-foreground;
-}
-.prose figure.editorial-figure--inline {
-  @apply my-6;
-}
-@media (min-width: 768px) {
-  .prose figure.editorial-figure--inline {
-    float: right;
-    width: 42%;
-    margin-left: 2rem;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
-  }
-}
-.prose figure.demo-figure {
-  margin: 2.5rem 0;
-  padding: 1.25rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: 18px;
-  background: hsl(var(--card));
-}
-.prose figure.demo-figure img {
-  @apply w-full object-contain;
-  border: none;
-}
-
-.prose a:not([class]) {
-  color: hsl(var(--foreground));
-  text-decoration: none;
-  border-bottom: 1.5px solid hsl(var(--accent) / 0.5);
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-.prose a:not([class]):hover {
-  color: hsl(var(--accent));
-  border-bottom-color: hsl(var(--accent));
-}
-
-/* Arabic / RTL content */
-/* Direction follows the writing itself, never an outer element: an English article inside the
-   Arabic site stays left to right. So everything here uses start/end, not [dir="rtl"] rules. */
 .prose {
+  max-width: none;
   text-align: start;
+  overflow-wrap: break-word;
+  font-size: var(--ds-type-body-font-size);
+  line-height: var(--ds-type-body-line-height);
+}
+.prose :where(h1, h2, h3, h4) {
+  font-family: var(--ds-font-family-display);
+  color: var(--ds-text-primary);
+  letter-spacing: 0;
+}
+.prose :where(h1, h2) {
+  font-size: var(--ds-type-title-lg-font-size);
+  line-height: var(--ds-type-title-lg-line-height);
+  font-weight: var(--ds-type-title-lg-font-weight);
+  margin-block: var(--ds-space-12) var(--ds-space-4);
+}
+.prose :where(h3) {
+  font-size: var(--ds-type-title-font-size);
+  line-height: var(--ds-type-title-line-height);
+  font-weight: var(--ds-type-title-font-weight);
+  margin-block: var(--ds-space-8) var(--ds-space-3);
+}
+.prose :where(h4) {
+  font-size: var(--ds-type-heading-font-size);
+  line-height: var(--ds-type-heading-line-height);
+  font-weight: var(--ds-type-heading-font-weight);
+  margin-block: var(--ds-space-6) var(--ds-space-2);
+}
+.prose > :first-child {
+  margin-block-start: 0;
+}
+.prose :where(strong) {
+  font-weight: var(--ds-font-weight-semibold);
 }
 .prose :where(ul, ol) {
   padding-inline: 1.625em 0;
@@ -842,274 +259,95 @@
   padding-inline: 0.375em 0;
 }
 .prose :where(blockquote) {
-  border-left-width: 0;
-  padding-left: 0;
-  border-inline-start: 3px solid hsl(var(--accent) / 0.55);
-  padding-inline-start: 1.1em;
+  margin-inline: 0;
+  padding: var(--ds-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-surface);
+  font-style: normal;
+  font-weight: var(--ds-font-weight-regular);
 }
-.prose :where(th, td) {
-  text-align: start;
+.prose :where(blockquote) > :first-child {
+  margin-block-start: 0;
+}
+.prose :where(blockquote) > :last-child {
+  margin-block-end: 0;
+}
+/* The writings type their own quote marks where they want them. */
+.prose :where(blockquote) p::before,
+.prose :where(blockquote) p::after {
+  content: none;
+}
+.prose a:not([class]) {
+  color: var(--ds-text-link);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+.prose :where(img, video) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--ds-radius-card);
 }
 .prose video {
   width: 100%;
-  height: auto;
-  border-radius: 14px;
 }
-
-/* =========================================================================
- * Legacy project-page classes (used by raw HTML inside some project .md files)
- * ========================================================================= */
-.project-prose-container {
-  line-height: 1.75;
+.prose code:not(pre code) {
+  padding: 0.125em 0.375em;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-bg-sunken);
+  font-family: var(--ds-font-family-mono);
+  font-size: 0.875em;
+  font-weight: var(--ds-font-weight-regular);
 }
-.project-prose-container h2 {
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin-top: 3rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid hsl(var(--border));
+.prose pre {
+  overflow-x: auto;
+  padding: var(--ds-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-bg-surface);
+  font-size: var(--ds-type-mono-font-size);
+  line-height: var(--ds-type-mono-line-height);
 }
-.project-prose-container h3 {
-  font-size: 1.3rem;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  font-weight: 600;
-}
-.project-prose-container p {
-  color: hsl(var(--foreground) / 0.82);
-  margin-bottom: 1rem;
-}
-.project-prose-container strong {
-  color: hsl(var(--foreground));
-}
-.project-prose-container ul {
-  list-style: none;
-  padding-inline: 0;
-}
-.project-prose-container ul > li {
-  position: relative;
-  padding-inline: 1.4rem 0;
-  margin: 0.55rem 0;
-}
-.project-prose-container ul > li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0.15rem;
-  top: 0.72em;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: hsl(var(--accent));
-}
-.project-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  margin: 2rem 0;
-}
-.project-gallery img {
-  width: 100%;
-  border: 1px solid hsl(var(--border));
-  border-radius: 12px;
-}
-.project-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: hsl(var(--foreground));
-  color: hsl(var(--background)) !important;
-  padding: 0.7rem 1.3rem;
-  text-decoration: none;
-  border: none !important;
-  border-radius: 9999px;
-  font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s var(--ease-out);
-}
-.project-cta-link:active {
-  transform: scale(0.97);
-}
-.project-cta-link:hover {
-  background: hsl(var(--accent));
-}
-.project-two-col-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-top: 2.5rem;
-}
-@media (min-width: 992px) {
-  .project-two-col-layout {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-.project-feature-box {
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  border-radius: 18px;
-  padding: 1.5rem;
-}
-.project-feature-box h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-top: 0;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid hsl(var(--border));
-  padding-bottom: 0.75rem;
-}
-.project-feature-box li {
-  margin-bottom: 0.5rem;
-  color: hsl(var(--muted-foreground));
-}
-
-/* =========================================================================
- * Motion
- * ========================================================================= */
-.fade-up {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: fadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .fade-up,
-  .sld-fade {
-    opacity: 1;
-    transform: none;
-  }
-  .sld-draw {
-    stroke-dashoffset: 0;
-  }
-  .sld-blade {
-    transform: none;
-  }
-}
-
-/* Long-form reading: serif body text inside blog articles. */
-.article-body .prose :where(p, li, blockquote, td) {
-  font-family: var(--font-serif), Georgia, serif;
-}
-.article-body .prose {
-  font-size: 1.125rem;
-  line-height: 1.8;
-}
-
-.dark .phone {
-  background: hsl(213 45% 4%);
-  box-shadow: 0 0 0 1px hsl(var(--border)), 0 18px 40px -22px rgb(0 0 0 / 0.7);
-}
-
-/* Shiki dual-theme tokens (rehype-pretty-code emits --shiki-light / --shiki-dark). */
 .prose pre code {
-  color: hsl(var(--foreground));
+  display: block;
+  min-width: 100%;
+  padding: 0;
+  background: transparent;
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-family-mono);
+  font-size: inherit;
 }
+/* Code colours come from Shiki in pairs (--shiki-light / --shiki-dark). */
 code[data-theme] span {
   color: var(--shiki-light, inherit);
 }
 .dark code[data-theme] span {
   color: var(--shiki-dark, inherit);
 }
-.prose pre[data-theme] {
-  font-size: 0.86rem;
-  line-height: 1.6;
+.prose table {
+  font-size: var(--ds-type-ui-font-size);
+  line-height: var(--ds-type-ui-line-height);
+}
+.prose :where(th, td) {
+  text-align: start;
 }
 
-/* Long links (URLs as link text) must wrap on phones instead of widening the page. */
-.prose a {
-  overflow-wrap: anywhere;
+/* A notebook entry: reading size. Arabic is set in the reading face, English in the UI face. */
+.article-body .prose {
+  font-size: var(--ds-type-reading-font-size);
+  line-height: var(--ds-type-reading-line-height);
+}
+[lang="ar"] .article-body .prose :where(p, li, blockquote) {
+  font-family: var(--ds-font-family-reading);
 }
 
-/* =========================================================================
- * Arabic (right-to-left) adjustments
- * Arabic letters join, so letter-spacing is removed; display type uses
- * Alexandria, running text uses IBM Plex Sans Arabic.
- * ========================================================================= */
-[lang="ar"] .font-display {
-  font-family: var(--font-arabic-display), var(--font-display), var(--font-arabic), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0;
-}
-[lang="ar"] .label {
-  font-size: 14px;
-}
-[dir="rtl"] .redline {
-  background-position: 100% 100%;
-}
-/* Text that stays Latin inside an Arabic page. */
-[lang="ar"] [lang="en"] {
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-}
-[lang="ar"] [lang="en"] .font-display,
-[lang="ar"] .font-display[lang="en"] {
-  font-family: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.04em;
-}
-/* Arabic text inside an English page. */
-[lang="en"] [lang="ar"].font-display,
-.font-display[lang="ar"] {
-  font-family: var(--font-arabic-display), var(--font-display), var(--font-arabic), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: 0;
-}
-
-/* Plain tile behind an app icon when the app has no screenshot. */
-.app-tile {
-  background: hsl(var(--secondary));
-}
-
-/* Ink block: black band used for the flagship row, the projects band and the footer. */
-/* A cobalt glow in one corner keeps it from reading as a flat black box. */
-.ink-block {
-  background:
-    radial-gradient(70% 110% at 100% 0%, hsl(230 78% 48% / 0.26), transparent 62%),
-    hsl(227 29% 6%);
-  color: #fff;
-}
-[dir="rtl"] .ink-block {
-  background:
-    radial-gradient(70% 110% at 0% 0%, hsl(230 78% 48% / 0.26), transparent 62%),
-    hsl(227 29% 6%);
-}
-.dark .ink-block {
-  background:
-    radial-gradient(70% 110% at 100% 0%, hsl(230 78% 48% / 0.22), transparent 62%),
-    hsl(var(--card));
-  box-shadow: inset 0 0 0 1px hsl(var(--border));
-}
-[dir="rtl"].dark .ink-block,
-.dark [dir="rtl"] .ink-block {
-  background:
-    radial-gradient(70% 110% at 0% 0%, hsl(230 78% 48% / 0.22), transparent 62%),
-    hsl(var(--card));
-}
-
-/* Writings in Arabic use the Arabic text face, whatever the page language. */
-[lang="ar"].article-body,
-[lang="ar"] .article-body,
-[lang="ar"] .article-body :is(p, li, blockquote, h2, h3, h4, td, th) {
-  font-family: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
-}
-[lang="ar"] .article-body {
-  line-height: 2;
-}
-
-/* Wide content inside writings scrolls inside its own box, never the page. */
+/* Wide content scrolls inside its own box, never the page. */
 .table-scroll {
   max-width: 100%;
-  margin-block: 2em;
+  margin-block: var(--ds-space-8);
   overflow-x: auto;
 }
 .prose .table-scroll table {
@@ -1117,368 +355,58 @@ code[data-theme] span {
   min-width: 100%;
   margin-block: 0;
 }
-.article-body .katex-display,
-.project-prose-container .katex-display {
+.prose .katex-display {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }
-.article-body img,
-.project-prose-container img {
-  max-width: 100%;
-  height: auto;
-}
-.article-body,
-.project-prose-container {
-  overflow-wrap: break-word;
-}
 
 /* =========================================================================
- * Motion layer (November 2026). See "Design" in README.md.
- *
- * Rules:
- *  - Nothing is hidden by CSS alone. Entrance animations start visible content
- *    from a keyframe and always end at the normal state. Scroll reveal hides an
- *    element only when the helper (components/Motion.tsx) adds .reveal-wait.
- *  - Everything here is off under prefers-reduced-motion: reduce.
- *  - Only opacity and transform move, so the layout never shifts.
+ * Motion: fades only, and none when the visitor asks for less motion.
  * ========================================================================= */
-html[dir="rtl"] {
-  --flip: -1;
-}
-
-/* Registered so the colours of the blue block can cross-fade on a theme switch
-   (browsers without @property simply switch at once). */
-@property --bb-base {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #1b3bdb;
-}
-@property --bb-corner {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --bb-glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --bb-strip {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* Entrance of a page's opening block. --enter is the step in the sequence. */
-  .enter {
-    animation: enterUp 560ms var(--ease-out) both;
-    animation-delay: calc(var(--enter, 0) * 80ms);
+  .fade-in {
+    animation: fade var(--ds-motion-duration-base) var(--ds-motion-easing-standard) both;
   }
-  .enter-side {
-    animation: enterSide 600ms var(--ease-out) both;
-  }
-  @keyframes enterUp {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-  }
-  @keyframes enterSide {
-    from {
-      opacity: 0;
-      transform: translateX(calc(36px * var(--flip, 1)));
-    }
-  }
-
-  /* Scroll reveal. The helper adds .reveal-wait to elements below the fold,
-     then swaps it for .reveal-in when they come into view. */
-  .reveal-wait {
-    opacity: 0 !important;
-    transform: translateY(22px);
-  }
-  .reveal-in {
-    transition:
-      opacity 560ms var(--ease-out),
-      transform 560ms var(--ease-out) !important;
-    transition-delay: var(--reveal-delay, 0ms) !important;
-  }
-
-  /* The glow on the blue block drifts very slowly. */
-  .brand-block::after {
-    animation: glowDrift 16s ease-in-out infinite alternate;
-  }
-  @keyframes glowDrift {
-    to {
-      transform: translate3d(calc(-6% * var(--flip, 1)), -5%, 0) scale(1.08);
-    }
-  }
-
-  /* Mobile menu. */
-  .menu-panel {
-    animation: menuIn 260ms var(--ease-out) both;
-    transform-origin: top;
-  }
-  .menu-panel li {
-    animation: enterUp 380ms var(--ease-out) both;
-    animation-delay: calc(60ms + var(--i, 0) * 45ms);
-  }
-  .menu-scrim {
-    animation: scrimIn 240ms ease both;
-  }
-  @keyframes menuIn {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes scrimIn {
-    from {
-      opacity: 0;
-    }
-  }
-
-  /* Questions on app pages open softly. */
-  details[open] > .details-body {
-    animation: enterUp 320ms var(--ease-out) both;
-  }
-
-  /* Cross-fade between pages where the browser supports it. */
   @view-transition {
     navigation: auto;
   }
   ::view-transition-old(root) {
-    animation: vtOut 160ms ease both;
+    animation: fade var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) reverse both;
   }
   ::view-transition-new(root) {
-    animation: vtIn 260ms ease both;
+    animation: fade var(--ds-motion-duration-base) var(--ds-motion-easing-standard) both;
   }
-  @keyframes vtOut {
-    to {
-      opacity: 0;
-    }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
   }
-  @keyframes vtIn {
-    from {
-      opacity: 0;
-    }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
-/* Theme switch: colours cross-fade for a moment (class set by ThemeToggle). */
-html.theme-anim,
-html.theme-anim *,
-html.theme-anim *::before,
-html.theme-anim *::after {
-  transition:
-    --bb-base 110ms ease,
-    --bb-corner 110ms ease,
-    --bb-glow 110ms ease,
-    --bb-strip 110ms ease,
-    background-color 110ms ease,
-    color 110ms ease,
-    border-color 110ms ease,
-    fill 110ms ease,
-    stroke 110ms ease,
-    box-shadow 110ms ease !important;
-}
-
-/* The header changes from clear (on the blue block) to a frosted bar. */
-.site-header {
-  transition:
-    background-color 300ms ease,
-    color 300ms ease,
-    border-color 300ms ease,
-    box-shadow 300ms ease,
-    backdrop-filter 300ms ease;
-  border-bottom: 1px solid transparent;
-}
-.site-header.is-solid {
-  background: hsl(var(--background) / 0.9);
-  border-bottom-color: hsl(var(--border));
-  box-shadow: 0 10px 30px -22px hsl(227 45% 12% / 0.55);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  backdrop-filter: saturate(1.6) blur(14px);
+@media (prefers-contrast: more) {
+  .card,
+  .btn-secondary,
+  .segments,
+  .chip {
+    border: 1px solid var(--ds-border-strong);
+  }
 }
 
 @media print {
-  .reveal-wait {
-    opacity: 1 !important;
-    transform: none !important;
+  .site-header,
+  .no-print {
+    display: none;
   }
-}
-
-/* ------------------------------------------------------------------
-   Voxa's page in the app's own look ("ink and paper"): deep teal, amber,
-   a warm paper ground and a waveform in the header. Set by `theme` in
-   content/apps/details/voxa.ts; no other page uses these rules.
-   ------------------------------------------------------------------ */
-.app-theme-voxa {
-  --brand: 178 72% 21%;               /* #0F5C5A */
-  --brand-deep: 186 55% 17%;
-  --accent: 178 72% 24%;
-  --section-accent: var(--accent);
-  background:
-    radial-gradient(900px 420px at 100% 0%, hsl(35 83% 42% / 0.05), transparent 60%),
-    hsl(42 38% 94%);                  /* #F6F3EC */
-}
-.dark .app-theme-voxa {
-  --brand: 171 47% 55%;
-  --brand-deep: 178 50% 30%;
-  --accent: 171 47% 58%;              /* #55C2B1 */
-  background: hsl(190 19% 6%);
-}
-.app-theme-voxa .brand-block {
-  --bb-base: hsl(182 62% 20%);
-  --bb-corner: hsl(192 58% 13% / 0.9);
-  --bb-glow: hsl(35 85% 55% / 0.32);
-  --bb-strip: hsl(190 55% 12% / 0.7);
-}
-.dark .app-theme-voxa .brand-block {
-  --bb-base: hsl(186 38% 9%);
-  --bb-corner: hsl(192 45% 5% / 0.9);
-  --bb-glow: hsl(174 50% 32% / 0.55);
-  --bb-strip: hsl(192 45% 5% / 0.55);
-}
-/* the waveform: rounded bars along the bottom of the header, amber in the middle */
-.app-theme-voxa .brand-block::after {
-  inset: auto 0 0 0;
-  height: 46%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='120' viewBox='0 0 432 120'%3E%3Cg stroke='white' stroke-opacity='.09' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M6 70v20M24 52v56M42 34v86M60 60v36M78 22v98M96 46v62M114 66v26M132 30v90M150 54v50M168 12v108M186 40v74M204 62v34M222 26v94M240 48v60M258 70v20M276 36v84M294 18v102M312 58v40M330 42v70M348 64v30M366 28v92M384 50v54M402 68v22M420 40v76'/%3E%3C/g%3E%3C/svg%3E") bottom center / 432px 120px repeat-x;
-}
-[dir="rtl"] .app-theme-voxa .brand-block::after {
-  inset: auto 0 0 0;
-}
-.app-theme-voxa .btn-on-brand {
-  color: hsl(178 72% 21%);
-}
-.app-theme-voxa .btn-on-brand:hover {
-  background: hsl(38 84% 65%);       /* amber */
-  border-color: hsl(38 84% 65%);
-  color: hsl(30 60% 10%);
-}
-.dark .app-theme-voxa .btn-on-brand {
-  background: hsl(38 84% 65%);       /* #F0B45A */
-  border-color: hsl(38 84% 65%);
-  color: hsl(30 60% 10%);
-  box-shadow: 0 10px 28px -12px hsl(38 84% 60% / 0.5);
-}
-.dark .app-theme-voxa .btn-on-brand:hover {
-  background: #fff;
-  border-color: #fff;
-}
-/* screenshots sit on the paper like printed cards */
-.app-theme-voxa .shot {
-  box-shadow: 0 1px 2px rgb(40 32 12 / 0.06), 0 18px 40px -22px rgb(40 32 12 / 0.35);
-}
-
-/* ------------------------------------------------------------------
-   Tayyar's page in the app's own look ("control room at night"): graphite, amber
-   and a faint grid of cables in the header. Set by `theme` in
-   content/apps/details/grid-shift.ts; no other page uses these rules.
-   ------------------------------------------------------------------ */
-.app-theme-tayyar {
-  --brand: 216 33% 12%;               /* #141b26 */
-  --brand-deep: 216 45% 6%;
-  --accent: 37 92% 31%;               /* #986206, readable as text */
-  --section-accent: var(--accent);
-  background:
-    radial-gradient(900px 420px at 100% 0%, hsl(40 89% 60% / 0.08), transparent 60%),
-    hsl(216 25% 96%);
-}
-.dark .app-theme-tayyar {
-  --brand: 40 89% 60%;
-  --brand-deep: 216 45% 6%;
-  --accent: 40 89% 60%;               /* #f4b740 */
-  background: hsl(216 41% 5%);        /* #080c13 */
-}
-.app-theme-tayyar .brand-block {
-  --bb-base: hsl(216 33% 12%);
-  --bb-corner: hsl(216 45% 5% / 0.92);
-  --bb-glow: hsl(40 89% 60% / 0.28);
-  --bb-strip: hsl(216 45% 5% / 0.7);
-}
-.dark .app-theme-tayyar .brand-block {
-  --bb-base: hsl(216 35% 9%);
-  --bb-corner: hsl(216 45% 4% / 0.9);
-  --bb-glow: hsl(40 89% 50% / 0.35);
-  --bb-strip: hsl(216 45% 4% / 0.55);
-}
-/* a ring main's cables and units, faint, over the whole header */
-.app-theme-tayyar .brand-block::after {
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M0 32h64M32 0v64' stroke='white' stroke-opacity='.06' stroke-width='1'/%3E%3Crect x='27' y='27' width='10' height='10' rx='2' fill='none' stroke='%23f4b740' stroke-opacity='.09' stroke-width='1.2'/%3E%3C/svg%3E") repeat;
-}
-.app-theme-tayyar .btn-on-brand {
-  background: hsl(40 89% 60%);
-  border-color: hsl(40 89% 60%);
-  color: hsl(36 80% 7%);
-  box-shadow: 0 10px 28px -12px hsl(40 89% 50% / 0.6);
-}
-.app-theme-tayyar .btn-on-brand:hover {
-  background: #fff;
-  border-color: #fff;
-}
-.app-theme-tayyar .shot {
-  box-shadow: 0 1px 2px rgb(5 10 20 / 0.08), 0 18px 40px -22px rgb(5 10 20 / 0.45);
-}
-
-/* ------------------------------------------------------------------
-   Munazara's page in the app's own look ("paper and ink"): deep ink green, gold,
-   a paper ground and an eight-point star pattern in the header. Set by `theme` in
-   content/apps/details/munazara.ts; no other page uses these rules.
-   ------------------------------------------------------------------ */
-.app-theme-munazara {
-  --brand: 175 56% 16%;               /* #12403C */
-  --brand-deep: 176 60% 10%;
-  --accent: 38 72% 32%;               /* #8C6117, readable as text on paper */
-  --section-accent: var(--accent);
-  background:
-    radial-gradient(900px 420px at 100% 0%, hsl(38 67% 45% / 0.07), transparent 60%),
-    hsl(40 45% 93%);                  /* #F5F0E6 */
-}
-.dark .app-theme-munazara {
-  --brand: 171 40% 59%;
-  --brand-deep: 175 50% 14%;
-  --accent: 40 69% 63%;               /* #E2B660 */
-  background: hsl(172 20% 7%);
-}
-.app-theme-munazara .brand-block {
-  --bb-base: hsl(175 56% 16%);
-  --bb-corner: hsl(176 62% 8% / 0.92);
-  --bb-glow: hsl(40 69% 55% / 0.30);
-  --bb-strip: hsl(176 60% 8% / 0.7);
-}
-.dark .app-theme-munazara .brand-block {
-  --bb-base: hsl(176 40% 9%);
-  --bb-corner: hsl(176 45% 5% / 0.9);
-  --bb-glow: hsl(171 45% 32% / 0.5);
-  --bb-strip: hsl(176 45% 5% / 0.55);
-}
-/* the star pattern of the app over the whole header */
-.app-theme-munazara .brand-block::after {
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='none' stroke='white' stroke-opacity='.08' stroke-width='1.2'/%3E%3C/svg%3E") repeat;
-}
-.app-theme-munazara .btn-on-brand {
-  background: hsl(40 69% 63%);
-  border-color: hsl(40 69% 63%);
-  color: hsl(30 60% 10%);
-  box-shadow: 0 10px 28px -12px hsl(40 69% 50% / 0.6);
-}
-.app-theme-munazara .btn-on-brand:hover {
-  background: #fff;
-  border-color: #fff;
-}
-.app-theme-munazara .shot {
-  box-shadow: 0 1px 2px rgb(40 30 10 / 0.06), 0 18px 40px -22px rgb(40 30 10 / 0.35);
-}
-
-/* The typography plugin puts quote marks around every blockquote. The writings type their own
-   marks where they want them, so the automatic ones showed twice, and also around plain notes. */
-.prose :where(blockquote) p::before,
-.prose :where(blockquote) p::after {
-  content: none;
 }

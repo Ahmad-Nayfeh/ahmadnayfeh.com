@@ -107,8 +107,8 @@ export default function WriteTab({
   return (
     <form onSubmit={save} className="space-y-7">
       {editing && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border-[1.5px] border-foreground px-4 py-3">
-          <p className="text-[15.5px] leading-[1.8]">
+        <div className="flex flex-wrap items-center justify-between gap-3 card p-4">
+          <p className="text-ds-body">
             تعدّل الآن: <strong dir="auto">{editing.post.title}</strong>
           </p>
           <button type="button" onClick={onStopEditing} className={smallBtn}>
@@ -123,11 +123,11 @@ export default function WriteTab({
           {KINDS.map((k) => (
             <label
               key={k.id}
-              className={`cursor-pointer rounded-[14px] border-[1.5px] p-4 transition-colors ${draft.kind === k.id ? "border-foreground bg-card" : "border-border hover:border-foreground"}`}
+              className={`cursor-pointer rounded-card p-4 transition-colors duration-fast has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ds-ring ${draft.kind === k.id ? "bg-ds-accent-soft text-ds-accent-text" : "bg-ds-surface hover:bg-ds-sunken"}`}
             >
               <input type="radio" name="kind" value={k.id} checked={draft.kind === k.id} onChange={() => set("kind", k.id)} className="sr-only" />
-              <span className="block text-[16px] font-semibold">{k.label}</span>
-              <span className="mt-1 block text-[14px] text-muted-foreground">{k.hint}</span>
+              <span className="block text-ds-body font-semibold">{k.label}</span>
+              <span className="mt-1 block text-ds-ui text-ds-fg-secondary">{k.hint}</span>
             </label>
           ))}
         </div>
@@ -139,8 +139,8 @@ export default function WriteTab({
           {(["ar", "en"] as Lang[]).map((l) => (
             <label
               key={l}
-              className={`inline-flex min-h-[48px] cursor-pointer items-center rounded-full border-[1.5px] px-6 text-[16px] font-medium transition-colors ${
-                draft.lang === l ? "border-foreground bg-foreground text-background" : "border-border hover:border-foreground"
+              className={`inline-flex min-h-12 cursor-pointer items-center rounded-control px-6 text-ds-label transition-colors duration-fast has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ds-ring ${
+                draft.lang === l ? "bg-ds-accent-soft text-ds-accent-text" : "bg-ds-sunken hover:bg-ds-hover"
               }`}
             >
               <input type="radio" name="lang" value={l} checked={draft.lang === l} onChange={() => set("lang", l)} className="sr-only" />
@@ -168,7 +168,7 @@ export default function WriteTab({
           rows={16}
           value={draft.body}
           onChange={(e) => set("body", e.target.value)}
-          className={`${field} leading-[1.9] ${draft.raw ? "font-mono text-[14.5px]" : ""}`}
+          className={`${field} ${draft.raw ? "font-mono text-ds-ui" : ""}`}
         />
         {draft.raw ? (
           <p className={hint}>هذا النص مكتوب بصيغة MDX (فيه صور أو معادلات أو عناصر خاصة)، فيُعرض هنا ويُحفظ كما هو تماماً. عدّل الكلمات وحدها ولا تغيّر الرموز.</p>
@@ -203,12 +203,12 @@ export default function WriteTab({
       </div>
 
       {problem && (
-        <p role="alert" className="rounded-[14px] border border-destructive px-4 py-3 text-[15.5px] font-medium leading-[1.8] text-destructive">
+        <p role="alert" className="rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text">
           {problem}
         </p>
       )}
 
-      <button type="submit" disabled={saving} className="btn btn-primary w-full disabled:opacity-50 sm:w-auto">
+      <button type="submit" disabled={saving} className="btn btn-primary w-full sm:w-auto">
         {saving ? "أحفظ..." : editing ? "احفظ التعديل" : "انشر"}
       </button>
     </form>

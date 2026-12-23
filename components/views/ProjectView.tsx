@@ -2,6 +2,7 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
+import SectionTitle from "@/components/SectionTitle"
 import ProjectRow from "@/components/ProjectRow"
 import MarkdownRenderer from "@/components/MarkdownRenderer"
 import { getProjectBySlug, getAllProjects } from "@/lib/content"
@@ -40,112 +41,104 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
   if (project.role) facts.push({ label: d.projectsPage.role, value: project.role })
   if (project.result) facts.push({ label: d.projectsPage.result, value: project.result })
 
+  const contentDir = lang === "ar" ? "rtl" : "ltr"
+  const demo = hasLink(project.liveDemoUrl)
+
   return (
     <>
       <PageHeader
-        locale={locale}
         size="md"
         contentLang={lang}
         eyebrow={
-          <a href={localePath(locale, "/projects/")} className="link-grow inline-flex items-center gap-2 pb-0.5 hover:text-white">
-            <Back size={14} /> {d.projectsPage.back}
+          <a href={localePath(locale, "/projects/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
+            <Back size={16} aria-hidden /> {d.projectsPage.back}
           </a>
         }
         title={name}
         lead={
-          <span lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="block">
-            {tagline && <span className="block text-[1.3rem] font-semibold leading-snug md:text-[1.5rem]">{tagline}</span>}
-            {project.excerpt && <span className="mt-3 block">{project.excerpt}</span>}
-          </span>
+          <>
+            {tagline && <span className="block font-semibold text-ds-fg">{tagline}</span>}
+            {project.excerpt && <span className="mt-2 block">{project.excerpt}</span>}
+          </>
         }
       >
         <div className="flex flex-wrap gap-3">
-          {hasLink(project.liveDemoUrl) && (
-            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-on-brand">
-              {project.linkLabel ?? d.projectsPage.live} <ArrowUpRight size={16} className="rtl:-scale-x-100" />
+          {demo && (
+            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              {project.linkLabel ?? d.projectsPage.live} <ArrowUpRight size={16} aria-hidden className="rtl:-scale-x-100" />
             </a>
           )}
           {hasLink(project.githubLink) && (
-            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="btn btn-on-brand-ghost">
-              <Github size={16} /> {d.projectsPage.source}
+            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className={`btn ${demo ? "btn-secondary" : "btn-primary"}`}>
+              <Github size={16} aria-hidden /> {d.projectsPage.source}
             </a>
           )}
         </div>
-        {hasLink(project.liveDemoUrl) && project.liveDemoUrl.includes(".streamlit.app") && <p className="mt-4 max-w-[34rem] text-[14px] leading-relaxed text-white/75">{d.projectsPage.asleep}</p>}
-        <ul className="mt-7 flex flex-wrap gap-2">
+        {demo && project.liveDemoUrl.includes(".streamlit.app") && <p className="mt-3 max-w-xl text-ds-ui text-ds-fg-secondary">{d.projectsPage.asleep}</p>}
+        <ul className="mt-6 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <li key={tag} className="chip-on-dark !font-normal">
+            <li key={tag} className="chip">
               {tag}
             </li>
           ))}
         </ul>
       </PageHeader>
 
-      <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 md:px-10 md:pb-28">
-        <dl className="grid grid-cols-1 gap-x-10 border-b-[1.5px] border-foreground md:grid-cols-3">
-          {facts.map((f) => (
-            <div key={f.label} className="py-5">
-              <dt className="label">{f.label}</dt>
-              <dd className="mt-1 text-[15.5px] leading-snug" lang={f.label === d.projectsPage.date ? undefined : lang}>
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        {project.highlights.length > 0 && (
-          <ul className="grid grid-cols-1 gap-x-10 pt-6 md:grid-cols-2" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
-            {project.highlights.map((h) => (
-              <li key={h} data-reveal className="flex gap-3 border-b border-border py-3 text-[15.5px] leading-relaxed">
-                <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                {h}
-              </li>
+      <div className="wrap">
+        <div className="card p-4 md:p-6">
+          <dl className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="label">{f.label}</dt>
+                <dd className="mt-1 text-ds-body" lang={f.label === d.projectsPage.date ? undefined : lang}>
+                  {f.value}
+                </dd>
+              </div>
             ))}
-          </ul>
-        )}
+          </dl>
+          {project.highlights.length > 0 && (
+            <ul className="mt-6 grid list-disc grid-cols-1 gap-x-12 gap-y-2 ps-4 text-ds-body text-ds-fg-secondary marker:text-ds-fg-tertiary md:grid-cols-2" lang={lang} dir={contentDir}>
+              {project.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
+        </div>
 
         {hasCover && (
-          <div className="media-tile relative mt-10 aspect-[16/9] !rounded-[22px]">
-            <Image src={project.coverImage} alt="" fill className="object-cover" priority sizes="(max-width: 1240px) 100vw, 1240px" />
+          <div className="media mt-8 aspect-[16/9] rounded-card">
+            <Image src={project.coverImage} alt="" fill className="object-cover" priority sizes="(max-width: 1152px) 100vw, 1152px" />
           </div>
         )}
 
-        <article className="mx-auto mt-12 max-w-[820px] md:mt-16" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
-          {project.content && (
-            <div className="project-prose-container">
-              <MarkdownRenderer content={stripLeadingH1(project.content)} />
-            </div>
-          )}
+        <article className="mt-12 max-w-[45rem]" dir={contentDir} lang={lang}>
+          {project.content && <MarkdownRenderer content={stripLeadingH1(project.content)} />}
         </article>
 
         {(prev || next) && (
-          <nav data-reveal aria-label={d.nav.projects} className="mt-20 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {prev ? (
-              <a href={localePath(locale, `/projects/${prev.slug}/`)} className="panel press group p-6 hover:shadow-[var(--shadow-md)]">
-                <span className="label">{d.projectsPage.newer}</span>
-                <span className="font-display mt-2 block text-[1.3rem] leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent" lang={prev.lang === "ar" ? "ar" : "en"}>
-                  {splitTitle(prev.title).name}
-                </span>
-              </a>
-            ) : (
-              <span />
-            )}
-            {next && (
-              <a href={localePath(locale, `/projects/${next.slug}/`)} className="panel press group p-6 text-end hover:shadow-[var(--shadow-md)]">
-                <span className="label">{d.projectsPage.older}</span>
-                <span className="font-display mt-2 block text-[1.3rem] leading-tight tracking-[-0.02em] transition-colors group-hover:text-accent" lang={next.lang === "ar" ? "ar" : "en"}>
-                  {splitTitle(next.title).name}
-                </span>
-              </a>
+          <nav aria-label={d.nav.projects} className="no-print mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {[prev && { p: prev, label: d.projectsPage.newer }, next && { p: next, label: d.projectsPage.older }].map(
+              (x) =>
+                x && (
+                  <a key={x.p.slug} href={localePath(locale, `/projects/${x.p.slug}/`)} className="card card-link p-4 md:p-6">
+                    <span className="label block">{x.label}</span>
+                    <span className="mt-1 block text-ds-heading" lang={x.p.lang === "ar" ? "ar" : "en"}>
+                      {splitTitle(x.p.title).name}
+                    </span>
+                  </a>
+                ),
             )}
           </nav>
         )}
 
         {related.length > 0 && (
-          <section className="mt-16">
-            {related.map((p, i) => (
-              <ProjectRow key={p.slug} project={p} locale={locale} tone="light" index={i} />
-            ))}
+          <section className="no-print mt-16">
+            <SectionTitle title={d.projectsPage.related} />
+            <div className="space-y-4">
+              {related.map((p) => (
+                <ProjectRow key={p.slug} project={p} locale={locale} />
+              ))}
+            </div>
           </section>
         )}
       </div>

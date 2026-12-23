@@ -10,16 +10,16 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
     (["apps", "projects", "notebook", "about"] as const).map((k) => ({ href: localePath(l, `/${k}/`), name: t(l).nav[k] }))
   return (
     <>
-      <PageHeader locale={locale} eyebrow="404" title={d.notFound.title} lead={d.notFound.body}>
-        <a href={localePath(locale, "/")} className="btn btn-on-brand">
+      <PageHeader eyebrow="404" title={d.notFound.title} lead={d.notFound.body}>
+        <a href={localePath(locale, "/")} className="btn btn-primary">
           {d.notFound.home}
         </a>
       </PageHeader>
-      <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-14 md:grid-cols-2 md:px-10 md:py-20">
+      <div className="wrap grid gap-12 md:grid-cols-2">
         <Links items={links(locale)} />
         <div lang={o} dir={dirOf(o)}>
-          <h2 className="font-display text-[1.7rem] leading-tight rtl:leading-[1.5]">{od.notFound.title}</h2>
-          <p className="mb-6 mt-3 text-muted-foreground">{od.notFound.body}</p>
+          <h2 className="title">{od.notFound.title}</h2>
+          <p className="mb-6 mt-2 text-ds-body text-ds-fg-secondary">{od.notFound.body}</p>
           <Links items={[{ href: localePath(o, "/"), name: od.nav.home }, ...links(o)]} />
         </div>
       </div>
@@ -29,10 +29,10 @@ export default function NotFoundView({ locale }: { locale: Locale }) {
 
 function Links({ items }: { items: { href: string; name: string }[] }) {
   return (
-    <ul className="flex flex-wrap content-start gap-2.5">
+    <ul className="flex flex-wrap content-start gap-3">
       {items.map((i) => (
         <li key={i.href}>
-          <a href={i.href} className="press inline-flex rounded-full border border-border bg-card px-4 py-2.5 text-[15px] font-semibold hover:border-accent hover:text-accent">
+          <a href={i.href} className="btn btn-secondary">
             {i.name}
           </a>
         </li>

@@ -33,6 +33,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Raw colours or sizes, or an edited vendored file, stop the publish (README, "Design").
+      - run: node design-system/tools/ds-check.mjs
+
       - run: pnpm build
 
       # Android reads this file to open Reading Marathon invite links in the app.

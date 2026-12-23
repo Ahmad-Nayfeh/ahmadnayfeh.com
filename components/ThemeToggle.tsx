@@ -1,42 +1,43 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useId, useState } from "react"
 import { useTheme } from "next-themes"
-import { Moon, Sun } from "lucide-react"
+import { Monitor, Moon, Sun } from "lucide-react"
+import { dark, light } from "@/app/ds/tokens"
 import { cn } from "@/lib/utils"
+import { t, type Locale } from "@/i18n"
 
-/** Light / dark switch. */
-export default function ThemeToggle({ onBrand = false }: { onBrand?: boolean }) {
-  const { resolvedTheme, setTheme } = useTheme()
+const choices = [
+  { id: "system", Icon: Monitor },
+  { id: "light", Icon: Sun },
+  { id: "dark", Icon: Moon },
+] as const
+
+/** System / light / dark. `compact` shows the icons only (the names stay for screen readers and as tooltips). */
+export default function ThemeToggle({ locale, compact = false, className }: { locale: Locale; compact?: boolean; className?: string }) {
+  const { theme, resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const name = useId()
+  const d = t(locale).theme
 
   useEffect(() => setMounted(true), [])
 
-  const isDark = mounted && resolvedTheme === "dark"
+  // The browser bar follows the chosen theme, not only the phone's setting.
+  useEffect(() => {
+    if (!resolvedTheme) return
+    const color = (resolvedTheme === "dark" ? dark : light).bgCanvas
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", color))
+  }, [resolvedTheme])
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        // Colours cross-fade for a moment instead of snapping (see .theme-anim in globals.css).
-        const root = document.documentElement
-        root.classList.add("theme-anim")
-        window.setTimeout(() => root.classList.remove("theme-anim"), 160)
-        setTheme(isDark ? "light" : "dark")
-      }}
-      className={cn(
-        "press group inline-flex h-10 w-10 items-center justify-center rounded-full border-[1.5px]",
-        onBrand ? "border-white/55 text-white hover:border-white hover:bg-white/10" : "border-foreground/20 text-muted-foreground hover:border-foreground hover:text-foreground",
-      )}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-    >
-      {mounted ? (
-        <span className="inline-flex transition-transform duration-300 group-hover:rotate-[18deg]">
-          {isDark ? <Sun size={16} /> : <Moon size={16} />}
-        </span>
-      ) : (
-        <span className="h-4 w-4" />
-      )}
-    </button>
+    <div role="radiogroup" aria-label={d.label} className={cn("segments", className)}>
+      {choices.map(({ id, Icon }) => (
+        <label key={id} title={compact ? d[id] : undefined} className={compact ? undefined : "flex-1"}>
+          <input type="radio" name={name} value={id} checked={mounted && theme === id} onChange={() => setTheme(id)} className="sr-only" />
+          <Icon size={16} aria-hidden />
+          <span className={compact ? "sr-only" : undefined}>{d[id]}</span>
+        </label>
+      ))}
+    </div>
   )
 }

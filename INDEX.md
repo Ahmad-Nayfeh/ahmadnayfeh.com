@@ -1,0 +1,34 @@
+# Index
+
+| Path | What it is |
+|---|---|
+| `AGENTS.md`, `CLAUDE.md` | Rules for agents; pointer to them |
+| `README.md` | How the site works: addresses, publishing an app, the admin page, design |
+| `docs/design-history.md` | The look before the design system, and the earlier check rounds |
+| `docs/migration/` | The move to this domain (November 2026) and the owner's steps |
+| `app/(en)/`, `app/(ar)/ar/` | Routes of each language (thin; each calls a view) |
+| `app/globals.css` | Theme entry file and shared classes |
+| `app/ds/` | Design tokens (vendored) |
+| `app/search/[locale]/route.ts` | The lists the site search reads (`/search/en.json`, `/search/ar.json`) |
+| `app/feed.xml/`, `app/sitemap.ts`, `app/robots.ts` | RSS, sitemap, robots |
+| `components/views/` | One view per page type, used by both languages |
+| `components/layout/` | Page frame, header, footer |
+| `components/home/`, `components/apps/`, `components/admin/` | Parts of the home page, app cards, the admin panel |
+| `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
+| `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
+| `components/BlogCard.tsx`, `components/BlogGrid.tsx`, `components/ProjectRow.tsx` | Notebook cards and filters; a project row |
+| `components/MarkdownRenderer.tsx`, `components/MdxRenderer.tsx`, `components/ProseTable.tsx` | Text of projects and entries |
+| `i18n/index.ts` | All interface wording, both languages |
+| `config/site.ts` | Address, contact, links |
+| `content/` | Everything written: apps, projects, notebook, about, home, `site-settings.json` (what is hidden) |
+| `lib/` | Reading content, releases, picture sizes, SEO, search, GitHub calls of the admin page |
+| `scripts/og.mjs` | Makes the sharing cards in `public/og/` |
+| `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
+| `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |
+| `scripts/notebook/` | Article drafts (switched off) |
+| `ds.config.json`, `design-system/`, `public/fonts/` | Design system: configuration, check tool, fonts |
+| `public/apps/<app>/` | Downloads, update files and running web apps, published by each app |
+| `public/images/` | Pictures of the pages |
+| `resume-src/`, `public/resume.pdf` | The CV and its source |
+| `notebook-code/` | The scripts behind the articles |
+| `.github/workflows/deploy.yml` | Check, build, publish |

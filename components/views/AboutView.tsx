@@ -1,12 +1,12 @@
 import { FileDown, Mail } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
-import BiHeading from "@/components/BiHeading"
+import SectionTitle from "@/components/SectionTitle"
 import MarkdownRenderer from "@/components/MarkdownRenderer"
 import WorkSection from "@/components/home/WorkSection"
 import { getAboutContent, getWorkContent } from "@/lib/content"
 import { siteConfig } from "@/config/site"
 import type { EducationItem, ExperienceItem } from "@/types"
-import { otherLocale, ownerName, t, type Locale } from "@/i18n"
+import { ownerName, t, type Locale } from "@/i18n"
 
 type Entry = { kind: "work" | "education"; title: string; org: string; location: string; start: string; end: string; description: string }
 
@@ -32,40 +32,37 @@ function period(start: string, end: string, locale: Locale) {
   return start === end ? fmt(start) : `${fmt(start)} - ${fmt(end)}`
 }
 
-const wrap = "mx-auto w-full max-w-[1240px] px-5 md:px-10"
-
 /** About: story, timeline and skills, in either language. */
 export default async function AboutView({ locale }: { locale: Locale }) {
   const d = t(locale)
-  const od = t(otherLocale(locale))
   const [about, work] = await Promise.all([getAboutContent(locale), getWorkContent(locale)])
   const entries = toEntries(about.experience, about.education)
 
   return (
     <>
-      <PageHeader locale={locale} title={ownerName[locale]} other={ownerName[otherLocale(locale)]} lead={about.tagline}>
+      <PageHeader title={ownerName[locale]} lead={about.tagline}>
         <div className="flex flex-wrap gap-3">
-          <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-on-brand">
-            <FileDown size={16} /> {d.cv}
+          <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            <FileDown size={16} aria-hidden /> {d.cv}
           </a>
-          <a href={`mailto:${siteConfig.contact.email}`} className="btn btn-on-brand-ghost">
-            <Mail size={16} /> {d.aboutPage.email}
+          <a href={`mailto:${siteConfig.contact.email}`} className="btn btn-secondary">
+            <Mail size={16} aria-hidden /> {d.aboutPage.email}
           </a>
         </div>
       </PageHeader>
 
-      <section className={`${wrap} grid grid-cols-1 gap-x-14 gap-y-10 pt-14 md:pt-20 lg:grid-cols-[1.25fr_0.75fr]`}>
-        <div className="about-story max-w-[44rem] text-[1.12rem] leading-[1.75]">
+      <section className="wrap grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="max-w-[45rem]">
           <MarkdownRenderer content={about.bio} />
         </div>
-        <dl data-reveal className="panel self-start p-7 lg:sticky lg:top-28">
-          <div className="border-b border-border pb-4">
+        <dl className="card space-y-4 self-start p-4 md:p-6">
+          <div>
             <dt className="label">{d.hero.basedIn}</dt>
-            <dd className="mt-1 text-[15.5px] font-medium">{d.hero.location}</dd>
+            <dd className="mt-1 text-ds-body">{d.hero.location}</dd>
           </div>
-          <div className="pt-4">
+          <div>
             <dt className="label">{d.aboutPage.languages}</dt>
-            <dd className="mt-1 text-[15.5px] font-medium">{about.languages.join(" · ")}</dd>
+            <dd className="mt-1 text-ds-body">{about.languages.join(" · ")}</dd>
           </div>
         </dl>
       </section>
@@ -73,24 +70,21 @@ export default async function AboutView({ locale }: { locale: Locale }) {
       {/* The current job in full: products, the four steps and the automation note (the home page shows a short version). */}
       {work && <WorkSection work={work} locale={locale} />}
 
-      <section className={`${wrap} pt-20 md:pt-24`}>
-        <BiHeading locale={locale} title={d.aboutPage.timeline} other={od.aboutPage.timeline} />
-        <ol>
+      <section className="wrap pt-16 md:pt-24">
+        <SectionTitle title={d.aboutPage.timeline} />
+        <ol className="space-y-8">
           {entries.map((e) => (
-            <li key={`${e.kind}-${e.title}-${e.start}`} data-reveal className="rule-row grid grid-cols-1 gap-x-10 gap-y-2 py-6 md:grid-cols-[200px_minmax(0,1fr)] md:py-7">
-              <div>
-                <div className="font-display text-[1.1rem] tracking-[-0.01em]">{period(e.start, e.end, locale)}</div>
-                <div className={`mt-2 inline-flex items-center gap-2 text-[13.5px] font-semibold ${e.kind === "work" ? "text-accent" : "text-muted-foreground"}`}>
-                  <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${e.kind === "work" ? "bg-accent" : "bg-muted-foreground/60"}`} />
-                  {e.kind === "work" ? d.aboutPage.work : d.aboutPage.education}
-                </div>
+            <li key={`${e.kind}-${e.title}-${e.start}`} className="grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-[12rem_minmax(0,1fr)]">
+              <div className="text-ds-ui text-ds-fg-secondary md:pt-1">
+                <div className="font-medium text-ds-fg">{period(e.start, e.end, locale)}</div>
+                {e.kind === "work" ? d.aboutPage.work : d.aboutPage.education}
               </div>
               <div>
-                <h3 className="font-display text-[1.4rem] leading-tight tracking-[-0.02em] md:text-[1.65rem] rtl:leading-[1.4]">{e.title}</h3>
-                <p className="mt-1 text-[15.5px] font-medium text-foreground/75">
+                <h3 className="title">{e.title}</h3>
+                <p className="mt-1 text-ds-body">
                   {e.org} · {e.location}
                 </p>
-                {e.description && <p className="mt-3 max-w-[52rem] text-[15.5px] leading-relaxed text-muted-foreground">{e.description}</p>}
+                {e.description && <p className="mt-2 max-w-3xl text-ds-body text-ds-fg-secondary">{e.description}</p>}
               </div>
             </li>
           ))}
@@ -98,23 +92,19 @@ export default async function AboutView({ locale }: { locale: Locale }) {
       </section>
 
       {about.skillGroups.length > 0 && (
-        <section className="ink-block mt-20 md:mt-24">
-          <div className={`${wrap} py-16 md:py-20`}>
-            <BiHeading locale={locale} title={d.aboutPage.skills} other={od.aboutPage.skills} tone="onDark" />
-            <div className="grid grid-cols-1 gap-x-12 gap-y-10 border-t border-white/25 pt-8 md:grid-cols-3">
-              {about.skillGroups.map((g) => (
-                <div key={g.name} data-reveal>
-                  <h3 className="font-display text-[1.4rem] tracking-[-0.02em] text-[#8FA2FF]">{g.name}</h3>
-                  <ul className="mt-4">
-                    {g.items.map((item) => (
-                      <li key={item} className="border-b border-white/15 py-3 text-[15.5px] leading-snug text-white/85">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        <section className="wrap pt-16 md:pt-24">
+          <SectionTitle title={d.aboutPage.skills} />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+            {about.skillGroups.map((g) => (
+              <section key={g.name} className="card p-4 md:p-6">
+                <h3 className="text-ds-heading">{g.name}</h3>
+                <ul className="mt-3 space-y-3 text-ds-body text-ds-fg-secondary">
+                  {g.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
         </section>
       )}
