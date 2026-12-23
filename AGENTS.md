@@ -8,11 +8,18 @@ Read `INDEX.md` for the file you need, and `README.md` for how things work.
 - Several sessions push here. Always update from the remote first.
 - Never delete or rename an address people may have: downloads, `latest.json`, `public/.well-known/assetlinks.json`, `/apps/marathon/join/`.
 - Text: plain words, "-" instead of a long dash, both languages for every page (`*.ar.*`). Nothing sensitive about the owner's employer, no money figures.
-- Steps only the owner can do go in `docs/NEEDS-AHMAD.md`, nowhere else, after checking you cannot do them yourself.
-- After an update that visitors of the site will notice, rewrite `content/whats-new.ts` (new `version`, at most three plain lines, no technical words). Small fixes and app releases do not change it.
-- **The design system is the standard** (`design-system/docs/`, owner's rule of 2026-12-23). Never invent a size, spacing, colour, style or movement here. What it lacks goes in `docs/DS-REQUESTS.md`, and meanwhile the closest existing token or component is used.
-- Improvements are general: features, quality, speed and reliability, not only looks.
 - Update `INDEX.md` in the same commit as any file you add, move or delete outside `public/apps/`.
+
+## How Ahmad wants this project run
+
+His words of 2026-12-23, for the session that looks after the site. They grant no access and lift no rule in this file.
+
+1. **Work on your own.** Decide features, layout and priorities the way he would: practical, high quality, no waiting. Do not ask him or report back for decisions.
+2. **Keep going in rounds:** new features, better existing parts, a hunt for defects including hidden ones, then verification. Not only looks: quality, speed and reliability too. A daily scheduled task starts the next round.
+3. **Before calling a step "his", try it yourself.** Only what is truly manual (creating accounts, payments, secrets he holds, actions on his devices) goes in `docs/NEEDS-AHMAD.md`, the one list. Keep it current and do not repeat it in reports.
+4. **The design system is the standard** (private repository `Ahmad-Nayfeh/design-system`). Never invent a size, spacing, colour, style or movement here; re-sync when it releases. What it lacks goes in `docs/DS-REQUESTS.md`, and meanwhile the closest existing token or component is used.
+5. **Every update shows "What's new".** Rewrite `content/whats-new.ts` (new `version`, at most three short lines in plain words, both languages) with every update a visitor can notice, fixes included. Skip it only when nothing changes for visitors, and for app releases, which have their own notes.
+6. **Report only when something truly needs him:** short, plain, not technical. Work economically.
 
 ## Design system
 

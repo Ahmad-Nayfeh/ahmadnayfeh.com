@@ -2,8 +2,8 @@ import type { Locale } from "@/i18n"
 
 /**
  * The "What's new" window (components/WhatsNew.tsx). A returning visitor sees it once per version.
- * After an update that visitors will notice: change `version` (the date) and rewrite the items.
- * At most three short lines: what the visitor can do now, in their words. Leave it alone for small fixes.
+ * With every update a visitor can notice, fixes included: change `version` (the date) and rewrite the items.
+ * At most three short lines: what the visitor can do now, in their words.
  */
 export const whatsNew: { version: string; items: Record<Locale, string[]> } = {
   version: "2026-12-23",
