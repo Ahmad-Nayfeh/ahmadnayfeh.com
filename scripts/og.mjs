@@ -1,5 +1,5 @@
 // Makes the picture shown when a page is shared (WhatsApp, LinkedIn, X): public/og/<locale>/<key>.jpg,
-// 1200 x 630, one per page and language, from the built site. Also public/apple-touch-icon.png.
+// 1200 x 630, one per page and language, from the built site. Also public/apple-touch-icon.png, from app/icon.svg.
 //
 //   pnpm build && NODE_PATH=$(npm root -g) node scripts/og.mjs && pnpm build
 //
@@ -71,7 +71,8 @@ await Promise.all(
     }
   }),
 )
+// iPhones cut the corners themselves, so the tile's colour fills the whole square.
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } })
-await icon.setContent(`<style>*{margin:0}img{width:180px;height:180px;display:block}body{background:#1B3BDB}</style><img src="${data("app/icon.svg")}">`)
+await icon.setContent(`<style>*{margin:0}img{width:180px;height:180px;display:block}body{background:${accent}}</style><img src="${data("app/icon.svg")}">`)
 await icon.screenshot({ path: "public/apple-touch-icon.png" })
 await browser.close()

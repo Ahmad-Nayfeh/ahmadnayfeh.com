@@ -29,6 +29,10 @@
     {
       "from": "fonts/LICENSES",
       "to": "public/fonts/LICENSES"
+    },
+    {
+      "from": "icons/website/favicon.svg",
+      "to": "app/icon.svg"
     }
   ],
   "check": {
@@ -48,5 +52,5 @@
     },
     "baseline": "design-system/ds-baseline.json"
   },
-  "dsVersion": "1.0.1"
+  "dsVersion": "1.3.1"
 }

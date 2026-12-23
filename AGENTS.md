@@ -8,7 +8,7 @@ Read `INDEX.md` for the file you need, and `README.md` for how things work.
 - Several sessions push here. Always update from the remote first.
 - Never delete or rename an address people may have: downloads, `latest.json`, `public/.well-known/assetlinks.json`, `/apps/marathon/join/`.
 - Text: plain words, "-" instead of a long dash, both languages for every page (`*.ar.*`). Nothing sensitive about the owner's employer, no money figures.
-- Steps only the owner can do go in `docs/owner-steps.md`, nowhere else, after checking you cannot do them yourself.
+- Steps only the owner can do go in `docs/NEEDS-AHMAD.md`, nowhere else, after checking you cannot do them yourself.
 - Update `INDEX.md` in the same commit as any file you add, move or delete outside `public/apps/`.
 
 ## Design system

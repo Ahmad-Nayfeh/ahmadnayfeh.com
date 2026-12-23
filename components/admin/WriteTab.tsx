@@ -123,7 +123,7 @@ export default function WriteTab({
           {KINDS.map((k) => (
             <label
               key={k.id}
-              className={`cursor-pointer rounded-card p-4 transition-colors duration-fast has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ds-ring ${draft.kind === k.id ? "bg-ds-accent-soft text-ds-accent-text" : "bg-ds-surface hover:bg-ds-sunken"}`}
+              className={`cursor-pointer rounded-card p-4 transition-colors duration-base has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ds-ring ${draft.kind === k.id ? "bg-ds-accent-soft text-ds-accent-text" : "bg-ds-surface hover:bg-ds-sunken"}`}
             >
               <input type="radio" name="kind" value={k.id} checked={draft.kind === k.id} onChange={() => set("kind", k.id)} className="sr-only" />
               <span className="block text-ds-body font-semibold">{k.label}</span>
@@ -139,8 +139,8 @@ export default function WriteTab({
           {(["ar", "en"] as Lang[]).map((l) => (
             <label
               key={l}
-              className={`inline-flex min-h-12 cursor-pointer items-center rounded-control px-6 text-ds-label transition-colors duration-fast has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ds-ring ${
-                draft.lang === l ? "bg-ds-accent-soft text-ds-accent-text" : "bg-ds-sunken hover:bg-ds-hover"
+              className={`inline-flex min-h-12 cursor-pointer items-center rounded-control px-6 text-ds-label transition-colors duration-base has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ds-ring ${
+                draft.lang === l ? "bg-ds-accent-soft text-ds-accent-text" : "bg-ds-surface hover:bg-ds-hover"
               }`}
             >
               <input type="radio" name="lang" value={l} checked={draft.lang === l} onChange={() => set("lang", l)} className="sr-only" />

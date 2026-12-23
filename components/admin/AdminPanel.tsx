@@ -206,8 +206,8 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
             aria-selected={tab === x.id}
             aria-controls={`panel-${x.id}`}
             onClick={() => setTab(x.id)}
-            className={`min-h-12 rounded-control px-3 text-ds-label transition-colors duration-fast ${
-              tab === x.id ? "bg-ds-selected font-semibold" : "bg-ds-sunken text-ds-fg-secondary hover:bg-ds-hover"
+            className={`min-h-12 rounded-control px-3 text-ds-label transition-colors duration-base ${
+              tab === x.id ? "bg-ds-selected font-semibold" : "bg-ds-surface text-ds-fg-secondary hover:bg-ds-hover"
             }`}
           >
             {x.label}

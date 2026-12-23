@@ -22,7 +22,7 @@ export default function Footer({ locale }: { locale: Locale }) {
   const link = "link-quiet inline-flex min-h-8 items-center"
 
   return (
-    <footer className="mt-16 bg-ds-surface md:mt-24">
+    <footer className="on-surface mt-16 bg-ds-surface md:mt-24">
       <div className="wrap pb-8 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-[2fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">

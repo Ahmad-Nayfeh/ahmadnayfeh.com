@@ -5,7 +5,8 @@
 | `AGENTS.md`, `CLAUDE.md` | Rules for agents; pointer to them |
 | `README.md` | How the site works: addresses, publishing an app, the admin page, design |
 | `docs/design-history.md` | The look before the design system, and the earlier check rounds |
-| `docs/owner-steps.md` | The one list of steps only the owner can do |
+| `docs/DS-REQUESTS.md` | What this site asks of the design system |
+| `docs/NEEDS-AHMAD.md` | The one list of steps only the owner can do |
 | `docs/migration/` | The move to this domain (November 2026) and the owner's steps |
 | `app/(en)/`, `app/(ar)/ar/` | Routes of each language (thin; each calls a view) |
 | `app/globals.css` | Theme entry file and shared classes |

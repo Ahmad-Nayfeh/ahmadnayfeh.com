@@ -26,6 +26,13 @@
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
+  /* Neutral controls (secondary buttons, chips, fields, switches) step away from what is under them:
+     white on the page, grey inside a card. --ctl is that fill; surfaces below change it. */
+  :root {
+    --ctl: var(--ds-bg-surface);
+    --ctl-field: var(--ds-bg-surface);
+    --ctl-on: var(--ds-bg-selected);
+  }
   body {
     background: var(--ds-bg-canvas);
     color: var(--ds-text-primary);
@@ -77,9 +84,32 @@
 
   /* Buttons: one primary per page; the others are secondary or text. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-control px-4 py-2 text-center text-ds-label font-semibold transition-colors duration-fast ease-standard;
-    min-height: var(--ds-size-control-md);
+    @apply relative inline-flex items-center justify-center gap-2 rounded-control px-4 py-1 text-center text-ds-label font-semibold;
+    min-width: var(--ds-space-16);
+    min-height: var(--ds-size-control-sm);
     border: 1px solid transparent;
+  }
+  /* 40 high to the eye, 48 to the finger. */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--ds-space-1) * -1.25);
+    inset-inline: 0;
+  }
+  /* Feedback on every control: colour only, at once when pressed, softer when released. */
+  .btn,
+  .card-link,
+  .row-link,
+  .chip,
+  .chip-filter,
+  .field,
+  .nav-link,
+  .link-quiet,
+  .segments label {
+    @apply transition-colors duration-base ease-standard;
+  }
+  :is(.btn, .card-link, .row-link, .chip, .chip-filter, .nav-link, .link-quiet, .segments label):active {
+    @apply duration-fast;
   }
   .btn:disabled {
     background: var(--ds-bg-disabled);
@@ -89,31 +119,48 @@
     @apply bg-ds-accent text-ds-on-accent hover:bg-ds-accent-hover active:bg-ds-accent-pressed;
   }
   .btn-secondary {
-    @apply bg-ds-sunken text-ds-fg hover:bg-ds-hover active:bg-ds-pressed;
+    @apply text-ds-fg;
+    background: var(--ctl);
+  }
+  .btn-secondary:hover {
+    background: var(--ds-bg-hover);
+  }
+  .btn-secondary:active {
+    background: var(--ds-bg-pressed);
   }
   .btn-text {
     @apply -mx-3 px-3 font-medium text-ds-accent-text hover:bg-ds-hover active:bg-ds-pressed;
   }
   .btn-icon {
     @apply rounded-full p-0 text-ds-fg-tertiary hover:bg-ds-hover hover:text-ds-fg;
-    width: var(--ds-size-control-md);
+    width: var(--ds-size-control-sm);
+    min-width: 0;
+  }
+  .btn-icon::after {
+    inset-inline: calc(var(--ds-space-1) * -1.25);
   }
 
-  /* A soft surface that groups related content. No line, no shadow. */
+  /* A surface that groups related content, clearly apart from the page. No line, no shadow. */
   .card {
     @apply relative overflow-hidden rounded-card bg-ds-surface;
     border: 1px solid transparent;
   }
+  .card,
+  .on-surface {
+    --ctl: var(--ds-bg-sunken);
+    --ctl-field: var(--ds-bg-canvas);
+  }
   .card-link {
-    @apply transition-colors duration-fast ease-standard hover:bg-ds-sunken active:bg-ds-pressed;
+    @apply hover:bg-ds-sunken active:bg-ds-pressed;
   }
   /* A row inside a surface that is itself a link. */
   .row-link {
-    @apply rounded-control transition-colors duration-fast ease-standard hover:bg-ds-sunken active:bg-ds-pressed;
+    @apply rounded-control hover:bg-ds-sunken active:bg-ds-pressed;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-chip bg-ds-sunken px-2 py-1 text-ds-caption text-ds-fg-secondary transition-colors duration-fast ease-standard;
+    @apply inline-flex items-center gap-1 rounded-chip px-2 py-1 text-ds-caption text-ds-fg-secondary;
+    background: var(--ctl);
   }
   .card-link:hover .chip,
   .row-link:hover .chip {
@@ -125,7 +172,8 @@
   }
   /* A chip that filters: a comfortable touch size. */
   .chip-filter {
-    @apply relative inline-flex items-center rounded-chip bg-ds-sunken px-3 py-1 text-ds-ui text-ds-fg transition-colors duration-fast ease-standard hover:bg-ds-hover;
+    @apply relative inline-flex items-center rounded-chip px-3 py-1 text-ds-ui text-ds-fg;
+    background: var(--ctl);
     min-height: var(--ds-space-8);
   }
   .chip-filter::after {
@@ -134,12 +182,19 @@
     inset-block: calc(var(--ds-space-1) * -1);
     inset-inline: 0;
   }
+  .chip-filter:hover {
+    background: var(--ds-bg-hover);
+  }
+  .chip-filter:active {
+    background: var(--ds-bg-pressed);
+  }
   .chip-filter[aria-pressed="true"] {
     @apply bg-ds-accent-soft font-medium text-ds-accent-text;
   }
 
   .field {
-    @apply w-full rounded-control bg-ds-canvas px-3 py-2 text-ds-body text-ds-fg transition-colors duration-fast ease-standard placeholder:text-ds-fg-tertiary;
+    @apply w-full rounded-control px-3 py-2 text-ds-body text-ds-fg placeholder:text-ds-fg-tertiary;
+    background-color: var(--ctl-field);
     min-height: var(--ds-size-control-md);
     border: 1px solid var(--ds-border-default);
   }
@@ -177,28 +232,48 @@
     @apply relative overflow-hidden bg-ds-sunken;
   }
 
-  /* Three or two choices side by side. The choices are real radio inputs. */
+  /* Three choices side by side, real radio inputs; the filled thumb slides to the chosen one. */
   .segments {
-    @apply inline-flex rounded-control bg-ds-sunken p-1;
+    @apply relative inline-grid grid-cols-3 rounded-control p-1;
+    background: var(--ctl);
     border: 1px solid transparent;
   }
   .segments label {
-    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 px-3 text-ds-ui text-ds-fg-secondary transition-colors duration-fast ease-standard hover:bg-ds-hover;
-    min-height: var(--ds-size-control-sm);
+    @apply relative inline-flex cursor-pointer items-center justify-center gap-2 px-3 text-ds-ui text-ds-fg-secondary;
+    min-height: var(--ds-space-8);
     border-radius: calc(var(--ds-radius-control) - var(--ds-space-1));
   }
+  /* 48 to the finger. */
+  .segments label::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--ds-space-2) * -1);
+    inset-inline: 0;
+  }
+  .segments label:hover {
+    @apply text-ds-fg;
+  }
   .segments label:has(:checked) {
-    @apply bg-ds-canvas font-semibold text-ds-fg;
+    @apply font-semibold text-ds-fg;
+  }
+  .segments-thumb {
+    @apply absolute transition-transform duration-base ease-standard;
+    inset-block: var(--ds-space-1);
+    inset-inline-start: var(--ds-space-1);
+    width: calc((100% - var(--ds-space-2)) / 3);
+    transform: translateX(calc(100% * var(--at) * var(--ds-dir)));
+    border-radius: calc(var(--ds-radius-control) - var(--ds-space-1));
+    background: var(--ctl-on);
   }
   .segments label:has(:focus-visible) {
     outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
     outline-offset: var(--ds-border-offset-focus);
   }
 
-  /* On a raised surface (the menu) the sunken fill would not show in the dark theme. */
-  .on-raised .btn-secondary,
-  .on-raised .segments {
-    background: var(--ds-bg-hover);
+  /* The menu and the search box lie on a raised surface. */
+  .on-raised {
+    --ctl: var(--ds-bg-hover);
+    --ctl-field: var(--ds-bg-canvas);
   }
 
   .site-header {
@@ -206,7 +281,7 @@
   }
   /* The page you are on: heavier text and a small dot. */
   .nav-link {
-    @apply relative inline-flex items-center gap-2 text-ds-ui text-ds-fg-tertiary transition-colors duration-fast ease-standard hover:text-ds-fg;
+    @apply relative inline-flex items-center gap-2 text-ds-ui text-ds-fg-tertiary hover:text-ds-fg;
     min-height: var(--ds-size-control-md);
   }
   .nav-link[aria-current="page"] {
@@ -370,25 +445,92 @@ code[data-theme] span {
 }
 
 /* =========================================================================
- * Motion: fades only, and none when the visitor asks for less motion.
+ * Motion (design system 1.3.1): quick start, soft landing. Only opacity, movement and a clip on a
+ * snapshot are animated. With "reduce motion" everything below is off.
  * ========================================================================= */
-@media (prefers-reduced-motion: no-preference) {
-  .fade-in {
-    animation: fade var(--ds-motion-duration-base) var(--ds-motion-easing-standard) both;
-  }
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root) {
-    animation: fade var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) reverse both;
-  }
-  ::view-transition-new(root) {
-    animation: fade var(--ds-motion-duration-base) var(--ds-motion-easing-standard) both;
-  }
-}
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-space-4));
+  }
+}
+@keyframes screen {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--ds-space-4) * var(--ds-dir) * var(--way, 1)));
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade var(--ds-motion-duration-slow) var(--ds-motion-easing-standard) backwards;
+  }
+  .rise-in,
+  dialog[open] {
+    animation: rise var(--ds-motion-duration-slow) var(--ds-motion-easing-enter) backwards;
+  }
+  dialog[open]::backdrop {
+    animation: fade var(--ds-motion-duration-slow) var(--ds-motion-easing-standard) backwards;
+  }
+  /* Leaving is a short fade; the dialog stays in place until it ends. */
+  dialog,
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--ds-motion-duration-fast) var(--ds-motion-easing-exit),
+      display var(--ds-motion-duration-fast) allow-discrete,
+      overlay var(--ds-motion-duration-fast) allow-discrete;
+  }
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+  .is-leaving > * {
+    animation: fade-out var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) forwards;
+  }
+
+  /* From page to page: the new one fades in and travels along the reading direction; back comes from
+     the other side (components/layout/SiteShell.tsx names it). The header stays still. */
+  @view-transition {
+    navigation: auto;
+  }
+  html:not(.theme-reveal) .site-header {
+    view-transition-name: site-header;
+  }
+  :root:active-view-transition-type(back) {
+    --way: -1;
+  }
+  ::view-transition-old(root) {
+    animation: fade-out var(--ds-motion-duration-fast) var(--ds-motion-easing-exit) both;
+  }
+  ::view-transition-new(root) {
+    animation: screen var(--ds-motion-duration-slow) var(--ds-motion-easing-enter) both;
+  }
+
+  /* The theme: the new one is uncovered by a circle that grows from the pressed control. */
+  .theme-reveal::view-transition-old(root) {
+    animation: none;
+  }
+  .theme-reveal::view-transition-new(root) {
+    animation: reveal var(--ds-motion-duration-slower) var(--ds-motion-easing-standard) both;
+    mix-blend-mode: normal;
   }
 }
 @media (prefers-reduced-motion: reduce) {

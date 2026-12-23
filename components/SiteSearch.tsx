@@ -60,7 +60,7 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
         aria-label={d.open}
         // A click on the dimmed page (the dialog's own backdrop) closes it.
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-        className="mx-auto mt-4 w-[calc(100%-2rem)] max-w-[40rem] rounded-sheet bg-ds-raised p-0 text-ds-fg shadow-ds-overlay backdrop:bg-ds-scrim sm:mt-24"
+        className="on-raised mx-auto mt-4 w-[calc(100%-2rem)] max-w-[40rem] rounded-sheet bg-ds-raised p-0 text-ds-fg shadow-ds-overlay backdrop:bg-ds-scrim sm:mt-24"
       >
         <div className="flex max-h-[80dvh] flex-col p-4">
           <div className="flex items-center gap-2">

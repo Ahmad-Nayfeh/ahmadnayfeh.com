@@ -23,6 +23,12 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
         ))}
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/fonts/fonts.css" />
+        {/* Going back in the history: the page arrives from the other side (globals.css, Motion). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `addEventListener("pagereveal",function(e){try{if(e.viewTransition&&navigation.activation.navigationType==="traverse")e.viewTransition.types.add("back")}catch(_){}})`,
+          }}
+        />
         <link rel="alternate" type="application/rss+xml" title="Ahmad Nayfeh - Notebook" href="/feed.xml" />
       </head>
       <body className="antialiased">

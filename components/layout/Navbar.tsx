@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { Menu, X, FileDown } from "lucide-react"
 import SiteSearch from "@/components/SiteSearch"
 import ThemeToggle from "@/components/ThemeToggle"
+import { motion } from "@/app/ds/tokens"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { localePath, otherLocalePath, t, type Locale } from "@/i18n"
@@ -22,6 +23,8 @@ function isActivePath(pathname: string, path: string) {
  */
 export default function Navbar({ locale }: { locale: Locale }) {
   const [isOpen, setIsOpen] = useState(false)
+  // Kept on the page for a moment after closing, while it fades out.
+  const [shown, setShown] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
   const d = t(locale)
@@ -37,6 +40,12 @@ export default function Navbar({ locale }: { locale: Locale }) {
   useEffect(() => {
     setIsOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (isOpen) return setShown(true)
+    const timer = setTimeout(() => setShown(false), motion.duration.fast)
+    return () => clearTimeout(timer)
+  }, [isOpen])
 
   // While the menu is open: Escape closes it and the page behind does not scroll.
   useEffect(() => {
@@ -72,7 +81,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
         <div className="flex items-center gap-2 lg:gap-8">
           <button
             type="button"
-            className="btn btn-icon -ms-3 lg:hidden"
+            className="btn btn-icon -ms-2 lg:hidden"
             onClick={() => setIsOpen((o) => !o)}
             aria-expanded={isOpen}
             ref={menuButton}
@@ -107,10 +116,10 @@ export default function Navbar({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {isOpen && (
-        <div className="lg:hidden">
+      {(isOpen || shown) && (
+        <div className={cn("lg:hidden", !isOpen && "is-leaving pointer-events-none")} inert={!isOpen}>
           <button type="button" tabIndex={-1} aria-hidden onClick={() => setIsOpen(false)} className="fade-in absolute inset-x-0 top-full h-screen w-full cursor-default bg-ds-scrim" />
-          <nav id="mobile-nav" aria-label={d.footer.pages} className="on-raised fade-in absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
+          <nav id="mobile-nav" aria-label={d.footer.pages} className="on-raised rise-in absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
             <ul className="wrap pb-6 pt-2">
               {nav.map((item) => {
                 const active = isActivePath(pathname, item.path)
@@ -124,10 +133,10 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 )
               })}
               <li className="mt-4 sm:hidden">
-                <ThemeToggle locale={locale} className="flex w-full" />
+                <ThemeToggle locale={locale} className="!grid w-full" />
               </li>
               <li className="mt-4">
-                <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full">
+                <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                   <FileDown size={16} aria-hidden />
                   {d.cv}
                 </a>

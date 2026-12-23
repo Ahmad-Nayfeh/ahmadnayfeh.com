@@ -146,12 +146,18 @@ The site follows the owner's shared design system, **Sakina** (repository `Ahmad
 **Rules that matter most here.**
 
 - One `btn-primary` per page: the main action. Everything else is secondary or text.
+- The page is grey and cards are white (dark: near-black and grey). Never put a card on a card. Neutral buttons, chips and fields take their fill from `--ctl` and `--ctl-field`: white on the page, grey inside a `card` or `on-surface` area.
+- Buttons are 40 high (48 to the finger) and as wide as their text. Nothing changes size when pressed.
 - No borders, dividers, shadows, gradients or glow. Group with a `card` or with space. Never a card inside a card.
 - Colours and sizes come from the tokens. The check fails on a raw colour or size.
 - Layout changes only at 600, 840 and 1200 px (`sm`, `md`, `lg`).
 - `start`/`end`, never `left`/`right`. Arrows that point sideways get `rtl:-scale-x-100`. A writing keeps its own direction, whatever the page's.
 - Headings in the display face only at 18 px or larger; no letter-spacing on Arabic.
 - App pages all use the site's look. The own-colour pages of Voxa, Tayyar and Munazara were removed with the adoption.
+
+**Motion** (design system 1.3.1, all in `app/globals.css`, section "Motion", no library). A theme change is a circle that grows from the pressed control (`components/ThemeToggle.tsx`); a new page fades in and travels 16 px in the reading direction, and from the other side when going back; the menu and the search box rise and leave with a short fade; controls answer a press with colour. Only opacity, movement and a clip on a snapshot are animated. "Reduce motion" switches all of it off.
+
+**Site icon.** The letter noon, from the design system (`app/icon.svg`; `scripts/og.mjs` makes `public/apple-touch-icon.png` from it, because the PNG files of version 1.3.1 are broken). App icons come from each app.
 
 **Theme.** System, light or dark, with system as the default (`components/ThemeToggle.tsx`). It is in the header, in the phone menu and at the end of every page.
 
