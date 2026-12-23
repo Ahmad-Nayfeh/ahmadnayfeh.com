@@ -134,8 +134,8 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
       {detail.screenshots.length > 0 && (
         <section id="screens" className={detail.video ? section : "wrap"}>
           <SectionTitle title={d.appPage.screens} />
-          {wides.length > 0 && <Shots shots={wides} locale={locale} className={wides.length === 1 ? "max-w-4xl grid-cols-1" : "grid-cols-1 md:grid-cols-2"} />}
-          {phones.length > 0 && <Shots shots={phones} locale={locale} className={`grid-cols-2 md:grid-cols-3 lg:grid-cols-4 ${wides.length > 0 ? "mt-4 md:mt-6" : ""}`} />}
+          {wides.length > 0 && <Shots wide shots={wides} locale={locale} className={wides.length === 1 ? "max-w-4xl grid-cols-1" : "sm:grid-cols-2"} />}
+          {phones.length > 0 && <Shots shots={phones} locale={locale} className={`${phones.length === 1 ? "grid-cols-2" : "sm:grid-cols-2"} md:grid-cols-3 lg:grid-cols-4 ${wides.length > 0 ? "mt-4 md:mt-6" : ""}`} />}
         </section>
       )}
 
@@ -258,12 +258,19 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
   )
 }
 
-/** Screenshots: each on its own soft tile, so a light screen keeps an edge on a light page. */
-function Shots({ shots, locale, className }: { shots: AppShot[]; locale: Locale; className: string }) {
+/**
+ * Screenshots: each on its own soft tile, so a light screen keeps an edge on a light page.
+ * On a phone they are one strip to swipe, so that the text below is not many screens away.
+ */
+function Shots({ shots, locale, wide, className }: { shots: AppShot[]; locale: Locale; wide?: boolean; className: string }) {
+  const strip = shots.length > 1
   return (
-    <div className={`grid items-start gap-4 md:gap-6 ${className}`}>
+    <div
+      {...(strip ? { role: "group", tabIndex: 0, "aria-label": t(locale).appPage.screens } : {})}
+      className={`${strip ? "shot-strip sm:grid" : "grid"} items-start gap-4 md:gap-6 ${className}`}
+    >
       {shots.map((s) => (
-        <figure key={s.src} className="card p-2 md:p-4">
+        <figure key={s.src} className={`card p-2 md:p-4 ${strip ? `shrink-0 snap-center sm:w-auto ${wide ? "w-[86%]" : "w-[62%]"}` : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={s.src} alt={s.caption[locale]} {...imageSize(s.src)} loading="lazy" className="h-auto w-full rounded-control" />
           <figcaption className="mt-2 text-ds-ui text-ds-fg-secondary">{s.caption[locale]}</figcaption>

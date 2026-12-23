@@ -54,10 +54,14 @@ for c in ("enter", "clock -e hhmm 0930", "battery -e level 100 -e plugged false"
     sh(f"am broadcast -a com.android.systemui.demo -e command {c}")
 
 
-def home():
+def home(tab="nav_videos"):
+    """Opens the app on a tab (it remembers the last one). The update offer is put off."""
     sh(f"am force-stop {APP}")
     sh(f"am start -W -n {APP}/.MainActivity")
     time.sleep(6)
+    if "لاحقًا" in dump():
+        tap("text", "لاحقًا")
+    tap("resource-id", tab)
 
 
 for mode in ("no", "yes"):
@@ -86,8 +90,7 @@ open("shots/player-controls.png", "wb").write(adb("exec-out", "screencap", "-p",
 shot("player-later")
 
 # A song, then its full screen.
-home()
-tap("resource-id", "nav_music")
+home("nav_music")
 tap("text", "أصوات")
 shot("songs")
 tap("text", "مطر على النافذة")

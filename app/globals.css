@@ -147,6 +147,14 @@
     border-color: var(--ds-border-strong);
   }
 
+  /* A row to swipe on phones; the pages turn it into a grid from 600 px (sm:grid). It reaches the
+     screen's edges, so a cut picture shows that there is more. */
+  .shot-strip {
+    @apply -mx-4 flex snap-x snap-mandatory overflow-x-auto px-4 pb-2 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+
   /* The clear mark the browser draws in search boxes: Escape and the buttons beside the box do this. */
   .field::-webkit-search-cancel-button {
     display: none;
