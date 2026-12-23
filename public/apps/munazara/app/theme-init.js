@@ -3,6 +3,6 @@ try {
   var th = localStorage.getItem('munazara.theme');
   if (th === 'light' || th === 'dark') {
     document.documentElement.setAttribute('data-theme', th);
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = th === 'dark' ? '#0f0e0c' : '#fcfbf9'; });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = th === 'dark' ? '#0f0e0c' : '#f0efeb'; });
   }
 } catch (e) { /* storage unavailable: follow the device */ }
