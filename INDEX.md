@@ -5,6 +5,7 @@
 | `AGENTS.md`, `CLAUDE.md` | Rules for agents; pointer to them |
 | `README.md` | How the site works: addresses, publishing an app, the admin page, design |
 | `docs/design-history.md` | The look before the design system, and the earlier check rounds |
+| `docs/owner-steps.md` | The one list of steps only the owner can do |
 | `docs/migration/` | The move to this domain (November 2026) and the owner's steps |
 | `app/(en)/`, `app/(ar)/ar/` | Routes of each language (thin; each calls a view) |
 | `app/globals.css` | Theme entry file and shared classes |
@@ -26,7 +27,6 @@
 | `scripts/og.mjs` | Makes the sharing cards in `public/og/` |
 | `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
 | `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |
-| `scripts/app-shots/`, `.github/workflows/app-shots.yml` | Takes the pictures of Reel's page in an Android emulator (run by hand from Actions) |
 | `scripts/notebook/` | Article drafts (switched off) |
 | `ds.config.json`, `design-system/`, `public/fonts/` | Design system: configuration, check tool, fonts |
 | `public/apps/<app>/` | Downloads, update files and running web apps, published by each app |
