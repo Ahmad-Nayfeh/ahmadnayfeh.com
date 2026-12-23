@@ -9,6 +9,8 @@ Read `INDEX.md` for the file you need, and `README.md` for how things work.
 - Never delete or rename an address people may have: downloads, `latest.json`, `public/.well-known/assetlinks.json`, `/apps/marathon/join/`.
 - Text: plain words, "-" instead of a long dash, both languages for every page (`*.ar.*`). Nothing sensitive about the owner's employer, no money figures.
 - Steps only the owner can do go in `docs/NEEDS-AHMAD.md`, nowhere else, after checking you cannot do them yourself.
+- After an update that visitors of the site will notice, rewrite `content/whats-new.ts` (new `version`, three to five plain lines, no technical words). Small fixes and app releases do not change it.
+- Improvements are general: features, quality, speed and reliability, not only looks.
 - Update `INDEX.md` in the same commit as any file you add, move or delete outside `public/apps/`.
 
 ## Design system

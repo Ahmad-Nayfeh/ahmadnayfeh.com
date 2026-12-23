@@ -93,7 +93,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           <a href={localePath(locale, "/")} dir="ltr" className="inline-flex min-h-12 items-center text-ds-label font-semibold">
             ahmadnayfeh<span className="font-normal text-ds-fg-tertiary">.com</span>
           </a>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label={d.footer.pages}>
+          <nav className="hidden items-center gap-6 lg:flex">
             {nav.map((item) => {
               const active = isActivePath(pathname, item.path)
               return (
@@ -119,7 +119,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
       {(isOpen || shown) && (
         <div className={cn("lg:hidden", !isOpen && "is-leaving pointer-events-none")} inert={!isOpen}>
           <button type="button" tabIndex={-1} aria-hidden onClick={() => setIsOpen(false)} className="fade-in absolute inset-x-0 top-full h-screen w-full cursor-default bg-ds-scrim" />
-          <nav id="mobile-nav" aria-label={d.footer.pages} className="on-raised rise-in absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
+          <nav id="mobile-nav" className="on-raised rise-in absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
             <ul className="wrap pb-6 pt-2">
               {nav.map((item) => {
                 const active = isActivePath(pathname, item.path)

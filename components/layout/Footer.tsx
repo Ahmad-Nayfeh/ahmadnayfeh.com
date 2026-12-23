@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site"
+import WhatsNew from "@/components/WhatsNew"
 import ThemeToggle from "@/components/ThemeToggle"
 import { dirOf, localePath, otherLocale, ownerName, t, type Locale } from "@/i18n"
 
@@ -57,6 +58,9 @@ export default function Footer({ locale }: { locale: Locale }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <WhatsNew locale={locale} />
+              </li>
             </ul>
           </div>
         </div>
