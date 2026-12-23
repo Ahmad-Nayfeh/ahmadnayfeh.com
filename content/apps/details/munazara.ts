@@ -9,20 +9,20 @@ export const detail: AppDetail = {
   },
   intro: {
     en: "A debate between two people in which every argument is numbered premises and a conclusion. The other side can only reply with the classical moves of debate, and every argument ends in a decision: ilzam (your opponent granted everything) or ifham (you could not prove what was denied).",
-    ar: "مناظرة بين اثنين، كل حجة فيها مقدماتٌ مرقّمة ونتيجة. لا يردّ الطرف الآخر إلا بالردود المعروفة في آداب المناظرة، وكل حجة تنتهي بحكم: إلزام (سلّم خصمك بكل شيء) أو إفحام (عجزت عن إثبات ما مُنع).",
+    ar: "مناظرة بين اثنين، كل حجة فيها مقدماتٌ مرقّمة ونتيجة. لا يردّ الطرف الآخر إلا بالردود المعروفة في آداب المناظرة، وكل حجة تنتهي بحكم: إلزام (سلّم الخصم بكل شيء) أو إفحام (عجز صاحب الحجة عن إثبات ما مُنع).",
   },
   facts: [
     { en: "Free", ar: "مجاني" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
     { en: "Sign in with Google or email", ar: "دخول بحساب Google أو بالبريد" },
-    { en: "An assistant arranges your argument", ar: "مساعدٌ يرتّب حجتك" },
+    { en: "An assistant arranges your argument", ar: "مساعدٌ يرتّب الحجة" },
     { en: "Public or private debates", ar: "مناظرات عامة أو خاصة" },
-    { en: "A notification when your opponent replies", ar: "إشعارٌ حين يردّ خصمك" },
-    { en: "Practise against a bot, beginner or advanced, no account needed", ar: "تدرّبْ مع خصمٍ آلي، مبتدئاً أو متقدّماً، بلا حساب" },
+    { en: "A notification when your opponent replies", ar: "إشعارٌ حين يردّ الخصم" },
+    { en: "Practise against a bot, beginner or advanced, no account needed", ar: "تدريب مع خصمٍ آلي، بمستويين، بلا حساب" },
   ],
   downloads: [
     {
-      label: { en: "Download the app (APK)", ar: "نزّل التطبيق (APK)" },
+      label: { en: "Download the app (APK)", ar: "تنزيل التطبيق (APK)" },
       href: "munazara.apk",
       release: ".",
       kind: "apk",
@@ -32,17 +32,17 @@ export const detail: AppDetail = {
       note: { en: "Android 7 or newer, with Chrome", ar: "أندرويد 7 فأحدث، مع متصفح Chrome" },
     },
     {
-      label: { en: "Try it in the browser (no account)", ar: "جرّبه في المتصفح دون حساب" },
+      label: { en: "Try it in the browser (no account)", ar: "تجربة في المتصفح بلا حساب" },
       href: "preview/",
       kind: "open",
     },
   ],
   features: [
     {
-      title: { en: "Write freely; it becomes an argument", ar: "اكتب بحرية، فتصير حجة" },
+      title: { en: "Write freely; it becomes an argument", ar: "كتابة حرّة تصير حجة" },
       body: {
         en: "Write your reasoning as you would to a friend. The assistant proposes numbered premises in your own words; you edit them and send. The conclusion is never typed: it is exactly what you set out to prove, so nobody can quietly prove something weaker.",
-        ar: "اكتب حجتك كما تكتبها لصاحبك، فيقترح المساعد مقدماتٍ مرقّمة بكلماتك أنت، وتعدّلها ثم ترسل. والنتيجة لا تُكتب: هي بالضبط ما تريد إثباته، فلا يستطيع أحد أن يثبت شيئاً أضعف ويوهم أنه أثبت دعواه.",
+        ar: "تُكتب الحجة كما في رسالة إلى صديق، فيقترح المساعد مقدماتٍ مرقّمة بالكلمات نفسها، ثم تُعدَّل وتُرسل. والنتيجة لا تُكتب: هي بالضبط المطلوب إثباته، فلا يستطيع أحد أن يثبت شيئاً أضعف ويوهم أنه أثبت دعواه.",
       },
     },
     {
@@ -56,14 +56,14 @@ export const detail: AppDetail = {
       title: { en: "Every argument is decided", ar: "كل حجة تُحسم" },
       body: {
         en: "Ilzam: your opponent granted every premise and that the conclusion follows. Ifham: a premise was denied and you did not prove it in time. Or it stops at a principle one side finds self-evident and the other rejects, and the real disagreement becomes clear.",
-        ar: "إلزام: سلّم خصمك بكل المقدمات وبلزوم النتيجة. إفحام: مُنعت مقدمة فلم تُثبتها في المهلة. أو تتوقف عند أصلٍ يراه أحدكما بديهياً ويرفضه الآخر، فيتضح موضع الخلاف الحقيقي.",
+        ar: "إلزام: سلّم الخصم بكل المقدمات وبلزوم النتيجة. إفحام: مُنعت مقدمة فلم تَثبت في المهلة. أو تتوقف عند أصلٍ يراه أحد الطرفين بديهياً ويرفضه الآخر، فيتضح موضع الخلاف الحقيقي.",
       },
     },
     {
       title: { en: "No escaping by silence", ar: "لا هروب بالسكوت" },
       body: {
         en: "Each reply has a deadline (1, 3 or 7 days). What waits on your opponent and gets no reply stands; what waits on you and you don't do falls, and the result says it was decided by silence. You can also charge your opponent with a contradiction between two of their statements.",
-        ar: "لكل ردّ مهلة (يوم أو ثلاثة أو سبعة). ما ينتظر خصمك ولم يردّ عليه يثبت، وما ينتظرك ولم تفعله يسقط، ويُكتب في النتيجة أنه حُسم بالسكوت. ويمكنك أن تتهم خصمك بالتناقض بين قولين له.",
+        ar: "لكل ردّ مهلة (يوم أو ثلاثة أو سبعة). ما ينتظر الخصم بلا ردّ يثبت، وما ينتظر صاحب الحجة بلا ردّ يسقط، ويُكتب في النتيجة أنه حُسم بالسكوت. ويمكن اتهام الخصم بالتناقض بين قولين له.",
       },
     },
     {
@@ -81,31 +81,31 @@ export const detail: AppDetail = {
       },
     },
     {
-      title: { en: "See what the result hangs on", ar: "اعرف ما يتوقف عليه الحكم" },
+      title: { en: "See what the result hangs on", ar: "ما يتوقف عليه الحكم" },
       body: {
         en: "The balance shows how much of each argument stands and names the points that would change the outcome if they fell. It is worked out from the rules alone, with no opinion in it. The map draws every argument with its premises, and tapping one takes you to it.",
-        ar: "يبيّن «ميزان المناظرة» كم ثبت من كل حجة، ويسمّي المسائل التي لو سقطت لتغيّرت النتيجة. وهو محسوب من القواعد وحدها، لا رأي فيه. وترسم الخريطة كل حجة بمقدماتها، وبضغطة تنتقل إليها.",
+        ar: "يبيّن «ميزان المناظرة» كم ثبت من كل حجة، ويسمّي المسائل التي لو سقطت لتغيّرت النتيجة. وهو محسوب من القواعد وحدها، لا رأي فيه. وترسم الخريطة كل حجة بمقدماتها، وضغطةٌ عليها تنقل إلى موضعها.",
       },
     },
     {
-      title: { en: "Review, keep and share", ar: "راجع واحفظ وشارك" },
+      title: { en: "Review, keep and share", ar: "مراجعة وحفظ ومشاركة" },
       body: {
         en: "When a debate is decided you see why it ended that way, what you did well and what to do differently next time. Watch any debate step by step, as it stood after each move. Copy the whole debate as text, print it, or share a link to a single premise. What you are writing is kept on your device until you send it.",
-        ar: "حين تُحسم المناظرة ترى لماذا انتهت هكذا، وما أحسنتَ فيه وما تفعله في المرة القادمة. وشاهد أي مناظرة خطوة بخطوة، كما كانت بعد كل ردّ. انسخ المناظرة كلها نصاً، أو اطبعها، أو شارك رابطاً إلى مقدمة بعينها. وما تكتبه محفوظ على جهازك حتى ترسله.",
+        ar: "بعد الحسم يظهر لماذا انتهت المناظرة هكذا، وما كان جيداً وما يحسن تغييره في المرة القادمة. ويمكن عرض أي مناظرة خطوة بخطوة، كما كانت بعد كل ردّ، ونسخها نصاً، وطباعتها، ومشاركة رابط إلى مقدمة بعينها. والمكتوب محفوظ على الجهاز حتى يُرسل.",
       },
     },
     {
-      title: { en: "Learn as you debate", ar: "تتعلّم وأنت تناظر" },
+      title: { en: "Learn as you debate", ar: "التعلّم أثناء المناظرة" },
       body: {
         en: "Practise against a bot first, at a beginner or advanced level. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
-        ar: "تدرّب أولاً مع خصم آلي، مبتدئاً أو متقدّماً. وفي مناظراتك الحقيقية يشرح لك المدرّب ما ينتظرك ومعنى كل ردّ، حتى تخفيه. اضغط على مصطلح مثل «إلزام» أو «إفحام» لتقرأ معناه، وافتح «المجرى» لتتبّع المناظرة خطوةً خطوة.",
+        ar: "البداية تدريب مع خصم آلي بمستويين. وفي المناظرات الحقيقية يشرح المدرّب ما ينتظرك ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
       },
     },
     {
-      title: { en: "Build the strongest case", ar: "ابنِ أقوى حجة" },
+      title: { en: "Build the strongest case", ar: "بناء أقوى حجة" },
       body: {
-        en: "Before you open a debate, list the routes to your claim, pick the strongest and say why. The composer flags absolute words that one counterexample would defeat, and marks a premise that several of your arguments rest on. At the end, the verdict also shows what still stands of each side, not only who won.",
-        ar: "قبل أن تفتح المناظرة، اكتب الطرق إلى دعواك واختر أقواها وقل لماذا. وينبّهك المحرّر إلى الألفاظ العامّة التي يسقطها مثال واحد، وإلى المقدمة التي تقوم عليها أكثر من حجة لك. وفي النهاية يبيّن الحكم ما ثبت من كلام كل طرف، لا مَن فاز فقط.",
+        en: "Before you open a debate, list the routes to your claim, pick the strongest and say why. The composer flags absolute words that one counterexample would defeat, warns when an argument repeats its conclusion or never reaches it, and marks a premise that several of your arguments rest on. At the end, the verdict also shows what still stands of each side, not only who won.",
+        ar: "قبل فتح المناظرة تُكتب الطرق إلى الدعوى ويُختار أقواها مع السبب. وينبّه المحرّر إلى الألفاظ العامّة التي يسقطها مثال واحد، وإلى حجة تكرّر نتيجتها أو لا تصل إليها، وإلى مقدمة تقوم عليها أكثر من حجة. وفي النهاية يبيّن الحكم ما ثبت من كلام كل طرف، لا مَن فاز فقط.",
       },
     },
   ],
@@ -132,7 +132,7 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/munazara/practice.webp",
-      caption: { en: "Practice against a bot, beginner or advanced, no account", ar: "تدرّب مع خصم آلي، مبتدئاً أو متقدّماً، بلا حساب" },
+      caption: { en: "Practice against a bot, beginner or advanced, no account", ar: "تدريب مع خصم آلي بمستويين، بلا حساب" },
       shape: "phone",
     },
     {
