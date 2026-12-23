@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'my0keg62';
-const ASSETS = ["./","./assets/index-D3by37uT.js","./assets/index-K72nyitG.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
+const VERSION = 'my0l3gzr';
+const ASSETS = ["./","./assets/index-C9IIE0JQ.js","./assets/index-ULIA79nd.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
@@ -15,7 +15,12 @@ self.addEventListener('fetch', (e) => {
   const isPage = req.mode === 'navigate';
   if (isPage) {
     // pages: network first (updates show at once), cached copy when offline
-    e.respondWith(fetch(req).catch(() => caches.match('./index.html')));
+    // (or when the network takes too long, or the server fails)
+    e.respondWith(new Promise((done) => {
+      const kept = () => caches.match('./index.html');
+      const late = setTimeout(() => kept().then((r) => { if (r) done(r); }), 4000);
+      fetch(req).then(async (r) => done(r.status >= 500 ? (await kept()) || r : r), async () => done((await kept()) || Response.error())).finally(() => clearTimeout(late));
+    }));
     return;
   }
   // ignoreVary: every file is one fixed version, and some hosts send `Vary: Origin`, which would miss the stored copy
