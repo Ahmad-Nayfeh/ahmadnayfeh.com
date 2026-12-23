@@ -76,15 +76,15 @@ export const detail: AppDetail = {
     {
       title: { en: "Subtitles and audio tracks", ar: "ترجمة وصوتيات" },
       body: {
-        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time.",
-        ar: "اختر مسار الصوت والترجمة، أو حمّل ‎.srt و‎.ass و‎.vtt، وتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف الذي تحمّله يعود مع الفيديو في المرة القادمة.",
+        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time. Or choose one folder for your subtitles, and the file named like the video loads by itself.",
+        ar: "اختر مسار الصوت والترجمة، أو حمّل ‎.srt و‎.ass و‎.vtt، وتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف الذي تحمّله يعود مع الفيديو في المرة القادمة. أو اختر مجلدًا واحدًا لترجماتك، فيُحمَّل الملف الذي يحمل اسم الفيديو وحده.",
       },
     },
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع جوالك.",
+        en: "Speed from 0.25× to 4×, a sleep timer that can end with the video, skipping silent parts, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع جوالك.",
       },
     },
     {
