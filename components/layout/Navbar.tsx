@@ -1,5 +1,6 @@
 "use client"
 
+import { flushSync } from "react-dom"
 import { useState, useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { Menu, X, FileDown, Mail } from "lucide-react"
@@ -82,7 +83,12 @@ export default function Navbar({ locale }: { locale: Locale }) {
           <button
             type="button"
             className="btn btn-icon -ms-2 lg:hidden"
-            onClick={() => setIsOpen((o) => !o)}
+            onClick={(e) => {
+              // Opened with the keyboard (no pointer): the next stop is the menu, not the rest of the bar.
+              const byKeyboard = e.detail === 0
+              flushSync(() => setIsOpen((o) => !o))
+              if (byKeyboard && !isOpen) document.querySelector<HTMLElement>("#mobile-nav a")?.focus()
+            }}
             aria-expanded={isOpen}
             ref={menuButton}
             aria-controls="mobile-nav"
