@@ -96,8 +96,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Learn as you debate", ar: "التعلّم أثناء المناظرة" },
       body: {
-        en: "Start with three quick exercises: “Where is the flaw?”, “Which reply fits?” and “What is missing?”. Then practise against a bot on a topic you choose, at a beginner or advanced level. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
-        ar: "البداية ثلاثة تمارين سريعة: «أين الخلل؟» و«ما الردّ الأنسب؟» و«ما المقدمة الناقصة؟»، ثم تدريب مع خصم آلي بمستويين وفي موضوع من اختيار المستخدم. وفي المناظرات الحقيقية يشرح المدرّب المطلوب ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
+        en: "Start with three quick exercises: “Where is the flaw?”, “Which reply fits?” and “What is missing?”. Then practise against a bot on a topic you choose, at a beginner or advanced level; some of its arguments hide a weak premise for you to find. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
+        ar: "البداية ثلاثة تمارين سريعة: «أين الخلل؟» و«ما الردّ الأنسب؟» و«ما المقدمة الناقصة؟»، ثم تدريب مع خصم آلي بمستويين وفي موضوع من اختيار المستخدم، وفي بعض حججه مقدمة ضعيفة يُطلب اكتشافها. وفي المناظرات الحقيقية يشرح المدرّب المطلوب ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
       },
     },
     {
