@@ -570,9 +570,13 @@
 .prose .code-block:has(.code-more) pre {
   margin-bottom: 0;
 }
+/* Every button and field on the pages needs scripts; without them only the links are shown. */
 @media (scripting: none) {
-  .code-more {
-    display: none;
+  button,
+  .segments,
+  :has(> .field-search),
+  .needs-script {
+    display: none !important;
   }
 }
 .prose pre code {
@@ -770,7 +774,10 @@ html:not(.theme-reveal) .site-header {
   }
   /* Paper cannot scroll: long code wraps, and nothing is cut across two pages when it fits in one. */
   .prose pre code,
+  .prose .code-block pre code,
   .prose pre code * {
+    width: auto;
+    padding-inline-end: 0;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

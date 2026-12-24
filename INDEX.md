@@ -21,7 +21,7 @@
 | `components/home/`, `components/apps/`, `components/admin/` | Parts of the home page, app cards, the admin panel |
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
-| `tests/` | `pnpm test`: the writing form's files, the admin page's saves, the search, the settings file, the covers. `pnpm check` runs them with every other check |
+| `tests/` | `pnpm test`: the writing form's files, the admin page's saves, the search, the settings file, the covers, no commands in Arabic texts. `pnpm check` runs them with every other check |
 | `components/demos/BearingDemo.tsx`, `lib/cnn.ts` | The experiment on the page of the bearing project: the trained network in the browser, and noise to mislead it. `model.bin` (weights as int8, batch normalisation folded in) and `signals.bin` (one test window per class) are in `public/images/projects/ai-bearing-diagnosis/` |
 | `components/demos/FrequencyDemo.tsx`, `lib/fft.ts` | The experiment on the page of the Frequency Decomposition Explorer: a picture taken apart by frequency, in the browser |
 | `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |

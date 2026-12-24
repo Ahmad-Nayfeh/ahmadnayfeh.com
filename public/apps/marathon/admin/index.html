@@ -121,7 +121,7 @@
   <section class="gate" id="gate" hidden>
     <img src="../img/icon.svg" alt="">
     <h1>لوحة إدارة المنصة</h1>
-    <p class="muted">لمدير منصة ماراثون القراءة فقط. ادخل بحساب Google المخصص للإدارة.</p>
+    <p class="muted">لمدير منصة ماراثون القراءة فقط. الدخول بحساب Google المخصص للإدارة.</p>
     <button class="gbtn" id="btn-google">
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
       الدخول بحساب Google
@@ -296,7 +296,7 @@ onAuthStateChanged(auth, (user) => {
   show("who");
   if (email !== ADMIN || !user.emailVerified) {
     show("gate"); show("dash", false);
-    $("gate-msg").innerHTML = `<span class="err">الحساب ${esc(email || "الحالي")} ليس حساب مدير المنصة.</span> اخرج وادخل بحساب ${esc(ADMIN)}.`;
+    $("gate-msg").innerHTML = `<span class="err">الحساب ${esc(email || "الحالي")} ليس حساب مدير المنصة.</span> يلزم الخروج ثم الدخول بحساب ${esc(ADMIN)}.`;
     return;
   }
   show("gate", false);
@@ -432,7 +432,7 @@ function books() {
     <div class="card"><div class="table-wrap"><table><thead><tr><th>العنوان</th><th>المؤلف</th><th>أسماء أخرى</th><th>المجموعات</th><th></th></tr></thead><tbody>
       ${list.slice(0, 300).map((b) => `<tr class="row" data-id="${esc(b.id)}"><td><b>«${esc(b.title)}»</b></td><td>${esc(b.author)}</td><td class="small muted">${esc((b.aliases || []).join("، "))}</td>
         <td class="num">${new Set(data.allChallenges.filter((c) => c.bookId === b.id).map((c) => c.gid)).size}</td><td>${b.status === "pending" ? '<span class="pill">بانتظار المراجعة</span>' : ""}</td></tr>`).join("")
-        || `<tr><td colspan="5" class="empty">${bookFilter === "all" && !q ? "اكتب عنواناً أو مؤلفاً للبحث في الفهرس." : "لا نتائج."}</td></tr>`}
+        || `<tr><td colspan="5" class="empty">${bookFilter === "all" && !q ? "البحث في الفهرس بالعنوان أو المؤلف." : "لا نتائج."}</td></tr>`}
     </tbody></table></div></div>`;
   $("bq").oninput = () => {
     clearTimeout(books.h);
@@ -525,7 +525,7 @@ function bookDoc(b) {
     status: b.status, mergedInto: b.mergedInto ?? null, createdBy: b.createdBy ?? auth.currentUser.uid, createdAt: b.createdAt || Date.now() };
 }
 async function saveBook(id, title, author, aliases, pages, prev) {
-  if (!title || !author) throw { message: "اكتب العنوان والمؤلف." };
+  if (!title || !author) throw { message: "العنوان والمؤلف مطلوبان." };
   const b = { ...(prev || {}), id: id || newId("b_"), title, author, pages, status: "verified",
     aliases: [...new Map(aliases.filter((a) => a && normalize(a) !== normalize(title)).map((a) => [normalize(a), a])).values()] };
   await setDoc(doc(db, "books", b.id), bookDoc(b));
@@ -544,8 +544,8 @@ function openBook(id) {
     <label class="field"><span>عدد الصفحات</span><input id="f-pages" inputmode="numeric" value="${esc(b?.pages ?? "")}"></label>
     ${b ? `<p class="small muted">تقرؤه ${new Set(data.allChallenges.filter((c) => c.bookId === b.id).map((c) => c.gid)).size} مجموعة. الحفظ يحدّث العنوان والمؤلف فيها كلها.</p>` : ""}
     <div class="row-actions"><button class="btn-a" id="f-save">${b?.status === "pending" ? "حفظ واعتماد" : "حفظ"}</button>${b ? '<button class="btn-d" id="f-del">حذف من الفهرس</button>' : ""}</div>
-    ${b ? `<div class="card"><h2>دمجه في كتاب آخر</h2><p class="small muted">اختر النسخة التي تبقى: يصبح هذا الكتاب اسماً آخر لها، وتنتقل إليها كل المجموعات.</p>
-      <label class="field"><input id="m-q" placeholder="ابحث في الفهرس"></label><div id="m-res"></div></div>` : ""}`);
+    ${b ? `<div class="card"><h2>دمجه في كتاب آخر</h2><p class="small muted">بعد اختيار النسخة التي تبقى يصبح هذا الكتاب اسماً آخر لها، وتنتقل إليها كل المجموعات.</p>
+      <label class="field"><input id="m-q" placeholder="بحث في الفهرس"></label><div id="m-res"></div></div>` : ""}`);
   $("f-save").onclick = async () => {
     const title = val("f-title"), author = val("f-author"), aliases = val("f-aliases").split(/[,،;؛]/).map((s) => s.trim()).filter(Boolean), pages = parseInt(val("f-pages")) || null;
     if (!b && title) await findBooks(title).catch(() => []);
@@ -652,7 +652,7 @@ function openGroup(id) {
       ${chs.map((c) => { const st = today < c.start ? "قادم" : today > c.end ? "منتهٍ" : "جارٍ"; return `<tr><td><b>«${esc(c.title)}»</b><div class="muted small">${esc(c.author || "")}</div></td>
         <td>${esc(fmtDate(c.start))} – ${esc(fmtDate(c.end))}</td><td><span class="pill${st === "جارٍ" ? " ok" : " dim"}">${st}</span></td>
         <td class="num">${g.finishes.filter((f) => f.challengeId === c.id).length}</td><td><button class="chip-btn" data-delc="${esc(c.id)}">حذف</button></td></tr>`; }).join("") || '<tr><td colspan="5" class="empty">لا كتب.</td></tr>'}
-    </tbody></table></div><p class="small muted">لإضافة كتاب أو تعديل تواريخه افتح المجموعة من التطبيق (لوحة الإدارة ← المجموعات).</p></div>`);
+    </tbody></table></div><p class="small muted">إضافة كتاب أو تعديل تواريخه من صفحة المجموعة في التطبيق (لوحة الإدارة ← المجموعات).</p></div>`);
 
   $("g-save").onclick = () => {
     const mpp = parseInt(val("g-mpp")), bonus = parseInt(val("g-bonus"));
@@ -751,7 +751,7 @@ function openUser(uid) {
   };
   $("u-del").onclick = () => {
     if (uid === auth.currentUser.uid) return toast("لا يمكنك حذف بيانات حسابك من هنا.", true);
-    if (owns.length) return toast(`يملك «${owns[0].name}». انقل ملكيتها أو احذفها أولاً.`, true);
+    if (owns.length) return toast(`يملك «${owns[0].name}». يلزم نقل ملكيتها أو حذفها أولاً.`, true);
     if (!confirm("حذف سجلّه وملفه ومكانه في كل المجموعات؟ لا يمكن التراجع.")) return;
     act("حذف بيانات حساب", u.name || u.email || uid, async () => {
       const ops = [...u.days, ...u.reads, ...u.shelf].map((d) => (b) => b.delete(d.ref));
@@ -776,7 +776,7 @@ function openNews(id) {
     <label class="field"><span>الحالة</span><select id="a-active"><option value="1" ${!a || a.active ? "selected" : ""}>منشور</option><option value="0" ${a && !a.active ? "selected" : ""}>مخفي</option></select></label>
     <div class="row-actions"><button class="btn-a" id="a-save">حفظ</button>${a ? '<button class="btn-d" id="a-del">حذف</button>' : ""}</div>`);
   $("a-save").onclick = () => {
-    if (!val("a-title") && !val("a-body")) return toast("اكتب نص الإعلان.", true);
+    if (!val("a-title") && !val("a-body")) return toast("نص الإعلان مطلوب.", true);
     const nid = a?.id || newId("a_");
     act(a ? "عدّل إعلاناً" : "نشر إعلاناً", val("a-title") || val("a-body").slice(0, 40),
       () => setDoc(doc(db, "announcements", nid), { title: val("a-title"), body: val("a-body"), active: $("a-active").value === "1", createdAt: a?.createdAt || Date.now() }), "حُفظ الإعلان.");

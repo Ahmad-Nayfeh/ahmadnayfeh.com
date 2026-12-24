@@ -78,6 +78,17 @@ export default function WriteTab({
     if (!editing) keep(PICTURES_NAME, pictures)
   }, [pictures, editing])
 
+  // The same form in a second window: what is typed there appears here, so neither writes an old text over a newer one.
+  useEffect(() => {
+    if (editing) return
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === DRAFT_NAME) setDraft(loadDraft())
+      if (e.key === null || e.key === PICTURES_NAME) setPictures(loadPictures())
+    }
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
+  }, [editing])
+
   /** Puts the picture where the cursor is, with its description selected, ready to be typed over. */
   async function addPicture(file: File | undefined) {
     const area = body.current

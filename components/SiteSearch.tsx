@@ -25,12 +25,19 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
     if (!dialog.current || document.querySelector("dialog[open]")) return
     dialog.current.showModal()
     input.current?.select()
+    load()
+  }
+
+  /** Tried when the dialog opens and, if that failed, at each new letter: the connection may be back. */
+  const load = () => {
     if (entries || loading.current) return
     loading.current = true
-    setFailed(false)
     fetch(`/search/${locale}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then(setEntries)
+      .then((list) => {
+        setEntries(list)
+        setFailed(false)
+      })
       .catch(() => setFailed(true))
       .finally(() => (loading.current = false))
   }
@@ -80,7 +87,10 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
                 placeholder={d.hint}
                 clearLabel={d.clear}
                 value={query}
-                onValue={setQuery}
+                onValue={(value) => {
+                  setQuery(value)
+                  load()
+                }}
                 onKeyDown={(e) => {
                   // In a search box Escape first empties it; here it always closes.
                   if (e.key === "Escape") {

@@ -69,7 +69,7 @@ export default function BlogGrid({ posts, locale, words }: { posts: Post[]; loca
           </div>
         )}
         {allTags.length > 0 && (
-          <div role="group" aria-label={d.topics}>
+          <div role="group" aria-label={d.topics} className="needs-script">
             <p className="label mb-2">{d.topics}</p>
             <div className="strip gap-2 sm:flex-wrap">
               <Filter active={tag === null} onClick={() => setTag(null)}>
