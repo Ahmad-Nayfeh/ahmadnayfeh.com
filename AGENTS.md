@@ -34,7 +34,7 @@ This site follows the shared design system (Sakina). Its tokens are in `app/ds/`
 ## Before pushing a change to pages
 
 ```bash
-pnpm lint && pnpm build && node design-system/tools/ds-check.mjs
+pnpm check && pnpm build
 ```
 
 Then look at the changed pages in light and dark, Arabic and English, at phone and desktop width.

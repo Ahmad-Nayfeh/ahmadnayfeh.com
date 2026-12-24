@@ -33,16 +33,14 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: pnpm
-
-      # An app update that does not match its latest.json never reaches the users.
-      - run: node scripts/check-releases.mjs
 
       - run: pnpm install --frozen-lockfile
 
-      # Raw colours or sizes, or an edited vendored file, stop the publish (README, "Design").
-      - run: node design-system/tools/ds-check.mjs
+      # Stops the publish when an app update does not match its latest.json, a colour or size is raw
+      # (README, "Design"), a type is wrong, or a test fails.
+      - run: pnpm check
 
       - run: pnpm build
 

@@ -139,7 +139,7 @@ The site follows the owner's shared design system, **Sakina** (repository `Ahmad
 | The theme entry file: connects the tokens to the site, and holds the shared classes | `app/globals.css` |
 | Tailwind names (`bg-ds-surface`, `text-ds-body`, `rounded-card`...) and the page title sizes | `tailwind.config.ts` |
 | Fonts: Fustat (headings), IBM Plex Sans Arabic (everything else, in both languages), Noto Naskh Arabic (Arabic writings), IBM Plex Mono (code) | `public/fonts/`. Two are fetched early, chosen per language in `components/layout/SiteShell.tsx` |
-| The check | `node design-system/tools/ds-check.mjs`, also run before every publish |
+| The check | `node design-system/tools/ds-check.mjs`, part of `pnpm check`, which runs before every publish |
 
 **Shared classes:** `wrap` (page column), `title-lg`, `title`, `label`, `btn` with `btn-primary`, `btn-secondary`, `btn-text` or `btn-icon`, `card`, `card-link`, `row-link`, `chip`, `chip-filter`, `field`, `segments`, `link`, `link-quiet`, `media`, `app-icon`.
 
