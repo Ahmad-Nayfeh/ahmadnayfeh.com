@@ -482,6 +482,22 @@
   width: max-content;
   padding-inline-end: var(--ds-space-12);
 }
+/* Long code: the first lines, until the button opens it. Without scripts and on paper it is whole. */
+@media screen and (scripting: enabled) {
+  .prose .code-block[data-closed] pre {
+    max-height: calc(var(--ds-space-12) * 8);
+    overflow-y: hidden;
+    mask-image: linear-gradient(var(--ds-text-primary) 75%, transparent);
+  }
+}
+.prose .code-block:has(.code-more) pre {
+  margin-bottom: 0;
+}
+@media (scripting: none) {
+  .code-more {
+    display: none;
+  }
+}
 .prose pre code {
   display: block;
   min-width: 100%;

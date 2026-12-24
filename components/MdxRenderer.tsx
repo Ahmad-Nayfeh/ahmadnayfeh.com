@@ -10,6 +10,7 @@
 // rehype-raw is intentionally NOT included: MDX already supports JSX, so raw
 // HTML passthrough is unnecessary and would conflict with JSX parsing.
 
+import { Children, isValidElement, type ReactNode } from "react"
 import { compileMDX } from "next-mdx-remote/rsc"
 import CodeBlock from "@/components/CodeBlock"
 import type { Locale } from "@/i18n"
@@ -46,6 +47,11 @@ function rehypeFocusableMath() {
   return (tree: HastNode) => walk(tree)
 }
 
+/** The lines of a block of code: rehype-pretty-code puts each in its own element. */
+function lines(code: ReactNode): number {
+  return isValidElement<{ children?: ReactNode }>(code) ? Children.toArray(code.props.children).filter((c) => isValidElement(c)).length : 0
+}
+
 interface MdxRendererProps {
   source: string
   /** The language of the page around the piece, for its buttons. */
@@ -70,7 +76,7 @@ export default async function MdxRenderer({ source, locale }: MdxRendererProps) 
             <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
           </ZoomLink>
         ),
-        pre: (props) => <CodeBlock locale={locale} {...props} />,
+        pre: (props) => <CodeBlock locale={locale} long={lines(props.children) > 30} {...props} />,
         table: TableScroll,
         th: TableHead,
         a: (props) => {

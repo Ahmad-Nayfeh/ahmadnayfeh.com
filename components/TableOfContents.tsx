@@ -5,7 +5,7 @@
  *
  * Receives headings extracted server-side (title + slug-id pairs) and uses
  * IntersectionObserver to highlight whichever section is currently on screen.
- * Hidden below 1200 px so it never crowds the reading column.
+ * On smaller screens ContentsMenu shows the same list, closed, above the text.
  */
 
 import { useEffect, useState } from "react"

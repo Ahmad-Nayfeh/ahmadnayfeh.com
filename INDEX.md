@@ -28,10 +28,10 @@
 | `scripts/check-releases.mjs` | Every download matches its `latest.json` (before each publish, and daily on the live site) |
 | `components/admin/Preview.tsx`, `lib/picture.ts` | The writing form: the piece as the site will show it; a picture from the device (reduced, without its place and time), saved in `public/images/notebook/` |
 | `components/Words.tsx` | A line in a language that may not be the page's: own order, the page's start edge |
-| `components/CodeBlock.tsx` | Code in articles, with a copy button |
+| `components/CodeBlock.tsx` | Code in articles: a copy button; long code opens on request |
 | `components/PhoneCode.tsx` | The QR code on app pages, wide screens only |
 | `components/JsonLd.tsx`, `components/theme-provider.tsx` | Data for search engines; the theme |
-| `components/TableOfContents.tsx`, `components/RelatedPosts.tsx` | Beside and below a notebook entry |
+| `components/TableOfContents.tsx`, `components/ContentsMenu.tsx`, `components/RelatedPosts.tsx` | Beside and below a notebook entry |
 | `components/Zoom.tsx`, `components/ZoomLink.tsx` | Pictures that open large: app screens, projects, notebook |
 | `components/SearchField.tsx` | The search field (site search, notebook) |
 | `components/ShareButton.tsx` | Share sheet on phones, copy link on computers |

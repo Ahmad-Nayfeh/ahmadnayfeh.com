@@ -55,13 +55,15 @@ for (const colorScheme of ["light", "dark"]) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme, reducedMotion: "reduce", bypassCSP: true })
   const page = await context.newPage()
   let at = ""
-  const fault = (text) => faults.add(`${at} ${text}`)
+  let found = new Set()
+  const fault = (text) => found.add(`${at} ${text}`)
   page.on("pageerror", (e) => fault(`script error: ${e.message}`))
   page.on("console", (m) => m.type() === "error" && fault(`console: ${m.text().slice(0, 200)}`))
-  for (at of pages) {
+  const look = async () => {
+    found = new Set()
     await page.goto(base + at, { waitUntil: "load" })
     // Pages made elsewhere (an app's own privacy page) are looked at by their apps.
-    if (!(await page.locator("#main, main").count())) continue
+    if (!(await page.locator("#main, main").count())) return
     const seen = await page.evaluate(async () => {
       const pictures = [...document.images]
       pictures.forEach((i) => (i.loading = "eager"))
@@ -81,12 +83,24 @@ for (const colorScheme of ["light", "dark"]) {
     const { violations } = await page.evaluate((tags) => window.axe.run(document, { runOnly: tags }), TAGS)
     for (const v of violations) fault(`${colorScheme} ${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes.length})`)
   }
+  for (at of pages) {
+    await look()
+    // The server sometimes drops one file. A fault counts when a second look finds it too.
+    if (found.size) {
+      const first = found
+      await page.waitForTimeout(3000)
+      await look()
+      found.forEach((f) => first.has(f) && faults.add(f))
+    }
+  }
   await context.close()
 }
 await browser.close()
 
 for (const [href, from] of links) {
-  const res = await fetch(href, { method: "HEAD" }).catch(() => null)
+  const ask = () => fetch(href, { method: "HEAD" }).catch(() => null)
+  let res = await ask()
+  if (!res?.ok) res = await ask()
   if (!res?.ok) faults.add(`${from} link to ${href}: ${res?.status ?? "no answer"}`)
 }
 

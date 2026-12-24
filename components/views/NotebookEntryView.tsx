@@ -8,6 +8,7 @@ import RelatedPosts from "@/components/RelatedPosts"
 import TableOfContents from "@/components/TableOfContents"
 import { firstWords, unescapeForMdx } from "@/lib/notebook-file"
 import { readTimeIn } from "@/components/BlogCard"
+import ContentsMenu from "@/components/ContentsMenu"
 import MdxRenderer from "@/components/MdxRenderer"
 import { getPostBySlug, getRelatedPosts } from "@/lib/content"
 import { extractHeadings } from "@/lib/utils"
@@ -80,6 +81,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
               <Image src={post.coverImage} alt="" fill className="object-contain p-2" priority sizes="(max-width: 896px) 100vw, 896px" />
             </div>
           )}
+          <ContentsMenu headings={toc} label={t(post.lang).notebookPage.contents} />
           <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,var(--ds-size-content-max))_15rem]">
             <div className="article-body min-w-0 max-w-[var(--ds-size-content-max)]">{post.content && <MdxRenderer locale={locale} source={stripLeadingH1(post.content)} />}</div>
             <div className="no-print hidden lg:block">
