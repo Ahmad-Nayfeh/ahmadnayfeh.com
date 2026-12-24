@@ -20,8 +20,6 @@
 | `components/home/`, `components/apps/`, `components/admin/` | Parts of the home page, app cards, the admin panel |
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
-| `content/accessibility.ts` | The accessibility statement (`/accessibility/`) |
-| `content/whats-new.ts`, `components/WhatsNew.tsx` | The "What's new" window: its text, and when it shows (once per version, to returning visitors) |
 | `tests/` | `pnpm test`: the writing form's files, the admin page's saves, the search, the settings file, the covers. `pnpm check` runs them with every other check |
 | `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
@@ -47,6 +45,7 @@
 | `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
 | `components/views/FailedView.tsx`, `app/(en)/error.tsx`, `app/(ar)/ar/error.tsx` | What a visitor sees when a page's script fails |
 | `scripts/keep-old-files.mjs` | Run by the publish: also carries the styles and scripts of the last week's versions, for pages opened before it |
+| `docs/ACCESSIBILITY.md` | What was tested for accessibility, and the known limits (not shown on the site) |
 | `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |
 | `scripts/notebook/` | Article drafts (switched off) |
 | `ds.config.json`, `design-system/`, `public/fonts/` | Design system: configuration, check tool, fonts |

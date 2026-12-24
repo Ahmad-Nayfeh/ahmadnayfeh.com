@@ -2,7 +2,7 @@
 
 Updated 2026-12-24. The hand-over between sessions. Rewrite it, do not append. History is in git.
 
-- **Live:** `main` is what is published. `content/whats-new.ts` holds the last change visitors were told about.
+- **Live:** `main` is what is published.
 - **Health:** `watch.yml` looks at the live site every day (pages, downloads, certificate, domain, every page in a browser).
 - **Known defects:** none.
 - **Never tested:** a real phone, Safari, a real screen-reader user, saving from `/admin/` with the real key.

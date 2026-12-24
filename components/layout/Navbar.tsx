@@ -77,8 +77,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
   return (
     <header className="site-header">
-      <div className="site-bar wrap flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 lg:gap-8">
+      <div className="site-bar wrap flex flex-wrap items-center justify-between gap-x-4">
+        <div className="flex min-w-0 items-center gap-2 lg:gap-8">
           <button
             type="button"
             className="btn btn-icon -ms-2 lg:hidden"
@@ -90,9 +90,9 @@ export default function Navbar({ locale }: { locale: Locale }) {
           >
             {isOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
           </button>
-          <a href={localePath(locale, "/")} dir="ltr" className="inline-flex min-h-12 items-center text-ds-label font-semibold">
+          <a href={localePath(locale, "/")} dir="ltr" className="inline-flex min-h-12 min-w-0 flex-wrap items-center text-ds-label font-semibold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="" width={24} height={24} className="me-2 h-6 w-6" />
+            <img src="/icon.svg" alt="" width={24} height={24} className="me-2 hidden h-6 w-6 min-[390px]:block" />
             ahmadnayfeh<span className="font-normal text-ds-fg-tertiary">.com</span>
           </a>
           <nav className="hidden items-center gap-6 lg:flex">
@@ -107,7 +107,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             })}
           </nav>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <SiteSearch locale={locale} />
           {langSwitch}
           <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary hidden lg:inline-flex">

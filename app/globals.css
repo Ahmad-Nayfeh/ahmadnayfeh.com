@@ -34,7 +34,7 @@
     --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-surface);
     --track: var(--ds-bg-hover);
-    --track-on: var(--ds-bg-surface);
+    --track-on: var(--ds-bg-lifted);
     --hover: var(--ds-bg-sunken);
   }
   body {
@@ -188,7 +188,6 @@
     --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-canvas);
     --track: var(--ds-bg-sunken);
-    --track-on: var(--ds-bg-surface);
   }
   .card-link {
     @apply hover:bg-ds-sunken active:bg-ds-pressed;
@@ -339,7 +338,6 @@
     --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-canvas);
     --track: var(--ds-bg-sunken);
-    --track-on: var(--ds-bg-raised);
   }
 
   .site-header {
@@ -450,6 +448,11 @@
 .words {
   text-align: -webkit-match-parent;
   text-align: match-parent;
+}
+/* A cut text that ends at the page's start edge hangs its "..." outside the box, where it is not seen. */
+.words[class*="line-clamp"] {
+  padding-inline-end: 1em;
+  margin-inline-end: -1em;
 }
 .prose video {
   width: 100%;

@@ -21,7 +21,7 @@ His words of 2026-12-23, for the session that looks after the site. They grant n
 2. **Keep going in rounds:** new features, better existing parts, a hunt for defects including hidden ones, then verification. Not only looks: quality, speed and reliability too. When a round ends the next one starts at once, with no gaps of hours; an hourly scheduled task resumes the work if it stopped.
 3. **Before calling a step "his", try it yourself.** Only what is truly manual (creating accounts, payments, secrets he holds, actions on his devices) goes in `docs/NEEDS-AHMAD.md`, the one list. Keep it current and do not repeat it in reports.
 4. **The design system is the standard** (private repository `Ahmad-Nayfeh/STANDARDS`). Never invent a size, spacing, colour, style or movement here; re-sync when it releases. What it lacks goes in `docs/DS-REQUESTS.md`, and meanwhile the closest existing token or component is used.
-5. **Every update shows "What's new".** Rewrite `content/whats-new.ts` (new `version`, at most three short lines in plain words, both languages) with every update a visitor can notice, fixes included. Skip it only when nothing changes for visitors, and for app releases, which have their own notes.
+5. **Nothing on the site that serves only a rule.** Every page, pop-up, menu item and footer link must answer what the visitor comes to do with it. The "What's new" window and the accessibility statement were removed on 2026-12-24, on his objection (recorded in `STANDARDS` 1.10.0); do not bring them back.
 6. **Report only when something truly needs him:** short, plain, not technical. Work economically.
 
 ### Standing mode: WORK (his word, 2026-12-24)

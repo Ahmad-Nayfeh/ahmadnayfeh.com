@@ -26,7 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })),
     ...both("/about/", 0.7),
-    ...both("/accessibility/", 0.2),
     { url: `${base}/apps/marathon/privacy/`, changeFrequency: "yearly" as const, priority: 0.2 },
     { url: `${base}/apps/voxa/privacy/`, changeFrequency: "yearly" as const, priority: 0.2 },
   ]

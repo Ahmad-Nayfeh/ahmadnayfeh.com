@@ -37,7 +37,6 @@ const en = {
   theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
   search: { open: "Search the site", hint: "App, project or article", close: "Close", clear: "Clear search", none: (q: string) => `No results for “${q}”. Try a shorter word.`, failed: "Search could not load. Check your connection and try again.", start: "Search apps, projects and articles." },
   zoom: { title: "Picture", enlarge: "Enlarge", fit: "Fit to screen", back: "Previous picture", next: "Next picture", close: "Close" },
-  news: { title: "What's new", close: "Close" },
   code: { copy: "Copy the code", copied: "Code copied", all: "Show all the code", less: "Show less code" },
   share: { label: "Share", copied: "Link copied" },
   menuOpen: "Open menu",
@@ -165,7 +164,6 @@ const en = {
     links: "Links",
     updated: "Updated",
     pages: "Pages",
-    accessibility: "Accessibility",
     tested: "Last tested",
   },
 }
@@ -181,7 +179,6 @@ const ar: Dict = {
   switchLabel: "English",
   switchAria: "View the site in English",
   zoom: { title: "الصورة", enlarge: "تكبير", fit: "ملاءمة الشاشة", back: "الصورة السابقة", next: "الصورة التالية", close: "إغلاق" },
-  news: { title: "ما الجديد", close: "إغلاق" },
   code: { copy: "نسخ الشيفرة", copied: "نُسخت الشيفرة", all: "عرض الشيفرة كاملة", less: "عرض جزء من الشيفرة" },
   share: { label: "مشاركة", copied: "نُسخ الرابط" },
   search: { open: "البحث في الموقع", hint: "تطبيق أو مشروع أو مقال", close: "إغلاق", clear: "مسح البحث", none: (q: string) => `لا نتائج لـ «${q}». قد تفيد كلمة أقصر.`, failed: "تعذّر تحميل البحث. يُرجى التحقق من الاتصال ثم إعادة المحاولة.", start: "بحث في التطبيقات والمشاريع والمقالات." },
@@ -310,7 +307,6 @@ const ar: Dict = {
     links: "روابط",
     updated: "آخر تحديث",
     pages: "الصفحات",
-    accessibility: "إمكانية الوصول",
     tested: "آخر اختبار:",
   },
 }

@@ -47,7 +47,26 @@ function layout() {
   }
   // A picture named after its file says nothing to a screen reader.
   for (const i of document.querySelectorAll("main img[alt]")) if (/^\w+_\w+$|^\w*\d$/.test(i.alt)) out.push(`picture without a real description: "${i.alt}"`)
+  out.push(...outside())
   if (document.querySelector("select")) out.push("has a native list (select)")
+  return out
+}
+
+/**
+ * What is partly off the screen. The page clips its sides, so its own width says nothing. Whatever lies in
+ * something that scrolls sideways or is cut on purpose is left out.
+ */
+function outside() {
+  const wide = document.documentElement.clientWidth
+  const out = []
+  for (const e of document.querySelectorAll("a, button, input, h1, h2, h3, p, li, img, video, .card")) {
+    const r = e.getBoundingClientRect()
+    if (r.width <= 1 || (r.left >= -1 && r.right <= wide + 1) || e.closest(".katex, .sr-only, [aria-hidden=true], dialog:not([open])")) continue
+    let box = e.parentElement
+    while (box && box !== document.body && getComputedStyle(box).overflowX === "visible") box = box.parentElement
+    if (box && box !== document.body) continue
+    out.push(`off the screen: ${e.tagName.toLowerCase()} "${(e.textContent || e.alt || "").trim().slice(0, 30)}"`)
+  }
   return out
 }
 
@@ -77,7 +96,13 @@ for (const colorScheme of ["light", "dark"]) {
     seen.broken.forEach((src) => fault(`picture does not load: ${src}`))
     if (seen.wide > 0) fault(`is ${seen.wide} px wider than the screen`)
     // The admin page is Arabic inside the English frame of the site.
-    for (const f of await page.evaluate(layout)) if (at !== "/admin/" || !f.startsWith("starts")) fault(f)
+    for (const f of await page.evaluate(`(() => { ${outside}; return (${layout})() })()`)) if (at !== "/admin/" || !f.startsWith("starts")) fault(f)
+    // The same on a small phone with larger text.
+    await page.setViewportSize({ width: 360, height: 800 })
+    await page.evaluate(() => (document.documentElement.style.fontSize = "130%"))
+    for (const f of await page.evaluate(outside)) fault(`360 wide, text 130%: ${f}`)
+    await page.evaluate(() => (document.documentElement.style.fontSize = ""))
+    await page.setViewportSize({ width: 390, height: 844 })
     seen.links.forEach((href) => links.has(href) || links.set(href, at))
     await page.evaluate(axe)
     const { violations } = await page.evaluate((tags) => window.axe.run(document, { runOnly: tags }), TAGS)
