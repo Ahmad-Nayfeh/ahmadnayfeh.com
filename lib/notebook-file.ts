@@ -141,7 +141,7 @@ export function draftHasText(d: Draft): boolean {
 }
 
 /** The start of the text for the lists, without the Markdown marks. */
-function firstWords(body: string, max = 180): string {
+export function firstWords(body: string, max = 180): string {
   const text = body
     .replace(/^\s*(```|~~~)[\s\S]*?^\s*\1.*$/gm, " ")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")

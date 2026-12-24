@@ -6,6 +6,7 @@ import SectionTitle from "@/components/SectionTitle"
 import ShareButton from "@/components/ShareButton"
 import RelatedPosts from "@/components/RelatedPosts"
 import TableOfContents from "@/components/TableOfContents"
+import { firstWords, unescapeForMdx } from "@/lib/notebook-file"
 import MdxRenderer from "@/components/MdxRenderer"
 import { getPostBySlug, getRelatedPosts } from "@/lib/content"
 import { extractHeadings } from "@/lib/utils"
@@ -40,6 +41,9 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
   const Back = locale === "ar" ? ArrowRight : ArrowLeft
   const dir = post.lang === "ar" ? "rtl" : "ltr"
 
+  // A summary made from the first words of the piece (lib/notebook-file.ts) is for the lists; here the piece itself follows.
+  const lead = post.excerpt && !firstWords(unescapeForMdx(post.content ?? "", post.kind), Infinity).startsWith(post.excerpt.replace(/…$/, "")) ? post.excerpt : undefined
+
   const facts = [d.notebookPage.kindOne[post.kind], longDate(post.date, locale), readTimeIn(post.readTime, locale)].filter(Boolean)
 
   return (
@@ -52,7 +56,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
           </a>
         }
         title={post.title}
-        lead={post.excerpt || undefined}
+        lead={lead}
       >
         <p className="text-ds-ui text-ds-fg-secondary">{facts.join(" · ")}</p>
         {post.tags.length > 0 && (

@@ -14,3 +14,4 @@ The design system (`Ahmad-Nayfeh/STANDARDS`) is the standard for every look and 
 | 2026-12-23 | The "What's new" note: rule X-31 is a draft, and a dialog's body is "one or two sentences" | the dialog (section 21) with at most three lines |
 | 2026-12-23 | Does the app bar stay still when the screen changes? MOTION.md moves "the screen" | it stays still |
 | 2026-12-23 | Two values for one thing: dialogs, menus and snackbars enter with 16 px and `slow` in MOTION.md, 8 px and `base` in COMPONENTS.md; inputs are 48 in L-05, 40 with a pointer in COMPONENTS.md | MOTION.md (newer) and L-05 |
+| 2026-12-24 | `font.family.reading` falls back to "IBM Plex Sans", which `fonts.css` does not ship, so Latin letters and digits in Arabic reading text come out in the device's serif | the name defined in `app/globals.css` with the Latin files of IBM Plex Sans Arabic |
