@@ -62,8 +62,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Every video remembers its position", ar: "كل فيديو يتذكّر موضعه" },
       body: {
-        en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail. The bar is full when you watched to the end, so the next lesson or episode is easy to find, and you can mark any video as watched yourself. To reach an exact moment, tap the current time and type it.",
-        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة. يمتلئ الشريط بعد المشاهدة إلى النهاية، فتسهل معرفة الدرس أو الحلقة التالية، ويمكن تعليم أي فيديو كمُشاهَد يدويًا. وللوصول إلى لحظة محددة: الضغط على الوقت الحالي وكتابة الوقت.",
+        en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail. The bar is full when you watched to the end, so the next lesson or episode is easy to find, and you can mark any video as watched yourself. The list says how much is left, and \"Continue\" in the menu of a folder opens the next episode. To reach an exact moment, tap the current time and type it.",
+        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة. يمتلئ الشريط بعد المشاهدة إلى النهاية، فتسهل معرفة الدرس أو الحلقة التالية، ويمكن تعليم أي فيديو كمُشاهَد يدويًا. وتعرض القائمة ما بقي من كل فيديو، و«متابعة» في قائمة المجلد تفتح الحلقة التالية. وللوصول إلى لحظة محددة: الضغط على الوقت الحالي وكتابة الوقت.",
       },
     },
     {
