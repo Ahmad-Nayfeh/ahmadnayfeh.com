@@ -8,16 +8,15 @@ export const detail: AppDetail = {
     ar: "حجةٌ تُحسم، لا جدالٌ يضيع",
   },
   intro: {
-    en: "A debate between two people in which every argument is numbered premises and a conclusion. The other side can only reply with the classical moves of debate, and every argument ends in a decision: ilzam (your opponent granted everything) or ifham (you could not prove what was denied).",
-    ar: "مناظرة بين اثنين، كل حجة فيها مقدماتٌ مرقّمة ونتيجة. لا يردّ الطرف الآخر إلا بالردود المعروفة في آداب المناظرة، وكل حجة تنتهي بحكم: إلزام (سلّم الخصم بكل شيء) أو إفحام (عجز صاحب الحجة عن إثبات ما مُنع).",
+    en: "A debate between two people in which every argument is numbered premises and a conclusion. The other side can only reply with the classical moves of debate, and every argument ends in a decision: ilzam (your opponent granted everything) or ifham (you could not prove what was denied). The version here is a trial: it runs on your device alone, and you play both sides or practise against a bot. Debating another person opens when accounts do.",
+    ar: "مناظرة بين اثنين، كل حجة فيها مقدماتٌ مرقّمة ونتيجة. لا يردّ الطرف الآخر إلا بالردود المعروفة في آداب المناظرة، وكل حجة تنتهي بحكم: إلزام (سلّم الخصم بكل شيء) أو إفحام (عجز صاحب الحجة عن إثبات ما مُنع). والنسخة المتاحة الآن تجريبية: تعمل على الجهاز وحده، بلعب دور الطرفين أو بالتدريب مع خصم آلي. أما مناظرة شخص آخر فتُفتح مع فتح الحسابات.",
   },
   facts: [
     { en: "Free", ar: "مجاني" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
-    { en: "Sign in with Google or email", ar: "دخول بحساب Google أو بالبريد" },
+    { en: "Trial version: no accounts yet", ar: "نسخة تجريبية: الحسابات لم تُفتح بعد" },
     { en: "An assistant arranges your argument", ar: "مساعدٌ يرتّب الحجة" },
     { en: "Public or private debates", ar: "مناظرات عامة أو خاصة" },
-    { en: "A notification when your opponent replies", ar: "إشعارٌ حين يردّ الخصم" },
     { en: "Practise against a bot, beginner or advanced, no account needed", ar: "تدريب مع خصمٍ آلي، بمستويين، بلا حساب" },
   ],
   downloads: [
@@ -29,7 +28,7 @@ export const detail: AppDetail = {
       primary: true,
       version: "1.0.2",
       size: "2.4 MB",
-      note: { en: "Android 7 or newer, with Chrome", ar: "أندرويد 7 فأحدث، مع متصفح Chrome" },
+      note: { en: "Trial version. Android 7 or newer, with Chrome", ar: "نسخة تجريبية. أندرويد 7 فأحدث، مع متصفح Chrome" },
     },
     {
       label: { en: "Try it in the browser (no account)", ar: "تجربة في المتصفح بلا حساب" },
@@ -142,7 +141,7 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/munazara/profile.webp",
-      caption: { en: "Your record and settings", ar: "السجلّ والإعدادات" },
+      caption: { en: "Settings: language, look, data and help", ar: "الإعدادات: اللغة والمظهر والبيانات والمساعدة" },
       shape: "phone",
     },
   ],
