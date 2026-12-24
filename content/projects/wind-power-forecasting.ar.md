@@ -5,7 +5,7 @@ lang: "ar"
 date: "2025-04-24"
 coverImage: "/images/projects/wind-power-forecasting.webp"
 tags: ["Deep Learning", "Time Series", "Energy"]
-excerpt: "التنبؤ بالقدرة الخارجة من توربين رياح: نموذج LSTM مباشر في مواجهة مسار من مرحلتين LSTM → الغابة العشوائية (Random Forest). ثم مقارنتهما بأبسط تنبؤ ممكن."
+excerpt: "التنبؤ بالقدرة الخارجة من توربين رياح: نموذج LSTM مباشر في مواجهة مسار من مرحلتين LSTM → الغابة العشوائية (Random Forest)، ثم مقارنتهما بأبسط تنبؤ ممكن."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/WindPowerForecasting-LSTM-RF"
 featured: false

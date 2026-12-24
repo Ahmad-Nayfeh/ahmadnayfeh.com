@@ -44,7 +44,7 @@ export function AppCard({ app, locale, wide = false }: { app: AppEntry; locale: 
       <div className={cn("flex flex-1 flex-col p-4", wide && "md:justify-center")}>
         <div className="flex items-center gap-3">
           <Image src={app.icon} alt="" width={40} height={40} className="app-icon h-10 w-10" />
-          <h3 className="title flex-1">{app.name[locale]}</h3>
+          <h3 className="title min-w-0 flex-1 [overflow-wrap:anywhere]">{app.name[locale]}</h3>
         </div>
         <p className="mt-3 text-ds-body text-ds-fg-secondary">{app.desc[locale]}</p>
         <div className={cn("space-y-3 pt-4", !wide && "mt-auto")}>

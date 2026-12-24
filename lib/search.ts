@@ -32,16 +32,41 @@ export function queryWords(query: string): string[] {
     .map((w) => w.replace(/^(?:[وفبك]?ال|لل)(?=[\u0621-\u064A]{3,}$)/, ""))
 }
 
-/** Every word must appear somewhere; a match in the title comes first. */
+/** Words that say nothing about what is looked for, in their plain() form. */
+const FILLER = new Set("a an the of for to in on with my app بلا بدون دون من في على عن الي مع او هل كيف تطبيق برنامج".split(" "))
+
+/** "ورم" begins a word of "الورم" and "وورم", not of "محرّك يورمه"; "cv" is not in "opencv". */
+function begins(text: string, word: string) {
+  for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word, i + 1)) {
+    const before = text.slice(0, i).match(/[\p{L}\p{N}]*$/u)![0]
+    if (/^(?:[وف]?[بكل]?(?:ال)?|[وف]?لل)$/.test(before)) return true
+  }
+  return false
+}
+
+/**
+ * Every word must appear somewhere, filler aside; a match in the title comes first. Words are looked for at
+ * the start of a word. Only when that finds nothing do letters inside a word count.
+ */
 export function search(entries: SearchEntry[], query: string): SearchEntry[] {
-  const words = queryWords(query)
+  const typed = queryWords(query)
+  const telling = typed.filter((w) => !FILLER.has(w))
+  const words = telling.length > 0 ? telling : typed
   if (words.length === 0) return []
+  const strict = ranked(entries, words, begins)
+  return strict.length > 0 ? strict : ranked(entries, words, (text, word) => text.includes(word))
+}
+
+function ranked(entries: SearchEntry[], words: string[], has: (text: string, word: string) => boolean): SearchEntry[] {
   return entries
     .map((entry) => {
       const title = plain(entry.title)
       const all = plain([entry.title, entry.text, entry.more, ...(entry.lines ?? [])].join(" "))
-      if (!words.every((w) => all.includes(w))) return { entry, score: 0 }
-      return { entry, score: 1 + words.filter((w) => title.includes(w)).length * 2 + (title.startsWith(words[0]) ? 1 : 0) }
+      if (!words.every((w) => has(all, w))) return { entry, score: 0 }
+      const short = plain(`${entry.text ?? ""} ${entry.more}`)
+      const inTitle = words.filter((w) => has(title, w)).length
+      const inShort = words.filter((w) => has(short, w)).length
+      return { entry, score: 1 + inTitle * 4 + inShort * 2 + (title.startsWith(words[0]) ? 1 : 0) }
     })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)

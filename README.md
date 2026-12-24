@@ -159,7 +159,7 @@ node ../design-system/tools/ds-sync.mjs --app-root . && node scripts/ds-public.m
 
 The second script matters: this repository is public, and the design system's guides describe private apps. It removes the guides and keeps the tokens, fonts and check. Read the rules in the private repository (`docs/RULES.md`, `docs/COMPONENTS.md`, `docs/adoption/website.md`).
 
-**Site search.** The search button (or `/`, or Ctrl K) looks through apps, projects and the notebook. `app/search/[locale]/route.ts` writes one small list per language when the site builds, so a new app or entry is found with no extra step and a hidden one is not. `lib/search.ts` treats أ إ آ ا, ة ه and ى ي as the same letter.
+**Site search.** The search button (or Ctrl K) looks through apps, projects and the notebook. `app/search/[locale]/route.ts` writes one small list per language when the site builds, so a new app or entry is found with no extra step and a hidden one is not. Other words people type for a page (synonyms, spellings) are in `content/search-words.ts`: add a line there with a new app or entry. `lib/search.ts` treats أ إ آ ا, ة ه and ى ي as the same letter.
 
 **Pictures.** Save new ones as WebP, at most 1600 px wide; the site has no server that could shrink them. Give every new `<img>` its size with `lib/imageSize.ts`.
 

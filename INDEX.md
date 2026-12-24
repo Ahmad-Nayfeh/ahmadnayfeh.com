@@ -14,6 +14,7 @@
 | `app/globals.css` | Theme entry file and shared classes |
 | `app/ds/` | Design tokens (vendored) |
 | `app/search/[locale]/route.ts` | The lists the site search reads (`/search/en.json`, `/search/ar.json`) |
+| `content/search-words.ts` | Other words people type for a page: synonyms and spellings, searched but never shown |
 | `app/feed.xml/`, `app/sitemap.ts`, `app/robots.ts` | RSS, sitemap, robots |
 | `components/views/` | One view per page type, used by both languages |
 | `components/layout/` | Page frame, header, footer |

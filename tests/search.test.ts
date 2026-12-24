@@ -25,3 +25,17 @@ test("the line that matches is given, unless the title says it already", () => {
   assert.equal(reason(entries[1], "sleep timer"), "Sleep timer: turns the picture off")
   assert.equal(reason(entries[1], "shasha"), null)
 })
+
+test("a word is looked for at the start of a word, and filler does not count", () => {
+  const list: SearchEntry[] = [
+    { href: "/tool/", kind: "", title: "Edges", more: "OpenCV window" },
+    { href: "/cv/", kind: "", title: "CV", more: "resume السيرة" },
+    { href: "/wind/", kind: "", title: "Wind power", more: "الورم" },
+  ]
+  const hits = (q: string) => search(list, q).map((e) => e.href)
+  assert.deepEqual(hits("cv"), ["/cv/"])
+  assert.deepEqual(hits("ورم"), ["/wind/"])
+  assert.deepEqual(hits("wind"), ["/wind/", "/tool/"])
+  assert.deepEqual(hits("penc"), ["/tool/"]) // nothing begins with it: letters inside a word count then
+  assert.deepEqual(hits("the resume"), ["/cv/"])
+})

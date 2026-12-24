@@ -1,5 +1,7 @@
 import { apps } from "@/content/apps"
 import { appDetails } from "@/content/apps/details"
+import { searchWords } from "@/content/search-words"
+import { siteConfig } from "@/config/site"
 import { getAllPosts, getAllProjects } from "@/lib/content"
 import { localePath, locales, t, type Locale } from "@/i18n"
 import type { SearchEntry } from "@/lib/search"
@@ -28,11 +30,13 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
       title: a.name[locale],
       text: a.desc[locale],
       // The name in the other language is searched but not shown.
-      more: [a.name[other], a.slug, a.kind[locale]].join(" "),
+      more: [a.name[other], a.slug, a.kind[locale], searchWords[a.slug]].join(" "),
       lines: said(a.slug, locale),
     })),
-    ...projects.map((p) => ({ href: localePath(locale, `/projects/${p.slug}/`), kind: d.nav.projects, title: p.title, text: p.excerpt, more: p.tags.join(" "), lang: (p.lang === "ar" ? "ar" : "en") as Locale })),
-    ...posts.map((p) => ({ href: localePath(locale, `/notebook/${p.slug}/`), kind: d.nav.notebook, title: p.title, text: p.excerpt, more: p.tags.join(" "), lang: p.lang })),
+    ...projects.map((p) => ({ href: localePath(locale, `/projects/${p.slug}/`), kind: d.nav.projects, title: p.title, text: p.excerpt, more: [...p.tags, searchWords[p.slug]].join(" "), lang: (p.lang === "ar" ? "ar" : "en") as Locale })),
+    ...posts.map((p) => ({ href: localePath(locale, `/notebook/${p.slug}/`), kind: d.nav.notebook, title: p.title, text: p.excerpt, more: [...p.tags, searchWords[p.slug]].join(" "), lang: p.lang })),
+    { href: localePath(locale, "/about/"), kind: siteConfig.contact.email, title: d.nav.about, more: searchWords.about },
+    { href: siteConfig.resume, kind: "PDF", title: d.cv, more: searchWords.cv },
   ]
   return Response.json(entries)
 }

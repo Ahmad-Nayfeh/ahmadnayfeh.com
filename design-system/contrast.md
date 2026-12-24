@@ -1,4 +1,4 @@
-# Contrast report: website (design-system v1.18.0)
+# Contrast report: website (design-system v1.19.0)
 
 WCAG 2 contrast ratio. The build fails when any row is below its minimum, except a row marked open (a recorded open item).
 
@@ -48,7 +48,10 @@ WCAG 2 contrast ratio. The build fails when any row is below its minimum, except
 | light | accent-on-solid `#ffffff` | accent-solid-hover `#142bcd` | 9.31 | 4.5 |
 | light | accent-on-solid `#ffffff` | accent-solid-pressed `#0f16bf` | 11.13 | 4.5 |
 | light | highlight-on-solid `#1b1916` | highlight-solid `#ff6a3d` | 6.17 | 4.5 |
+| light | status-danger-on-solid `#ffffff` | status-danger-solid-hover `#ac0410` | 7.56 | 4.5 |
+| light | status-danger-on-solid `#ffffff` | status-danger-solid-pressed `#99000b` | 8.90 | 4.5 |
 | light | text-inverse `#f0efeb` | bg-inverse `#1b1916` | 15.24 | 4.5 |
+| light | text-inverse `#f0efeb` | bg-inverse-hover `#4b4944` | 7.81 | 4.5 |
 | light | accent-text `#1b3bdb` | accent-soft `#dbe6ff` | 6.22 | 4.5 |
 | light | highlight-text `#b83600` | highlight-soft `#ffded4` | 4.67 | 4.5 |
 | light | status-success-on-solid `#ffffff` | status-success-solid `#12703a` | 6.17 | 4.5 |
@@ -118,7 +121,10 @@ WCAG 2 contrast ratio. The build fails when any row is below its minimum, except
 | dark | accent-on-solid `#0f0e0c` | accent-solid-hover `#9fb1ff` | 9.38 | 4.5 |
 | dark | accent-on-solid `#0f0e0c` | accent-solid-pressed `#b0bfff` | 10.79 | 4.5 |
 | dark | highlight-on-solid `#0f0e0c` | highlight-solid `#ff6a3d` | 6.78 | 4.5 |
+| dark | status-danger-on-solid `#0f0e0c` | status-danger-solid-hover `#ffa096` | 9.85 | 4.5 |
+| dark | status-danger-on-solid `#0f0e0c` | status-danger-solid-pressed `#ffb4ac` | 11.37 | 4.5 |
 | dark | text-inverse `#0f0e0c` | bg-inverse `#edebe7` | 16.21 | 4.5 |
+| dark | text-inverse `#0f0e0c` | bg-inverse-hover `#bcbab5` | 9.95 | 4.5 |
 | dark | accent-text `#8fa2ff` | accent-soft `#242941` | 5.98 | 4.5 |
 | dark | highlight-text `#ff7d57` | highlight-soft `#3e231b` | 5.70 | 4.5 |
 | dark | status-success-on-solid `#0f0e0c` | status-success-solid `#5fd08c` | 10.00 | 4.5 |
