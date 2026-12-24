@@ -18,7 +18,7 @@ export const searchWords: Record<string, string> = {
   "digital-image-processing-lib": "filters noise edges photo فلاتر ضجيج حواف معالجة صور",
   "frequency-decomposition-explorer": "fourier fft filter spectrum فورييه تردد ترددات طيف فلتر",
   "wind-power-forecasting": "energy turbine prediction machine learning طاقة الرياح توربين توقع تنبؤ تعلم الآلة ذكاء اصطناعي",
-  "bearing-faults-fft-vs-cnn": "vibration fault motor machine learning محامل اهتزاز أعطال محرك صيانة",
+  "bearing-faults-fft-vs-cnn": "ضجيج vibration fault motor machine learning محامل اهتزاز أعطال محرك صيانة",
   "edge-detectors-under-noise": "edge detection كشف الحواف ضجيج صور",
   "lms-vs-nlms-ecg": "heart noise removal hum denoise تخطيط القلب إزالة الضجيج تخفيض",
   "machine-learning-paradigms-computer-vision": "artificial intelligence تعلم الآلة ذكاء اصطناعي رؤية حاسوبية",
