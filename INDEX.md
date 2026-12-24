@@ -59,5 +59,5 @@
 | `public/apps/<app>/` | Downloads, update files and running web apps, published by each app |
 | `public/images/` | Pictures of the pages |
 | `resume-src/`, `public/resume.pdf` | The CV and its source |
-| `notebook-code/` | The scripts behind the articles |
+| `notebook-code/` | The scripts behind the articles; `project-checks/`: later checks of what the project pages claim |
 | `.github/workflows/deploy.yml` | Check, build, publish |

@@ -42,4 +42,5 @@ A course project for **CHE 567 (AI in Chemical Engineering)** at KFUPM. Full cod
 - **Distillation helped.** Every progressive and most ensemble students beat the student trained alone.
 - **Self-supervised teachers did not beat the supervised one here.** With only 5,000 labels and short pretraining, the supervised ResNet-18 was the strongest teacher. Better pretraining budgets would likely change this, but this study does not show it.
 - **Progressive students also trained longer.** Each extra stage added 30 epochs, so part of their advantage may come from the additional training, not only from the order of teachers. A fair follow-up would match total epochs.
+- **Each result is a single run.** Nothing was repeated with another random start, so differences of a point or two between students may be chance. The models handed from one stage to the next were also picked by their score on the test set, which favours the longer chains slightly.
 - **The gap to the teachers stays large** (about 10 points), which is expected for a student this small at this data scale.

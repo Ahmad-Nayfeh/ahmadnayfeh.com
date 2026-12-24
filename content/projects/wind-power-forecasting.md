@@ -4,11 +4,11 @@ slug: "wind-power-forecasting"
 date: "2025-04-24"
 coverImage: "/images/projects/wind-power-forecasting.webp"
 tags: ["Deep Learning", "Time Series", "Energy"]
-excerpt: "Forecasting a wind turbine's power output: a direct LSTM against a two-stage LSTM → Random Forest pipeline. The direct model halves the error."
+excerpt: "Forecasting a wind turbine's power output: a direct LSTM against a two-stage LSTM → Random Forest pipeline, and what both look like beside the simplest forecast."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/WindPowerForecasting-LSTM-RF"
 featured: false
-result: "Direct LSTM: RMSE 375 kW, against 720 kW for the two-stage pipeline"
+result: "Direct LSTM: RMSE 375 kW against 720 kW for two stages; 'same as last hour' gives 368 kW"
 ---
 
 # Wind Power Forecasting
@@ -53,10 +53,12 @@ Accurate wind power forecasting is critical for grid stability and energy planni
 |----------|-----|------|-----|-----|------|------|
 | **Direct LSTM** | 231.81 | 375.24 | 0.9261 | 0.9805 | 374.72 | 288.02 |
 | **Indirect (LSTM → RF)** | 429.12 | 720.31 | 0.7278 | 0.9170 | 711.10 | 1017.82 |
+| Same as the last hour | 198.2 | 367.9 | 0.9290 | | | |
 
 MAE, RMSE and SDE are in kW; MAPE is in percent.
 
-- **The direct LSTM wins on every metric.** Its RMSE is about half that of the two-stage pipeline.
+- **The direct LSTM beats the two-stage pipeline on every metric.** Its RMSE is about half.
+- **It does not beat the simplest forecast.** "The next hour will be like this one" does slightly better on the same 1,290 test hours, with nothing to train (last row, added in December 2026; [script](https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com/tree/main/notebook-code/project-checks)). One hour ahead, wind power changes little, so R² = 0.93 sounds better than it is. A model like this proves itself further ahead, at 6 or 24 hours, or with a weather forecast as input.
 - **Errors compound in the two-stage pipeline.** The Random Forest was trained on real weather features but receives the LSTM's predicted ones, so the LSTM's errors pass straight into the power estimate.
 - **MAPE is not a fair metric here.** A turbine often produces close to zero power, and dividing by near-zero values inflates the percentage error (288% even for the better model). MAE and RMSE are the numbers to trust.
 
@@ -82,5 +84,5 @@ MAE, RMSE and SDE are in kW; MAPE is in percent.
 
 ## Next
 
-Next steps worth trying: real weather forecasts as inputs instead of predicted ones, a metric that handles zero output (such as normalised MAE), and probabilistic forecasts that give a range instead of a single value.
+Next steps worth trying: longer horizons measured against "same as the last hour", real weather forecasts as inputs instead of predicted ones, a metric that handles zero output (such as normalised MAE), and probabilistic forecasts that give a range instead of a single value.
 
