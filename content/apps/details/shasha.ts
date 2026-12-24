@@ -8,8 +8,8 @@ export const detail: AppDetail = {
     ar: "يوتيوب هادئ لتلفاز البيت",
   },
   intro: {
-    en: "A calm YouTube for the family TV: no ads, no sign-in, and full protection for children. Each child has a profile that shows only the channels you allow, with a daily time limit and set viewing hours. All of it is managed with the remote or from your phone.",
-    ar: "يوتيوب هادئ لتلفاز البيت: بلا إعلانات ولا تسجيل دخول، وبحماية كاملة للأطفال. لكل طفل ملف لا يرى فيه إلا القنوات المسموحة، بوقت يومي ومواعيد محددة. ويُدار كله بالريموت أو من الجوال.",
+    en: "A calm YouTube for the family TV: no ads, no sign-in, and protection for children. On the TV, each child has a profile that shows only the channels you allow, with a daily time limit and set viewing hours. All of it is managed with the remote or from your phone.",
+    ar: "يوتيوب هادئ لتلفاز البيت: بلا إعلانات ولا تسجيل دخول، وبحماية للأطفال. على التلفاز لكل طفل ملف لا يرى فيه إلا القنوات المسموحة، بوقت يومي ومواعيد محددة. ويُدار كله بالريموت أو من الجوال.",
   },
   facts: [
     { en: "Free Android app", ar: "تطبيق أندرويد مجاني" },
@@ -66,8 +66,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Profiles for children", ar: "ملفات للأطفال" },
       body: {
-        en: "A child sees only the channels you allow, and a built-in filter blocks inappropriate searches and results.",
-        ar: "يرى الطفل القنوات المسموحة فقط، وفلتر مدمج يحجب البحث والنتائج غير اللائقة.",
+        en: "On the TV, a child sees only the channels you allow and has no search. If another app is opened, Shasha comes back to the front; on Fire TV this may not work, so try it once. In every profile, and in the phone app, a built-in filter blocks inappropriate searches and results.",
+        ar: "على التلفاز يرى الطفل القنوات المسموحة فقط، بلا بحث. وإذا فُتح تطبيق آخر يعود «شاشة» إلى الواجهة؛ وقد لا يعمل ذلك على Fire TV، فتلزم تجربته مرة. وفي كل الملفات وفي تطبيق الجوال فلتر مدمج يحجب البحث والنتائج غير اللائقة.",
       },
     },
     {
@@ -80,8 +80,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Serious mode", ar: "الوضع الجاد" },
       body: {
-        en: "A video that starts is watched to the end, for children and for adults, and every change needs the parents' code.",
-        ar: "الفيديو الذي يبدأ يُشاهَد حتى نهايته، للأطفال وللكبار، ورمز للوالدين لكل تغيير.",
+        en: "A video that starts is watched to the end, for children and for adults, and every change needs the parents' code. It can be turned off for either. An adult can leave early by holding a button and then typing a phrase.",
+        ar: "الفيديو الذي يبدأ يُشاهَد حتى نهايته، للأطفال وللكبار، ورمز للوالدين لكل تغيير. ويمكن إيقافه لأي منهما. وللكبار خروج مبكر بضغط مطوّل على زر ثم كتابة عبارة.",
       },
     },
     {
@@ -94,8 +94,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Voice search, and skipping read-out sponsor spots", ar: "البحث بالصوت، وتخطّي الإعلانات المقروءة" },
       body: {
-        en: "Search from the remote's microphone in Arabic or English. Sponsored segments inside a video are skipped automatically using SponsorBlock data.",
-        ar: "من ميكروفون الريموت بالعربية أو الإنجليزية. والمقاطع الدعائية داخل الفيديو تُتخطّى وحدها ببيانات SponsorBlock.",
+        en: "On Google TV and Android TV, search from the remote's microphone in Arabic or English. Fire TV has no voice search in Shasha: type, or search from your phone. Sponsored segments inside a video are skipped automatically using SponsorBlock data.",
+        ar: "على Google TV و Android TV: البحث من ميكروفون الريموت بالعربية أو الإنجليزية. ولا بحث بالصوت في «شاشة» على Fire TV، والبديل الكتابة أو البحث من الجوال. والمقاطع الدعائية داخل الفيديو تُتخطّى وحدها ببيانات SponsorBlock.",
       },
     },
     {
@@ -148,8 +148,8 @@ export const detail: AppDetail = {
         {
           title: { en: "The phone app", ar: "تطبيق الجوال" },
           body: {
-            en: "Android 8 or newer. It works on its own without a TV: search, a full player, and downloading video or audio. Open this page on your phone, press the button, then follow the three steps. The phone app is for watching on the phone; controlling the TV is done from a page you open by scanning the pairing QR code in Shasha's settings on the TV.",
-            ar: "أندرويد 8 فأحدث. يعمل وحده بلا تلفاز: بحث، ومشغّل كامل، وتنزيل الفيديو أو الصوت. يُنزَّل من هذه الصفحة على الجوال نفسه، ثم ثلاث خطوات. تطبيق الجوال للمشاهدة على الجوال؛ أما التحكم في التلفاز فصفحة تُفتح بمسح رمز الاقتران QR في إعدادات «شاشة» على التلفاز.",
+            en: "Android 8 or newer. It works on its own without a TV: search, a full player, and downloading video or audio. It has no child profiles and no time limits: those are on the TV only. Open this page on your phone, press the button, then follow the three steps. The phone app is for watching on the phone; controlling the TV is done from a page you open by scanning the pairing QR code in Shasha's settings on the TV.",
+            ar: "أندرويد 8 فأحدث. يعمل وحده بلا تلفاز: بحث، ومشغّل كامل، وتنزيل الفيديو أو الصوت. وليس فيه ملفات للأطفال ولا وقت محدد، فهي على التلفاز فقط. يُنزَّل من هذه الصفحة على الجوال نفسه، ثم ثلاث خطوات. تطبيق الجوال للمشاهدة على الجوال؛ أما التحكم في التلفاز فصفحة تُفتح بمسح رمز الاقتران QR في إعدادات «شاشة» على التلفاز.",
           },
         },
         {
@@ -242,8 +242,8 @@ export const detail: AppDetail = {
     {
       title: { en: "The Shasha guide", ar: "دليل شاشة" },
       intro: {
-        en: "With pictures: supported screens, installation, everyday use, parents, the phone app, updating and troubleshooting. The guide and the explainer video are also inside the app: Settings → Guide and video.",
-        ar: "بالصور: الشاشات المدعومة، والتثبيت، والاستخدام، والوالدين، وتطبيق الجوال، والتحديث، وحل المشاكل. والدليل وفيديو الشرح موجودان أيضاً داخل التطبيق: «الإعدادات ← الدليل والفيديو».",
+        en: "With pictures: supported screens, installation, everyday use, parents, the phone app, updating and troubleshooting. The guide and the explainer video are also inside the TV app: Settings → Guide & video.",
+        ar: "بالصور: الشاشات المدعومة، والتثبيت، والاستخدام، والوالدين، وتطبيق الجوال، والتحديث، وحل المشاكل. والدليل وفيديو الشرح موجودان أيضاً داخل تطبيق التلفاز: «الإعدادات ← الدليل والفيديو».",
       },
       items: [
         {
@@ -303,8 +303,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Wait, the installer finishes by itself (on the computer)", ar: "الانتظار: المثبّت يكمل وحده (الحاسوب)" },
       body: {
-        en: "It prints the TV's name and model, installs Shasha and grants its permissions, asks whether to turn off the official YouTube app (y or n), then prints \"Done!\".",
-        ar: "يكتب اسم التلفاز وطرازه، ويثبّت «شاشة» ويمنحه صلاحياته، ويسأل هل يُطفأ يوتيوب الرسمي (y أو n)، ثم يكتب «تمّ!».",
+        en: "It prints the TV's name and model, installs Shasha and grants its permissions (display over other apps, seeing which app is in front, and installing updates), asks whether to turn off the official YouTube app (y or n), then prints \"Done!\".",
+        ar: "يكتب اسم التلفاز وطرازه، ويثبّت «شاشة» ويمنحه صلاحياته (العرض فوق التطبيقات، ومعرفة التطبيق المفتوح، وتثبيت التحديثات)، ويسأل هل يُطفأ يوتيوب الرسمي (y أو n)، ثم يكتب «تمّ!».",
       },
     },
     {
@@ -347,8 +347,8 @@ export const detail: AppDetail = {
     {
       q: { en: "Where is our data kept?", ar: "أين تُحفظ بياناتنا؟" },
       a: {
-        en: "Everything is on the TV itself: profiles, allowed channels, history and settings. No accounts and no tracking.",
-        ar: "كل شيء على التلفاز نفسه: الملفات والقنوات المسموحة والسجل والإعدادات. لا حسابات ولا تتبّع.",
+        en: "Everything is on the TV itself: profiles, allowed channels, history and settings. The phone app keeps its own data on the phone. No accounts and no tracking. The apps connect to YouTube for search and videos, to SponsorBlock for the segments to skip (it receives a short code shared by many videos, not the video's name or address), and to ahmadnayfeh.com for updates. Voice search uses the TV's own speech service. A backup file of the TV's data can be saved and restored from Settings.",
+        ar: "كل شيء على التلفاز نفسه: الملفات والقنوات المسموحة والسجل والإعدادات. وبيانات تطبيق الجوال على الجوال نفسه. لا حسابات ولا تتبّع. يتصل التطبيقان بيوتيوب للبحث والفيديو، وبـ SponsorBlock لمعرفة المقاطع التي تُتخطّى (يصله رمز قصير تشترك فيه فيديوهات كثيرة، لا اسم الفيديو ولا عنوانه)، وبـ ahmadnayfeh.com للتحديثات. والبحث بالصوت يستخدم خدمة التعرّف على الكلام في التلفاز. ويمكن حفظ نسخة احتياطية من بيانات التلفاز في ملف واستعادتها من الإعدادات.",
       },
     },
     {

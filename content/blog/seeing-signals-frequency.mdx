@@ -117,11 +117,11 @@ To transform an image from the spatial domain to the frequency domain, we use th
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import fftpack
-from skimage import io, color
+from skimage import data, color
 from skimage.filters import gaussian
 
-# Load an image and convert to grayscale
-image = io.imread('sample_image.jpg')
+# Load a sample image that comes with scikit-image and convert to grayscale
+image = data.astronaut()
 if image.ndim == 3:  # Convert to grayscale if image is RGB
     image = color.rgb2gray(image)
 
@@ -149,7 +149,7 @@ fft_filtered = fftpack.ifftshift(fft_filtered)
 # Inverse FFT to get the filtered image
 image_filtered = np.real(fftpack.ifft2(fft_filtered))
 
-# For comparison, let's create the same effect using Gaussian blur
+# For comparison, let's create a similar effect using Gaussian blur
 image_gaussian = gaussian(image, sigma=5)
 
 # Visualize the results
@@ -183,7 +183,7 @@ plt.show()
 
 This code takes an image, converts it to the frequency domain using the 2D FFT, visualizes the frequency spectrum, and demonstrates frequency filtering by creating a low-pass filter that removes high-frequency components (fine details), effectively blurring the image.
 
-![A photo of a brick wall with a bicycle, its frequency spectrum with a bright center, and two blurred versions](/images/blog/blog1/image_frequency_analysis.webp)
+![A gray photo of an astronaut, its frequency spectrum with a bright center, and two blurred versions: the low-pass one has faint ripples, the Gaussian one is smooth](/images/blog/blog1/image_frequency_analysis.webp)
 
 When we examine the frequency domain representation (the top-right image), we see a fascinating pattern:
 
@@ -199,7 +199,9 @@ The result is visually similar to applying a Gaussian blur in the spatial domain
 - In frequency filtering: we directly manipulate the frequency components
 - In spatial filtering: we apply an operation that indirectly affects frequencies
 
-This demonstrates how the same visual effect can be achieved through different mathematical approaches, highlighting the deep connection between the spatial and frequency domains.
+The two results are not identical. The circular mask cuts the frequencies off sharply, which leaves faint ripples next to strong edges (called ringing). The Gaussian blur fades the high frequencies out gradually, so it has no ripples.
+
+This demonstrates how a similar visual effect can be achieved through different mathematical approaches, highlighting the deep connection between the spatial and frequency domains.
 
 ## Beyond Perception: Applications that Transform Our World
 
@@ -207,20 +209,21 @@ The power of frequency analysis extends far beyond these academic examples. Let'
 
 ### Medical Imaging
 
-In medical imaging, frequency domain manipulation is at the heart of technologies like MRI and CT scans. These techniques don't just capture static images - they acquire data in the frequency domain and then transform it into spatial representations that physicians can interpret.
+In medical imaging, frequency domain manipulation is at the heart of technologies like MRI and CT scans. These techniques don't capture the image directly. An MRI scanner acquires its data in the frequency domain, and a CT scanner measures X-ray projections from many angles, which the Fourier transform links to the frequency domain. A computer then turns the data into spatial representations that physicians can interpret.
 
 For example, MRI scanners measure the radio frequency signals emitted by hydrogen atoms in the body when placed in a strong magnetic field. The raw data exists in what's called "k-space" - essentially the frequency domain - and must be transformed using inverse Fourier transforms to create the anatomical images doctors use for diagnosis.
 
 ```python
-# Example of examining MRI k-space and reconstruction
+# Example of examining k-space and reconstruction, simulated from a finished head scan
 import numpy as np
 import matplotlib.pyplot as plt
 from skimage import data, color
 from scipy import fftpack
 
-# Load a sample image to simulate an MRI scan result
-# In practice, this would come from an actual MRI scanner's k-space
-image = data.brain()[0]  # Using scikit-image's sample brain MRI
+# Load a sample head scan (a CT slice) and compute its k-space ourselves
+# In practice, k-space would come directly from an MRI scanner
+# The first call downloads the file and needs the pooch package (pip install pooch)
+image = data.brain()[0]
 
 # Convert to k-space (frequency domain) using FFT
 kspace = fftpack.fft2(image)
@@ -248,16 +251,16 @@ filtered_kspace = kspace * mask
 filtered_image = np.abs(fftpack.ifft2(filtered_kspace))
 
 # Visualize results
-plt.figure(figsize=(15, 5))
+plt.figure(figsize=(15, 5.5))
 
 plt.subplot(131)
 plt.imshow(image, cmap='gray')
-plt.title('Original MRI Image')
+plt.title('Original Head Scan (CT)')
 plt.axis('off')
 
 plt.subplot(132)
 plt.imshow(kspace_magnitude, cmap='viridis')
-plt.title('K-space (Frequency Domain)')
+plt.title('Simulated K-space (Frequency Domain)')
 plt.axis('off')
 plt.colorbar(label='Log Magnitude')
 
@@ -271,9 +274,11 @@ plt.savefig('mri_processing.png')
 plt.show()
 ```
 
-This example demonstrates how MRI data analysis works with frequency domain processing. We visualize both the spatial domain (the actual MRI image) and the k-space representation (frequency domain). The filtering example shows how manipulating frequencies can affect the final image, similar to how MRI technicians might process scan data to enhance specific features.
+This example demonstrates the idea behind MRI data analysis with frequency domain processing. We visualize both the spatial domain (the head scan) and its k-space representation (frequency domain), which we compute from the finished image. The filtering example shows how manipulating frequencies can affect the final image, similar to how MRI technicians might process scan data to enhance specific features.
 
-![A head scan, its k-space with a bright center, and a blurred version made from the low frequencies only](/images/blog/blog1/mri_processing.webp)
+![A CT head scan, its simulated k-space with a bright center, and a blurred version made from the low frequencies only](/images/blog/blog1/mri_processing.webp)
+
+> **Correction, December 2026.** The first version of this article called this sample an MRI image. It is a slice of a CT scan, so its k-space here is computed from the image and was not measured by an MRI scanner.
 
 ### Compression: Finding Essence in Frequency
 
@@ -361,17 +366,18 @@ for i in range(0, image.shape[0], block_size):
             block = image[i:i+block_size, j:j+block_size]
             dct_block = dct2(block)
             
-            # Threshold at 75% compression
+            # Zero out the smallest 75% of the coefficients
             dct_abs = np.abs(dct_block).flatten()
             sorted_indices = np.argsort(dct_abs)
             threshold_idx = int(block_size * block_size * 0.75)
             dct_block.flat[sorted_indices[:threshold_idx]] = 0
             
-            full_compressed[i:i+block_size, j:j+block_size] = idct2(dct_block)
+            # Round and keep values within 0-255 before storing them as whole numbers
+            full_compressed[i:i+block_size, j:j+block_size] = np.clip(np.round(idct2(dct_block)), 0, 255)
 
 plt.subplot(2, 4, 8)
 plt.imshow(full_compressed, cmap='gray')
-plt.title('75% Compression (Full Image)')
+plt.title('75% Zeroed (Full Image)')
 plt.axis('off')
 
 plt.tight_layout()
@@ -379,9 +385,11 @@ plt.savefig('dct_compression.png')
 plt.show()
 ```
 
-This code demonstrates how the DCT transforms image blocks into frequency coefficients, and how we can achieve compression by selectively removing coefficients, starting with those carrying the least perceptual information.
+This code demonstrates how the DCT transforms image blocks into frequency coefficients, and how we can achieve compression by selectively removing coefficients, starting with the smallest ones.
 
-![An 8 by 8 block and its DCT coefficients, the block with 25%, 50%, 75% and 90% of them removed, and a full photo before and after 75% compression](/images/blog/blog1/dct_compression.webp)
+![An 8 by 8 block and its DCT coefficients, the block with 25%, 50%, 75% and 90% of them removed, and a full photo before and after removing 75%](/images/blog/blog1/dct_compression.webp)
+
+> **Correction, December 2026.** In the first version of this article the compressed photo had black and white specks along strong edges. They came from a mistake in the code, not from the DCT: values slightly outside 0-255 wrapped around when stored as whole numbers. The code and the figure above are the corrected ones.
 
 As we increase the compression factor, more coefficients are zeroed out, resulting in a loss of detail. Yet remarkably, even with 75% of the coefficients removed, the image remains recognizable. This is because the DCT concentrates the most perceptually important information in a small number of coefficients, typically in the upper-left corner representing low frequencies.
 
@@ -429,9 +437,9 @@ As we continue to advance these technologies, the line between perception and co
 - Finding patterns in noise
 - Revealing the hidden rhythms that underlie our reality
 
-In the words of Heinrich Hertz, who first experimentally confirmed the existence of electromagnetic waves: "I do not think that the wireless waves I have discovered will have any practical application." 
+Heinrich Hertz, who first experimentally confirmed the existence of electromagnetic waves, is often quoted as saying, though the exact words are hard to trace: "I do not think that the wireless waves I have discovered will have any practical application." 
 
-How wrong he was - and how fortunate we are to live in an age where we can not only detect these invisible frequencies but speak their language, harnessing their power to transform our understanding of the world and ourselves.
+If he did say it, how wrong he was - and how fortunate we are to live in an age where we can not only detect these invisible frequencies but speak their language, harnessing their power to transform our understanding of the world and ourselves.
 
 ---
 

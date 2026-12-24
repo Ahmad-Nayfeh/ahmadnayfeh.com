@@ -48,8 +48,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Any audio or video", ar: "أي صوت أو فيديو" },
       body: {
-        en: "A file in any common format, several files at once, a microphone recording, a YouTube link or playlist, a podcast, an exported WhatsApp chat with its voice notes, or a direct share from WhatsApp on Android.",
-        ar: "ملف بأي صيغة شائعة، عدة ملفات معاً، تسجيل بالميكروفون، رابط يوتيوب أو قائمة تشغيل، بودكاست، محادثة واتساب مُصدَّرة بملاحظاتها الصوتية، أو مشاركة مباشرة من واتساب على أندرويد.",
+        en: "A file in any common format, several files at once, a microphone recording, a YouTube link, or an exported WhatsApp chat with its voice notes. The Android app also takes YouTube playlists, podcasts, links to audio files, and voice notes shared straight from WhatsApp.",
+        ar: "ملف بأي صيغة شائعة، عدة ملفات معاً، تسجيل بالميكروفون، رابط يوتيوب، أو محادثة واتساب مُصدَّرة بملاحظاتها الصوتية. ويقبل تطبيق أندرويد أيضاً قوائم تشغيل يوتيوب، والبودكاست، وروابط الملفات الصوتية، والملاحظات الصوتية المشاركة مباشرة من واتساب.",
       },
     },
     {
@@ -208,22 +208,22 @@ export const detail: AppDetail = {
     {
       q: { en: "Where are my recordings and texts kept?", ar: "أين تُحفظ تسجيلاتي ونصوصي؟" },
       a: {
-        en: "On your device. The audio is sent straight from your device to the speech service (Google's, with your own key) to be transcribed. If you sign in, a copy of your library and your keys is also stored in the app's cloud database so your account can reach them from your other devices.",
-        ar: "على الجهاز نفسه. الصوت يُرسل مباشرة منه إلى خدمة التفريغ (خدمة Google بمفتاح المستخدم). ومع تسجيل الدخول تُحفظ أيضاً نسخة من المكتبة والمفاتيح في قاعدة بيانات التطبيق السحابية ليصل إليها الحساب من الأجهزة الأخرى.",
+        en: "On your device. The audio is sent straight from your device to the speech service to be transcribed: Google's, with your own key, or Groq or ElevenLabs if you add a key for one of them and choose it. If you sign in, a copy of your library and your keys is also stored in the app's cloud database so your account can reach them from your other devices, with your e-mail, your name and when you last used the app.",
+        ar: "على الجهاز نفسه. الصوت يُرسل مباشرة منه إلى خدمة التفريغ: خدمة Google بمفتاح المستخدم، أو Groq أو ElevenLabs عند إضافة مفتاح لإحداهما واختيارها. ومع تسجيل الدخول تُحفظ أيضاً نسخة من المكتبة والمفاتيح في قاعدة بيانات التطبيق السحابية ليصل إليها الحساب من الأجهزة الأخرى، ومعها البريد والاسم ووقت آخر استخدام للتطبيق.",
       },
     },
     {
       q: { en: "What about privacy?", ar: "ماذا عن الخصوصية؟" },
       a: {
-        en: "On the free plan, Google may use the content you send to improve its products, so do not upload confidential recordings. If you sign in, your synced library is stored in a cloud database run by the app's developer, who can access it as its administrator; your keys there can be read by your account only.",
-        ar: "في الخطة المجانية قد تستخدم Google المحتوى المرسل لتحسين منتجاتها، فلا يُنصح برفع تسجيلات سرّية. ومع تسجيل الدخول تُحفظ المكتبة المتزامنة في قاعدة بيانات سحابية يديرها مطوّر التطبيق ويستطيع الوصول إليها بصفته مشرفاً عليها؛ أما المفاتيح فيها فلا يقرؤها إلا حساب صاحبها.",
+        en: "On the free plan, Google may use the content you send to improve its products, so do not upload confidential recordings. If you sign in, your synced library is stored in a cloud database run by the app's developer, who can access it as its administrator; your keys there can be read by your account only. You can delete the account and everything it holds in the cloud from \"Settings\".",
+        ar: "في الخطة المجانية قد تستخدم Google المحتوى المرسل لتحسين منتجاتها، فلا يُنصح برفع تسجيلات سرّية. ومع تسجيل الدخول تُحفظ المكتبة المتزامنة في قاعدة بيانات سحابية يديرها مطوّر التطبيق ويستطيع الوصول إليها بصفته مشرفاً عليها؛ أما المفاتيح فيها فلا يقرؤها إلا حساب صاحبها. ويمكن حذف الحساب وكل ما له في السحابة من «الإعدادات».",
       },
     },
     {
       q: { en: "Do I need an account?", ar: "هل أحتاج إلى حساب؟" },
       a: {
-        en: "No. Without an account everything stays on the device you use, and each device has its own library. Signing in, with Google or an e-mail and password, adds sync between the website and the Android app.",
-        ar: "لا. بلا حساب يبقى كل شيء على الجهاز نفسه، ولكل جهاز مكتبته. تسجيل الدخول، بحساب Google أو ببريد وكلمة مرور، يضيف المزامنة بين الموقع وتطبيق أندرويد.",
+        en: "No. Without an account your library and keys stay on the device you use, and each device has its own library, which can be saved to one file and restored from it. Signing in, with Google or an e-mail and password, adds sync between the website and the Android app.",
+        ar: "لا. بلا حساب تبقى المكتبة والمفاتيح على الجهاز نفسه، ولكل جهاز مكتبته، ويمكن حفظها في ملف واحد واستعادتها منه. تسجيل الدخول، بحساب Google أو ببريد وكلمة مرور، يضيف المزامنة بين الموقع وتطبيق أندرويد.",
       },
     },
     {

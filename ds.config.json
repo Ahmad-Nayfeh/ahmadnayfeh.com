@@ -52,6 +52,6 @@
     },
     "baseline": "design-system/ds-baseline.json"
   },
-  "dsVersion": "1.10.0",
+  "dsVersion": "1.16.0",
   "vendorDocs": false
 }

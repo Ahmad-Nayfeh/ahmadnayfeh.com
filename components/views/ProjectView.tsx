@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
+import FrequencyDemo from "@/components/demos/FrequencyDemo"
 import PageHeader from "@/components/PageHeader"
 import SectionTitle from "@/components/SectionTitle"
 import ProjectRow from "@/components/ProjectRow"
@@ -103,6 +104,8 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
             </ul>
           )}
         </div>
+
+        {slug === "frequency-decomposition-explorer" && <FrequencyDemo locale={locale} />}
 
         {hasCover && (
           <div className="media mt-8 aspect-[16/9] rounded-card">

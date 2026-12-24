@@ -206,6 +206,13 @@ export const detail: AppDetail = {
       },
     },
     {
+      q: { en: "Where is my progress kept?", ar: "أين يُحفظ التقدّم؟" },
+      a: {
+        en: "On your device only, in the browser or in the app; the game does not send it anywhere. The Android app asks ahmadnayfeh.com whether a newer version is out, and shows a notice with a download link if there is one.",
+        ar: "على الجهاز نفسه فقط، في المتصفح أو في التطبيق، ولا ترسله اللعبة إلى أي مكان. ويسأل تطبيق أندرويد موقع ahmadnayfeh.com عن وجود إصدار أحدث، ويعرض تنبيهًا فيه رابط التنزيل إن وُجد.",
+      },
+    },
+    {
       q: { en: "Are these the electricity company's operating rules?", ar: "هل هي قواعد تشغيل شركة الكهرباء؟" },
       a: {
         en: "No. The switching logic in the game is a general safe sequence built on published references. It is not any company's operating rules, not an authorisation, and not a substitute for training.",

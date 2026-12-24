@@ -15,6 +15,7 @@ export const detail: AppDetail = {
     { en: "Free", ar: "مجاني" },
     { en: "Android and the web", ar: "أندرويد والويب" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
+    { en: "Needs an account to keep your library", ar: "يلزم حساب لحفظ المكتبة" },
   ],
   downloads: [
     {
@@ -127,6 +128,13 @@ export const detail: AppDetail = {
       },
     },
     {
+      q: { en: "Where is my library kept, and what do the AI features receive?", ar: "أين تُحفظ مكتبتي، وماذا يصل إلى مزايا الذكاء الاصطناعي؟" },
+      a: {
+        en: "Your library is kept in your account on Shadhra's servers, and on Android also on your device. When an AI feature runs, the content it needs, such as the text, the photo or your question, goes to outside AI providers. Shadhra deletes the photo once its text is read. The automatic AI features can be turned off in the settings. You can delete your account at any time; deletion becomes final after 7 days.",
+        ar: "تُحفظ المكتبة في الحساب على خوادم شذرة، وعلى أندرويد في الجهاز أيضًا. وعند عمل ميزة ذكاء اصطناعي يُرسَل ما تحتاج إليه، كالنص أو الصورة أو السؤال، إلى مزوّدي ذكاء اصطناعي خارجيين. وتحذف شذرة الصورة بعد قراءة نصّها. ويمكن إيقاف مزايا الذكاء الاصطناعي التلقائية من الإعدادات. وحذف الحساب متاح في أي وقت، ويصير نهائيًا بعد 7 أيام.",
+      },
+    },
+    {
       q: { en: "Does it work without internet?", ar: "هل يعمل بلا إنترنت؟" },
       a: {
         en: "Yes, on Android: your whole library is on your device to read and search, and the quotes you add, edit or delete are synced when the connection comes back. Features that need the server, such as photo to text and the AI features, need a connection.",
@@ -136,8 +144,8 @@ export const detail: AppDetail = {
     {
       q: { en: "Can I export my library?", ar: "هل أستطيع تصدير مكتبتي؟" },
       a: {
-        en: "Yes, at any time: as an Excel sheet of your quotes and their reflections, a full backup in one JSON file, Markdown files, plain text or a PDF.",
-        ar: "نعم، في أي وقت: جدول Excel فيه الاقتباسات وتأمّلاتها، أو نسخة احتياطية كاملة في ملف JSON واحد، أو ملفات Markdown، أو نص عادي، أو PDF.",
+        en: "Yes, at any time: the whole library as an Excel sheet or as a full backup in one JSON file, and quotes you select as a PDF or Markdown. You can also import quotes from Kindle, Excel or JSON files.",
+        ar: "نعم، في أي وقت: المكتبة كاملة في جدول Excel أو نسخة احتياطية كاملة في ملف JSON واحد، والاقتباسات المحددة في ملف PDF أو Markdown. ويمكن أيضًا استيراد الاقتباسات من ملفات Kindle أو Excel أو JSON.",
       },
     },
   ],

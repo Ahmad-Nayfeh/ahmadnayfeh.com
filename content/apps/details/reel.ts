@@ -55,8 +55,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Organised by folders", ar: "مرتّب بالمجلدات" },
       body: {
-        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles. One search looks through both pages.",
-        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين. والبحث واحد للصفحتين.",
+        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, hide it from the library, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles. One search looks through both pages.",
+        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وإخفائها من المكتبة وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين. والبحث واحد للصفحتين.",
       },
     },
     {
@@ -97,8 +97,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Subtitle delay", ar: "تأخير الترجمة" },
       body: {
-        en: "Adjust the subtitle timing from −10 to +10 seconds until it matches the speech.",
-        ar: "ضبط توقيت الترجمة من −10 إلى +10 ثوانٍ حتى تتطابق مع الكلام.",
+        en: "Adjust the timing of a loaded subtitle file from −10 to +10 seconds until it matches the speech. Subtitles built into the video can only be shown later, by up to 10 seconds.",
+        ar: "ضبط توقيت ملف الترجمة المحمَّل من −10 إلى +10 ثوانٍ حتى يتطابق مع الكلام. أما الترجمة المدمجة في الفيديو فيمكن تأخيرها فقط، حتى 10 ثوانٍ.",
       },
     },
     {
@@ -208,8 +208,8 @@ export const detail: AppDetail = {
   ],
   notes: [
     {
-      en: "Google Play Protect may show a warning because the app is not published on the store. The app contains no ads and sends no data about you or your phone. It uses the internet for two things only: to play a link you open yourself and, from version 1.1, to check ahmadnayfeh.com for a new version of the app (at most once a day, and when you tap \"Check for updates\"). An update is downloaded and installed only after you agree.",
-      ar: "قد يعرض Google Play Protect تحذيرًا لأن التطبيق غير منشور في المتجر. التطبيق لا يحتوي إعلانات ولا يرسل أي بيانات عن المستخدم أو هاتفه. يستخدم الإنترنت لأمرين فقط: تشغيل رابط يفتحه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد من التطبيق ابتداءً من الإصدار 1.1 (مرة واحدة في اليوم على الأكثر، وعند الضغط على «البحث عن تحديث»). لا يُنزَّل التحديث ولا يُثبَّت إلا بعد الموافقة.",
+      en: "Google Play Protect may show a warning because the app is not published on the store. The app contains no ads and sends no data about you or your phone. It uses the internet for two things only: to play a link you open yourself, and to check ahmadnayfeh.com for a new version of the app (at most once a day, and when you tap \"Check for updates\"). An update is downloaded and installed only after you agree.",
+      ar: "قد يعرض Google Play Protect تحذيرًا لأن التطبيق غير منشور في المتجر. التطبيق لا يحتوي إعلانات ولا يرسل أي بيانات عن المستخدم أو هاتفه. يستخدم الإنترنت لأمرين فقط: تشغيل رابط يفتحه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد من التطبيق (مرة واحدة في اليوم على الأكثر، وعند الضغط على «البحث عن تحديث»). لا يُنزَّل التحديث ولا يُثبَّت إلا بعد الموافقة.",
     },
   ],
 }

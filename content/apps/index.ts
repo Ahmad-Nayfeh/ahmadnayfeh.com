@@ -70,8 +70,8 @@ export const allApps: AppEntry[] = [
     name: { en: "Shasha", ar: "شاشة" },
     kind: { en: "Android TV · Android", ar: "أندرويد TV · أندرويد" },
     desc: {
-      en: "Calm YouTube for the family TV and phone: no ads, with full protection for children.",
-      ar: "يوتيوب هادئ لتلفاز البيت والجوال: بلا إعلانات، وبحماية كاملة للأطفال.",
+      en: "Calm YouTube for the family TV and phone: no ads, with child profiles and time limits on the TV.",
+      ar: "يوتيوب هادئ لتلفاز البيت والجوال: بلا إعلانات، وعلى التلفاز ملفات للأطفال ووقت محدد.",
     },
     icon: img("icons/shasha.webp"),
     thumb: img("shasha-card.webp"),

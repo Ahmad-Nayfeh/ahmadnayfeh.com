@@ -3,7 +3,7 @@ title: "How Computers Understand Images: A Beginner’s Tour of Image Processing
 slug: "beginner-image-processing"
 date: "2025-05-01"
 tags: ["Computer Vision", "Image Processing"]
-excerpt: "Explore how computers interpret and manipulate images - from pixels and filters to denoising and contrast enhancement - in this beginner-friendly introduction to digital image processing."
+excerpt: "Explore how computers interpret and manipulate images - from pixels and edge detection to neural networks - in this beginner-friendly introduction to digital image processing."
 readTime: "29 min read"
 featured: false
 coverImage: "/images/blog/how_computers_understand_images.webp"
@@ -80,7 +80,7 @@ This code loads a sample image of coins from scikit-image and displays it alongs
 
 Most digital images use the RGB color model, where each pixel contains three channels: Red, Green, and Blue. By mixing these primary colors at different intensities, we can represent millions of colors.
 
-Below is a simple 5×5 synthetic example. We randomly generate three small matrices - one for each color channel - and stack them into a color image. We also isolate each channel visually and show their corresponding numeric values.
+Below is a simple 5×5 synthetic example. We randomly generate three small matrices - one for each color channel - and stack them into a color image. We also show the numeric values of each channel.
 
 ```python
 import numpy as np
@@ -117,15 +117,15 @@ plt.show()
 
 ![A 5 by 5 grid of colored squares and the red, green and blue numbers that make them](/images/blog/blog2/snip2.webp)
 
-This example demonstrates how a color image is composed of three separate channels. When we isolate each channel, we can see how they combine to create the full-color image.
+This example demonstrates how a color image is composed of three separate channels. The three numbers at the same position in the three tables combine to create the color of that square.
 
-> **Note:** In the matrix labeled **"RGB (Averaged)"**, the values are **not the sum** of R + G + B. Instead, each value is the **average** of the corresponding red, green, and blue intensities:
+> **Note:** To turn a color image into a grayscale one, we do **not** use the sum of R + G + B. The simplest way is the **average** of the corresponding red, green, and blue intensities:
 >
 > $$
 > \text{RGB}_{\text{avg}}[i,j] = \frac{R[i,j] + G[i,j] + B[i,j]}{3}
 > $$
 >
-> This averaging gives us a grayscale representation of the pixel's overall brightness, staying within the 0-255 display range.
+> This averaging gives us a rough grayscale representation of the pixel's overall brightness, staying within the 0-255 display range. Image libraries usually take a weighted average with more weight on green, because our eyes are most sensitive to it.
 
 The shape of the RGB array reveals its three-dimensional nature:
 - Height × Width × Channels → `5 × 5 × 3` in this case.
@@ -140,8 +140,8 @@ While pixels provide the raw material for computer vision, they're just the begi
 One of the most fundamental operations in computer vision is edge detection - identifying the boundaries between different objects or regions in an image. Edges typically occur where there's a significant change in pixel intensity.
 
 ```python
-from skimage import feature, filters
-import numpy as np
+import matplotlib.pyplot as plt
+from skimage import data, feature, filters
 
 # Load a sample image
 camera = data.camera()
@@ -199,7 +199,7 @@ Convolutional Neural Networks (CNNs) have become the backbone of modern computer
 
 #### The CIFAR-10 Dataset: A Computer Vision Benchmark
 
-Before diving into our code, let's explore one of the most widely used datasets in computer vision: CIFAR-10. Created by researchers at the Canadian Institute For Advanced Research, this dataset contains:
+Before diving into our code, let's explore one of the most widely used datasets in computer vision: CIFAR-10. Created by researchers at the University of Toronto and named after the Canadian Institute For Advanced Research, this dataset contains:
 
 - 60,000 color images (50,000 for training, 10,000 for testing)
 - 10 different classes: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, and truck
@@ -217,7 +217,7 @@ import os
 # Create a directory for saving figures if it doesn't exist
 os.makedirs('images/blog/blog2', exist_ok=True)
 
-# Load just a small subset of the CIFAR-10 dataset to save memory
+# Download CIFAR-10 (about 170 MB the first time), then keep a small subset to save memory
 (x_train, y_train), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
 x_train = x_train[:5000]  # Just use 5000 images instead of all 50,000
 y_train = y_train[:5000]
@@ -268,9 +268,9 @@ plt.show()
 
 These are sample images from each of the 10 classes in the CIFAR-10 dataset. As you can see, the images are quite small (32x32 pixels) and represent common objects. Despite their small size, they contain enough information for classification algorithms to distinguish between different categories.
 
-![Histograms of pixel values in the red, green and blue channels, each with a peak in the middle and another at 255](/images/blog/blog2/cifar10_pixel_distribution.webp)
+![Histograms of pixel values in the red, green and blue channels, each with one broad peak and a smaller one at 255; the blue peak sits at darker values](/images/blog/blog2/cifar10_pixel_distribution.webp)
 
-The histograms above show the distribution of pixel values across each color channel in the dataset. This gives us insight into the dataset's characteristics - notably, the pixels are well-distributed across the 0-255 range, with slight variations between channels.
+The histograms above show the distribution of pixel values across each color channel in the first 1,000 images. This gives us insight into the dataset's characteristics - notably, the pixels cover the whole 0-255 range, the blue channel leans towards darker values, and each channel has an extra peak at 255 (fully bright).
 
 Now, let's implement image classification using a smaller, more CPU-friendly model on a sample image:
 
@@ -392,7 +392,7 @@ The image has been resized to 160×160 pixels to make processing faster while st
 
 ![Bar chart of the top five predictions: Egyptian cat 81.75%, tiger cat 8.97%, tabby 4.56%, lynx 2.89%, lens cap 0.03%](/images/blog/blog2/chelsea_predictions.webp)
 
-The bar chart shows the top 5 predictions made by the model. MobileNetV2 is confident that this is a cat: 82% for "Egyptian cat", then "tiger cat" (9%) and "tabby" (5%). Chelsea is a tabby, so the exact breed is off, but the first three answers are all house cats. The model was pre-trained on ImageNet, a dataset with over 1 million images across 1,000 classes, demonstrating how transfer learning allows us to leverage existing knowledge.
+The bar chart shows the top 5 predictions made by the model. MobileNetV2 is confident that this is a cat: 82% for "Egyptian cat", then "tiger cat" (9%) and "tabby" (5%). Chelsea is a tabby, so the exact breed is off, but the first three answers are all house cats. The model was pre-trained on ImageNet, a dataset with over 1 million images across 1,000 classes, so we can use what it already learned without any training of our own.
 
 ![The cat photo as seen by four filters, each lighting up different parts such as edges, eyes or fur](/images/blog/blog2/feature_maps.webp)
 
@@ -408,9 +408,9 @@ Convolutional Neural Networks consist of several types of layers:
 
 What makes CNNs so powerful is that they learn their own features from data, rather than relying on human-designed feature extractors. Earlier layers learn simple features like edges and corners, while deeper layers combine these to recognize complex patterns like eyes, wheels, or text.
 
-As we saw in the feature maps visualization above, the first layer of filters detects basic visual elements. Each colored activation map shows how strongly a particular filter responds to different parts of the image. Some filters highlight edges, others respond to specific textures or color transitions. These feature detectors are not programmed explicitly - they emerge naturally through training on thousands of images.
+As we saw in the feature maps visualization above, the first layer of filters detects basic visual elements. Each colored activation map shows how strongly a particular filter responds to different parts of the image. Some filters highlight edges, others respond to specific textures or color transitions. These feature detectors are not programmed explicitly - they emerge naturally through training on more than a million images.
 
-The deeper we go into the network, the more abstract and complex these features become. Middle layers might detect combinations like "furry texture," "pointy ears," or "whiskers," while the final layers identify entire objects like "tabby cat" or "Egyptian cat." This hierarchical feature extraction is remarkably similar to how the human visual cortex processes information.
+The deeper we go into the network, the more abstract and complex these features become. Middle layers might detect combinations like "furry texture," "pointy ears," or "whiskers," while the final layers identify entire objects like "tabby cat" or "Egyptian cat." This hierarchical feature extraction is loosely similar to how the human visual cortex processes information.
 
 ## Beyond Classification: The Rich Landscape of Computer Vision Tasks
 
@@ -435,7 +435,7 @@ While object detection draws boxes around objects, semantic segmentation classif
 Perhaps the most remarkable recent developments have been in generative models that can create or modify images:
 
 - **GANs (Generative Adversarial Networks)**: Two neural networks compete, with one generating images and the other judging their authenticity
-- **Diffusion Models**: Gradually add and then remove noise to generate high-quality images
+- **Diffusion Models**: Learn to undo noise that was gradually added to images, then generate new images by starting from pure noise
 - **Style Transfer**: Apply the artistic style of one image to the content of another
 
 ## The Human-Machine Vision Gap

@@ -16,6 +16,7 @@ export const detail: AppDetail = {
     { en: "No ads, no subscriptions", ar: "بلا إعلانات وبلا اشتراكات" },
     { en: "Android app", ar: "تطبيق أندرويد" },
     { en: "In Arabic", ar: "بالعربية" },
+    { en: "Needs a Google account", ar: "يحتاج حساب Google" },
   ],
   downloads: [
     {
@@ -250,6 +251,13 @@ export const detail: AppDetail = {
       a: {
         en: "Add it from the book selection screen and you can use it right away, or tap \"Wrong title or author?\" under the book. We review every suggestion so the catalog stays consistent.",
         ar: "تمكن إضافته من شاشة اختيار الكتاب واستخدامه فوراً، أو الإبلاغ بزر «خطأ في العنوان أو المؤلف؟» تحت الكتاب. نراجع كل اقتراح ليبقى الفهرس موحّداً.",
+      },
+    },
+    {
+      q: { en: "What about privacy?", ar: "ماذا عن الخصوصية؟" },
+      a: {
+        en: "Your name, e-mail, reading and groups are stored in Firebase, Google's database service. Other readers do not see your own shelf and log; members of a group see your name, minutes and finished books in it. The app's administrator can access the data for support and to protect the service. When you search for a book outside the catalog, the words you typed go to Google Books. You can delete your account and everything in it from inside the app.",
+        ar: "يُحفظ الاسم والبريد والقراءة والمجموعات في Firebase، خدمة قواعد البيانات من Google. الرف والسجل الخاصان لا يراهما القرّاء الآخرون، ويرى أعضاء المجموعة الاسم والدقائق والكتب المُتمّة فيها. ويستطيع مدير التطبيق الوصول إلى البيانات للدعم وحماية الخدمة. وعند البحث عن كتاب خارج الفهرس تُرسل كلمات البحث إلى Google Books. ويمكن حذف الحساب بكل ما فيه من داخل التطبيق.",
       },
     },
     {

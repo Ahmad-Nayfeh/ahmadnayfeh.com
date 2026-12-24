@@ -67,8 +67,22 @@ export const detail: AppDetail = {
     {
       title: { en: "Groups (optional)", ar: "مجموعات (اختياري)" },
       body: {
-        en: "Compete with your friends using an invite code: a podium for the top three and a leaderboard for the day, the week and the month.",
-        ar: "تنافس مع الأصدقاء برمز دعوة: منصة لأول ثلاثة ولوحة صدارة لليوم والأسبوع والشهر.",
+        en: "Compete with your friends using an invite code: a podium for the top three and a leaderboard for the day, the week and the month. Groups need an account.",
+        ar: "تنافس مع الأصدقاء برمز دعوة: منصة لأول ثلاثة ولوحة صدارة لليوم والأسبوع والشهر. وتحتاج المجموعات حساباً.",
+      },
+    },
+    {
+      title: { en: "Weight log", ar: "سجل الوزن" },
+      body: {
+        en: "Log your weight on any day and see the real trend behind the daily ups and downs, with a target weight if you want one.",
+        ar: "تسجيل الوزن في أي يوم، مع إظهار الاتجاه الحقيقي وراء التذبذب اليومي، ووزن مستهدف عند الرغبة.",
+      },
+    },
+    {
+      title: { en: "Home-screen widget", ar: "أداة على شاشة الجوال" },
+      body: {
+        en: "Today's steps, what is left and your streak, without opening the app.",
+        ar: "خطوات اليوم والمتبقي منها وأيام الاستمرارية، دون فتح التطبيق.",
       },
     },
   ],
@@ -176,8 +190,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Turn on the lock", ar: "تفعيل القفل" },
       body: {
-        en: "The app guides you through enabling the accessibility service and display over other apps. On Android 13 or newer, first allow \"restricted settings\" from the app info page.",
-        ar: "التطبيق يرشد إلى تفعيل خدمة الإتاحة والعرض فوق التطبيقات. على أندرويد 13 فأحدث يلزم أولاً السماح بـ«الإعدادات المقيّدة» من معلومات التطبيق.",
+        en: "The app guides you through enabling the accessibility service and display over other apps. The service only tells Khatwa which app is open; it does not read the screen or what you type. On Android 13 or newer, first allow \"restricted settings\" from the app info page.",
+        ar: "التطبيق يرشد إلى تفعيل خدمة الإتاحة والعرض فوق التطبيقات. والخدمة تعرّف «خطوة» بالتطبيق المفتوح فقط، ولا تقرأ محتوى الشاشة ولا ما يُكتب. على أندرويد 13 فأحدث يلزم أولاً السماح بـ«الإعدادات المقيّدة» من معلومات التطبيق.",
       },
     },
     {
@@ -217,8 +231,8 @@ export const detail: AppDetail = {
     {
       q: { en: "What about privacy?", ar: "ماذا عن الخصوصية؟" },
       a: {
-        en: "Your routes stay on your phone and in your own private backup only, and are never shown to groups. Weather is requested for the centre of your city, not for your location. Groups are off until you turn them on, and then only your nickname and your step counts are sent.",
-        ar: "المسارات تبقى على الجوال وفي النسخة الاحتياطية الخاصة فقط، ولا تظهر للمجموعات أبداً. الطقس يُطلب لمركز المدينة لا للموقع الدقيق. المجموعات مطفأة حتى تُفعَّل، وعندها يُرسَل الاسم المستعار وأرقام الخطوات فقط.",
+        en: "Your routes stay on your phone and in your own private backup only, and are never shown to groups. Weather is requested for the centre of your city, not for your location. The search for nearby places sends your location to OpenStreetMap servers if you allowed location, otherwise the centre of your city. Groups are off until you turn them on; then your group sees your nickname, step counts, days you reached the goal, longest walk time and streak. If you sign in to an account, the app also sends its developer a short summary, at most once an hour: when you last used it, its version and language, your level, your streak, and your steps today and this week.",
+        ar: "المسارات تبقى على الجوال وفي النسخة الاحتياطية الخاصة فقط، ولا تظهر للمجموعات أبداً. الطقس يُطلب لمركز المدينة لا للموقع الدقيق. البحث عن الأماكن القريبة يرسل الموقع إلى خوادم OpenStreetMap عند السماح بصلاحية الموقع، وإلا فمركز المدينة. المجموعات مطفأة حتى تُفعَّل، وعندها يرى أعضاء المجموعة الاسم المستعار وأرقام الخطوات وأيام تحقيق الهدف ومدة أطول مشية وأيام الاستمرارية. ومع تسجيل الدخول بحساب يرسل التطبيق إلى مطوّره ملخصاً قصيراً، مرة في الساعة على الأكثر: وقت آخر استخدام، وإصدار التطبيق ولغته، والمستوى، وأيام الاستمرارية، وخطوات اليوم والأسبوع.",
       },
     },
     {
@@ -231,8 +245,8 @@ export const detail: AppDetail = {
   ],
   notes: [
     {
-      en: "Works without internet and without an account. Only the daily challenge, the maps and the update check need internet, and the account is optional. From version 0.11 the app asks ahmadnayfeh.com at most once a day whether a newer version exists; it sends nothing about you, and an update installs only after you agree.",
-      ar: "يعمل بلا إنترنت وبلا حساب. التحدي اليومي والخرائط والتحقق من التحديثات فقط تحتاج إنترنت، والحساب اختياري. ابتداءً من الإصدار 0.11 يسأل التطبيق موقع ahmadnayfeh.com مرة في اليوم على الأكثر: هل يوجد إصدار أحدث؟ لا يرسل أي بيانات شخصية، ولا يُثبَّت التحديث إلا بعد الموافقة.",
+      en: "Works without internet and without an account. Only the daily challenge, the maps, the update check, and the optional account and groups need internet. From version 0.11 the app asks ahmadnayfeh.com at most once a day whether a newer version exists; it sends nothing about you, and an update installs only after you agree.",
+      ar: "يعمل بلا إنترنت وبلا حساب. لا يحتاج الإنترنت إلا التحدي اليومي والخرائط والتحقق من التحديثات، والحساب والمجموعات وهما اختياريان. ابتداءً من الإصدار 0.11 يسأل التطبيق موقع ahmadnayfeh.com مرة في اليوم على الأكثر: هل يوجد إصدار أحدث؟ لا يرسل أي بيانات شخصية، ولا يُثبَّت التحديث إلا بعد الموافقة.",
     },
     {
       en: "Consult a doctor before starting the workout program, especially if you have high body weight, joint pain, or a heart or blood pressure problem.",

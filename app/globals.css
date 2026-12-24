@@ -144,7 +144,7 @@
     background: var(--ds-bg-pressed);
   }
   .btn-text {
-    @apply -mx-3 px-3 font-medium text-ds-accent-text active:bg-ds-pressed;
+    @apply -mx-3 px-3 font-medium text-ds-accent-text active:bg-ds-accent-soft;
   }
   .btn-text:hover:not(:active),
   .btn-icon:hover:not(:active),
@@ -230,6 +230,10 @@
   }
   .chip-filter[aria-pressed="true"] {
     @apply bg-ds-accent-soft font-medium text-ds-accent-text;
+  }
+  /* Accent-coloured text never sits on a hover or pressed fill (rule C-18). */
+  .chip-filter[aria-pressed="true"]:is(:hover, :active) {
+    @apply text-ds-fg;
   }
 
   .field {
@@ -338,6 +342,42 @@
     --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-canvas);
     --track: var(--ds-bg-sunken);
+  }
+
+  /* A value slider: the filled part starts at the page's start edge (components, section 12). */
+  .slider {
+    @apply block w-full cursor-pointer appearance-none bg-transparent;
+    height: var(--ds-size-touch-min);
+    --filled: calc(var(--ds-size-icon-md) / 2 + (100% - var(--ds-size-icon-md)) * var(--at));
+    background: linear-gradient(var(--ds-accent-solid) 0 0) no-repeat, linear-gradient(var(--ds-border-subtle) 0 0) no-repeat;
+    background-size: var(--filled) var(--ds-space-1), 100% var(--ds-space-1);
+    background-position: calc(50% - 50% * var(--ds-dir)) center, center;
+  }
+  .slider::-webkit-slider-thumb {
+    @apply appearance-none;
+    border-radius: var(--ds-radius-full);
+    width: var(--ds-size-icon-md);
+    height: var(--ds-size-icon-md);
+    background: var(--ds-accent-solid);
+  }
+  .slider::-moz-range-thumb {
+    @apply border-0;
+    border-radius: var(--ds-radius-full);
+    width: var(--ds-size-icon-md);
+    height: var(--ds-size-icon-md);
+    background: var(--ds-accent-solid);
+  }
+
+  .slider:focus-visible {
+    outline: none;
+  }
+  .slider:focus-visible::-webkit-slider-thumb {
+    outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-border-offset-focus);
+  }
+  .slider:focus-visible::-moz-range-thumb {
+    outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-border-offset-focus);
   }
 
   .site-header {
