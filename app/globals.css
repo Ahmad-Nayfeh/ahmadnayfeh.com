@@ -620,6 +620,22 @@ html:not(.theme-reveal) .site-header {
   }
 }
 
+/* High contrast (Windows) removes fills and shadows: say with lines what they said. */
+@media (forced-colors: active) {
+  .dialog,
+  .segments,
+  #mobile-nav {
+    border: 1px solid CanvasText;
+  }
+  .segments label:has(:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .nav-link[aria-current] {
+    text-decoration: underline;
+  }
+}
+
 @media print {
   .site-header,
   .no-print,
