@@ -165,7 +165,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
                 تجربة المفتاح المحفوظ مرة أخرى
               </button>
               <button type="button" onClick={forgetKey} className="btn btn-secondary">
-                انسَ المفتاح المحفوظ
+                نسيان المفتاح المحفوظ
               </button>
             </>
           )}
@@ -268,7 +268,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
           data-tone={status?.tone ?? "idle"}
           className={`text-ds-body ${status?.tone === "error" ? "font-medium text-ds-danger-text" : status ? "text-ds-fg" : "text-ds-fg-secondary"}`}
         >
-          {!status && "لم تحفظ شيئاً بعد في هذه الزيارة."}
+          {!status && "لا شيء محفوظ بعد في هذه الزيارة."}
           {status?.tone === "error" && status.text}
           {status?.tone === "ok" && (
             <>
@@ -283,7 +283,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
                 </>
               )}
               <a className="font-semibold text-ds-link underline underline-offset-4" href={ACTIONS_URL} target="_blank" rel="noreferrer">
-                تابع البناء في صفحة Actions
+                متابعة البناء في صفحة Actions
               </a>
             </>
           )}
@@ -292,7 +292,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
 
       <div className="mt-6">
         <button type="button" onClick={forgetKey} className={smallBtn}>
-          انسَ المفتاح على هذا الجهاز
+          نسيان المفتاح على هذا الجهاز
         </button>
       </div>
     </div>

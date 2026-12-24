@@ -144,7 +144,8 @@ export function draftHasText(d: Draft): boolean {
 export function firstWords(body: string, max = 180): string {
   const text = body
     .replace(/^\s*(```|~~~)[\s\S]*?^\s*\1.*$/gm, " ")
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^\s*(#{1,6}|[-*+]|>|\d+\.)\s+/gm, "")
     .replace(/\*\*|__|`/g, "")
     .replace(/\s+/g, " ")

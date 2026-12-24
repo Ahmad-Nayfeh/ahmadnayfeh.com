@@ -23,6 +23,7 @@
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
 | `.github/workflows/watch.yml` | Daily look at the live site; GitHub e-mails the owner only when it fails |
 | `scripts/check-releases.mjs` | Every download matches its `latest.json` (before each publish, and daily on the live site) |
+| `components/admin/Preview.tsx`, `lib/picture.ts` | The writing form: the piece as the site will show it; a picture from the device (reduced, without its place and time), saved in `public/images/notebook/` |
 | `components/CodeBlock.tsx` | Code in articles, with a copy button |
 | `components/PhoneCode.tsx` | The QR code on app pages, wide screens only |
 | `components/Zoom.tsx`, `components/ZoomLink.tsx` | Pictures that open large: app screens, projects, notebook |

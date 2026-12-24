@@ -49,7 +49,7 @@ test('"$" is money in an essay and a formula in an article', () => {
 })
 
 test("the automatic summary has no Markdown marks and ends at a word", () => {
-  const body = "## عنوان\n\n- **غامق** و[رابط](https://example.com)\n\n" + "كلمة ".repeat(80)
+  const body = "## عنوان\n\n![صورة](/a.webp)\n\n- **غامق** و[رابط](https://example.com)\n\n" + "كلمة ".repeat(80)
   const post = parsePostFile("x.mdx", buildPostFile({ ...emptyDraft(), title: "ع", body }, { slug: "x" }))
   assert.match(post!.excerpt, /^عنوان غامق ورابط كلمة/)
   assert.match(post!.excerpt, /كلمة…$/)

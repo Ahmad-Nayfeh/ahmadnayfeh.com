@@ -100,9 +100,14 @@ export async function listPostFiles(key: string): Promise<{ name: string; path: 
 
 /** Creates the file, or replaces it when `sha` (the version being replaced) is given. Returns the new sha. */
 export async function putFile(key: string, path: string, text: string, message: string, sha?: string): Promise<string> {
+  return putBase64(key, path, toBase64(text), message, sha)
+}
+
+/** The same for a file that is not text; `content` is already in base64. */
+export async function putBase64(key: string, path: string, content: string, message: string, sha?: string): Promise<string> {
   const data = await call(key, `/contents/${encodePath(path)}`, {
     method: "PUT",
-    body: { message, content: toBase64(text), branch: BRANCH, ...(sha ? { sha } : {}) },
+    body: { message, content, branch: BRANCH, ...(sha ? { sha } : {}) },
   })
   return data?.content?.sha ?? ""
 }

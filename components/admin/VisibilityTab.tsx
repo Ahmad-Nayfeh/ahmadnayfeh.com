@@ -198,7 +198,7 @@ export default function VisibilityTab({
                 ↓
               </button>
               <button type="button" aria-label={`أزل ${nameOf(slug)} من الصفحة الرئيسية`} onClick={() => setForm((f) => ({ ...f, homeApps: f.homeApps.filter((s) => s !== slug) }))} className={smallBtn}>
-                أزل
+                إزالة
               </button>
             </li>
           ))}
@@ -252,7 +252,7 @@ export default function VisibilityTab({
           {saving ? "أحفظ..." : "حفظ"}
         </button>
         <button type="button" onClick={() => void reread()} disabled={saving || reading} className="btn btn-secondary">
-          {reading ? "أقرأ..." : "اقرأ من GitHub من جديد"}
+          {reading ? "أقرأ..." : "قراءة من GitHub من جديد"}
         </button>
         <span className="text-ds-body text-ds-fg-secondary">{dirty ? "توجد تغييرات لم تُحفظ." : "لا تغييرات."}</span>
       </div>
