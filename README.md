@@ -163,7 +163,7 @@ The second script matters: this repository is public, and the design system's gu
 
 **Pictures.** Save new ones as WebP, at most 1600 px wide; the site has no server that could shrink them. Give every new `<img>` its size with `lib/imageSize.ts`.
 
-**Sharing cards.** `public/og/<locale>/<key>.jpg` are made by `scripts/og.mjs` from the built site. Run it after adding an app, project or entry, or after changing a title (the command is at the top of the script). A page without a card uses the home card.
+**Sharing cards.** `public/og/<locale>/<key>.jpg` are made by `scripts/og.mjs` from the built site. Every publish makes the ones whose title, sentence or screenshot changed, so none is shown old. Run it by hand only after adding an app, project or entry (the command is at the top of the script): until then the new page uses the home card.
 
 **Punctuation.** Use "-" in all text, not a long dash.
 

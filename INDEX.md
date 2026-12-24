@@ -48,7 +48,7 @@
 | `content/` | Everything written: apps, projects, notebook, about, home, `site-settings.json` (what is hidden) |
 | `lib/` | Reading content, releases, picture sizes, SEO, search, GitHub calls of the admin page |
 | `scripts/app-cards.py` | Makes the pictures of the app lists from the apps' own screenshots; run again when those change |
-| `scripts/og.mjs` | Makes the sharing cards in `public/og/` |
+| `scripts/og.mjs`, `scripts/og.json` | Makes the sharing cards in `public/og/`; what each was made from |
 | `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
 | `components/views/FailedView.tsx`, `app/(en)/error.tsx`, `app/(ar)/ar/error.tsx` | What a visitor sees when a page's script fails |
 | `scripts/keep-old-files.mjs` | Run by the publish: also carries the styles and scripts of the last week's versions, for pages opened before it |

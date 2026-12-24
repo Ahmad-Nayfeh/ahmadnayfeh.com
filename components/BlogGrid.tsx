@@ -5,7 +5,7 @@ import { Check } from "lucide-react"
 import SearchField from "@/components/SearchField"
 import SectionTitle from "@/components/SectionTitle"
 import BlogCard from "@/components/BlogCard"
-import { plain, queryWords } from "@/lib/search"
+import { search } from "@/lib/search"
 import type { Post } from "@/types"
 import { entriesLabel, t, type Locale } from "@/i18n"
 
@@ -17,9 +17,9 @@ const KIND_ORDER: Kind[] = ["article", "essay"]
  * shown as two groups, each with its own heading and count; a group with nothing
  * in it is not shown. Filters: kind (shown only when both kinds exist), topic, and
  * a text search. The chosen topic is kept in the address (?tag=) so a filtered
- * list can be shared.
+ * list can be shared. "words": other words people type for a piece, by slug.
  */
-export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Locale }) {
+export default function BlogGrid({ posts, locale, words }: { posts: Post[]; locale: Locale; words: Record<string, string> }) {
   const d = t(locale).notebookPage
   const [query, setQuery] = useState("")
   const [tag, setTagState] = useState<string | null>(null)
@@ -40,11 +40,9 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
   const kinds = KIND_ORDER.filter((k) => posts.some((p) => p.kind === k))
   const inKind = posts.filter((p) => (kind ? p.kind === kind : true))
   const allTags = Array.from(new Set(inKind.flatMap((p) => p.tags))).sort()
-  const words = queryWords(query)
-  const q = words.length > 0
-  const filtered = inKind.filter(
-    (p) => words.every((w) => plain([p.title, p.excerpt, ...p.tags].join(" ")).includes(w)) && (tag ? p.tags.includes(tag) : true),
-  )
+  const q = query.trim() !== ""
+  const found = new Set(search(inKind.map((p) => ({ href: p.slug, kind: "", title: p.title, text: p.excerpt, more: [...p.tags, words[p.slug]].join(" ") })), query).map((e) => e.href))
+  const filtered = inKind.filter((p) => (!q || found.has(p.slug)) && (tag ? p.tags.includes(tag) : true))
 
   const clear = () => {
     setTag(null)

@@ -1,16 +1,19 @@
-// Makes the picture shown when a page is shared (WhatsApp, LinkedIn, X): public/og/<locale>/<key>.jpg,
-// 1200 x 630, one per page and language, from the built site. Also public/apple-touch-icon.png, from app/icon.svg.
+// Makes the picture shown when a page is shared (WhatsApp, LinkedIn, X): og/<locale>/<key>.jpg, 1200 x 630,
+// one per page and language, from the built site. Also public/apple-touch-icon.png, from app/icon.svg.
 //
-//   pnpm build && NODE_PATH=$(npm root -g) node scripts/og.mjs && pnpm build
+//   pnpm build && node scripts/og.mjs && pnpm build     into public/og/: after adding an app, project or entry
+//   node scripts/og.mjs --out                           into out/og/: every publish does this (deploy.yml), so a
+//                                                       changed title, sentence or screenshot is never shown old
 //
-// Run it by hand after adding an app, project or entry, or changing a title. A page without its own
-// card uses the home card, so forgetting this never breaks anything. Needs Playwright on the machine
-// (not a dependency of the site).
-import { createRequire } from "node:module"
-import { readdirSync, readFileSync, mkdirSync, existsSync } from "node:fs"
+// Only pictures whose content changed are made: scripts/og.json keeps a fingerprint of what each was made from.
+// A page without its own card uses the home card. Uses the Chrome of the machine, or the browser at $CHROME.
+import { createHash } from "node:crypto"
+import { readdirSync, readFileSync, mkdirSync, existsSync, writeFileSync } from "node:fs"
 import { extname, join } from "node:path"
+import { chromium } from "playwright-core"
 
-const { chromium } = createRequire(process.env.NODE_PATH ? join(process.env.NODE_PATH, "x.js") : import.meta.url)("playwright")
+const toOut = process.argv.includes("--out")
+const target = toOut ? "out" : "public"
 const data = (file) => {
   const type = { ".woff2": "font/woff2", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" }[extname(file)]
   return `data:${type};base64,${readFileSync(file).toString("base64")}`
@@ -39,7 +42,7 @@ for (const locale of ["en", "ar"]) {
     // The title of a writing sits in a block that carries its language (components/PageHeader.tsx).
     const lang = html.match(/<div lang="(\w+)" dir="\w+"><h1/)?.[1] ?? locale
     const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""
-    jobs.push({ out: `public/og/${locale}/${key}.jpg`, lang, title: unesc(h1[2].replace(/<[^>]+>/g, "")).trim(), desc: unesc(desc), ...extra(html) })
+    jobs.push({ out: `og/${locale}/${key}.jpg`, lang, title: unesc(h1[2].replace(/<[^>]+>/g, "")).trim(), desc: unesc(desc), ...extra(html) })
   }
   const none = () => ({})
   add("home", ".", () => ({ other: locale === "en" ? "أحمد نايفه" : "Ahmad Nayfeh" }))
@@ -54,25 +57,37 @@ for (const locale of ["en", "ar"]) {
   }
   for (const s of slugs("projects")) add(`project-${s}`, `projects/${s}`, (h) => ({ pic: picture(h, /src="(\/images\/projects\/[^"]+)"/) }))
   for (const s of slugs("notebook")) add(`post-${s}`, `notebook/${s}`, none)
-  mkdirSync(`public/og/${locale}`, { recursive: true })
+  mkdirSync(`${target}/og/${locale}`, { recursive: true })
 }
 
-const browser = await chromium.launch()
-await Promise.all(
-  Array.from({ length: 4 }, async () => {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
-    for (let j; (j = jobs.shift()); ) {
-      const text = j.icon || j.pic ? j.desc.length < 200 : true
-      await page.setContent(
-        `<!doctype html><html lang="${j.lang}" dir="${j.lang === "ar" ? "rtl" : "ltr"}"><style>${css}</style><div class="t"><div class="k" dir="ltr" style="justify-content:${j.lang === "ar" ? "flex-end" : "flex-start"}"><i></i>ahmadnayfeh.com</div><div class="m">${j.icon ? `<img class="i" src="${data(j.icon)}">` : ""}<h1 class="${j.title.length > 16 ? "l" : ""}">${esc(j.title)}</h1>${j.other ? `<div class="o">${j.other}</div>` : ""}${text ? `<p style="${j.pic ? "" : "max-width:31em"}">${esc(j.desc)}</p>` : ""}</div></div>${j.pic ? `<div class="p" style="background-image:url(${data(j.pic)})"></div>` : ""}</html>`,
-      )
-      await page.evaluate(() => document.fonts.ready)
-      await page.screenshot({ path: j.out, type: "jpeg", quality: 82 })
-    }
-  }),
-)
-// iPhones cut the corners themselves, so the tile's colour fills the whole square.
-const icon = await browser.newPage({ viewport: { width: 180, height: 180 } })
-await icon.setContent(`<style>*{margin:0}img{width:180px;height:180px;display:block}body{background:${accent}}</style><img src="${data("app/icon.svg")}">`)
-await icon.screenshot({ path: "public/apple-touch-icon.png" })
-await browser.close()
+const markup = (j) => {
+  const text = j.icon || j.pic ? j.desc.length < 200 : true
+  return `<!doctype html><html lang="${j.lang}" dir="${j.lang === "ar" ? "rtl" : "ltr"}"><style>${css}</style><div class="t"><div class="k" dir="ltr" style="justify-content:${j.lang === "ar" ? "flex-end" : "flex-start"}"><i></i>ahmadnayfeh.com</div><div class="m">${j.icon ? `<img class="i" src="${data(j.icon)}">` : ""}<h1 class="${j.title.length > 16 ? "l" : ""}">${esc(j.title)}</h1>${j.other ? `<div class="o">${j.other}</div>` : ""}${text ? `<p style="${j.pic ? "" : "max-width:31em"}">${esc(j.desc)}</p>` : ""}</div></div>${j.pic ? `<div class="p" style="background-image:url(${data(j.pic)})"></div>` : ""}</html>`
+}
+
+const known = JSON.parse(readFileSync("scripts/og.json", "utf8"))
+const now = Object.fromEntries(jobs.map((j) => [j.out, createHash("sha256").update(markup(j)).digest("hex").slice(0, 16)]))
+const stale = jobs.filter((j) => known[j.out] !== now[j.out] || !existsSync(join("public", j.out)))
+console.log(stale.length === 0 ? `All ${jobs.length} sharing pictures are current` : `Making ${stale.length} of ${jobs.length}: ${stale.map((j) => j.out).join(", ")}`)
+
+if (stale.length > 0) {
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" })
+  await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
+      for (let j; (j = stale.shift()); ) {
+        await page.setContent(markup(j))
+        await page.evaluate(() => document.fonts.ready)
+        await page.screenshot({ path: join(target, j.out), type: "jpeg", quality: 82 })
+      }
+    }),
+  )
+  if (!toOut) {
+    // iPhones cut the corners themselves, so the tile's colour fills the whole square.
+    const icon = await browser.newPage({ viewport: { width: 180, height: 180 } })
+    await icon.setContent(`<style>*{margin:0}img{width:180px;height:180px;display:block}body{background:${accent}}</style><img src="${data("app/icon.svg")}">`)
+    await icon.screenshot({ path: "public/apple-touch-icon.png" })
+  }
+  await browser.close()
+}
+if (!toOut) writeFileSync("scripts/og.json", JSON.stringify(now, null, 1) + "\n")
