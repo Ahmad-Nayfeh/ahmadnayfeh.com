@@ -69,8 +69,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Full gestures", ar: "إيماءات كاملة" },
       body: {
-        en: "Brightness and volume up to 200%, double tap to skip, two-finger zoom that you can move around the picture, press and hold to play faster, and a screen lock.",
-        ar: "سطوع وصوت حتى 200%، ونقر مزدوج للقفز، وتكبير بإصبعين مع تحريك الصورة إلى الجزء المطلوب، وضغط مطوّل لتسريع التشغيل، وقفل للشاشة.",
+        en: "Brightness and volume up to 200%, double tap to skip (every further tap skips once more), two-finger zoom that you can move around the picture, press and hold to play faster, and a screen lock.",
+        ar: "سطوع وصوت حتى 200%، ونقر مزدوج للقفز (وكل نقرة إضافية تقفز مرة أخرى)، وتكبير بإصبعين مع تحريك الصورة إلى الجزء المطلوب، وضغط مطوّل لتسريع التشغيل، وقفل للشاشة.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
-        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings continue from where you stopped.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والمقاطع الطويلة تكمل من موضع التوقّف.",
+        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings continue from where you stopped, and the last song waits on the music page for one tap.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والمقاطع الطويلة تكمل من موضع التوقّف، وآخر مقطع ينتظر في صفحة الموسيقى ليكمل بضغطة واحدة.",
       },
     },
   ],
