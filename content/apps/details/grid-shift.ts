@@ -26,7 +26,7 @@ export const detail: AppDetail = {
       release: ".",
       kind: "apk",
       primary: true,
-      version: "1.20.0",
+      version: "1.21.0",
       size: "9.0 MB",
       note: { en: "Android 8 or newer. Works offline. Since version 1.6.0 the app is signed with a new key: if you have version 1.5.1 or older, export your progress in Settings, uninstall the old app, install the new one, then import.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت. منذ الإصدار 1.6.0 صار التطبيق موقَّعًا بمفتاح جديد: من لديه الإصدار 1.5.1 أو أقدم يلزمه تصدير التقدّم من الإعدادات، وحذف التطبيق القديم، ثم تثبيت الإصدار الجديد واستيراد التقدّم." },
     },
@@ -70,15 +70,15 @@ export const detail: AppDetail = {
     {
       title: { en: "The Workshop", ar: "الورشة" },
       body: {
-        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you.",
-        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف.",
+        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you. Four cases explain what engineers talk about: where the current transformer goes, the way of a command through the low-voltage box, where there is current and where there is voltage, and whether the meter of a metering unit tells the truth.",
+        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف. وأربع حالات تشرح ما يتحدّث عنه المهندسون: مكان محوّل التيار، وطريق الأمر داخل صندوق الجهد المنخفض، وأين التيار وأين الجهد، وهل يصدق عدّاد وحدة القياس.",
       },
     },
     {
       title: { en: "Search", ar: "البحث" },
       body: {
-        en: "One field finds any term, lesson step, lab, part or card, in Arabic or English, and opens it in its place. It works offline.",
-        ar: "خانة واحدة تجد أي مصطلح أو خطوة درس أو مختبر أو قطعة أو بطاقة، بالعربية أو الإنجليزية، وتفتحها في مكانها. ويعمل البحث بلا إنترنت.",
+        en: "One field finds any term, lesson step, lab, part or card, in Arabic or English, and opens it in its place. It works offline. A link to any lesson, lab or exhibit can be sent with one button.",
+        ar: "خانة واحدة تجد أي مصطلح أو خطوة درس أو مختبر أو قطعة أو بطاقة، بالعربية أو الإنجليزية، وتفتحها في مكانها. ويعمل البحث بلا إنترنت. ويمكن إرسال رابط أي درس أو مختبر أو معروض بزر واحد.",
       },
     },
     {
