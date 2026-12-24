@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'my1npct5';
-const ASSETS = ["./","./assets/index-wWQenBAi.js","./assets/index-R91JLqPH.css","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
+const VERSION = 'my1odn0m';
+const ASSETS = ["./","./assets/index-DtU9msMI.js","./assets/index-uw2cZg_r.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
