@@ -13,7 +13,7 @@ function said(slug: string, locale: Locale): string[] {
   const detail = appDetails[slug]
   if (!detail) return []
   const items = [...detail.features, ...(detail.sections ?? []).flatMap((s) => s.items)]
-  return [detail.tagline[locale], ...items.flatMap((i) => [i.title[locale], i.body[locale]]), ...(detail.faq ?? []).map((f) => f.q[locale])]
+  return [detail.tagline[locale], ...items.map((i) => `${i.title[locale]}: ${i.body[locale]}`), ...(detail.faq ?? []).map((f) => f.q[locale])]
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ locale: string }> }) {
@@ -27,8 +27,9 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
       kind: d.nav.apps,
       title: a.name[locale],
       text: a.desc[locale],
-      // Searched but not shown: the name in the other language, what the app does, and its questions.
-      more: [a.name[other], a.slug, a.kind[locale], ...said(a.slug, locale)].join(" "),
+      // The name in the other language is searched but not shown.
+      more: [a.name[other], a.slug, a.kind[locale]].join(" "),
+      lines: said(a.slug, locale),
     })),
     ...projects.map((p) => ({ href: localePath(locale, `/projects/${p.slug}/`), kind: d.nav.projects, title: p.title, text: p.excerpt, more: p.tags.join(" "), lang: (p.lang === "ar" ? "ar" : "en") as Locale })),
     ...posts.map((p) => ({ href: localePath(locale, `/notebook/${p.slug}/`), kind: d.nav.notebook, title: p.title, text: p.excerpt, more: p.tags.join(" "), lang: p.lang })),

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
+import Updated from "@/components/apps/Updated"
 import type { AppEntry } from "@/content/apps"
 import { cn } from "@/lib/utils"
 import { localePath, t, type Locale } from "@/i18n"
@@ -46,8 +47,9 @@ export function AppCard({ app, locale, wide = false }: { app: AppEntry; locale: 
           <h3 className="title flex-1">{app.name[locale]}</h3>
         </div>
         <p className="mt-3 text-ds-body text-ds-fg-secondary">{app.desc[locale]}</p>
-        <div className={cn("pt-4", !wide && "mt-auto")}>
+        <div className={cn("space-y-3 pt-4", !wide && "mt-auto")}>
           <Platforms kind={app.kind[locale]} />
+          <Updated slug={app.slug} locale={locale} className="text-ds-caption text-ds-fg-secondary" />
         </div>
       </div>
     </a>

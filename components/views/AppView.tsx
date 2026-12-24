@@ -6,11 +6,12 @@ import PhoneCode from "@/components/PhoneCode"
 import ShareButton from "@/components/ShareButton"
 import ZoomLink from "@/components/ZoomLink"
 import SectionTitle from "@/components/SectionTitle"
+import Updated from "@/components/apps/Updated"
 import { AppGrid } from "@/components/apps/AppRow"
 import { apps } from "@/content/apps"
 import { appDetails } from "@/content/apps/details"
 import type { AppDownload, AppShot, AppTextItem } from "@/content/apps/types"
-import { formatSize, readRelease, releasedOn } from "@/lib/releases"
+import { formatSize, readRelease } from "@/lib/releases"
 import { siteConfig } from "@/config/site"
 import { localePath, t, type Locale } from "@/i18n"
 
@@ -78,8 +79,6 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
   const wides = detail.screenshots.filter((s) => s.shape === "wide")
   const others = apps.filter((a) => a.slug !== slug && !a.flagship).slice(0, 3)
 
-  const updated = releasedOn(slug)
-
   // The version in the subject saves asking for it.
   const versions = [...new Set(detail.downloads.map((x) => (x.release ? readRelease(slug, x.release)?.versionName : undefined)).filter(Boolean))]
   const mailSubject = [app.name[locale], ...versions].join(" ")
@@ -115,11 +114,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
               ))}
               <ShareButton title={app.name[locale]} locale={locale} />
             </div>
-            {updated && (
-              <p className="mt-4 text-ds-ui text-ds-fg-secondary">
-                {d.appPage.updated} <time dateTime={updated}>{new Intl.DateTimeFormat(locale === "ar" ? "ar-u-ca-gregory-nu-latn" : "en-US", { dateStyle: "long", timeZone: "Asia/Riyadh" }).format(new Date(updated))}</time>
-              </p>
-            )}
+            <Updated slug={slug} locale={locale} className="mt-4 text-ds-ui text-ds-fg-secondary" />
             <ul className="mt-6 flex flex-wrap gap-2">
               {[app.kind, ...detail.facts].map((f) => (
                 <li key={f.en} className="chip">

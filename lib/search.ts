@@ -5,6 +5,8 @@ export interface SearchEntry {
   text?: string
   /** Searched, never shown. */
   more: string
+  /** Searched, and the one that matches is shown under the title. */
+  lines?: string[]
   lang?: "en" | "ar"
 }
 
@@ -36,11 +38,26 @@ export function search(entries: SearchEntry[], query: string): SearchEntry[] {
   return entries
     .map((entry) => {
       const title = plain(entry.title)
-      const all = `${title} ${plain(entry.text ?? "")} ${plain(entry.more)}`
+      const all = plain([entry.title, entry.text, entry.more, ...(entry.lines ?? [])].join(" "))
       if (!words.every((w) => all.includes(w))) return { entry, score: 0 }
       return { entry, score: 1 + words.filter((w) => title.includes(w)).length * 2 + (title.startsWith(words[0]) ? 1 : 0) }
     })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)
     .map((r) => r.entry)
+}
+
+/** The line that says why an entry was found: the one with most of the words, when the title does not have them. */
+export function reason(entry: SearchEntry, query: string): string | null {
+  const words = queryWords(query)
+  const title = plain(`${entry.title} ${entry.more}`)
+  if (words.every((w) => title.includes(w))) return null
+  let best: string | null = null
+  let most = 0
+  for (const line of [entry.text ?? "", ...(entry.lines ?? [])]) {
+    const text = plain(line)
+    const n = words.filter((w) => text.includes(w)).length
+    if (n > most) [best, most] = [line, n]
+  }
+  return best
 }

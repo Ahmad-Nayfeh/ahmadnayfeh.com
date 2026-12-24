@@ -33,19 +33,19 @@ export function formatSize(bytes: number): string {
 }
 
 /**
- * The day an app's release file last changed, from the git history ("2026-12-23T10:00:00+03:00").
+ * The day an app was last published (its release file, or the version that runs in the browser), from the git history ("2026-12-23T10:00:00+03:00").
  * Null in a copy without history, where every file would seem to be from the last commit.
  */
 export function releasedOn(slug: string): string | null {
-  if (!dates.has(slug)) dates.set(slug, fromHistory(`public/apps/${slug}/latest.json`))
+  if (!dates.has(slug)) dates.set(slug, fromHistory(`public/apps/${slug}/latest.json`, `public/apps/${slug}/app`))
   return dates.get(slug) ?? null
 }
 const dates = new Map<string, string | null>()
 
-function fromHistory(file: string): string | null {
+function fromHistory(...paths: string[]): string | null {
   const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim()
   try {
-    return git("rev-parse", "--is-shallow-repository") === "false" ? git("log", "-1", "--format=%cI", "--", file) || null : null
+    return git("rev-parse", "--is-shallow-repository") === "false" ? git("log", "-1", "--format=%cI", "--", ...paths) || null : null
   } catch {
     return null
   }

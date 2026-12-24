@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import SearchField from "@/components/SearchField"
 import { Search, X } from "lucide-react"
-import { search, type SearchEntry } from "@/lib/search"
+import { reason, search, type SearchEntry } from "@/lib/search"
 import { dirOf, resultsLabel, t, type Locale } from "@/i18n"
 
 /**
@@ -106,6 +106,11 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
                       {r.title}
                     </span>
                     <span className="block text-ds-ui text-ds-fg-secondary">{r.kind}</span>
+                    {reason(r, query) && (
+                      <span lang={r.lang} dir={r.lang ? dirOf(r.lang) : undefined} className="line-clamp-2 text-ds-ui text-ds-fg-secondary">
+                        {reason(r, query)}
+                      </span>
+                    )}
                   </a>
                 </li>
               ))}
