@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'my22uzzv';
-const ASSETS = ["./","./assets/index-n1IVaSb9.js","./assets/Account-P863YUsR.js","./assets/Admin-DrLQi9ve.js","./assets/Replay-rY2tqm93.js","./assets/Spot-DNkkudLK.js","./assets/parts-Cu9nFw5G.js","./assets/index-RQeV79-g.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
+const VERSION = 'my23b0o4';
+const ASSETS = ["./","./assets/index-D_3dLJIS.js","./assets/Account-DIfJJ39X.js","./assets/Admin-DofA_g0G.js","./assets/Pages-DuUX-OaC.js","./assets/Replay-BO17m6_z.js","./assets/Report-BWmpZI6k.js","./assets/Settings-CzJLqWzu.js","./assets/Spot-CnYxlpAR.js","./assets/parts-BDDSrboE.js","./assets/resultCard-nlWf0BFd.js","./assets/index-DmG7o-W9.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
