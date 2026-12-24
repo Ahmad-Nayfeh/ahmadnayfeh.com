@@ -76,21 +76,26 @@ export function postSlug(fileName: string, frontmatterSlug?: unknown): string {
   return typeof frontmatterSlug === "string" && frontmatterSlug.length > 0 ? frontmatterSlug : fileName.replace(/\.mdx$/, "")
 }
 
-/** Applies a change to the text outside code blocks and inline code, line by line. */
-function outsideCode(text: string, change: (part: string) => string, line: (l: string) => string): string {
-  let fenced = false
+/**
+ * Applies a change to the text outside code blocks and inline code, line by line.
+ * In an article, formulas ($...$ and $$...$$) are left alone too; in an essay "$" is money.
+ */
+function outsideCode(text: string, kind: Kind, change: (part: string) => string, line: (l: string) => string): string {
+  let fence = ""
+  const kept = kind === "article" ? /(`[^`]*`|\$\$[^$]+\$\$|\$[^$]+\$)/ : /(`[^`]*`)/
   return text
     .replace(/\r\n/g, "\n")
     .split("\n")
     .map((l) => {
-      if (/^\s*(```|~~~)/.test(l)) {
-        fenced = !fenced
+      const mark = /^\s*(```|~~~)/.exec(l)?.[1] ?? (kind === "article" && l.trim() === "$$" ? "$$" : "")
+      if (mark && (!fence || fence === mark)) {
+        fence = fence ? "" : mark
         return l
       }
-      if (fenced) return l
+      if (fence) return l
       return line(
         l
-          .split(/(`[^`]*`)/)
+          .split(kept)
           .map((part, i) => (i % 2 === 1 ? part : change(part)))
           .join(""),
       )
@@ -98,24 +103,29 @@ function outsideCode(text: string, change: (part: string) => string, line: (l: s
     .join("\n")
 }
 
+const special = (kind: Kind) => (kind === "essay" ? /(\\*)([{}<$])/g : /(\\*)([{}<])/g)
+
 /**
  * The site reads entries as MDX, where "{", "}" and "<" start code. Plain writing
  * must not be read as code, so they are escaped outside code blocks and inline code.
+ * Backslashes typed right before one of them are doubled, or they would undo the escape.
  */
-export function escapeForMdx(text: string): string {
+export function escapeForMdx(text: string, kind: Kind): string {
   return outsideCode(
     text,
-    (part) => part.replace(/([{}<])/g, "\\$1"),
+    kind,
+    (part) => part.replace(special(kind), (_m, slashes, c) => `${slashes}${slashes}\\${c}`),
     // A line that starts with these words would be read as a program statement.
     (l) => l.replace(/^(\s*)(import|export)(\s)/, (_m, a, w, b) => `${a}&#${w.charCodeAt(0)};${w.slice(1)}${b}`),
   )
 }
 
 /** The reverse of escapeForMdx, to show a saved entry in the form the way it was typed. */
-export function unescapeForMdx(text: string): string {
+export function unescapeForMdx(text: string, kind: Kind): string {
   return outsideCode(
     text,
-    (part) => part.replace(/\\([{}<])/g, "$1"),
+    kind,
+    (part) => part.replace(special(kind), (m, slashes, c) => (slashes.length % 2 ? `${"\\".repeat((slashes.length - 1) / 2)}${c}` : m)),
     (l) => l.replace(/^(\s*)&#(105|101);(mport|xport)(\s)/, (_m, a, code, rest, b) => `${a}${String.fromCharCode(Number(code))}${rest}${b}`),
   )
 }
@@ -128,6 +138,18 @@ function plainBody(d: Draft): string {
 /** True when the form has enough to save. */
 export function draftHasText(d: Draft): boolean {
   return d.title.trim().length > 0 && (d.raw ? d.body.trim().length > 0 : plainBody(d).length > 0)
+}
+
+/** The start of the text for the lists, without the Markdown marks. */
+function firstWords(body: string, max = 180): string {
+  const text = body
+    .replace(/^\s*(```|~~~)[\s\S]*?^\s*\1.*$/gm, " ")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s*(#{1,6}|[-*+]|>|\d+\.)\s+/gm, "")
+    .replace(/\*\*|__|`/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+  return text.length <= max ? text : `${text.slice(0, max).replace(/\s+\S*$/, "")}…`
 }
 
 function tagList(tags: string): string[] {
@@ -148,7 +170,7 @@ const FORM_FIELDS = ["title", "slug", "date", "tags", "excerpt", "language", "ki
 export function buildPostFile(d: Draft, opts: { slug?: string; existing?: Record<string, unknown> }): string {
   const existing = opts.existing ?? {}
   const slug = opts.slug ?? (typeof existing.slug === "string" && existing.slug ? existing.slug : undefined)
-  const excerpt = (d.summary.trim() || (d.raw ? "" : d.body.trim().replace(/\s+/g, " ").slice(0, 180))).trim()
+  const excerpt = d.summary.trim() || (d.raw ? "" : firstWords(d.body))
   const rest: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(existing)) if (!FORM_FIELDS.includes(k)) rest[k] = v
   const front = [
@@ -164,7 +186,7 @@ export function buildPostFile(d: Draft, opts: { slug?: string; existing?: Record
     "---",
     "",
   ].join("\n")
-  const body = d.raw ? d.body.replace(/\r\n/g, "\n").trimEnd() : escapeForMdx(plainBody(d))
+  const body = d.raw ? d.body.replace(/\r\n/g, "\n").trimEnd() : escapeForMdx(plainBody(d), d.kind)
   return `${front}${body}\n`
 }
 
@@ -217,8 +239,8 @@ export function draftFromPost(post: PostFile): Draft {
     date: /^\d{4}-\d{2}-\d{2}$/.test(post.date) ? post.date : post.date.slice(0, 10),
     raw: false,
   }
-  const typed = unescapeForMdx(saved)
+  const typed = unescapeForMdx(saved, post.kind)
   const draft: Draft = { ...base, body: typed }
-  if (escapeForMdx(plainBody(draft)) === saved) return draft
+  if (escapeForMdx(plainBody(draft), draft.kind) === saved) return draft
   return { ...base, body: post.body, raw: true }
 }

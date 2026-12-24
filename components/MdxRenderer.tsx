@@ -10,7 +10,7 @@
 // rehype-raw is intentionally NOT included: MDX already supports JSX, so raw
 // HTML passthrough is unnecessary and would conflict with JSX parsing.
 
-import { MDXRemote } from "next-mdx-remote/rsc"
+import { compileMDX } from "next-mdx-remote/rsc"
 import CodeBlock from "@/components/CodeBlock"
 import type { Locale } from "@/i18n"
 import ZoomLink from "@/components/ZoomLink"
@@ -52,41 +52,41 @@ interface MdxRendererProps {
   locale: Locale
 }
 
-export default function MdxRenderer({ source, locale }: MdxRendererProps) {
-  return (
-    <div className="prose dark:prose-invert max-w-none prose-lg">
-      <MDXRemote
-        source={source}
-        options={{
-          mdxOptions: {
-            remarkPlugins: [remarkGfm, remarkMath],
-            rehypePlugins: [
-              rehypeSlug,
-              rehypeKatex,
-              rehypeFocusableMath,
-              [rehypePrettyCode, prettyCodeOptions],
-            ],
-          },
-        }}
-        components={{
-          img: ({ alt, ...props }) => (
-            <ZoomLink src={props.src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
-            </ZoomLink>
-          ),
-          pre: (props) => <CodeBlock locale={locale} {...props} />,
-          table: TableScroll,
-          th: TableHead,
-          a: (props) => {
-            const href = props.href || ""
-            if (href.startsWith("http") || href.startsWith("//")) {
-              return <a {...props} target="_blank" rel="noopener noreferrer" />
-            }
-            return <a {...props} />
-          },
-        }}
-      />
-    </div>
-  )
+export default async function MdxRenderer({ source, locale }: MdxRendererProps) {
+  const render = (format: "mdx" | "md") =>
+    compileMDX({
+      source,
+      options: {
+        mdxOptions: {
+          format,
+          remarkPlugins: [remarkGfm, remarkMath],
+          rehypePlugins: [rehypeSlug, rehypeKatex, rehypeFocusableMath, [rehypePrettyCode, prettyCodeOptions]],
+        },
+      },
+      components: {
+        img: ({ alt, ...props }) => (
+          <ZoomLink src={props.src}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
+          </ZoomLink>
+        ),
+        pre: (props) => <CodeBlock locale={locale} {...props} />,
+        table: TableScroll,
+        th: TableHead,
+        a: (props) => {
+          const href = props.href || ""
+          if (href.startsWith("http") || href.startsWith("//")) {
+            return <a {...props} target="_blank" rel="noopener noreferrer" />
+          }
+          return <a {...props} />
+        },
+      },
+    })
+
+  // One entry with a stray "{" or "<" must not stop the whole site from being published: read it as plain Markdown.
+  const { content } = await render("mdx").catch((e: Error) => {
+    console.warn(`An entry is not valid MDX and was read as plain Markdown: ${e.message.slice(0, 300)}`)
+    return render("md")
+  })
+  return <div className="prose dark:prose-invert max-w-none prose-lg">{content}</div>
 }
