@@ -2,13 +2,14 @@
 
 Ahmad Nayfeh's public site: personal pages, app pages and downloads, projects and notebook, in English and Arabic. Next.js, exported to plain files, published to GitHub Pages by every push to `main`. This repository is **public**: put nothing private in it.
 
-Read `INDEX.md` for the file you need, and `README.md` for how things work.
+Read `docs/STATUS.md` first, `INDEX.md` for the file you need, and `README.md` for how things work. `docs/DECISIONS.md` says what not to undo.
 
 - **From an app's repository:** touch only your own folder under `public/apps/<app>/`, and your app's page in `content/apps/details/<app>.ts` and `public/images/apps/<app>/` when its text or pictures change. `git pull --rebase` right before pushing to `main`.
 - Several sessions push here. Always update from the remote first.
 - Never delete or rename an address people may have: downloads, `latest.json`, `public/.well-known/assetlinks.json`, `/apps/marathon/join/`.
 - Arabic addresses the reader without gender: verbal nouns or the passive ("تنزيل التطبيق"، "يُرجى التحقق"), never "نزّل" or "اضغط" (owner's decision, 2026-12-23). A label quoted from inside an app stays as the app shows it.
 - Text: plain words, "-" instead of a long dash, both languages for every page (`*.ar.*`). Nothing sensitive about the owner's employer, no money figures.
+- Every picture has a description that says what it shows, and what the text claims about a chart must be visible in the chart.
 - Update `INDEX.md` in the same commit as any file you add, move or delete outside `public/apps/`.
 
 ## How Ahmad wants this project run

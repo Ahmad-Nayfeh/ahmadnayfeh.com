@@ -87,7 +87,7 @@ plt.show()
 
 This code generates a composite signal containing three frequency components (10 Hz, 50 Hz, and 120 Hz), then uses the Fast Fourier Transform to decompose it back into its constituent frequencies.
 
-![snip1](/images/blog/blog1/time_freq_domain.webp)
+![Top: a complex wave over one second. Bottom: its spectrum, three peaks at 10, 50 and 120 Hz](/images/blog/blog1/time_freq_domain.webp)
 
 The beauty of this decomposition becomes evident in the lower plot. What appears as a complex waveform in the time domain reveals itself as three distinct peaks in the frequency domain, each corresponding to one of our original frequency components.
 
@@ -183,7 +183,7 @@ plt.show()
 
 This code takes an image, converts it to the frequency domain using the 2D FFT, visualizes the frequency spectrum, and demonstrates frequency filtering by creating a low-pass filter that removes high-frequency components (fine details), effectively blurring the image.
 
-![snip2](/images/blog/blog1/image_frequency_analysis.webp)
+![A photo of a brick wall with a bicycle, its frequency spectrum with a bright center, and two blurred versions](/images/blog/blog1/image_frequency_analysis.webp)
 
 When we examine the frequency domain representation (the top-right image), we see a fascinating pattern:
 
@@ -273,7 +273,7 @@ plt.show()
 
 This example demonstrates how MRI data analysis works with frequency domain processing. We visualize both the spatial domain (the actual MRI image) and the k-space representation (frequency domain). The filtering example shows how manipulating frequencies can affect the final image, similar to how MRI technicians might process scan data to enhance specific features.
 
-![snip3](/images/blog/blog1/mri_processing.webp)
+![A head scan, its k-space with a bright center, and a blurred version made from the low frequencies only](/images/blog/blog1/mri_processing.webp)
 
 ### Compression: Finding Essence in Frequency
 
@@ -381,7 +381,7 @@ plt.show()
 
 This code demonstrates how the DCT transforms image blocks into frequency coefficients, and how we can achieve compression by selectively removing coefficients, starting with those carrying the least perceptual information.
 
-![snip4](/images/blog/blog1/dct_compression.webp)
+![An 8 by 8 block and its DCT coefficients, the block with 25%, 50%, 75% and 90% of them removed, and a full photo before and after 75% compression](/images/blog/blog1/dct_compression.webp)
 
 As we increase the compression factor, more coefficients are zeroed out, resulting in a loss of detail. Yet remarkably, even with 75% of the coefficients removed, the image remains recognizable. This is because the DCT concentrates the most perceptually important information in a small number of coefficients, typically in the upper-left corner representing low frequencies.
 

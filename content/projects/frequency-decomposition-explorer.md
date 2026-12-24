@@ -52,7 +52,7 @@ Frequency decomposition is fundamental in signal processing, but rarely visualiz
 - Exposed noise and sharp edge contributions by isolating high-frequency bands
 
 
-![Streamlit UI Demo](/images/projects/frequency-decomposition-explorer/demo1.webp)
+![The sample photo used in the app: a red fox on a road](/images/projects/frequency-decomposition-explorer/demo1.webp)
 
 ## Reflection
 

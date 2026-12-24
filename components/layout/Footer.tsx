@@ -59,6 +59,11 @@ export default function Footer({ locale }: { locale: Locale }) {
                 </li>
               ))}
               <li>
+                <a href={localePath(locale, "/accessibility/")} className={link}>
+                  {d.footer.accessibility}
+                </a>
+              </li>
+              <li>
                 <WhatsNew locale={locale} />
               </li>
             </ul>

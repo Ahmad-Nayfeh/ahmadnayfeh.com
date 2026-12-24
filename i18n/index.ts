@@ -164,6 +164,8 @@ const en = {
     links: "Links",
     updated: "Updated",
     pages: "Pages",
+    accessibility: "Accessibility",
+    tested: "Last tested",
   },
 }
 
@@ -306,6 +308,8 @@ const ar: Dict = {
     links: "روابط",
     updated: "آخر تحديث",
     pages: "الصفحات",
+    accessibility: "إمكانية الوصول",
+    tested: "آخر اختبار:",
   },
 }
 

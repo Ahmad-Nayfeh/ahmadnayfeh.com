@@ -1,0 +1,12 @@
+# Decisions
+
+What a later session might otherwise undo. A record is not edited; a new one replaces it.
+
+- **D-001 (2026-11): plain files on GitHub Pages.** Next.js exports the site; no server, no cost beyond the domain. So: no server code, no redirects or headers from us, and the admin page writes through the GitHub API.
+- **D-002 (2026-11): downloads live under the same domain.** Each app publishes into `public/apps/<app>/`. These addresses are inside installed apps and must keep working.
+- **D-003 (2026-11): two root layouts.** English at `/`, Arabic at `/ar/`, so each page has the right `lang` and `dir` without JavaScript.
+- **D-004 (2026-12): the notebook has two kinds only,** technical articles and essays. No quotes, and nothing from the owner's private reading.
+- **D-005 (2026-12): the shared design system is the only source of looks.** What it lacks is requested there, not made here.
+- **D-006 (2026-12): text that cannot be read as MDX is shown as Markdown.** One bad character from the writing form must not stop the whole site.
+- **D-007 (2026-12): a writing keeps its own direction on its own page; in cards and lists it starts at the page's edge** (`components/Words.tsx`).
+- **D-008 (2026-12): visitor numbers, if any, are anonymous totals.** No cookies, no identity, no addresses.

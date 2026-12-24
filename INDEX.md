@@ -7,6 +7,8 @@
 | `docs/design-history.md` | The look before the design system, and the earlier check rounds |
 | `docs/DS-REQUESTS.md` | What this site asks of the design system |
 | `docs/NEEDS-AHMAD.md` | The one list of steps only the owner can do |
+| `docs/STATUS.md`, `docs/DECISIONS.md`, `docs/OPS.md` | Where things stand; what not to undo; running the site |
+| `standards.json`, `LICENSE` | The owner's engineering standards this site follows; all rights reserved |
 | `docs/migration/` | The move to this domain (November 2026) and the owner's steps |
 | `app/(en)/`, `app/(ar)/ar/` | Routes of each language (thin; each calls a view) |
 | `app/globals.css` | Theme entry file and shared classes |
@@ -18,6 +20,7 @@
 | `components/home/`, `components/apps/`, `components/admin/` | Parts of the home page, app cards, the admin panel |
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
+| `content/accessibility.ts` | The accessibility statement (`/accessibility/`) |
 | `content/whats-new.ts`, `components/WhatsNew.tsx` | The "What's new" window: its text, and when it shows (once per version, to returning visitors) |
 | `tests/` | `pnpm test`: the writing form's files, the search, the settings file. `pnpm check` runs them with every other check |
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
@@ -27,6 +30,8 @@
 | `components/Words.tsx` | A line in a language that may not be the page's: own order, the page's start edge |
 | `components/CodeBlock.tsx` | Code in articles, with a copy button |
 | `components/PhoneCode.tsx` | The QR code on app pages, wide screens only |
+| `components/JsonLd.tsx`, `components/theme-provider.tsx` | Data for search engines; the theme |
+| `components/TableOfContents.tsx`, `components/RelatedPosts.tsx` | Beside and below a notebook entry |
 | `components/Zoom.tsx`, `components/ZoomLink.tsx` | Pictures that open large: app screens, projects, notebook |
 | `components/SearchField.tsx` | The search field (site search, notebook) |
 | `components/ShareButton.tsx` | Share sheet on phones, copy link on computers |

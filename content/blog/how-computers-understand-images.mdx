@@ -72,7 +72,7 @@ plt.savefig("coins_representation.png", dpi=300)
 plt.close()
 ```
 
-![snip1](/images/blog/blog2/snip1.webp)
+![A gray coin image, an 8 by 8 patch of it enlarged, and the brightness number of each pixel in the patch](/images/blog/blog2/snip1.webp)
 
 This code loads a sample image of coins from scikit-image and displays it alongside a small section of its numerical representation. What you see as a clear image of coins, the computer sees as a matrix of numbers, each representing the brightness at that position. The higher numbers (closer to 255) correspond to lighter areas, while lower numbers represent darker regions.
 
@@ -115,7 +115,7 @@ plt.savefig("random_rgb_5x5.png", dpi=300)
 plt.show()
 ```
 
-![snip2](/images/blog/blog2/snip2.webp)
+![A 5 by 5 grid of colored squares and the red, green and blue numbers that make them](/images/blog/blog2/snip2.webp)
 
 This example demonstrates how a color image is composed of three separate channels. When we isolate each channel, we can see how they combine to create the full-color image.
 
@@ -169,7 +169,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![snip3](/images/blog/blog2/snip3.webp)
+![A photo of a cameraman, its edges found by Sobel (soft gray lines) and by Canny (thin white lines)](/images/blog/blog2/snip3.webp)
 
 This code demonstrates two popular edge detection algorithms:
 
@@ -264,11 +264,11 @@ plt.savefig('images/blog/blog2/cifar10_pixel_distribution.png', bbox_inches='tig
 plt.show()
 ```
 
-![cifar10_samples](/images/blog/blog2/cifar10_samples.webp)
+![One small image from each CIFAR-10 class: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck](/images/blog/blog2/cifar10_samples.webp)
 
 These are sample images from each of the 10 classes in the CIFAR-10 dataset. As you can see, the images are quite small (32x32 pixels) and represent common objects. Despite their small size, they contain enough information for classification algorithms to distinguish between different categories.
 
-![cifar10_pixel_distribution](/images/blog/blog2/cifar10_pixel_distribution.webp)
+![Histograms of pixel values in the red, green and blue channels, each with a peak in the middle and another at 255](/images/blog/blog2/cifar10_pixel_distribution.webp)
 
 The histograms above show the distribution of pixel values across each color channel in the dataset. This gives us insight into the dataset's characteristics - notably, the pixels are well-distributed across the 0-255 range, with slight variations between channels.
 
@@ -382,19 +382,19 @@ for i, (imagenet_id, label, score) in enumerate(decoded_preds):
     print(f"{i+1}: {label.replace('_', ' ')} ({score:.2%})")
 ```
 
-![chelsea_original](/images/blog/blog2/chelsea_original.webp)
+![Close-up photo of a tabby cat](/images/blog/blog2/chelsea_original.webp)
 
 This is our input image, "Chelsea the Cat" from scikit-image's sample data collection. It's a color photograph of a tabby cat, which we'll use to test our pre-trained CNN.
 
-![chelsea_resized](/images/blog/blog2/chelsea_resized.webp)
+![The same cat photo squeezed to a 160 by 160 square](/images/blog/blog2/chelsea_resized.webp)
 
 The image has been resized to 160×160 pixels to make processing faster while still providing enough detail for accurate classification.
 
-![chelsea_predictions](/images/blog/blog2/chelsea_predictions.webp)
+![Bar chart of the top five predictions: Egyptian cat 81.75%, tiger cat 8.97%, tabby 4.56%, lynx 2.89%, lens cap 0.03%](/images/blog/blog2/chelsea_predictions.webp)
 
-The bar chart shows the top 5 predictions made by the model. MobileNetV2 correctly identifies the image as containing a tabby cat with high confidence. The model was pre-trained on ImageNet, a dataset with over 1 million images across 1,000 classes, demonstrating how transfer learning allows us to leverage existing knowledge.
+The bar chart shows the top 5 predictions made by the model. MobileNetV2 is confident that this is a cat: 82% for "Egyptian cat", then "tiger cat" (9%) and "tabby" (5%). Chelsea is a tabby, so the exact breed is off, but the first three answers are all house cats. The model was pre-trained on ImageNet, a dataset with over 1 million images across 1,000 classes, demonstrating how transfer learning allows us to leverage existing knowledge.
 
-![feature_maps](/images/blog/blog2/feature_maps.webp)
+![The cat photo as seen by four filters, each lighting up different parts such as edges, eyes or fur](/images/blog/blog2/feature_maps.webp)
 
 These visualizations show a sample of activation maps from the first convolutional layer of MobileNetV2. Each map represents how a specific filter responds to the input image. Some filters detect edges, others respond to textures or specific colors. These low-level features are combined in deeper layers to recognize more complex patterns.
 

@@ -53,7 +53,7 @@ result: "تطبيق تفاعلي لترشيح النطاقات الترددية 
 - كشف مساهمات الضجيج والحواف الحادة بعزل النطاقات عالية التردد
 
 
-![عرض لواجهة Streamlit](/images/projects/frequency-decomposition-explorer/demo1.webp)
+![الصورة المستخدمة مثالاً في التطبيق: ثعلب أحمر على طريق](/images/projects/frequency-decomposition-explorer/demo1.webp)
 
 ## تأملات
 

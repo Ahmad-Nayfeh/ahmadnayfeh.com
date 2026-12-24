@@ -45,6 +45,8 @@ function layout() {
     const edge = s.textAlign === "start" ? (s.direction === "rtl" ? "right" : "left") : s.textAlign
     if (["left", "right"].includes(edge) && edge !== page) out.push(`starts at the wrong edge: ${name(e)}`)
   }
+  // A picture named after its file says nothing to a screen reader.
+  for (const i of document.querySelectorAll("main img[alt]")) if (/^\w+_\w+$|^\w*\d$/.test(i.alt)) out.push(`picture without a real description: "${i.alt}"`)
   if (document.querySelector("select")) out.push("has a native list (select)")
   return out
 }
@@ -72,7 +74,8 @@ for (const colorScheme of ["light", "dark"]) {
     })
     seen.broken.forEach((src) => fault(`picture does not load: ${src}`))
     if (seen.wide > 0) fault(`is ${seen.wide} px wider than the screen`)
-    for (const f of await page.evaluate(layout)) fault(f)
+    // The admin page is Arabic inside the English frame of the site.
+    for (const f of await page.evaluate(layout)) if (at !== "/admin/" || !f.startsWith("starts")) fault(f)
     seen.links.forEach((href) => links.has(href) || links.set(href, at))
     await page.evaluate(axe)
     const { violations } = await page.evaluate((tags) => window.axe.run(document, { runOnly: tags }), TAGS)

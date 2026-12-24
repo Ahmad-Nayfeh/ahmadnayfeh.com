@@ -117,17 +117,17 @@ plt.savefig('images/blog/learning_paradigms/predictions.png')
 plt.close()
 ```
 
-![mnist_examples](/images/blog/learning_paradigms/mnist_examples.webp)
+![Ten handwritten digits from MNIST, each with its label](/images/blog/learning_paradigms/mnist_examples.webp)
 
 In this example, we've loaded a subset of the MNIST dataset and displayed some sample images with their corresponding labels. Each image is a 28×28 pixel grayscale representation of a handwritten digit, and each comes with a label indicating which digit it represents (0-9).
 
 This perfectly exemplifies supervised learning: the dataset provides both the input (image) and the expected output (digit label). Our algorithm's task is to learn the mapping between the visual patterns and their corresponding digits.
 
-![confusion_matrix](/images/blog/learning_paradigms/confusion_matrix.webp)
+![Confusion matrix for digits 0 to 9: most counts are on the diagonal; the largest errors are 3 read as 5 (6 times), 5 read as 3 and 4 read as 9 (5 times each)](/images/blog/learning_paradigms/confusion_matrix.webp)
 
 The confusion matrix above visualizes our model's performance. Each cell shows how many images of a true digit (rows) were classified as each predicted digit (columns). The diagonal represents correct classifications, while off-diagonal elements show errors. For example, we can see that the model occasionally confuses '4' with '9', which makes intuitive sense given their visual similarities.
 
-![predictions](/images/blog/learning_paradigms/predictions.webp)
+![Fifteen test digits with the predicted and true label: thirteen correct, two 3s read as 5](/images/blog/learning_paradigms/predictions.webp)
 
 Here we see some test examples with both the true label and our model's prediction. Green titles indicate correct predictions, while red shows mistakes. Even with a relatively simple logistic regression model, we achieve good accuracy on this task.
 
@@ -253,21 +253,21 @@ plt.savefig('images/blog/learning_paradigms/cluster_purity.png')
 plt.close()
 ```
 
-![sample_faces](/images/blog/learning_paradigms/sample_faces.webp)
+![Fifteen gray face photos from the Olivetti dataset, each with a person number](/images/blog/learning_paradigms/sample_faces.webp)
 
 Here we see sample faces from the Olivetti dataset, which contains 400 images of 40 different individuals. Each image is 64×64 pixels in grayscale. Unlike MNIST, we're going to pretend we don't have the identity labels and see if our unsupervised algorithm can discover natural groupings.
 
-![face_clusters_2d](/images/blog/learning_paradigms/face_clusters_2d.webp)
+![Scatter plot of the face images in two dimensions, colored by ten overlapping clusters, with red crosses at their centers](/images/blog/learning_paradigms/face_clusters_2d.webp)
 
 This visualization shows our facial images projected into a 2D space using Principal Component Analysis (PCA), with colors indicating the clusters discovered by the K-means algorithm. Each point represents a face image, and points with the same color were grouped together based on visual similarity - without any knowledge of the actual identities.
 
-![cluster_representatives](/images/blog/learning_paradigms/cluster_representatives.webp)
+![Five faces from each of the ten clusters, labelled with cluster and person numbers](/images/blog/learning_paradigms/cluster_representatives.webp)
 
-Here we see representative faces from each of our discovered clusters. Notice how many clusters contain multiple images of the same person, even though we never explicitly told the algorithm about identities. The algorithm has independently discovered that images of the same person tend to be visually similar.
+Here we see representative faces from each of our discovered clusters (C is the cluster, P the person). Some clusters repeat the same person, such as persons 25 and 36 in cluster 5, even though the algorithm was never told about identities. Most clusters, though, mix several people who look alike in lighting, pose or glasses.
 
-![cluster_purity](/images/blog/learning_paradigms/cluster_purity.webp)
+![Bar chart of cluster purity: 0.71 for cluster 5, and 0.11 to 0.31 for the other nine](/images/blog/learning_paradigms/cluster_purity.webp)
 
-This chart shows the "purity" of each cluster - what percentage of images in the cluster belong to the most common person in that cluster. Higher values indicate that the cluster mainly contains a single individual. Some clusters have achieved impressive purity, showing that K-means has discovered meaningful groupings that align with actual identities, despite never being trained on identity labels.
+This chart shows the "purity" of each cluster - what share of its images belong to the most common person in it. With 40 people and only 10 clusters, no cluster can be expected to hold one person. Cluster 5 stands out at 0.71; the others stay between 0.11 and 0.31. So K-means found groups of similar-looking faces, not identities. Finding meaningful groups is not the same as finding the groups we had in mind.
 
 ### Dimensionality Reduction: Visualizing High-Dimensional Data
 
@@ -358,15 +358,15 @@ plt.savefig('images/blog/learning_paradigms/pca_reconstruction.png')
 plt.close()
 ```
 
-![pca_explained_variance](/images/blog/learning_paradigms/pca_explained_variance.webp)
+![Variance explained by 50 principal components: the cumulative line rises to about 0.83, below the dashed line at 0.9](/images/blog/learning_paradigms/pca_explained_variance.webp)
 
-This chart shows how much information is retained by each principal component. The blue bars represent the variance explained by individual components, while the red line shows the cumulative explained variance. We can see that with just 30-40 components, we capture over 90% of the information in the original 784-dimensional images (28×28 = 784 pixels).
+This chart shows how much information is retained by each principal component. The blue bars represent the variance explained by individual components, while the red line shows the cumulative explained variance. With just 50 components we keep about 83% of the variance in the original 784-dimensional images (28×28 = 784 pixels). The dashed line at 90% needs more than the 50 shown here.
 
-![tsne_visualization](/images/blog/learning_paradigms/tsne_visualization.webp)
+![t-SNE plot of MNIST digits: most digits form their own group; 4, 7 and 9 overlap](/images/blog/learning_paradigms/tsne_visualization.webp)
 
 t-SNE (t-Distributed Stochastic Neighbor Embedding) is a powerful dimensionality reduction technique that preserves local structures in the data. Here, we've projected our MNIST digits into a 2D space where similar digits cluster together. Even though t-SNE wasn't given any digit labels, it naturally separated the different digit classes based on visual similarity. Notice how most digits form distinct clusters, with some expected confusion (like between 4s and 9s).
 
-![pca_reconstruction](/images/blog/learning_paradigms/pca_reconstruction.webp)
+![Five digits above their reconstructions from 50 components: blurred but readable](/images/blog/learning_paradigms/pca_reconstruction.webp)
 
 Here we demonstrate image reconstruction using PCA. The top row shows original images, while the bottom row shows reconstructions using just 50 principal components (instead of the original 784 dimensions). Even with this significant dimensionality reduction, the reconstructions preserve the essential characteristics of the digits, showing that PCA has captured the most important visual patterns.
 
@@ -560,15 +560,15 @@ plt.savefig('images/blog/learning_paradigms/learning_curves.png')
 plt.close()
 ```
 
-![semi_supervised_comparison](/images/blog/learning_paradigms/semi_supervised_comparison.webp)
+![Bar chart of test accuracy: supervised 0.838, semi-supervised 0.880](/images/blog/learning_paradigms/semi_supervised_comparison.webp)
 
 This bar chart compares the performance of a purely supervised model (trained on just 10% of labeled data) with a semi-supervised model (trained on the same 10% labeled data plus the remaining 90% of unlabeled data). We can see that leveraging the unlabeled data through self-training improves classification accuracy.
 
-![semi_supervised_predictions](/images/blog/learning_paradigms/semi_supervised_predictions.webp)
+![Fifteen test digits with the predictions of both models](/images/blog/learning_paradigms/semi_supervised_predictions.webp)
 
-Here we see test examples with predictions from both models. Green indicates correct predictions, while red indicates errors. In several cases, the semi-supervised model correctly classifies digits that the supervised-only model gets wrong, demonstrating how the additional unlabeled data helps refine the decision boundaries.
+Here we see test examples with predictions from both models. Green indicates correct predictions, while red indicates errors. The two models agree on most of them. In the last row, the semi-supervised model reads a 7 correctly where the supervised-only model says 1.
 
-![learning_curves](/images/blog/learning_paradigms/learning_curves.webp)
+![Test accuracy against the share of labels: semi-supervised is ahead below 50% and both meet at about 0.93 with all labels](/images/blog/learning_paradigms/learning_curves.webp)
 
 This learning curve shows how performance scales with the proportion of labeled data. The semi-supervised approach (green) consistently outperforms the supervised-only approach (blue) when labeled data is limited. As the proportion of labeled data increases, the gap narrows until they converge when all data is labeled. This illustrates a key advantage of semi-supervised learning: getting better performance when labels are scarce.
 
@@ -742,21 +742,22 @@ feature_extractor = models.Model(
 # Extract features for all images
 X_features = feature_extractor.predict(X)
 
-# Split for downstream classification task
-X_train_features, X_test_features, y_train, y_test = train_test_split(
-    X_features, y, test_size=0.2, random_state=42)
+# Split for downstream classification task (features and raw pixels of the same images)
+X_train_features, X_test_features, X_train_raw, X_test_raw, y_train, y_test = train_test_split(
+    X_features, X, y, test_size=0.2, random_state=42)
 
 # Create a simple classifier on top of the learned features
-downstream_classifier = models.Sequential([
-    layers.Dense(64, activation='relu', input_shape=(128,)),
-    layers.Dense(10, activation='softmax')  # 10 digits
-])
-
-downstream_classifier.compile(
-    optimizer='adam',
-    loss='sparse_categorical_crossentropy',
-    metrics=['accuracy']
-)
+def create_downstream_classifier():
+    model = models.Sequential([
+        layers.Dense(64, activation='relu', input_shape=(128,)),
+        layers.Dense(10, activation='softmax')  # 10 digits
+    ])
+    model.compile(
+        optimizer='adam',
+        loss='sparse_categorical_crossentropy',
+        metrics=['accuracy']
+    )
+    return model
 
 # Train on a fraction of labeled data to demonstrate the value of the pre-trained features
 train_fractions = [0.01, 0.05, 0.1, 0.2, 0.5, 1.0]
@@ -766,8 +767,9 @@ random_accuracies = []
 for fraction in train_fractions:
     n_samples = int(len(X_train_features) * fraction)
     
-    # Train with pre-trained features
+    # Train with pre-trained features (a new classifier each time)
     print(f"\nTraining with {fraction:.0%} of labeled data...")
+    downstream_classifier = create_downstream_classifier()
     downstream_classifier.fit(
         X_train_features[:n_samples], y_train[:n_samples],
         epochs=10, batch_size=32, verbose=0
@@ -790,11 +792,11 @@ for fraction in train_fractions:
         metrics=['accuracy']
     )
     random_classifier.fit(
-        X[:n_samples], y[:n_samples],
+        X_train_raw[:n_samples], y_train[:n_samples],
         epochs=10, batch_size=32, verbose=0
     )
     random_accuracy = random_classifier.evaluate(
-        X[3000:3000+len(y_test)], y_test, verbose=0)[1]
+        X_test_raw, y_test, verbose=0)[1]
     random_accuracies.append(random_accuracy)
     
     print(f"Fraction {fraction:.0%}: Pre-trained: {pretrained_accuracy:.4f}, Random: {random_accuracy:.4f}")
@@ -802,12 +804,12 @@ for fraction in train_fractions:
 # Plot the comparison
 plt.figure(figsize=(10, 6))
 plt.plot(train_fractions, pretrained_accuracies, 'o-', color='mediumseagreen', 
-         label='With Self-Supervised Pre-training')
+         label='Rotation features (frozen)')
 plt.plot(train_fractions, random_accuracies, 'o-', color='skyblue', 
-         label='Without Pre-training')
+         label='Raw pixels, trained from scratch')
 plt.xlabel('Fraction of Labeled Training Data Used')
 plt.ylabel('Test Accuracy')
-plt.title('Self-Supervised Learning Advantage with Limited Labels')
+plt.title('Digits From Rotation Features vs. From Raw Pixels')
 plt.grid(alpha=0.3)
 plt.legend()
 x_labels = [f"{int(f*100)}%" for f in train_fractions]
@@ -842,38 +844,40 @@ plt.close()
 ```
 
 
-![rotated_examples](/images/blog/learning_paradigms/rotated_examples.webp)
+![Four digits, each shown at 0, 90, 180 and 270 degrees](/images/blog/learning_paradigms/rotated_examples.webp)
 
 Here we visualize examples from our self-supervised rotation task. Each row shows the same original image rotated by different angles (0°, 90°, 180°, and 270°). During self-supervised learning, the model must predict which rotation was applied to each image. This forces it to understand the spatial structure and orientation of digits - valuable knowledge that transfers well to the actual digit classification task.
 
-![rotation_training_history](/images/blog/learning_paradigms/rotation_training_history.webp)
+![Loss and accuracy of the rotation task over ten epochs: accuracy settles at about 98%](/images/blog/learning_paradigms/rotation_training_history.webp)
 
-These plots show how our self-supervised model learns to predict image rotations over time. The left panel shows the loss decreasing dramatically from 0.5 to below 0.05 as training progresses, while the right panel shows accuracy rapidly climbing to an impressive 98.7% by the end of training. This exceptional performance on the rotation task - nearly perfect accuracy - indicates that the model has developed a sophisticated understanding of the visual structure of digits, despite never being explicitly trained on digit classification.
+These plots show how the model learns to predict rotations. The left panel shows the training loss falling from 0.5 to below 0.05, and the right panel shows accuracy reaching about 98% on images it was not trained on. The model is very good at telling which way up a digit is. The next question is whether that helps it tell digits apart.
 
-![self_supervised_advantage](/images/blog/learning_paradigms/self_supervised_advantage.webp)
+![Test accuracy against the share of labels: training on raw pixels is above the frozen rotation features at every point, 96% against 78% with all labels](/images/blog/learning_paradigms/self_supervised_advantage.webp)
 
-This comparison reveals the extraordinary power of self-supervised learning. The green line shows test accuracy when using features from our rotation-pretrained model, while the blue line shows performance when training from scratch. The gap between these approaches is remarkable - with just 1% of labeled examples, the self-supervised approach achieves 13.6% accuracy compared to just 12.4% for the random model. At 5% of labeled data, the difference becomes dramatic: 38% vs. 11%.
+The green line is a small classifier trained on the frozen rotation features; the blue line is a network trained from scratch on the raw pixels. The result may be surprising: **the rotation features lose at every amount of labels.** With 20% of the labels they reach 54% against 90%, and with all of them 78% against 96%. Two more runs with other random seeds gave the same picture.
 
-The most telling result appears with just 20% of labeled data, where our self-supervised model achieves 71.8% accuracy - nearly matching what the randomly initialized model fails to achieve even with 100% of the labeled data. This dramatic pattern demonstrates how self-supervised learning can extract valuable information from unlabeled data, making it incredibly efficient in low-data regimes.
+Why? The last layer before the answer only had to keep what is needed to tell four rotations apart. What separates a 3 from an 8 is of no use for that task, so much of it is lost. A pretext task passes on only the knowledge it needs. In practice, people use larger convolutional networks, take features from earlier layers, pre-train on far more unlabeled images than we have here, and then fine-tune the whole network instead of freezing it. In such settings, self-supervised learning does bring large gains.
 
-![self_supervised_tsne](/images/blog/learning_paradigms/self_supervised_tsne.webp)
+> **Correction, December 2026.** The first version of this article reported the opposite: a large win for the rotation features. The baseline had been tested on images that did not match their labels, so it scored about 11%, which is chance. The code and the charts above are the corrected ones.
 
-This t-SNE visualization offers a fascinating window into the feature space learned by our self-supervised model. Each colored point represents a digit (0-9), with the color indicating the true digit class. Despite never being explicitly trained to differentiate between digits - only to recognize rotations - the model has organized its internal representations in a way that clearly groups similar digits together.
+![t-SNE plot of the rotation features: the ten digit colors are mostly mixed](/images/blog/learning_paradigms/self_supervised_tsne.webp)
 
-While the clustering isn't perfect, we can observe distinct regions where digits of the same class tend to cluster, particularly for digits with distinctive shapes like 0 (blue), 1 (orange), and 7 (gray). This visualization provides powerful evidence that solving the rotation prediction task has indeed taught the model to capture meaningful semantic properties of the digits, creating a rich feature space that transfers effectively to the actual digit classification task.
+This t-SNE plot shows the same thing from another side. Each point is a digit, colored by its true class, placed by its rotation features. If the features described digits well, we would see ten separate groups, as in the t-SNE plot of the raw digits earlier.
 
-The t-SNE plot serves as a visual confirmation of how self-supervised learning bridges the gap between unsupervised feature learning and supervised classification, allowing models to leverage large amounts of unlabeled data effectively - a capability that's particularly valuable in domains where labeled data is scarce or expensive to obtain.
+Here the colors are mostly mixed. Only some of the 1s (orange) sit close together. Orientation is well described; digit identity is not.
+
+The lesson is worth more than an easy win: self-supervised learning saves labels only when solving the pretext task requires the knowledge that the final task needs.
 
 
-### The Magic of Self-Supervision
+### What Makes Self-Supervision Work
 
-What makes self-supervised learning so powerful is that it creates a task where:
+Self-supervised learning is powerful when it creates a task where:
 
 1. Labels are generated automatically from the data itself (no human annotation required)
 2. Solving the task requires learning useful semantic features
 3. These learned features transfer well to downstream tasks
 
-In our example, by learning to predict rotations, the model had to understand digit shapes, orientations, and distinctive features - all knowledge that proved valuable for actual digit classification. This approach has revolutionized computer vision, particularly for tasks where labeled data is scarce or expensive to obtain.
+Our small example met the first condition and failed the third. At scale, with better pretext tasks and architectures, this approach has changed computer vision, particularly where labeled data is scarce or expensive to obtain.
 
 ## Few-Shot and Zero-Shot Learning: Learning with Minimal Examples
 
@@ -1146,13 +1150,13 @@ plt.savefig('images/blog/learning_paradigms/few_shot_predictions.png')
 
 Here are the few-shot examples we're using - just 5 examples of each of the novel digits (5-9). Our task is to train a model that can recognize these new digits with only these few examples, leveraging knowledge from the base digits (0-4).
 
-![few_shot_comparison](/images/blog/learning_paradigms/few_shot_comparison.webp)
+![Bar chart of accuracy on digits 5 to 9: trained from scratch 0.572, transfer learning 0.622](/images/blog/learning_paradigms/few_shot_comparison.webp)
 
-This comparison shows the dramatic advantage of transfer learning for few-shot scenarios. The model trained from scratch performs poorly given only 5 examples per class. However, by transferring knowledge from the base categories (digits 0-4), our few-shot learner achieves much higher accuracy on the novel digits (5-9). This demonstrates how knowledge about shape, stroke patterns, and visual features can transfer across related but distinct visual categories.
+Transfer learning helps here, but modestly: 62% accuracy on the novel digits (5-9) against 57% for the model trained from scratch, both with only 5 examples per class. Shapes and strokes learned from digits 0-4 do carry over. This is one run on a small test, so the size of the gap should be read with care.
 
-![few_shot_predictions](/images/blog/learning_paradigms/few_shot_predictions.webp)
+![Fifteen test digits with the predicted and true label: thirteen correct, two 6s read as 7](/images/blog/learning_paradigms/few_shot_predictions.webp)
 
-Here we see test examples with predictions from our few-shot model. Green indicates correct predictions, while red indicates errors. Despite having seen only 5 examples of each novel digit during training, the model correctly identifies many of them, highlighting the power of knowledge transfer.
+Here we see test examples with predictions from our few-shot model. Green indicates correct predictions, while red indicates errors. Despite having seen only 5 examples of each novel digit during training, the model identifies most of the ones shown. Both mistakes are 6s read as 7.
 
 ### Zero-Shot Learning: Recognizing Without Examples
 
@@ -1194,15 +1198,9 @@ class GridWorldEnv:
         self.actions = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # Right, Down, Left, Up
         self.action_names = ['Right', 'Down', 'Left', 'Up']
         
-        # Create grid world
-        self.reset(obstacle_prob)
-    
-    def reset(self, obstacle_prob=0.2):
-        """Reset the environment with new obstacles."""
-        # Create empty grid
+        # Create one grid with random obstacles. It stays the same for every episode:
+        # the agent only knows its own position, so it has to learn this particular maze
         self.grid = np.zeros((self.size, self.size))
-        
-        # Add obstacles
         for i in range(self.size):
             for j in range(self.size):
                 if random.random() < obstacle_prob:
@@ -1212,6 +1210,10 @@ class GridWorldEnv:
         self.grid[0, 0] = 0  # Start position
         self.grid[-1, -1] = 0  # Goal position
         
+        self.reset()
+    
+    def reset(self):
+        """Put the agent back at the start of the same grid."""
         # Place agent at start
         self.agent_pos = (0, 0)
         self.goal_pos = (self.size-1, self.size-1)
@@ -1394,8 +1396,7 @@ def train_agent(env, agent, episodes=100):
     return rewards_history, steps_history
 
 # Set random seed for reproducibility
-np.random.seed(42)
-random.seed(42)
+random.seed(3)  # Gives a maze that has a path to the goal
 
 # Create environment and agent
 env = GridWorldEnv(size=6, obstacle_prob=0.2)
@@ -1467,7 +1468,7 @@ def visualize_policy(env, agent):
     return fig
 
 # Test agent with exploration turned off
-test_env = GridWorldEnv(size=6, obstacle_prob=0.2)
+test_env = env  # The maze it was trained in
 test_agent = agent
 test_agent.epsilon = 0  # No exploration, just follow learned policy
 
@@ -1524,17 +1525,19 @@ for i, frame in enumerate(test_frames[:15]):  # Limit to 15 frames for blog
 print("Visualization complete.")
 ```
 
-![rl_training_progress](/images/blog/learning_paradigms/rl_training_progress.webp)
+![Two charts over 100 episodes: reward rises to about 9, steps to the goal fall to about 12](/images/blog/learning_paradigms/rl_training_progress.webp)
 
-These charts show our agent's learning progress over time. On the left, we see the total reward per episode increasing as the agent learns a more efficient policy. On the right, we observe that the number of steps needed to reach the goal decreases, indicating that the agent is finding shorter paths.
+These charts show the agent learning. On the left, the total reward per episode climbs and then stays near 9. On the right, the number of steps needed to reach the goal falls from as many as 100 to about 12. It does not settle completely, because the agent still tries a random move one time in five while it trains.
 
-![learned_policy](/images/blog/learning_paradigms/learned_policy.webp)
+![A 6 by 6 grid with gray obstacles and an arrow in each cell showing the learned move](/images/blog/learning_paradigms/learned_policy.webp)
 
-This visualization shows the policy our agent has learned after training. The arrows indicate which action the agent will take in each grid cell. Notice how the actions generally point toward the goal (in green) while navigating around obstacles (in gray). The agent has learned to make these navigation decisions purely from trial and error, receiving rewards for reaching the goal and small penalties for each step taken.
+This is the policy the agent has learned. The arrows show which action it will take in each cell. Along the way from the start to the goal (green) they lead around the obstacles (gray). Cells the agent rarely visited have arrows that mean little, such as the one pointing at the wall on the left. All of this came from trial and error, with a reward for reaching the goal and a small penalty for each step.
 
-![navigation_step_0](/images/blog/learning_paradigms/navigation_steps_grid.webp) 
+![Eleven snapshots of the blue agent moving from the top left corner to the green goal at the bottom right in ten steps](/images/blog/learning_paradigms/navigation_steps_grid.webp) 
 
-These snapshots from a test episode show the agent (blue) navigating from the start position to the goal (green), following its learned policy. The agent successfully avoids obstacles and finds an efficient path to the goal.
+These snapshots show the agent (blue) following its policy with exploration switched off. It reaches the goal in 10 steps, which is the shortest path possible on this grid.
+
+One detail matters: the maze is the same in every episode. The agent only knows its own position, not where the obstacles are, so it learns this maze and no other. (In the first version of this article the obstacles moved in every episode, and the agent got stuck. Corrected in December 2026.) Reading the obstacles from the picture itself, and so handling any maze, takes a network that sees the whole grid.
 
 ### Visual Reinforcement Learning in Computer Vision
 
