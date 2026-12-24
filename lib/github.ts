@@ -2,7 +2,7 @@
  * The few GitHub calls the admin page (/admin/) makes, from the owner's browser, with the owner's
  * access key. The key is sent only to https://api.github.com and is never logged or shown.
  */
-import { parseSettings, serializeSettings, type SiteSettings } from "@/lib/settings-shape"
+import { parseSettings, serializeSettings, type SiteSettings } from "./settings-shape.ts"
 
 export const REPO = "Ahmad-Nayfeh/ahmadnayfeh.com"
 export const BRANCH = "main"
@@ -16,18 +16,19 @@ const API = `https://api.github.com/repos/${REPO}`
 
 /** GitHub answered, but not with success. */
 export class GitHubError extends Error {
-  constructor(
-    public status: number,
-    message: string,
-  ) {
+  status: number
+  constructor(status: number, message: string) {
     super(message)
+    this.status = status
   }
 }
 
 /** The settings file changed on GitHub since it was read. `fresh` is what it holds now. */
 export class SettingsConflict extends Error {
-  constructor(public fresh: RemoteSettings) {
+  fresh: RemoteSettings
+  constructor(fresh: RemoteSettings) {
     super("settings changed")
+    this.fresh = fresh
   }
 }
 
@@ -105,11 +106,21 @@ export async function putFile(key: string, path: string, text: string, message: 
 
 /** The same for a file that is not text; `content` is already in base64. */
 export async function putBase64(key: string, path: string, content: string, message: string, sha?: string): Promise<string> {
-  const data = await call(key, `/contents/${encodePath(path)}`, {
-    method: "PUT",
-    body: { message, content, branch: BRANCH, ...(sha ? { sha } : {}) },
-  })
-  return data?.content?.sha ?? ""
+  try {
+    const data = await call(key, `/contents/${encodePath(path)}`, {
+      method: "PUT",
+      body: { message, content, branch: BRANCH, ...(sha ? { sha } : {}) },
+    })
+    return data?.content?.sha ?? ""
+  } catch (e) {
+    // Refused because the file is already there or has changed. When it holds exactly what is being
+    // saved, an earlier try did arrive and only its answer was lost: that is a success.
+    if (e instanceof GitHubError && (e.status === 409 || e.status === 422)) {
+      const there = await call(key, `/contents/${encodePath(path)}?ref=${BRANCH}`).catch(() => null)
+      if (there?.encoding === "base64" && typeof there.content === "string" && there.content.replace(/\s/g, "") === content) return there.sha
+    }
+    throw e
+  }
 }
 
 export async function deleteFile(key: string, path: string, sha: string, message: string): Promise<void> {
@@ -119,11 +130,12 @@ export async function deleteFile(key: string, path: string, sha: string, message
 /** The settings file as it is on GitHub now (not the copy the site was built with). */
 export async function getSettings(key: string): Promise<RemoteSettings> {
   const file = await getFile(key, SETTINGS_PATH)
-  let raw: unknown = {}
+  let raw: unknown
   try {
     raw = JSON.parse(file.text)
   } catch {
-    /* a broken file is read as empty and is repaired by the next save */
+    // Never read as empty: the next save would then show everything that is hidden.
+    throw new GitHubError(415, "broken settings")
   }
   return { sha: file.sha, raw, settings: parseSettings(raw) }
 }
@@ -154,6 +166,7 @@ export function explain(e: unknown): string {
     if (e.status === 403 && e.message === "read-only") return "هذا المفتاح يقرأ المستودع ولا يستطيع الكتابة فيه. يجب أن تكون صلاحية Contents هي Read and write."
     if (e.status === 403) return "رفض GitHub الطلب. قد لا يملك المفتاح صلاحية الكتابة، أو كثرت الطلبات وتلزم إعادة المحاولة بعد دقائق."
     if (e.status === 404) return "لم يجد GitHub المطلوب. يجب أن يكون المفتاح منشأً للمستودع ahmadnayfeh.com."
+    if (e.message === "broken settings") return "ملف الإعدادات على GitHub تالف، فلم يُقرأ ولم يُحفظ شيء حتى لا يظهر المخفي. الحل إرجاع نسخته السابقة من سجل الملف content/site-settings.json."
     return `تعذّر إتمام الطلب (رمز GitHub ${e.status}).`
   }
   return "تعذّر الاتصال بـ GitHub. يلزم اتصال بالإنترنت، ثم إعادة المحاولة."

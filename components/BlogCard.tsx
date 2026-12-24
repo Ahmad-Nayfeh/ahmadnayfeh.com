@@ -32,7 +32,7 @@ export default function BlogCard({ post, locale = "en", featured = false }: { po
       {cover && (
         // Covers are charts on white paper, in both themes.
         <div className="media aspect-[16/9] !bg-white md:order-last md:aspect-auto md:min-h-72">
-          <Image src={cover} alt="" fill sizes="(max-width: 840px) 100vw, 576px" className="object-contain p-4" />
+          <Image src={cover} alt="" fill priority sizes="(max-width: 840px) 100vw, 576px" className="object-contain p-4" />
         </div>
       )}
       <div className="flex flex-1 flex-col p-4">

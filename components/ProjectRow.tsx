@@ -2,6 +2,7 @@ import Image from "next/image"
 import Words from "@/components/Words"
 import type { Project } from "@/types"
 import { splitTitle } from "@/components/projects/projectName"
+import { smallCover } from "@/lib/covers"
 import { cn } from "@/lib/utils"
 import { localePath, type Locale } from "@/i18n"
 
@@ -36,7 +37,7 @@ export default function ProjectRow({ project, locale, showExcerpt = false }: { p
       </div>
       {cover && (
         <span className="media hidden aspect-[16/10] self-center rounded-control md:block">
-          <Image src={cover} alt="" fill sizes="256px" className="object-cover" />
+          <Image src={smallCover(cover)} alt="" fill sizes="256px" className="object-cover" />
         </span>
       )}
     </a>

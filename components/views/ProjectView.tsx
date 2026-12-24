@@ -1,10 +1,10 @@
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import PageHeader from "@/components/PageHeader"
 import SectionTitle from "@/components/SectionTitle"
 import ProjectRow from "@/components/ProjectRow"
 import MarkdownRenderer from "@/components/MarkdownRenderer"
+import { smallCover } from "@/lib/covers"
 import { getProjectBySlug, getAllProjects } from "@/lib/content"
 import { hasLink, splitTitle } from "@/components/projects/projectName"
 import { tierOf } from "@/config/site"
@@ -106,7 +106,8 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
 
         {hasCover && (
           <div className="media mt-8 aspect-[16/9] rounded-card">
-            <Image src={project.coverImage} alt="" fill className="object-cover" priority sizes="(max-width: 1152px) 100vw, 1152px" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.coverImage} srcSet={`${smallCover(project.coverImage)} 960w, ${project.coverImage} 1536w`} sizes="(max-width: 1152px) 100vw, 1152px" alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         )}
 

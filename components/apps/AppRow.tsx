@@ -88,13 +88,13 @@ export function AppLinks({ apps, locale }: { apps: AppEntry[]; locale: Locale })
   )
 }
 
-/** Shadhra: the wide feature card, with its two outside links. */
-export function FlagshipRow({ app, locale }: { app: AppEntry; locale: Locale }) {
+/** Shadhra: the wide feature card, with its two outside links. "first": it opens the page, so its picture loads at once. */
+export function FlagshipRow({ app, locale, first = false }: { app: AppEntry; locale: Locale; first?: boolean }) {
   const d = t(locale)
   return (
     <div className="card mb-3 grid grid-cols-1 md:grid-cols-2">
       <div className="media aspect-[1200/630] md:order-last md:aspect-auto md:min-h-80">
-        <Image src={app.thumb!} alt="" fill sizes="(max-width: 840px) 100vw, 576px" className="object-cover" />
+        <Image src={app.thumb!} alt="" fill priority={first} sizes="(max-width: 840px) 100vw, 576px" className="object-cover" />
       </div>
       <div className="p-4">
         <div className="flex flex-wrap items-center gap-3">

@@ -1,7 +1,7 @@
 {
   "app": "website",
   "tier": "T2",
-  "standardsVersion": "1.5.0",
+  "standardsVersion": "1.5.2",
   "parts": [
     "governance",
     "ai-sessions",

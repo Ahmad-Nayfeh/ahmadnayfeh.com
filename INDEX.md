@@ -22,7 +22,8 @@
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
 | `content/accessibility.ts` | The accessibility statement (`/accessibility/`) |
 | `content/whats-new.ts`, `components/WhatsNew.tsx` | The "What's new" window: its text, and when it shows (once per version, to returning visitors) |
-| `tests/` | `pnpm test`: the writing form's files, the search, the settings file. `pnpm check` runs them with every other check |
+| `tests/` | `pnpm test`: the writing form's files, the admin page's saves, the search, the settings file, the covers. `pnpm check` runs them with every other check |
+| `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
 | `.github/workflows/watch.yml` | Daily look at the live site; GitHub e-mails the owner only when it fails |
 | `scripts/check-releases.mjs` | Every download matches its `latest.json` (before each publish, and daily on the live site) |

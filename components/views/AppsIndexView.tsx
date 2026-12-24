@@ -23,7 +23,7 @@ export default function AppsIndexView({ locale }: { locale: Locale }) {
           return (
             <section key={g.id} id={g.id}>
               <SectionTitle title={g.title} note={g.note || undefined} />
-              {lead && <FlagshipRow app={lead} locale={locale} />}
+              {lead && <FlagshipRow app={lead} locale={locale} first />}
               <AppGrid apps={g.items} locale={locale} />
             </section>
           )
