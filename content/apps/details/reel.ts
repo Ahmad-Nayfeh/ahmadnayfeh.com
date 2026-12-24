@@ -55,8 +55,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Organised by folders", ar: "مرتّب بالمجلدات" },
       body: {
-        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. Show them as a grid or a list, and pinch with two fingers to resize the tiles.",
-        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وحذفها. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين.",
+        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles.",
+        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين.",
       },
     },
     {
@@ -76,8 +76,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Subtitles and audio tracks", ar: "ترجمة وصوتيات" },
       body: {
-        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time. Or choose one folder for your subtitles, and the file named like the video loads by itself.",
-        ar: "اختيار مسار الصوت والترجمة، أو تحميل ‎.srt و‎.ass و‎.vtt، والتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف المحمَّل يعود مع الفيديو في المرة القادمة. ويمكن تحديد مجلد واحد للترجمات، فيُحمَّل الملف الذي يحمل اسم الفيديو وحده.",
+        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time. Or choose one folder for your subtitles, and the file named like the video, or with the same film name and year, loads by itself.",
+        ar: "اختيار مسار الصوت والترجمة، أو تحميل ‎.srt و‎.ass و‎.vtt، والتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف المحمَّل يعود مع الفيديو في المرة القادمة. ويمكن تحديد مجلد واحد للترجمات، فيُحمَّل تلقائيًا الملف الذي يحمل اسم الفيديو، أو اسم الفيلم وسنته.",
       },
     },
     {
