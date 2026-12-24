@@ -12,12 +12,29 @@ const preload: Record<Locale, string[]> = {
   ar: ["fustat-200-800-arabic", "ibm-plex-sans-arabic-400-arabic"],
 }
 
+/**
+ * What a page may load: the site's own files, and GitHub's API for the control panel (its key is kept in
+ * the browser, so nothing else may be reached from here). The scripts written into the pages by Next.js need
+ * 'unsafe-inline': GitHub Pages cannot send a fresh code with every answer. The apps have their own pages.
+ */
+const policy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "connect-src 'self' https://api.github.com",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ")
+
 /** The whole page frame for one language: <html>, header, main, footer. */
 export default function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const d = t(locale)
   return (
     <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
       <head>
+        {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={policy} />}
         <meta name="google-site-verification" content="TRmiP4XM7rQHNMBz7LJs_ZTRzVb46pLD0LJlJ-hz8QU" />
         {preload[locale].map((file) => (
           <link key={file} rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href={`/fonts/${file}.woff2`} />

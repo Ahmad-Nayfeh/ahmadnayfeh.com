@@ -1,0 +1,41 @@
+name: watch
+
+# Once a day, looks at the published site from outside. GitHub e-mails the owner only when a run fails:
+# a page or a download is broken, or the certificate or the domain is about to expire.
+
+on:
+  schedule:
+    - cron: "23 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Pages answer
+        run: |
+          bad=0
+          urls=$(curl -fsS --retry 3 https://ahmadnayfeh.com/sitemap.xml | grep -oP '(?<=<loc>)[^<]+')
+          test "$(echo "$urls" | wc -l)" -gt 20
+          for u in $urls https://ahmadnayfeh.com/{resume.pdf,feed.xml,search/ar.json,.well-known/assetlinks.json} \
+            https://ahmadnayfeh.com/apps/{voxa/app,munazara/app,grid-shift/app,aljazari/app,marathon/join,marathon/privacy}/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --max-time 30 "$u")
+            [ "$code" = 200 ] || { echo "::error::$code $u"; bad=1; }
+          done
+          exit $bad
+
+      - name: Downloads match their release files
+        run: node scripts/check-releases.mjs --live
+
+      - name: Certificate and domain are not about to expire
+        run: |
+          echo | openssl s_client -connect ahmadnayfeh.com:443 -servername ahmadnayfeh.com 2>/dev/null | openssl x509 -noout -checkend $((14 * 86400))
+          end=$(curl -fsSL --retry 3 https://rdap.verisign.com/com/v1/domain/ahmadnayfeh.com | jq -r '.events[] | select(.eventAction == "expiration") | .eventDate')
+          echo "Domain paid until $end"
+          test "$(date -d "$end" +%s)" -gt "$(date -d '+30 days' +%s)"
