@@ -6,15 +6,15 @@ import type { Locale } from "@/i18n"
  * At most three short lines: what the visitor can do now, in their words.
  */
 export const whatsNew: { version: string; items: Record<Locale, string[]> } = {
-  version: "2026-12-24",
+  version: "2026-12-24.2",
   items: {
     en: [
-      "Browsing on a computer? Scan the code on an app's page to open it on your phone.",
+      "Code in the notebook's articles has a copy button.",
       "Search looks inside what each app does, and shows the line that matches.",
       "Pictures open large: press one to enlarge it and move through the rest.",
     ],
     ar: [
-      "عند التصفّح من الحاسوب: رمز في صفحة كل تطبيق يفتحها على الجوال بالكاميرا.",
+      "الشيفرات في مقالات الدفتر لها زر نسخ.",
       "البحث يشمل مزايا كل تطبيق، ويعرض العبارة المطابقة.",
       "الضغط على أي صورة يفتحها كبيرة، مع التنقّل بين بقية الصور.",
     ],

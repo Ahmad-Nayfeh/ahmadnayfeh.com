@@ -454,6 +454,11 @@
   font-size: var(--ds-type-mono-font-size);
   line-height: var(--ds-type-mono-line-height);
 }
+/* The end of a long line can scroll clear of the copy button. */
+.prose .code-block pre code {
+  width: max-content;
+  padding-inline-end: var(--ds-space-12);
+}
 .prose pre code {
   display: block;
   min-width: 100%;
@@ -483,7 +488,7 @@ code[data-theme] span {
   font-size: var(--ds-type-reading-font-size);
   line-height: var(--ds-type-reading-line-height);
 }
-[lang="ar"] .article-body .prose :where(p, li, blockquote) {
+article[lang="ar"] .article-body .prose :where(p, li, blockquote) {
   font-family: var(--ds-font-family-reading);
 }
 

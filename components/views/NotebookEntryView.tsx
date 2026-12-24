@@ -77,7 +77,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
             </div>
           )}
           <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,var(--ds-size-content-max))_15rem]">
-            <div className="article-body min-w-0 max-w-[var(--ds-size-content-max)]">{post.content && <MdxRenderer source={stripLeadingH1(post.content)} />}</div>
+            <div className="article-body min-w-0 max-w-[var(--ds-size-content-max)]">{post.content && <MdxRenderer locale={locale} source={stripLeadingH1(post.content)} />}</div>
             <div className="no-print hidden lg:block">
               <TableOfContents headings={toc} label={t(post.lang).notebookPage.contents} />
             </div>

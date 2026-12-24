@@ -11,6 +11,8 @@
 // HTML passthrough is unnecessary and would conflict with JSX parsing.
 
 import { MDXRemote } from "next-mdx-remote/rsc"
+import CodeBlock from "@/components/CodeBlock"
+import type { Locale } from "@/i18n"
 import ZoomLink from "@/components/ZoomLink"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
@@ -46,9 +48,11 @@ function rehypeFocusableMath() {
 
 interface MdxRendererProps {
   source: string
+  /** The language of the page around the piece, for its buttons. */
+  locale: Locale
 }
 
-export default function MdxRenderer({ source }: MdxRendererProps) {
+export default function MdxRenderer({ source, locale }: MdxRendererProps) {
   return (
     <div className="prose dark:prose-invert max-w-none prose-lg">
       <MDXRemote
@@ -71,6 +75,7 @@ export default function MdxRenderer({ source }: MdxRendererProps) {
               <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
             </ZoomLink>
           ),
+          pre: (props) => <CodeBlock locale={locale} {...props} />,
           table: TableScroll,
           th: TableHead,
           a: (props) => {

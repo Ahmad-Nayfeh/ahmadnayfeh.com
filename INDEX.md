@@ -21,6 +21,7 @@
 | `content/whats-new.ts`, `components/WhatsNew.tsx` | The "What's new" window: its text, and when it shows (once per version, to returning visitors) |
 | `.github/workflows/watch.yml` | Daily look at the live site; GitHub e-mails the owner only when it fails |
 | `scripts/check-releases.mjs` | Every download matches its `latest.json` (before each publish, and daily on the live site) |
+| `components/CodeBlock.tsx` | Code in articles, with a copy button |
 | `components/PhoneCode.tsx` | The QR code on app pages, wide screens only |
 | `components/Zoom.tsx`, `components/ZoomLink.tsx` | Pictures that open large: app screens, projects, notebook |
 | `components/SearchField.tsx` | The search field (site search, notebook) |
