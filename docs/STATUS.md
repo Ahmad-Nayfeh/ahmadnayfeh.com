@@ -14,6 +14,13 @@ Updated 2026-12-24. The hand-over between sessions. Rewrite it, do not append. H
 - **Munazara:** when the version with accounts is published, remove "trial" from `content/apps/details/munazara.ts` (intro and facts).
 - **Reading Marathon:** the published build is Arabic only and has no update notice; the newer code has both. Change `content/apps/details/marathon.ts` with that release.
 
+## Looked at and left (2026-12-24)
+
+- `std-check` fails UJ-01, UJ-09 and UJ-13: they ask for `docs/JOURNEYS.md` in another shape and a `docs/BASICS.md` that compares with similar apps. Neither would change anything for a visitor of a personal site.
+- A page translated by the browser: every button on all 50 pages pressed with the text replaced, plus links and Back. No fault, so no global guard (voxa-014).
+- The first button of every app and project page is in view on a 360 x 640 screen; on the English Aljazari page it is cut by 30 px there, and whole on anything taller.
+- The project lines in the CV and on the home page still hold after the corrections of the project pages.
+
 ## At the start of a round
 
 1. `git pull`, then `pnpm audit --prod --audit-level high`.
