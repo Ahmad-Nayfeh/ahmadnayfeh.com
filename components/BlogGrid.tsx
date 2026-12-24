@@ -88,7 +88,7 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
         <div aria-live="polite" className="text-ds-ui text-ds-fg-secondary">
           {(tag || query || kind) && filtered.length > 0 && (
             <span className="flex flex-wrap items-center gap-x-4">
-              {entriesLabel(locale, filtered.length)}
+              <span>{entriesLabel(locale, filtered.length)}</span>
               <button
                 type="button"
                 onClick={clear}
@@ -135,8 +135,10 @@ export default function BlogGrid({ posts, locale }: { posts: Post[]; locale: Loc
 function Filter({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active} className="chip-filter gap-1">
+      {/* The words keep an element of their own: a browser's translation replaces bare text, and the
+          mark could then not be put in front of it (the whole page fell). */}
       {active && <Check size={16} aria-hidden />}
-      {children}
+      <span>{children}</span>
     </button>
   )
 }

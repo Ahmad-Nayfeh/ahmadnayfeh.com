@@ -45,6 +45,7 @@
 | `scripts/app-cards.py` | Makes the pictures of the app lists from the apps' own screenshots; run again when those change |
 | `scripts/og.mjs` | Makes the sharing cards in `public/og/` |
 | `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
+| `components/views/FailedView.tsx`, `app/**/error.tsx` | What a visitor sees when a page's script fails |
 | `scripts/keep-old-files.mjs` | Run by the publish: also carries the styles and scripts of the last week's versions, for pages opened before it |
 | `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |
 | `scripts/notebook/` | Article drafts (switched off) |

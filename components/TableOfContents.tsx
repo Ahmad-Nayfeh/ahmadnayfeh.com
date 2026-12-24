@@ -21,7 +21,7 @@ export default function TableOfContents({ headings, label }: { headings: TocHead
   const [activeId, setActiveId] = useState<string>("")
 
   useEffect(() => {
-    if (headings.length === 0) return
+    if (headings.length === 0 || !("IntersectionObserver" in window)) return
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries

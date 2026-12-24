@@ -136,6 +136,7 @@ const en = {
     languages: "Languages",
     present: "Present",
   },
+  failed: { title: "The page stopped", body: "Something went wrong while showing this page. Loading it again usually fixes it.", again: "Load again" },
   notFound: { title: "Page not found.", body: "This page doesn't exist. It may have been moved or removed.", home: "Back to home" },
   experience: { kicker: "Work", products: "Products", more: "More about my work" },
   projects: {
@@ -280,6 +281,7 @@ const ar: Dict = {
     languages: "اللغات",
     present: "حتى الآن",
   },
+  failed: { title: "توقفت الصفحة", body: "حدث خطأ أثناء عرض هذه الصفحة. إعادة التحميل تحل المشكلة غالباً.", again: "إعادة التحميل" },
   notFound: { title: "الصفحة غير موجودة.", body: "هذه الصفحة غير موجودة. ربما نُقلت أو حُذفت.", home: "العودة إلى الرئيسية" },
   experience: { kicker: "العمل", products: "المنتجات", more: "المزيد عن عملي" },
   projects: {
