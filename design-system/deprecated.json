@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "token": "color.tv.focus-glow",
+    "reason": "No glow on TV (X-TV-03, X-TV-06). Use color.focus.ring and color.tv.focus-fill.",
+    "names": [
+      "--ds-tv-focus-glow",
+      "ds_tv_focus_glow"
+    ]
+  },
+  {
+    "token": "tv.focus.glow-elevation",
+    "reason": "No glow on TV (X-TV-06). Focus is scale, border and fill (X-TV-03).",
+    "names": [
+      "--ds-tv-focus-glow-elevation",
+      "ds_tv_focus_glow_elevation"
+    ]
+  }
+]

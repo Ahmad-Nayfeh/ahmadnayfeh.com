@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "next build && node scripts/prune-hidden.mjs && node scripts/finish-404.mjs",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "next lint --max-warnings 0",
     "test": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/*.test.ts",
     "check": "node scripts/check-releases.mjs && node design-system/tools/ds-check.mjs && tsc --noEmit && pnpm lint && pnpm test"
   },

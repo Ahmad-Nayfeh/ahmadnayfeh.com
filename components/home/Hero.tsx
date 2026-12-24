@@ -7,7 +7,7 @@ export default function Hero({ content, locale }: { content: HomeContent; locale
   const o = otherLocale(locale)
   return (
     <section className="wrap pt-12 md:pt-16">
-      <h1 className="font-ds-display text-ds-display">{ownerName[locale]}</h1>
+      <h1 className="title-page">{ownerName[locale]}</h1>
       <p lang={o} dir={dirOf(o)} aria-hidden className="mt-2 w-fit font-ds-display text-ds-title-lg text-ds-fg-tertiary">
         {ownerName[o]}
       </p>

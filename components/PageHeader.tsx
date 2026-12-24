@@ -22,7 +22,7 @@ export default function PageHeader({
       {eyebrow && <div className="mb-4 text-ds-ui text-ds-fg-secondary">{eyebrow}</div>}
       {/* A writing is one document in its own direction, its facts and topics too: one edge, not two. */}
       <div lang={contentLang} dir={dir}>
-        <h1 className="max-w-4xl text-balance font-ds-display text-ds-display">{title}</h1>
+        <h1 className="max-w-4xl title-page text-balance">{title}</h1>
         {lead && <div className="mt-4 max-w-3xl text-ds-heading font-normal text-ds-fg-secondary">{lead}</div>}
       </div>
       {children && (

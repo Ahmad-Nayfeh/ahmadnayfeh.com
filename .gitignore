@@ -56,3 +56,17 @@ HANDOFF_NOTES.md
 
 # screenshots of the checks
 /sk/
+
+# signing keys and secrets: this repository is public
+*.jks
+*.keystore
+keystore.properties
+*.pem
+*.p12
+*.key
+.env
+.env.*
+!.env.example
+google-services.json
+*service-account*.json
+local.properties

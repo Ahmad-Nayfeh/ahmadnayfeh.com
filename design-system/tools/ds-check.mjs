@@ -5,7 +5,7 @@
 //   node design-system/tools/ds-check.mjs                    check against the ratchet baseline
 //   node design-system/tools/ds-check.mjs --write-baseline   record today's counts (never raises a number)
 //   node design-system/tools/ds-check.mjs --verify           only prove the vendored files are untouched
-//   options: --app-root DIR (default: cwd) · --config FILE · --baseline FILE · --all (print every finding) · --json
+//   options: --app-root DIR (default: cwd) · --config FILE · --baseline FILE · --all (print every finding) · --json · --read-only (never write the baseline)
 //
 // Ratchet: a file may never have more findings of a rule than its baseline, a file that is not in the
 // baseline must be clean, and suppressions may not rise. Lower numbers are saved automatically.
@@ -28,7 +28,10 @@ const baselinePath = path.resolve(appRoot, opt('--baseline', check.baseline ?? `
 const posix = p => p.split(path.sep).join('/');
 const under = (file, list) => (list ?? []).some(p => file === p || file.startsWith(p.replace(/\/$/, '') + '/'));
 
-const DEFAULT_LEVEL = { 'motion-literal': 'warn', 'native-select': 'warn' }; // everything else: error
+const DEFAULT_LEVEL = { 'motion-literal': 'warn', 'text-direction': 'warn' }; // everything else: error
+// Rules that became errors after apps wrote their baselines. A baseline that does not list one in "ratcheted" may admit
+// its current count once, with --write-baseline; after that it only goes down like every other rule.
+const LATE_RULES = ['native-select']; // error from 1.4.0 (rule F-16)
 const level = rule => check.rules?.[rule] ?? DEFAULT_LEVEL[rule] ?? 'error';
 
 // ───────────── rules: [rule, regex, message]. One finding per match. ─────────────
@@ -46,6 +49,7 @@ const RULES = {
   code: [ // ts, tsx, js, jsx, html: quoted colours, inline styles and Tailwind classes
     ['raw-color', new RegExp(`['"\`]#${HEX}['"\`]`, 'g'), 'raw hex colour; import it from tokens.ts or use a token class'],
     ['native-select', /<select[\s>]/g, 'native <select>; use the design-system Select (rule F-16)'],
+    ['text-direction', /<(?:div|p|section|article|li|ul|ol|h[1-6]|td|th|blockquote|figure|header|footer|main|label)\b[^>]*\bdir=["'{]+(?:ltr|auto)\b/g, 'dir on a block; keep the block in the interface direction and isolate the value inline with <bdi> (rules R-13, T-10)'],
     ['raw-color', /['"`]\s*(?:rgba?|hsla?|oklch)\(\s*(?!var\()/g, 'raw colour string; use a token'],
     ['raw-color', new RegExp(`[\\w-]+-\\[#${HEX}(?:/[\\d.]+)?\\]`, 'g'), 'Tailwind arbitrary colour; use a ds-* colour class'],
     ['off-scale', /(?<![\w-])(?:[mp][xytrblse]?|gap(?:-[xy])?|inset(?:-[xy])?|top|bottom|start|end|text|leading|rounded(?:-[a-z]{1,2})?|space-[xy])-\[\d*\.?\d+(?:px|rem)\]/g, 'Tailwind arbitrary size; use a scale step or a ds-* alias'],
@@ -56,6 +60,8 @@ const RULES = {
   ],
   kotlin: [
     ['raw-color', /\bColor\(\s*0x|\bColor\.(?:Red|Green|Blue|Black|White|Gray|DarkGray|LightGray|Yellow|Cyan|Magenta)\b|\bparseColor\(/g, 'raw colour; use DsColors'],
+    ['native-select', /\bDropdownMenu\s*\(|\bExposedDropdownMenu\s*\(/g, 'Material dropdown; make sure it is the design-system Select or Menu with DsColors and radius (rule F-16)'],
+    ['text-direction', /\bTextDirection\.Content(?:OrLtr|OrRtl)?\b/g, 'TextDirection.Content; take the paragraph direction from the layout and isolate values (rule R-13)'],
     ['off-scale', /(?<![\w.])(?!(?:0|1|2)\.dp\b)(?!0\.sp\b)\d+(?:\.\d+)?\.(?:dp|sp)\b/g, 'dp/sp literal; use DsSpace, DsSize, DsRadius or DsType'],
     ['physical-direction', /\babsolutePadding\b|\bAbsoluteAlignment\b|\babsoluteOffset\b/g, 'physical direction; use start/end APIs'],
     ['font-literal', /\bFontFamily\(/g, 'FontFamily built outside the theme file'],
@@ -64,6 +70,7 @@ const RULES = {
   xml: [
     ['raw-color', /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6})\b/g, 'raw colour; use @color/ds_*'],
     ['native-select', /<Spinner[\s>]/g, 'native Spinner; use the design-system Select (rule F-16)'],
+    ['text-direction', /android:textDirection="(?:firstStrong|firstStrongLtr|firstStrongRtl|anyRtl)"/g, 'content-based text direction; use textDirection="locale" with textAlignment="viewStart" (rule R-13)'],
     ['off-scale', /(?<![\w.])(?!0(?:dp|sp)\b)\d+(?:\.\d+)?(?:dp|sp)\b/g, 'dp/sp literal; use @dimen/ds_*'],
     ['physical-direction', /layout_margin(?:Left|Right)\b|\bandroid:padding(?:Left|Right)\b|[gG]ravity="[^"]*\b(?:left|right)\b/g, 'physical direction; use Start/End'],
   ],
@@ -142,22 +149,26 @@ findings = findings.filter(f => level(f.rule) !== 'off');
 // Counts per file and rule (errors only; warnings and verify are never ratcheted).
 const counts = {};
 for (const f of findings) if (level(f.rule) === 'error' && f.rule !== 'verify') ((counts[f.file] ??= {})[f.rule] = (counts[f.file][f.rule] ?? 0) + 1);
-const baseline = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath, 'utf8')).files : null;
+const baselineDoc = fs.existsSync(baselinePath) ? JSON.parse(fs.readFileSync(baselinePath, 'utf8')) : null;
+const baseline = baselineDoc ? baselineDoc.files : null;
+const late = new Set(baseline ? LATE_RULES.filter(r => !(baselineDoc.ratcheted ?? []).includes(r)) : []); // not admitted yet
 const over = []; // [file, rule, now, allowed]
 for (const [file, rules] of Object.entries(counts)) for (const [rule, now] of Object.entries(rules)) {
   const allowed = baseline?.[file]?.[rule] ?? 0;
   if (now > allowed) over.push([file, rule, now, allowed]);
 }
-const sortObj = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+const overLate = over.filter(([, rule]) => late.has(rule)), overOld = over.filter(([, rule]) => !late.has(rule));
+// Sorts keys at every level, so two baselines with the same numbers always compare equal.
+const sortObj = o => (o && typeof o === 'object' && !Array.isArray(o)) ? Object.fromEntries(Object.keys(o).sort().map(k => [k, sortObj(o[k])])) : o;
 const saveBaseline = files => {
   fs.mkdirSync(path.dirname(baselinePath), { recursive: true });
-  fs.writeFileSync(baselinePath, JSON.stringify({ note: 'ds-check ratchet baseline. Numbers may only go down. Do not edit by hand.', files: sortObj(Object.fromEntries(Object.entries(files).map(([f, r]) => [f, sortObj(r)]))) }, null, 2) + '\n');
+  fs.writeFileSync(baselinePath, JSON.stringify({ note: 'ds-check ratchet baseline. Numbers may only go down. Do not edit by hand.', ratcheted: LATE_RULES, files: sortObj(Object.fromEntries(Object.entries(files).map(([f, r]) => [f, sortObj(r)]))) }, null, 2) + '\n');
 };
 
 if (flag('--write-baseline')) {
-  if (baseline && over.length) {
+  if (baseline && overOld.length) { // a rule in LATE_RULES is admitted once; nothing else may rise
     console.error('ds-check: refusing to raise the baseline. Fix these first:');
-    for (const [file, rule, now, allowed] of over) console.error(`  ${file}  ${rule}: ${now} (baseline ${allowed})`);
+    for (const [file, rule, now, allowed] of overOld) console.error(`  ${file}  ${rule}: ${now} (baseline ${allowed})`);
     process.exit(1);
   }
   saveBaseline(counts);
@@ -165,9 +176,10 @@ if (flag('--write-baseline')) {
   process.exit(0);
 }
 // Lowering is automatic: keep the smaller number, drop what is now clean.
-if (baseline && !over.length && !flag('--verify') && JSON.stringify(sortObj(baseline)) !== JSON.stringify(sortObj(counts))) {
-  saveBaseline(counts);
-  console.log('ds-check: findings went down; baseline lowered.');
+const lowered = baseline && JSON.stringify(sortObj(baseline)) !== JSON.stringify(sortObj(counts));
+if (baseline && !over.length && !flag('--verify') && !flag('--read-only') && (lowered || late.size)) {
+  saveBaseline(counts); // also records "ratcheted" in a baseline written before a late rule existed
+  if (lowered) (flag('--json') ? console.error : console.log)('ds-check: findings went down; baseline lowered.');
 }
 
 const verifyFails = findings.filter(f => f.rule === 'verify');
@@ -192,4 +204,5 @@ for (const rule of Object.keys(totals).sort()) {
   console.log(`${rule.padEnd(20)} ${String(t.now).padStart(8)} ${String(lv === 'warn' ? 'warn' : rule === 'verify' ? '-' : t.base).padStart(8)} ${String(rule === 'verify' ? t.now : t.over).padStart(6)}`);
 }
 console.log(failed ? `\nFAILED: ${over.length} file/rule pairs over the baseline, ${verifyFails.length} verify problems.` : '\nOK');
+if (overLate.length) console.log(`Note: ${[...new Set(overLate.map(([, rule]) => rule))].join(', ')} became an error after this baseline was written. Fix the findings, or run --write-baseline once to record today's count; from then on it may only go down.`);
 process.exit(failed ? 1 : 0);

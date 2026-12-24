@@ -1,7 +1,15 @@
 {
   "app": "website",
   "tier": "T2",
-  "standardsVersion": "1.3.3",
-  "parts": ["governance", "ai-sessions", "identity", "shared-experience", "accessibility", "engineering", "security", "operations-release"],
+  "standardsVersion": "1.5.0",
+  "parts": [
+    "governance",
+    "ai-sessions",
+    "identity-writing",
+    "product-experience",
+    "engineering",
+    "security-data",
+    "operations-release"
+  ],
   "waivers": []
 }

@@ -1,4 +1,7 @@
 {
   "note": "ds-check ratchet baseline. Numbers may only go down. Do not edit by hand.",
+  "ratcheted": [
+    "native-select"
+  ],
   "files": {}
 }

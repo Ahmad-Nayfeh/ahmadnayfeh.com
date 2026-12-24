@@ -7,24 +7,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The reading face has no Latin letters or digits. Its token falls back to this name, which the design system
-   does not ship; the same letters are in the Latin files of IBM Plex Sans Arabic. */
-@font-face {
-  font-family: "IBM Plex Sans";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/ibm-plex-sans-arabic-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "IBM Plex Sans";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("/fonts/ibm-plex-sans-arabic-600-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 /* Code only. The font pack has no mono face, so this one file is the site's own. */
 @font-face {
   font-family: "IBM Plex Mono";
@@ -49,8 +31,10 @@
      --hover is the hover of things that have no fill. Surfaces below change them. */
   :root {
     --ctl: var(--ds-bg-surface);
-    --ctl-hover: var(--ds-bg-sunken);
+    --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-surface);
+    --track: var(--ds-bg-hover);
+    --track-on: var(--ds-bg-surface);
     --hover: var(--ds-bg-sunken);
   }
   body {
@@ -81,7 +65,7 @@
   /* The page column. */
   .wrap {
     width: 100%;
-    max-width: 72rem;
+    max-width: var(--ds-size-page-max);
     margin-inline: auto;
     padding-inline: var(--ds-space-screen);
   }
@@ -183,6 +167,16 @@
     inset-inline: calc(var(--ds-space-1) * -1.25);
   }
 
+  /* The one title of a page (rule L-31): larger where there is room. */
+  .title-page {
+    @apply font-ds-display text-ds-display;
+  }
+  @media (min-width: 840px) {
+    .title-page {
+      font-size: var(--ds-size-display-wide);
+    }
+  }
+
   /* A surface that groups related content, clearly apart from the page. No line, no shadow. */
   .card {
     @apply relative overflow-hidden rounded-card bg-ds-surface;
@@ -193,6 +187,8 @@
     --ctl: var(--ds-bg-sunken);
     --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-canvas);
+    --track: var(--ds-bg-sunken);
+    --track-on: var(--ds-bg-surface);
   }
   .card-link {
     @apply hover:bg-ds-sunken active:bg-ds-pressed;
@@ -298,7 +294,7 @@
   /* Three choices side by side, real radio inputs; the filled thumb slides to the chosen one. */
   .segments {
     @apply relative inline-grid grid-cols-3 rounded-control p-1;
-    background: var(--ctl);
+    background: var(--track);
     min-height: var(--ds-size-touch-min);
   }
   @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
@@ -330,7 +326,7 @@
     width: calc((100% - var(--ds-space-2)) / 3);
     transform: translateX(calc(100% * var(--at) * var(--ds-dir)));
     border-radius: calc(var(--ds-radius-control) - var(--ds-space-1));
-    background: var(--ds-bg-canvas);
+    background: var(--track-on);
   }
   .segments label:has(:focus-visible) {
     outline: var(--ds-border-width-focus) solid var(--ds-focus-ring);
@@ -339,10 +335,11 @@
 
   /* The menu and the search box lie on a raised surface. */
   .on-raised {
-    --ctl: var(--ds-bg-hover);
-    --ctl-hover: var(--ds-bg-pressed);
+    --ctl: var(--ds-bg-sunken);
+    --ctl-hover: var(--ds-bg-hover);
     --ctl-field: var(--ds-bg-canvas);
-    --hover: var(--ds-bg-hover);
+    --track: var(--ds-bg-sunken);
+    --track-on: var(--ds-bg-raised);
   }
 
   .site-header {

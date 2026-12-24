@@ -91,6 +91,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
             {isOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
           </button>
           <a href={localePath(locale, "/")} dir="ltr" className="inline-flex min-h-12 items-center text-ds-label font-semibold">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon.svg" alt="" width={24} height={24} className="me-2 h-6 w-6" />
             ahmadnayfeh<span className="font-normal text-ds-fg-tertiary">.com</span>
           </a>
           <nav className="hidden items-center gap-6 lg:flex">

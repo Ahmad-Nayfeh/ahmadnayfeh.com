@@ -1,6 +1,6 @@
-# Contrast report: website (design-system v1.3.3)
+# Contrast report: website (design-system v1.5.0)
 
-WCAG 2 contrast ratio. The build fails when any row is below its minimum.
+WCAG 2 contrast ratio. The build fails when any row is below its minimum, except a row marked open (a recorded open item).
 
 | Theme | Foreground | Background | Ratio | Minimum |
 |---|---|---|---|---|
@@ -73,53 +73,54 @@ WCAG 2 contrast ratio. The build fails when any row is below its minimum.
 | light | status-danger-border `#9f463e` | bg-surface `#ffffff` | 6.14 | 3 |
 | light | status-info-border `#3262a5` | bg-canvas `#f0efeb` | 5.33 | 3 |
 | light | status-info-border `#3262a5` | bg-surface `#ffffff` | 6.13 | 3 |
+| light | border-default `#8a8780` | bg-raised `#ffffff` | 3.58 | 3 |
 | dark | text-primary `#edebe7` | bg-canvas `#0f0e0c` | 16.21 | 4.5 |
 | dark | text-primary `#edebe7` | bg-surface `#222120` | 13.50 | 4.5 |
 | dark | text-primary `#edebe7` | bg-raised `#2c2b28` | 11.89 | 4.5 |
-| dark | text-primary `#edebe7` | bg-sunken `#2c2b28` | 11.89 | 4.5 |
+| dark | text-primary `#edebe7` | bg-sunken `#3a3835` | 9.82 | 4.5 |
 | dark | text-secondary `#bcbab5` | bg-canvas `#0f0e0c` | 9.95 | 4.5 |
 | dark | text-secondary `#bcbab5` | bg-surface `#222120` | 8.29 | 4.5 |
 | dark | text-secondary `#bcbab5` | bg-raised `#2c2b28` | 7.30 | 4.5 |
-| dark | text-secondary `#bcbab5` | bg-sunken `#2c2b28` | 7.30 | 4.5 |
+| dark | text-secondary `#bcbab5` | bg-sunken `#3a3835` | 6.03 | 4.5 |
 | dark | text-tertiary `#a3a19c` | bg-canvas `#0f0e0c` | 7.47 | 4.5 |
 | dark | text-tertiary `#a3a19c` | bg-surface `#222120` | 6.23 | 4.5 |
 | dark | text-tertiary `#a3a19c` | bg-raised `#2c2b28` | 5.48 | 4.5 |
-| dark | text-tertiary `#a3a19c` | bg-sunken `#2c2b28` | 5.48 | 4.5 |
+| dark | text-tertiary `#a3a19c` | bg-sunken `#3a3835` | 4.53 | 4.5 |
 | dark | text-link `#8fa2ff` | bg-canvas `#0f0e0c` | 8.07 | 4.5 |
 | dark | text-link `#8fa2ff` | bg-surface `#222120` | 6.72 | 4.5 |
 | dark | text-link `#8fa2ff` | bg-raised `#2c2b28` | 5.92 | 4.5 |
-| dark | text-link `#8fa2ff` | bg-sunken `#2c2b28` | 5.92 | 4.5 |
+| dark | text-link `#8fa2ff` | bg-sunken `#3a3835` | 4.89 | 4.5 |
 | dark | accent-text `#8fa2ff` | bg-canvas `#0f0e0c` | 8.07 | 4.5 |
 | dark | accent-text `#8fa2ff` | bg-surface `#222120` | 6.72 | 4.5 |
 | dark | accent-text `#8fa2ff` | bg-raised `#2c2b28` | 5.92 | 4.5 |
-| dark | accent-text `#8fa2ff` | bg-sunken `#2c2b28` | 5.92 | 4.5 |
-| dark | highlight-text `#ff6a3d` | bg-canvas `#0f0e0c` | 6.78 | 4.5 |
-| dark | highlight-text `#ff6a3d` | bg-surface `#222120` | 5.65 | 4.5 |
-| dark | highlight-text `#ff6a3d` | bg-raised `#2c2b28` | 4.98 | 4.5 |
-| dark | highlight-text `#ff6a3d` | bg-sunken `#2c2b28` | 4.98 | 4.5 |
+| dark | accent-text `#8fa2ff` | bg-sunken `#3a3835` | 4.89 | 4.5 |
+| dark | highlight-text `#ff7d57` | bg-canvas `#0f0e0c` | 7.65 | 4.5 |
+| dark | highlight-text `#ff7d57` | bg-surface `#222120` | 6.37 | 4.5 |
+| dark | highlight-text `#ff7d57` | bg-raised `#2c2b28` | 5.61 | 4.5 |
+| dark | highlight-text `#ff7d57` | bg-sunken `#3a3835` | 4.63 | 4.5 |
 | dark | status-success-text `#5fd08c` | bg-canvas `#0f0e0c` | 10.00 | 4.5 |
 | dark | status-success-text `#5fd08c` | bg-surface `#222120` | 8.33 | 4.5 |
 | dark | status-success-text `#5fd08c` | bg-raised `#2c2b28` | 7.34 | 4.5 |
-| dark | status-success-text `#5fd08c` | bg-sunken `#2c2b28` | 7.34 | 4.5 |
+| dark | status-success-text `#5fd08c` | bg-sunken `#3a3835` | 6.06 | 4.5 |
 | dark | status-warning-text `#f2b544` | bg-canvas `#0f0e0c` | 10.54 | 4.5 |
 | dark | status-warning-text `#f2b544` | bg-surface `#222120` | 8.78 | 4.5 |
 | dark | status-warning-text `#f2b544` | bg-raised `#2c2b28` | 7.73 | 4.5 |
-| dark | status-warning-text `#f2b544` | bg-sunken `#2c2b28` | 7.73 | 4.5 |
+| dark | status-warning-text `#f2b544` | bg-sunken `#3a3835` | 6.38 | 4.5 |
 | dark | status-danger-text `#ff8a80` | bg-canvas `#0f0e0c` | 8.45 | 4.5 |
 | dark | status-danger-text `#ff8a80` | bg-surface `#222120` | 7.04 | 4.5 |
 | dark | status-danger-text `#ff8a80` | bg-raised `#2c2b28` | 6.20 | 4.5 |
-| dark | status-danger-text `#ff8a80` | bg-sunken `#2c2b28` | 6.20 | 4.5 |
+| dark | status-danger-text `#ff8a80` | bg-sunken `#3a3835` | 5.12 | 4.5 |
 | dark | status-info-text `#7db5ff` | bg-canvas `#0f0e0c` | 9.12 | 4.5 |
 | dark | status-info-text `#7db5ff` | bg-surface `#222120` | 7.60 | 4.5 |
 | dark | status-info-text `#7db5ff` | bg-raised `#2c2b28` | 6.69 | 4.5 |
-| dark | status-info-text `#7db5ff` | bg-sunken `#2c2b28` | 6.69 | 4.5 |
+| dark | status-info-text `#7db5ff` | bg-sunken `#3a3835` | 5.52 | 4.5 |
 | dark | accent-on-solid `#0f0e0c` | accent-solid `#8fa2ff` | 8.07 | 4.5 |
 | dark | accent-on-solid `#0f0e0c` | accent-solid-hover `#9fb1ff` | 9.38 | 4.5 |
 | dark | accent-on-solid `#0f0e0c` | accent-solid-pressed `#b0bfff` | 10.79 | 4.5 |
 | dark | highlight-on-solid `#0f0e0c` | highlight-solid `#ff6a3d` | 6.78 | 4.5 |
 | dark | text-inverse `#0f0e0c` | bg-inverse `#edebe7` | 16.21 | 4.5 |
 | dark | accent-text `#8fa2ff` | accent-soft `#242941` | 5.98 | 4.5 |
-| dark | highlight-text `#ff6a3d` | highlight-soft `#3e231b` | 5.05 | 4.5 |
+| dark | highlight-text `#ff7d57` | highlight-soft `#3e231b` | 5.70 | 4.5 |
 | dark | status-success-on-solid `#0f0e0c` | status-success-solid `#5fd08c` | 10.00 | 4.5 |
 | dark | status-success-text `#5fd08c` | status-success-soft `#173221` | 7.19 | 4.5 |
 | dark | status-warning-on-solid `#0f0e0c` | status-warning-solid `#f2b544` | 10.54 | 4.5 |
@@ -128,8 +129,8 @@ WCAG 2 contrast ratio. The build fails when any row is below its minimum.
 | dark | status-danger-text `#ff8a80` | status-danger-soft `#3f221f` | 6.30 | 4.5 |
 | dark | status-info-on-solid `#0f0e0c` | status-info-solid `#7db5ff` | 9.12 | 4.5 |
 | dark | status-info-text `#7db5ff` | status-info-soft `#1c2c41` | 6.68 | 4.5 |
-| dark | border-default `#74726d` | bg-canvas `#0f0e0c` | 4.02 | 3 |
-| dark | border-default `#74726d` | bg-surface `#222120` | 3.35 | 3 |
+| dark | border-default `#787671` | bg-canvas `#0f0e0c` | 4.25 | 3 |
+| dark | border-default `#787671` | bg-surface `#222120` | 3.54 | 3 |
 | dark | focus-ring `#7ba1fd` | bg-canvas `#0f0e0c` | 7.68 | 3 |
 | dark | focus-ring `#7ba1fd` | bg-surface `#222120` | 6.40 | 3 |
 | dark | accent-border `#92a4f5` | bg-canvas `#0f0e0c` | 8.13 | 3 |
@@ -142,3 +143,4 @@ WCAG 2 contrast ratio. The build fails when any row is below its minimum.
 | dark | status-danger-border `#f49288` | bg-surface `#222120` | 7.13 | 3 |
 | dark | status-info-border `#7eb5fe` | bg-canvas `#0f0e0c` | 9.12 | 3 |
 | dark | status-info-border `#7eb5fe` | bg-surface `#222120` | 7.60 | 3 |
+| dark | border-default `#787671` | bg-raised `#2c2b28` | 3.12 | 3 |

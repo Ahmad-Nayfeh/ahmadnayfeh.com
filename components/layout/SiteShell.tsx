@@ -33,6 +33,7 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
   const d = t(locale)
   return (
     <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={policy} />}
         <meta name="google-site-verification" content="TRmiP4XM7rQHNMBz7LJs_ZTRzVb46pLD0LJlJ-hz8QU" />
