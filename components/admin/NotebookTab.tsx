@@ -18,7 +18,7 @@ export default function NotebookTab({ keyValue, settings, change, notify, entrie
       await deleteFile(keyValue, entry.path, entry.sha, `Notebook: delete ${entry.post?.title ?? entry.name}`)
       notify({ text: "حُذف النص. يختفي من الموقع خلال دقيقتين تقريباً." })
     } catch (e) {
-      const changed = e instanceof GitHubError && (e.status === 409 || e.status === 422 || e.status === 404)
+      const changed = e instanceof GitHubError && (e.status === 409 || e.status === 422)
       notify({ tone: "error", text: changed ? "تغيّر هذا الملف على GitHub، فلم يُحذف. قُرئت القائمة من جديد." : explain(e) })
     } finally {
       setBusy("")

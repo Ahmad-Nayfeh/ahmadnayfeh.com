@@ -101,7 +101,7 @@ export default function FrequencyDemo({ locale }: { locale: Locale }) {
   const chosen = PRESETS.find((p) => p.low === low && p.high === high)?.id
 
   return (
-    <section className="card mt-8 p-4 no-print" aria-labelledby="frequency-demo">
+    <section className="card needs-js no-print mt-8 p-4" aria-labelledby="frequency-demo">
       <h2 id="frequency-demo" className="text-ds-title font-ds-display">
         {d.title}
       </h2>

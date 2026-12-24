@@ -27,7 +27,7 @@ async function open({ width = 390, colorScheme = "light", oldKey } = {}) {
   ])
   const writes = []
   const errors = []
-  const state = { clash: 0 }
+  const state = { clash: 0, lose: 0 }
   const context = await browser.newContext({ viewport: { width, height: 820 }, colorScheme, reducedMotion: "reduce", bypassCSP: true })
   const page = await context.newPage()
   page.on("pageerror", (e) => errors.push(e.message))
@@ -50,10 +50,13 @@ async function open({ width = 390, colorScheme = "light", oldKey } = {}) {
       return files.has(file) ? answer(200, { encoding: "base64", content: Buffer.from(files.get(file)).toString("base64"), sha: "1" }) : answer(404)
     }
     if (state.clash-- > 0) return answer(409)
+    // As GitHub does: a file that is there cannot be created again, one that is gone cannot be deleted.
+    if (request.method() === "PUT" && files.has(file) && !request.postDataJSON().sha) return answer(422)
+    if (request.method() === "DELETE" && !files.has(file)) return answer(404)
     writes.push(`${request.method()} ${file}`)
     if (request.method() === "DELETE") files.delete(file)
     else files.set(file, Buffer.from(request.postDataJSON().content, "base64").toString())
-    return answer(200, { content: { sha: "2" } })
+    return state.lose-- > 0 ? route.abort() : answer(200, { content: { sha: "2" } })
   })
   if (oldKey) {
     // As an older version of the page left it: put there once, before the visit.
@@ -65,6 +68,7 @@ async function open({ width = 390, colorScheme = "light", oldKey } = {}) {
     page, writes, errors, state, files,
     settings: () => JSON.parse(files.get(SETTINGS)),
     go: async (hash) => { await page.evaluate((h) => (location.hash = h), hash); await page.waitForTimeout(250) },
+    write: async (hash) => { await page.evaluate((h) => (location.hash = h), hash); await page.waitForSelector("#admin-title") },
     enter: async (key) => { await page.fill("#admin-key", key); await page.keyboard.press("Enter") },
   }
 }
@@ -149,6 +153,20 @@ const step = (text) => console.log(`ok  ${text}`)
   await v.page.waitForTimeout(500)
   assert.ok([...v.files].some(([name, t]) => t.includes("نص ثالث") && name.startsWith(`content/blog/${day}-`)))
   step("an entry is edited, a new one is kept while unfinished and then published")
+
+  const count = () => [...v.files.values()].filter((t) => t.includes("ضاع الرد")).length
+  await v.page.clock.install()
+  await v.write("#content/write")
+  await v.page.fill("#admin-title", "ضاع الرد")
+  await v.page.fill("#admin-body", "كلام")
+  v.state.lose = 1
+  await v.page.click("main form button[type=submit]")
+  await v.page.waitForSelector("main form [role=alert]")
+  await v.page.clock.fastForward("05:00")
+  await v.page.click("main form button[type=submit]")
+  await v.page.waitForFunction(() => !document.querySelector("#admin-title")?.value)
+  assert.equal(count(), 1)
+  step("a piece whose answer was lost is not published twice")
   assert.deepEqual(v.errors, [])
 }
 for (const colorScheme of ["light", "dark"]) {

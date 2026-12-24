@@ -58,6 +58,8 @@ export default function WriteTab({
   /** Pictures added here and not yet on the site: address on the site → content (base64). */
   const [pictures, setPictures] = useState<Record<string, string>>({})
   const body = useRef<HTMLTextAreaElement>(null)
+  /** The file name of a new entry, kept while it is tried again: an Arabic title gets the time in its name, so a try whose answer was lost would be published twice. */
+  const tried = useRef<{ entry: string; slug: string } | null>(null)
   const set = <K extends keyof Draft>(name: K, value: Draft[K]) => setDraft((d) => ({ ...d, [name]: value }))
 
   // Opening an entry fills the form from it; leaving it brings back the unfinished new entry.
@@ -119,8 +121,11 @@ export default function WriteTab({
         await putFile(keyValue, editing.path, buildPostFile(draft, { existing: editing.post.data }), `Notebook: edit ${title}`, editing.sha)
         slug = editing.post.slug
       } else {
-        slug = fileSlug(title, draft.kind, draft.date)
+        const entry = JSON.stringify([title, draft.kind, draft.date])
+        if (tried.current?.entry !== entry) tried.current = { entry, slug: fileSlug(title, draft.kind, draft.date) }
+        slug = tried.current.slug
         await putFile(keyValue, `${BLOG_DIR}/${slug}.mdx`, buildPostFile(draft, { slug }), `Notebook: ${title}`)
+        tried.current = null
         try {
           localStorage.removeItem(DRAFT_NAME)
         } catch {

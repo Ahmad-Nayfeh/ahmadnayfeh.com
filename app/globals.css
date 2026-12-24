@@ -384,9 +384,9 @@
   .switch {
     @apply relative shrink-0 cursor-pointer appearance-none transition-colors duration-base ease-standard;
     --inset: calc(var(--ds-space-3) / 4);
-    --thumb: calc(var(--ds-size-icon-lg) - 2 * var(--inset));
-    width: calc(var(--ds-size-control-sm) + var(--ds-space-1));
-    height: var(--ds-size-icon-lg);
+    --thumb: var(--ds-size-switch-thumb);
+    width: var(--ds-size-switch-width);
+    height: var(--ds-size-switch-height);
     border-radius: var(--ds-radius-full);
     background: var(--ds-border-default);
   }
@@ -752,6 +752,13 @@ html:not(.theme-reveal) .site-header {
   }
 }
 
+/* An experiment needs JavaScript: without it there is nothing to try. */
+@media (scripting: none) {
+  .needs-js {
+    display: none;
+  }
+}
+
 @media print {
   .site-header,
   .no-print,
@@ -767,8 +774,10 @@ html:not(.theme-reveal) .site-header {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  img,
+  .media,
   figure,
-  .prose :where(pre, img, tr, blockquote) {
+  .prose :where(pre, tr, blockquote) {
     break-inside: avoid;
   }
   :where(h1, h2, h3, h4) {

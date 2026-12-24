@@ -124,7 +124,12 @@ export async function putBase64(key: string, path: string, content: string, mess
 }
 
 export async function deleteFile(key: string, path: string, sha: string, message: string): Promise<void> {
-  await call(key, `/contents/${encodePath(path)}`, { method: "DELETE", body: { message, sha, branch: BRANCH } })
+  try {
+    await call(key, `/contents/${encodePath(path)}`, { method: "DELETE", body: { message, sha, branch: BRANCH } })
+  } catch (e) {
+    // Already gone: an earlier try did arrive and only its answer was lost.
+    if (!(e instanceof GitHubError && e.status === 404)) throw e
+  }
 }
 
 /** The settings file as it is on GitHub now (not the copy the site was built with). */

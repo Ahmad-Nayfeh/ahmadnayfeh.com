@@ -80,7 +80,7 @@ export default function BearingDemo({ locale }: { locale: Locale }) {
   }, [ready, noisy, kind, level])
 
   return (
-    <section className="card mt-8 p-4 no-print" aria-labelledby="bearing-demo">
+    <section className="card needs-js no-print mt-8 p-4" aria-labelledby="bearing-demo">
       <h2 id="bearing-demo" className="text-ds-title font-ds-display">
         {d.title}
       </h2>

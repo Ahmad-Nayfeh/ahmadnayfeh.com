@@ -72,9 +72,9 @@ export default function DateField({ id, label, value, onValue }: { id: string; l
             document.getElementById(id)?.focus()
           }}
           onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
-          className="on-raised m-auto w-max max-w-full rounded-sheet bg-ds-raised p-0 text-ds-fg shadow-ds-overlay backdrop:bg-ds-scrim"
+          className="on-raised m-auto w-[calc(100%-2*var(--ds-space-4))] max-w-[calc(7*var(--ds-size-control-md)+2*var(--ds-space-3))] md:max-w-[calc(7*var(--ds-size-control-sm)+2*var(--ds-space-3))] rounded-sheet bg-ds-raised p-0 text-ds-fg shadow-ds-overlay backdrop:bg-ds-scrim"
         >
-          <div className="px-1 py-3 sm:px-3">
+          <div className="p-3">
             <div className="flex items-center justify-between gap-2 ps-3">
               <h2 id={`${id}-month`} aria-live="polite" className="text-ds-label font-semibold">
                 {arabic(day, { month: "long", year: "numeric" })}
@@ -98,7 +98,7 @@ export default function DateField({ id, label, value, onValue }: { id: string; l
                 follow.current = true
                 setDay(move(day))
               }}
-              className="mt-2 border-collapse"
+              className="mt-2 w-full table-fixed border-collapse"
             >
               <thead>
                 <tr>
@@ -123,7 +123,7 @@ export default function DateField({ id, label, value, onValue }: { id: string; l
                             aria-label={arabic(d, LONG)}
                             aria-current={d === now ? "date" : undefined}
                             onClick={() => choose(d)}
-                            className={`grid size-11 place-items-center rounded-control text-ds-ui tabular-nums transition-colors duration-base sm:size-12 md:size-10 ${
+                            className={`grid h-12 w-full place-items-center rounded-control text-ds-ui tabular-nums transition-colors duration-base md:h-10 ${
                               d === value ? "bg-ds-accent text-ds-on-accent" : `hover:bg-ds-sunken active:bg-ds-pressed ${d === now ? "ring-1 ring-inset ring-ds-line" : ""}`
                             }`}
                           >

@@ -35,7 +35,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               {siteConfig.contact.email}
             </a>
           </div>
-          <nav aria-label={d.footer.pages}>
+          <nav aria-label={d.footer.pages} className="no-print">
             <p className="label">{d.footer.pages}</p>
             <ul className="mt-2 text-ds-ui">
               {nav.map((item) => (
@@ -47,7 +47,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </nav>
-          <div>
+          <div className="no-print">
             <p className="label">{d.footer.links}</p>
             <ul className="mt-2 text-ds-ui">
               {out.map((item) => (
@@ -64,7 +64,9 @@ export default function Footer({ locale }: { locale: Locale }) {
           <p className="text-ds-caption text-ds-fg-secondary">
             © {year} {ownerName[locale]} · {d.hero.location}
           </p>
-          <ThemeToggle locale={locale} />
+          <div className="no-print">
+            <ThemeToggle locale={locale} />
+          </div>
         </div>
       </div>
     </footer>
