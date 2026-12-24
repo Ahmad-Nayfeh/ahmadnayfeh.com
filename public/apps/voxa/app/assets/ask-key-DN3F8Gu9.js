@@ -1,0 +1,1 @@
+import{u as e}from"./time-CQ0pR-mI.js";import{C as t}from"./kit-31etPrPA.js";function n(){t(e(`errNoKey`),`info`,{label:e(`setupAction`),run:()=>{location.hash=`#/settings/service?ret=1`}})}export{n as t};
