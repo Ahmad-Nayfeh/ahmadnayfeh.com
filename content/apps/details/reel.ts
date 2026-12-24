@@ -62,8 +62,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Every video remembers its position", ar: "كل فيديو يتذكّر موضعه" },
       body: {
-        en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail. The bar is full when you watched to the end, so the next lesson or episode is easy to find.",
-        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة. يمتلئ الشريط بعد المشاهدة إلى النهاية، فتسهل معرفة الدرس أو الحلقة التالية.",
+        en: "You start from where you stopped, with a \"from the beginning\" button and a small progress bar on the thumbnail. The bar is full when you watched to the end, so the next lesson or episode is easy to find, and you can mark any video as watched yourself. To reach an exact moment, tap the current time and type it.",
+        ar: "استئناف من موضع التوقّف، مع زر «من البداية»، وشريط تقدّم صغير على الصورة المصغرة. يمتلئ الشريط بعد المشاهدة إلى النهاية، فتسهل معرفة الدرس أو الحلقة التالية، ويمكن تعليم أي فيديو كمُشاهَد يدويًا. وللوصول إلى لحظة محددة: الضغط على الوقت الحالي وكتابة الوقت.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
-        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Add songs or a whole folder after the current song, or take any song out of the playlist. Long recordings continue from where you stopped.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. والمقاطع الطويلة تكمل من موضع التوقّف.",
+        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings continue from where you stopped.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والمقاطع الطويلة تكمل من موضع التوقّف.",
       },
     },
   ],
