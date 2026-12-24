@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import { usePathname } from "next/navigation"
-import { Menu, X, FileDown } from "lucide-react"
+import { Menu, X, FileDown, Mail } from "lucide-react"
 import SiteSearch from "@/components/SiteSearch"
 import ThemeToggle from "@/components/ThemeToggle"
 import { motion } from "@/app/ds/tokens"
@@ -137,10 +137,14 @@ export default function Navbar({ locale }: { locale: Locale }) {
               <li className="mt-4 sm:hidden">
                 <ThemeToggle locale={locale} className="!grid w-full" />
               </li>
-              <li className="mt-4">
+              <li className="mt-4 flex flex-wrap gap-3">
                 <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                   <FileDown size={16} aria-hidden />
                   {d.cv}
+                </a>
+                <a href={`mailto:${siteConfig.contact.email}`} className="btn btn-secondary">
+                  <Mail size={16} aria-hidden />
+                  {t(locale).aboutPage.email}
                 </a>
               </li>
             </ul>

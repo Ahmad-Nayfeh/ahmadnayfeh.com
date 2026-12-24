@@ -14,4 +14,5 @@ Updated 2026-12-24. The hand-over between sessions. Rewrite it, do not append. H
 1. `git pull`, then `pnpm audit --prod --audit-level high`.
 2. Lessons from other projects, and the wider check (`AGENTS.md`, "Lessons", "Design system").
 3. A newer release of the design system: re-sync (`AGENTS.md`, "Design system") and update `standards.json`.
-4. `gh api repos/Ahmad-Nayfeh/ahmadnayfeh.com/actions/runs` for a failed run.
+4. Walk `docs/JOURNEYS.md` when a page on the way has changed.
+5. `gh api repos/Ahmad-Nayfeh/ahmadnayfeh.com/actions/runs` for a failed run.

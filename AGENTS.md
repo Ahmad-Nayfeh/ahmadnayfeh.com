@@ -55,6 +55,7 @@ This site follows the shared design system (Sakina). Its tokens are in `app/ds/`
 | Work on it | `pnpm dev` |
 | Check | `pnpm check` |
 | Build | `pnpm build` (the site is in `out/`) |
+| Layout on small phones | `node design-system/tools/ds-layout-check.mjs --base <url> --routes <pages>` (finds the skip link and formulas too; those are fine) |
 | Look at every page | `node scripts/check-pages.mjs [http://localhost:8099]` |
 | Release | push to `main` |
 
