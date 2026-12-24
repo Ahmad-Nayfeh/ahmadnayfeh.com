@@ -7,7 +7,7 @@ import { parseSettings, serializeSettings, type SiteSettings } from "./settings-
 export const REPO = "Ahmad-Nayfeh/ahmadnayfeh.com"
 export const BRANCH = "main"
 export const ACTIONS_URL = `https://github.com/${REPO}/actions`
-/** localStorage name of the key. The old /write/ page used the same name, so the key carries over. */
+/** Where older versions kept the key in the browser. It is read once more and then removed (docs/DECISIONS.md, D-013). */
 export const KEY_NAME = "write.key"
 export const SETTINGS_PATH = "content/site-settings.json"
 export const BLOG_DIR = "content/blog"
@@ -149,6 +149,8 @@ export async function saveSettings(key: string, change: (current: SiteSettings) 
   const current = await getSettings(key)
   if (baseSha && current.sha !== baseSha) throw new SettingsConflict(current)
   const text = serializeSettings(change(current.settings), current.raw)
+  // Nothing to change (a tap and its undo): no commit, no new build.
+  if (text === serializeSettings(current.settings, current.raw)) return current
   try {
     const sha = (await putFile(key, SETTINGS_PATH, text, message, current.sha)) || (await getSettings(key)).sha
     const raw = JSON.parse(text)
@@ -157,6 +159,23 @@ export async function saveSettings(key: string, change: (current: SiteSettings) 
     if (e instanceof GitHubError && (e.status === 409 || e.status === 422)) throw new SettingsConflict(await getSettings(key))
     throw e
   }
+}
+
+export interface LastPublish {
+  state: "running" | "done" | "failed"
+  at: string
+  url: string
+}
+
+/** The last publish of the site. The list is public, so the key is not sent. */
+export async function lastPublish(): Promise<LastPublish | null> {
+  const res = await fetch(`${API}/actions/workflows/deploy.yml/runs?branch=${BRANCH}&per_page=10`, { cache: "no-store" })
+  if (!res.ok) throw new GitHubError(res.status, "")
+  const { workflow_runs: runs = [] } = await res.json()
+  // A cancelled run was replaced by a newer one.
+  const run = runs.find((r: { conclusion: string | null }) => r.conclusion !== "cancelled" && r.conclusion !== "skipped")
+  if (!run) return null
+  return { state: run.status !== "completed" ? "running" : run.conclusion === "success" ? "done" : "failed", at: run.updated_at, url: run.html_url }
 }
 
 /** A plain Arabic sentence for a failed call. */

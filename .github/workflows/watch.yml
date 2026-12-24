@@ -49,4 +49,4 @@ jobs:
 
       - name: Every page in a browser
         if: ${{ !cancelled() }}
-        run: pnpm install --frozen-lockfile && node scripts/check-pages.mjs
+        run: pnpm install --frozen-lockfile && node scripts/check-pages.mjs && node scripts/check-admin.mjs

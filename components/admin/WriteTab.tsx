@@ -7,8 +7,8 @@ import { Eye, ImagePlus } from "lucide-react"
 import { BLOG_DIR, GitHubError, explain, putBase64, putFile } from "@/lib/github"
 import { buildPostFile, draftFromPost, draftHasText, emptyDraft, fileSlug, type Draft, type Kind, type Lang } from "@/lib/notebook-file"
 import { readPicture } from "@/lib/picture"
-import type { Editing } from "./AdminPanel"
-import { field, hint, labelCls, smallBtn, type Status } from "./ui"
+import { DRAFT_NAME, loadDraft } from "./draft"
+import { field, hint, labelCls, smallBtn, type Editing, type Panel } from "./ui"
 
 const Preview = dynamic(() => import("./Preview"), { ssr: false, loading: () => <p className={hint}>...</p> })
 
@@ -17,8 +17,6 @@ const KINDS: { id: Kind; label: string; hint: string }[] = [
   { id: "article", label: "مقال تقني", hint: "شرح أو تجربة هندسية" },
 ]
 
-/** An unfinished new entry is kept on this device, so closing the page by mistake does not lose it. */
-const DRAFT_NAME = "admin.draft"
 /** Its pictures, apart from the text: they are large, and the text must be kept even when they do not fit. */
 const PICTURES_NAME = "admin.draft.pictures"
 const ALT = "وصف الصورة"
@@ -40,30 +38,17 @@ function loadPictures(): Record<string, string> {
   }
 }
 
-function loadDraft(): Draft {
-  try {
-    const saved = JSON.parse(localStorage.getItem(DRAFT_NAME) ?? "null")
-    // A draft kept before the "reading" kind was removed opens as an essay.
-    if (saved && typeof saved === "object") return { ...emptyDraft(), ...saved, kind: saved.kind === "article" ? "article" : "essay", raw: false }
-  } catch {
-    /* nothing kept */
-  }
-  return emptyDraft()
-}
-
-/** The writing form: a new notebook entry, or an existing one opened from the Notebook tab. */
+/** The writing form: a new notebook entry, or an existing one opened from the notebook list. */
 export default function WriteTab({
   keyValue,
   editing,
   onStopEditing,
   onSaved,
-  onStatus,
-}: {
-  keyValue: string
+  notify,
+}: Panel & {
   editing: Editing | null
   onStopEditing: () => void
   onSaved: () => void
-  onStatus: (s: Status) => void
 }) {
   const [draft, setDraft] = useState<Draft>(emptyDraft)
   const [saving, setSaving] = useState(false)
@@ -141,9 +126,8 @@ export default function WriteTab({
           /* storage blocked */
         }
       }
-      onStatus({
-        tone: "ok",
-        text: editing ? "حُفظ التعديل." : "نُشر النص.",
+      notify({
+        text: `${editing ? "حُفظ التعديل" : "نُشر النص"}. يظهر على الموقع خلال دقيقتين تقريباً.`,
         link: { href: `${draft.lang === "ar" ? "/ar" : ""}/notebook/${slug}/`, label: "صفحة النص" },
       })
       setDraft(emptyDraft())
@@ -154,11 +138,10 @@ export default function WriteTab({
       let text = explain(err)
       if (err instanceof GitHubError && (err.status === 409 || err.status === 422)) {
         text = editing
-          ? "تغيّر هذا الملف على GitHub بعد فتحه هنا، فلم أحفظ. الحل نسخ النص، ثم فتح الملف من جديد من تبويب «الدفتر»."
+          ? "تغيّر هذا الملف على GitHub بعد فتحه هنا، فلم يُحفظ. الحل نسخ النص، ثم فتح الملف من جديد من «نصوص الدفتر»."
           : "يوجد نص بهذا الاسم في هذا التاريخ. يلزم تغيير العنوان قليلاً."
       }
       setProblem(text)
-      onStatus({ tone: "error", text })
     } finally {
       setSaving(false)
     }
@@ -291,7 +274,7 @@ export default function WriteTab({
       )}
 
       <button type="submit" disabled={saving} className="btn btn-primary w-full sm:w-auto">
-        {saving ? "أحفظ..." : editing ? "حفظ التعديل" : "نشر"}
+        {saving ? "جارٍ الحفظ..." : editing ? "حفظ التعديل" : "نشر"}
       </button>
     </form>
   )

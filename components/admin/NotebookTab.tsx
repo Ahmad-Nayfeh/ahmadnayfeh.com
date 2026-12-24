@@ -1,208 +1,98 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
-import { GitHubError, SettingsConflict, deleteFile, explain, getFile, listPostFiles, saveSettings, type RemoteSettings } from "@/lib/github"
-import { parsePostFile, type PostFile } from "@/lib/notebook-file"
-import type { Editing } from "./AdminPanel"
-import { smallBtn, type Status } from "./ui"
-
-interface Entry {
-  name: string
-  path: string
-  sha: string
-  /** null when the file could not be understood. */
-  post: PostFile | null
-}
+import { useState } from "react"
+import { GitHubError, deleteFile, explain } from "@/lib/github"
+import ConfirmDelete from "./ConfirmDelete"
+import { errorBox, setHidden, smallBtn, type Editing, type Entry, type Panel } from "./ui"
 
 const KIND_LABEL = { essay: "مقال أو خاطرة", article: "مقال تقني" } as const
-const CHANGED = "تغيّر ملف الإعدادات على GitHub للتو من جهاز آخر، فقرأته من جديد ولم أغيّر شيئاً. يلزم الضغط مرة أخرى."
 
 /** Every file of content/blog/, newest first: edit, hide or show, delete. */
-export default function NotebookTab({
-  keyValue,
-  active,
-  round,
-  remote,
-  onRemote,
-  onStatus,
-  onEdit,
-}: {
-  keyValue: string
-  active: boolean
-  round: number
-  remote: RemoteSettings
-  onRemote: (next: RemoteSettings) => void
-  onStatus: (s: Status) => void
-  onEdit: (entry: Editing) => void
-}) {
-  const [entries, setEntries] = useState<Entry[] | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [problem, setProblem] = useState("")
+export default function NotebookTab({ keyValue, settings, change, notify, entries, entriesProblem, reloadEntries, onEdit }: Panel & { onEdit: (entry: Editing) => void }) {
   const [busy, setBusy] = useState("")
-  const [confirming, setConfirming] = useState("")
-  const loadedRound = useRef(-1)
-
-  const load = useCallback(async () => {
-    setLoading(true)
-    setProblem("")
-    try {
-      const files = await listPostFiles(keyValue)
-      const out: Entry[] = []
-      // A few at a time, so a long notebook does not open dozens of connections at once.
-      for (let i = 0; i < files.length; i += 6) {
-        const part = await Promise.all(
-          files.slice(i, i + 6).map(async (f) => {
-            const file = await getFile(keyValue, f.path)
-            return { name: f.name, path: f.path, sha: file.sha, post: parsePostFile(f.name, file.text) }
-          }),
-        )
-        out.push(...part)
-      }
-      out.sort((a, b) => (Date.parse(b.post?.date ?? "") || 0) - (Date.parse(a.post?.date ?? "") || 0) || a.name.localeCompare(b.name))
-      setEntries(out)
-    } catch (e) {
-      setProblem(explain(e))
-    } finally {
-      setLoading(false)
-    }
-  }, [keyValue])
-
-  // Read the list when the tab is opened, and again after a file was saved.
-  useEffect(() => {
-    if (!active || loadedRound.current === round) return
-    loadedRound.current = round
-    void load()
-  }, [active, round, load])
-
-  async function toggleHidden(entry: Entry) {
-    if (!entry.post) return
-    const slug = entry.post.slug
-    const hide = !remote.settings.hidden.posts.includes(slug)
-    setBusy(entry.path)
-    try {
-      const next = await saveSettings(
-        keyValue,
-        (cur) => ({ ...cur, hidden: { ...cur.hidden, posts: hide ? [...cur.hidden.posts.filter((s) => s !== slug), slug] : cur.hidden.posts.filter((s) => s !== slug) } }),
-        `Notebook: ${hide ? "hide" : "show"} ${slug}`,
-      )
-      onRemote(next)
-      onStatus({ tone: "ok", text: hide ? "أُخفي النص." : "عاد النص إلى الظهور." })
-    } catch (e) {
-      if (e instanceof SettingsConflict) {
-        onRemote(e.fresh)
-        onStatus({ tone: "error", text: CHANGED })
-      } else onStatus({ tone: "error", text: explain(e) })
-    } finally {
-      setBusy("")
-    }
-  }
+  const [asking, setAsking] = useState<Entry | null>(null)
 
   async function remove(entry: Entry) {
     setBusy(entry.path)
-    setConfirming("")
     try {
       await deleteFile(keyValue, entry.path, entry.sha, `Notebook: delete ${entry.post?.title ?? entry.name}`)
-      setEntries((list) => list?.filter((x) => x.path !== entry.path) ?? null)
-      onStatus({ tone: "ok", text: "حُذف النص." })
-      // A deleted entry no longer needs its line in the hidden list.
-      const slug = entry.post?.slug
-      if (slug && remote.settings.hidden.posts.includes(slug)) {
-        try {
-          onRemote(await saveSettings(keyValue, (cur) => ({ ...cur, hidden: { ...cur.hidden, posts: cur.hidden.posts.filter((s) => s !== slug) } }), `Notebook: forget deleted ${slug}`))
-        } catch (e) {
-          if (e instanceof SettingsConflict) onRemote(e.fresh)
-        }
-      }
+      notify({ text: "حُذف النص. يختفي من الموقع خلال دقيقتين تقريباً." })
     } catch (e) {
       const changed = e instanceof GitHubError && (e.status === 409 || e.status === 422 || e.status === 404)
-      onStatus({ tone: "error", text: changed ? "تغيّر هذا الملف على GitHub، فلم أحذفه. قرأت القائمة من جديد." : explain(e) })
-      if (changed) void load()
+      notify({ tone: "error", text: changed ? "تغيّر هذا الملف على GitHub، فلم يُحذف. قُرئت القائمة من جديد." : explain(e) })
     } finally {
       setBusy("")
+      reloadEntries()
     }
   }
 
-  return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-ds-body text-ds-fg-secondary">كل نصوص الدفتر كما هي الآن على GitHub، الأحدث أولاً.</p>
-        <button type="button" onClick={() => void load()} disabled={loading} className={smallBtn}>
-          {loading ? "أقرأ..." : "تحديث القائمة"}
+  if (entriesProblem)
+    return (
+      <div role="alert" className={errorBox}>
+        <p>{entriesProblem}</p>
+        <button type="button" onClick={reloadEntries} className={`${smallBtn} mt-3`}>
+          إعادة المحاولة
         </button>
       </div>
+    )
+  if (!entries) return <p className="text-ds-body text-ds-fg-secondary">جارٍ قراءة النصوص...</p>
+  if (entries.length === 0) return <p className="text-ds-body text-ds-fg-secondary">لا توجد نصوص بعد.</p>
 
-      {problem && (
-        <p role="alert" className="mt-4 rounded-card bg-ds-danger-soft p-4 text-ds-body text-ds-danger-text">
-          {problem}
-        </p>
-      )}
-      {!entries && loading && <p className="mt-6 text-ds-body text-ds-fg-secondary">أقرأ النصوص من GitHub...</p>}
-      {entries && entries.length === 0 && <p className="mt-6 text-ds-body text-ds-fg-secondary">لا توجد نصوص بعد.</p>}
-
-      {entries && entries.length > 0 && (
-        <ul className="mt-6" data-testid="post-list">
-          {entries.map((entry) => {
-            const post = entry.post
-            const hidden = !!post && remote.settings.hidden.posts.includes(post.slug)
-            const working = busy === entry.path
-            return (
-              <li key={entry.path} data-file={entry.name} className="py-4">
-                <h2 dir="auto" lang={post?.lang} className={`words text-ds-heading font-semibold ${hidden ? "text-ds-fg-secondary" : ""}`}>
-                  {post?.title ?? entry.name}
-                </h2>
-                {post ? (
-                  <p className="mt-2 flex flex-wrap items-center gap-2 text-ds-ui text-ds-fg-secondary">
-                    <span dir="ltr">{post.date}</span>
-                    <span className="chip">{KIND_LABEL[post.kind]}</span>
-                    <span className="chip">{post.lang === "ar" ? "عربي" : "إنجليزي"}</span>
-                    {hidden ? (
-                      <span className="chip !bg-ds-accent-soft !text-ds-accent-text">
-                        مخفي
-                      </span>
-                    ) : (
-                      <span className="chip">ظاهر</span>
-                    )}
-                  </p>
-                ) : (
-                  <p className="mt-2 text-ds-ui text-ds-danger-text">تعذّرت قراءة رأس هذا الملف. تعديله من GitHub مباشرة.</p>
-                )}
-
-                {confirming === entry.path ? (
-                  <div role="alertdialog" aria-label="تأكيد الحذف" className="mt-4 rounded-card bg-ds-danger-soft p-4">
-                    <p className="text-ds-body font-medium">
-                      حذف «<span dir="auto">{post?.title ?? entry.name}</span>» نهائياً من الموقع؟ لا يمكن التراجع.
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <button type="button" onClick={() => void remove(entry)} className={`${smallBtn} !bg-ds-danger !text-ds-on-danger`}>
-                        حذف
-                      </button>
-                      <button type="button" onClick={() => setConfirming("")} className={smallBtn}>
-                        تراجع
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {post && (
-                      <>
-                        <button type="button" disabled={working} onClick={() => onEdit({ path: entry.path, sha: entry.sha, post })} className={smallBtn}>
-                          تعديل
-                        </button>
-                        <button type="button" disabled={working} onClick={() => void toggleHidden(entry)} className={smallBtn}>
-                          {working ? "..." : hidden ? "إظهار" : "إخفاء"}
-                        </button>
-                      </>
-                    )}
-                    <button type="button" disabled={working} onClick={() => setConfirming(entry.path)} className={`${smallBtn} text-ds-danger-text`}>
-                      حذف
+  return (
+    <>
+      <ul className="space-y-3" data-testid="post-list">
+        {entries.map((entry) => {
+          const post = entry.post
+          const shown = !post || !settings.hidden.posts.includes(post.slug)
+          const working = busy === entry.path
+          return (
+            <li key={entry.path} data-file={entry.name} className="card p-4">
+              <h2 dir="auto" lang={post?.lang} className="words text-ds-heading">
+                {post?.title ?? entry.name}
+              </h2>
+              {post ? (
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-ds-ui text-ds-fg-secondary">
+                  <bdi>{post.date}</bdi>
+                  <span>{KIND_LABEL[post.kind]}</span>
+                  {!shown && <span className="chip">مخفي</span>}
+                </p>
+              ) : (
+                <p className="mt-1 text-ds-ui text-ds-danger-text">تعذّرت قراءة رأس هذا الملف. تعديله من GitHub مباشرة.</p>
+              )}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {post && (
+                  <>
+                    <button type="button" disabled={working} onClick={() => onEdit({ ...entry, post })} className={smallBtn}>
+                      تعديل
                     </button>
-                  </div>
+                    <button
+                      type="button"
+                      disabled={working}
+                      onClick={() => change(setHidden("posts", post.slug, shown), setHidden("posts", post.slug, !shown), shown ? "أُخفي النص من الموقع." : "عاد النص إلى الموقع.")}
+                      className={smallBtn}
+                    >
+                      {shown ? "إخفاء" : "إظهار"}
+                    </button>
+                  </>
                 )}
-              </li>
-            )
-          })}
-        </ul>
+                <button type="button" disabled={working} onClick={() => setAsking(entry)} className={`${smallBtn} text-ds-danger-text`}>
+                  {working ? "جارٍ الحذف..." : "حذف"}
+                </button>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      {asking && (
+        <ConfirmDelete
+          title={`حذف «${asking.post?.title ?? asking.name}»؟`}
+          body="يُحذف النص من الموقع، ولا يمكن التراجع من هنا. الإخفاء يبقيه."
+          onAnswer={(yes) => {
+            setAsking(null)
+            if (yes) void remove(asking)
+          }}
+        />
       )}
-    </div>
+    </>
   )
 }

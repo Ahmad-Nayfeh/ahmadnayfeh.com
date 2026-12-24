@@ -11,5 +11,14 @@
     "security-data",
     "operations-release"
   ],
-  "waivers": []
+  "waivers": [],
+  "admin": {
+    "backend": "github",
+    "sections": [
+      "home",
+      "content",
+      "system"
+    ],
+    "private": []
+  }
 }

@@ -380,6 +380,43 @@
     outline-offset: var(--ds-border-offset-focus);
   }
 
+  /* A setting that applies at once (components, section 11): 44 x 24, thumb 18, inset 3. */
+  .switch {
+    @apply relative shrink-0 cursor-pointer appearance-none transition-colors duration-base ease-standard;
+    --inset: calc(var(--ds-space-3) / 4);
+    --thumb: calc(var(--ds-size-icon-lg) - 2 * var(--inset));
+    width: calc(var(--ds-size-control-sm) + var(--ds-space-1));
+    height: var(--ds-size-icon-lg);
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-border-default);
+  }
+  .switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--inset);
+    inset-inline-start: var(--inset);
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-bg-canvas);
+    transition: inset-inline-start var(--ds-motion-duration-base) var(--ds-motion-easing-standard);
+  }
+  .switch:checked {
+    background: var(--ds-accent-solid);
+  }
+  .switch:checked::before {
+    inset-inline-start: calc(100% - var(--thumb) - var(--inset));
+    background: var(--ds-accent-on-solid);
+  }
+  /* A short message at the bottom of the screen (components, section 23). */
+  .snackbar {
+    @apply flex w-full items-center gap-3 rounded-control px-4 text-ds-ui;
+    max-width: var(--ds-size-dialog-max);
+    min-height: var(--ds-size-control-md);
+    background: var(--ds-bg-inverse);
+    color: var(--ds-text-inverse);
+  }
+
   .site-header {
     @apply sticky top-0 z-sticky w-full bg-ds-canvas;
   }

@@ -1,28 +1,22 @@
 import type { Metadata } from "next"
-import PageHeader from "@/components/PageHeader"
 import AdminPanel from "@/components/admin/AdminPanel"
 import { allApps } from "@/content/apps"
 import { listProjectsForAdmin } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "لوحة التحكم",
+  title: "الدخول",
   robots: { index: false, follow: false },
 }
 
 /**
- * The owner's control panel: write and edit notebook entries, and choose what the site shows.
- * It is not linked from anywhere and is useless without the owner's key (see components/admin/AdminPanel.tsx).
- * The lists of apps and projects are taken here, when the site is built, hidden ones included.
+ * The owner's panel (docs: README, "The admin page"). Not linked from anywhere, and useless without
+ * the owner's key. The lists of apps and projects are taken here, when the site is built.
  */
 export default function AdminPage() {
   const apps = allApps.map((a) => ({ slug: a.slug, name: a.name.ar, flagship: !!a.flagship }))
-  const projects = listProjectsForAdmin()
   return (
-    <>
-      <PageHeader contentLang="ar" title="لوحة التحكم" lead="الكتابة في الدفتر، وتعديل النصوص، واختيار ما يظهر في الموقع. كل حفظ يظهر على الموقع بعد دقيقتين تقريباً." />
-      <div dir="rtl" lang="ar" className="mx-auto w-full max-w-[var(--ds-size-content-max)] px-4 pb-16 pt-8 md:pt-12">
-        <AdminPanel apps={apps} projects={projects} />
-      </div>
-    </>
+    <div dir="rtl" lang="ar" className="wrap pb-24 pt-8 md:pt-12">
+      <AdminPanel apps={apps} projects={listProjectsForAdmin()} />
+    </div>
   )
 }

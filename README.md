@@ -77,21 +77,26 @@ The same can be done from a phone with the admin page `/admin/` (next section).
 
 ## The admin page
 
-`/admin/` is the owner's control panel. Its wording is Arabic. It is not linked from any page, it is not in the sitemap, and `robots.txt` asks search engines to skip it. Anyone can open the address, but without the owner's key it shows only the place to paste a key, and nothing can be saved.
+`/admin/` is the owner's panel, built after part 22 of the shared standards. Its wording is Arabic. Nothing links to it, it is not in the sitemap, and it asks search engines to skip it. Without the owner's key it shows only a place to enter one.
 
-**How it works.** The site has no server. The page runs in the browser and changes files in this repository through GitHub's own API. Each save is a normal commit to `main`, so the site rebuilds and the change is public about two minutes later. The line at the bottom of the page shows the result of the last save and links to the Actions page, where the build can be watched.
+**Who can change the site.** GitHub decides, at every single write: a request without a key that may write to this repository is refused by GitHub, whatever the page shows. The page only asks first, so as not to show a panel that cannot save. There is no email check, no password and no list of people in the code.
 
-**The key.** A fine-grained GitHub token for this repository only, with Contents set to Read and write (steps: `docs/migration/your-steps.md`, step 9). It is pasted once per device. The page first asks GitHub whether the key can write to this repository, and only then keeps it, in the browser's localStorage under the name `write.key`. This is the same name the old `/write/` page used, so a key saved there still works. The key is sent only to `https://api.github.com`. It is never shown and never logged. The button "انسَ المفتاح على هذا الجهاز" removes it from the device. The old addresses `/write/` and `/ar/write/` now only send the visitor to `/admin/`.
+**How it works.** The site has no server. The page runs in the browser and changes files in this repository through GitHub's own API. Each save is a normal commit to `main`, so the site rebuilds and the change is public about two minutes later. The history of the repository is the log of the panel.
 
-**What each tab writes.**
+**The key.** A fine-grained GitHub token for this repository only, with Contents set to Read and write and an end date of at most a year (the steps are on the page itself). It lives in the memory of the open page and is asked for at each visit; the browser's password manager can fill it in. It is not kept in the browser's storage, because every app published under the same domain could read it there. A key that an older version kept there is offered once and then removed. It is sent only to `https://api.github.com`. The old addresses `/write/` and `/ar/write/` send the visitor to `/admin/`.
 
-| Tab | What it does | File it writes |
+**What each screen writes.** The list of screens is `components/admin/map.ts`.
+
+| Screen | What it does | File it writes |
 |---|---|---|
-| كتابة (Write) | A new notebook entry: kind (essay or technical article; essay is the default), language, title, text, summary, topics, date. Also used to edit an entry opened from the next tab. | `content/blog/<date>-<name>.mdx` |
-| الدفتر (Notebook) | Lists every entry as it is on GitHub now, newest first. Edit saves the same file. Hide and Show change one line of the settings file. Delete removes the file after a confirmation. | the entry's file, or `hidden.posts` in `content/site-settings.json` |
-| الظهور (Visibility) | Shows or hides each app, each project and each home page section. Chooses which apps the home page shows and in what order, and how many projects and notebook entries it shows. One save button. | `content/site-settings.json` |
+| الرئيسية (Home) | What needs attention: a failed publish, a file that cannot be read, an unfinished piece | nothing |
+| كتابة نص جديد (Write) | A new notebook entry, or one opened from the next screen | `content/blog/<date>-<name>.mdx` |
+| نصوص الدفتر (Notebook entries) | Edit, hide or show, delete after a confirmation | the entry's file, or `hidden.posts` in `content/site-settings.json` |
+| التطبيقات، المشاريع (Apps, Projects) | One switch each: on the site or not | `content/site-settings.json` |
+| الصفحة الرئيسية للموقع (Front page) | Its sections, its apps and their order, how many projects and entries | `content/site-settings.json` |
+| النشر، المفتاح (Publishing, Key) | How the last publish went; copy the key or close the panel | nothing |
 
-The settings file is always read from GitHub before it is changed, not taken from the copy inside the built site. If it changed in the meantime (for example from another device), the page does not save. It reads the file again, shows the new values and asks the owner to review and save again. The fields of the file are described at the top of `lib/settings.ts`.
+Switches apply at once and offer to undo. They are saved together after about two seconds (`lib/settings-saver.ts`), as steps applied to the file as it is on GitHub at that moment, so a change from another device is not written over. The fields of the file are described at the top of `lib/settings.ts`.
 
 An entry written by hand as MDX (with pictures, formulas or components) is opened in the editor as it is and saved as it is. Plain writing typed in the form is escaped so that characters such as `{` and `<` are not read as code.
 
@@ -102,32 +107,16 @@ An entry written by hand as MDX (with pictures, formulas or components) is opene
 | File | Contents |
 |---|---|
 | `app/(en)/admin/page.tsx` | The page. It collects the list of apps and projects when the site is built. |
-| `components/admin/` | The panel and its three tabs |
-| `lib/github.ts` | The GitHub calls |
+| `components/admin/` | The sign-in form (`AdminPanel.tsx`), the panel, loaded after it, and its screens |
+| `lib/github.ts`, `lib/settings-saver.ts` | The GitHub calls; saving what is switched |
 | `lib/notebook-file.ts` | How an entry becomes a file and is read back. Must stay compatible with `lib/content.ts` and `lib/schemas.ts`. The slug of an entry is the `slug` field of its header, or the file name without `.mdx` when it has none, the same rule as `lib/content.ts`. |
 | `lib/settings-shape.ts` | The shape and validation of the settings file, shared by the build and the page |
 
-**Testing it without touching GitHub.** Never test with a real key. Build the site, serve `out/` locally, and drive the page with Playwright while every request to `https://api.github.com/**` is answered by the test itself:
+**Testing it without touching GitHub.** Never test with a real key. This walks the whole panel against a stand-in for GitHub, on the published page or a local copy:
 
 ```bash
-pnpm build
+node scripts/check-admin.mjs http://localhost:8099
 ```
-
-```bash
-cd out && python3 -m http.server 4173
-```
-
-```js
-await context.route("https://api.github.com/**", (route) => {
-  // Answer as GitHub would: GET /repos/<owner>/<repo> gives { permissions: { push: true } },
-  // GET /contents/<path> gives { sha, encoding: "base64", content },
-  // PUT and DELETE give 200, or 409 to act out "the file changed".
-  // route.request().postDataJSON().content, decoded from base64, is the file the page would save.
-})
-await context.addInitScript(() => localStorage.setItem("write.key", "github_pat_FAKE"))
-```
-
-The cases worth covering: no key, a refused key (401), a good key, the list of entries, a new entry, editing, deleting, saving the settings (compare the decoded JSON exactly), and the 409 case.
 
 ## Design
 

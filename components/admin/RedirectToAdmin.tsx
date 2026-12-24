@@ -14,7 +14,7 @@ export default function RedirectToAdmin() {
       <p className="text-ds-body" dir="rtl" lang="ar">
         انتقلت صفحة الكتابة إلى{" "}
         <a className="font-semibold text-ds-link underline underline-offset-4" href="/admin/">
-          لوحة التحكم
+          صفحة الدخول
         </a>
         .
       </p>
