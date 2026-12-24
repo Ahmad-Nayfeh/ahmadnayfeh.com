@@ -83,8 +83,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer that lowers the sound little by little and can end with the video, skipping silent parts, bookmarks with names that show on the progress bar, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, playing only the files you select, network links that are remembered and go on by themselves after a dropped connection, and a light, dark or pure black look that follows your phone. The app speaks Arabic and English, and other apps can share videos and songs to it, one or several at once.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم يخفض الصوت تدريجيًا ويمكن أن ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات بأسماء للعودة إلى أي موضع تظهر على شريط التقدم، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، وتشغيل الملفات المحددة وحدها، وحفظ آخر روابط الإنترنت وإكمال تشغيلها بعد انقطاع الاتصال، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال. والتطبيق بالعربية والإنجليزية، ويظهر في قائمة المشاركة في التطبيقات الأخرى، لملف واحد أو عدة ملفات معًا.",
+        en: "Speed from 0.25× to 4×, a sleep timer for any time up to 3 hours that lowers the sound little by little and can end with the video, skipping silent parts, bookmarks with names that show on the progress bar, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, playing only the files you select, network links that are remembered and go on by themselves after a dropped connection, and a light, dark or pure black look that follows your phone. The app speaks Arabic and English, and other apps can share videos and songs to it, one or several at once.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم لأي مدة حتى 3 ساعات يخفض الصوت تدريجيًا ويمكن أن ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات بأسماء للعودة إلى أي موضع تظهر على شريط التقدم، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، وتشغيل الملفات المحددة وحدها، وحفظ آخر روابط الإنترنت وإكمال تشغيلها بعد انقطاع الاتصال، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال. والتطبيق بالعربية والإنجليزية، ويظهر في قائمة المشاركة في التطبيقات الأخرى، لملف واحد أو عدة ملفات معًا.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
-        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings continue from where you stopped, and the last song waits on the music page for one tap.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والمقاطع الطويلة تكمل من موضع التوقّف، وآخر مقطع ينتظر في صفحة الموسيقى ليكمل بضغطة واحدة.",
+        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed from 0.25× to 4×. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings continue from where you stopped, and the last song waits on the music page for one tap.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة من 0.25× إلى 4×. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والمقاطع الطويلة تكمل من موضع التوقّف، وآخر مقطع ينتظر في صفحة الموسيقى ليكمل بضغطة واحدة.",
       },
     },
   ],
