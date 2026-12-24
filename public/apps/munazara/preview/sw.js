@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'my21aqir';
-const ASSETS = ["./","./assets/index-Ftvi2EeU.js","./assets/Admin-oG7Wv8LF.js","./assets/Replay-CY1jWyg5.js","./assets/Spot-CmJEnZPA.js","./assets/parts-CtaeBZ8y.js","./assets/index-RQeV79-g.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
+const VERSION = 'my21wkay';
+const ASSETS = ["./","./assets/index-BY3L81C_.js","./assets/Account-CNeceqck.js","./assets/Admin-YQ0yvVm8.js","./assets/Replay-DquQLRum.js","./assets/Spot-Bpg8Rjxc.js","./assets/parts-CGhip4AC.js","./assets/index-RQeV79-g.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
