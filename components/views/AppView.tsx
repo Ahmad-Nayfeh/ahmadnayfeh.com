@@ -7,7 +7,7 @@ import ShareButton from "@/components/ShareButton"
 import ZoomLink from "@/components/ZoomLink"
 import SectionTitle from "@/components/SectionTitle"
 import Updated from "@/components/apps/Updated"
-import { AppGrid } from "@/components/apps/AppRow"
+import { AppLinks } from "@/components/apps/AppRow"
 import { apps } from "@/content/apps"
 import { appDetails } from "@/content/apps/details"
 import type { AppDownload, AppShot, AppTextItem } from "@/content/apps/types"
@@ -77,7 +77,9 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight
   const phones = detail.screenshots.filter((s) => s.shape === "phone")
   const wides = detail.screenshots.filter((s) => s.shape === "wide")
-  const others = apps.filter((a) => a.slug !== slug && !a.flagship).slice(0, 3)
+  // The four after this one in the list, going round, so that every app is led to from somewhere.
+  const at = apps.findIndex((a) => a.slug === slug)
+  const others = [...apps.slice(at + 1), ...apps.slice(0, at)].slice(0, 4)
 
   // The version in the subject saves asking for it.
   const versions = [...new Set(detail.downloads.map((x) => (x.release ? readRelease(slug, x.release)?.versionName : undefined)).filter(Boolean))]
@@ -261,7 +263,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
             </a>
           }
         />
-        <AppGrid apps={others} locale={locale} />
+        <AppLinks apps={others} locale={locale} />
       </section>
     </>
   )

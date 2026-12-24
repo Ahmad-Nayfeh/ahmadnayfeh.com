@@ -71,6 +71,23 @@ export function AppGrid({ apps, locale }: { apps: AppEntry[]; locale: Locale }) 
   )
 }
 
+/** The way on from an app's page: small cards, without pictures. */
+export function AppLinks({ apps, locale }: { apps: AppEntry[]; locale: Locale }) {
+  return (
+    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      {apps.map((app) => (
+        <a key={app.slug} href={localePath(locale, `/apps/${app.slug}/`)} className="card card-link flex items-start gap-3 p-4">
+          <Image src={app.icon} alt="" width={40} height={40} className="app-icon h-10 w-10" />
+          <div className="min-w-0 flex-1">
+            <h3 className="title">{app.name[locale]}</h3>
+            <p className="mt-1 text-ds-body text-ds-fg-secondary">{app.desc[locale]}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  )
+}
+
 /** Shadhra: the wide feature card, with its two outside links. */
 export function FlagshipRow({ app, locale }: { app: AppEntry; locale: Locale }) {
   const d = t(locale)

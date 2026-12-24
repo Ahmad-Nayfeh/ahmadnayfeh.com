@@ -34,6 +34,7 @@
 | `config/site.ts` | Address, contact, links |
 | `content/` | Everything written: apps, projects, notebook, about, home, `site-settings.json` (what is hidden) |
 | `lib/` | Reading content, releases, picture sizes, SEO, search, GitHub calls of the admin page |
+| `scripts/app-cards.py` | Makes the pictures of the app lists from the apps' own screenshots; run again when those change |
 | `scripts/og.mjs` | Makes the sharing cards in `public/og/` |
 | `scripts/prune-hidden.mjs`, `scripts/finish-404.mjs` | Run by `pnpm build` |
 | `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |

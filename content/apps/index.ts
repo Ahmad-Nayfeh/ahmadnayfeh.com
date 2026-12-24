@@ -86,7 +86,7 @@ export const allApps: AppEntry[] = [
       ar: "يحوّل الملاحظات الصوتية والاجتماعات والمحاضرات ومقاطع يوتيوب إلى نص يبيّن من قال ماذا، مع تلخيص وترجمة وتصدير.",
     },
     icon: img("icons/voxa.svg"),
-    thumb: img("voxa-shot.webp"),
+    thumb: img("voxa-card.webp"),
   },
   {
     slug: "munazara",

@@ -49,7 +49,7 @@ for (const locale of ["en", "ar"]) {
   for (const s of slugs("apps")) {
     const icon = ["png", "webp", "svg"].map((e) => `public/images/apps/icons/${s}.${e}`).find(existsSync)
     // A "card" picture has its own title in it, so the app's home screen is shown instead when there is one.
-    const pic = [`${s}/home`, `${s}/main`, `${s}-shot`, `${s}-card`].map((e) => `public/images/apps/${e}.webp`).find(existsSync)
+    const pic = [`${s}/home`, `${s}/main`, `${s}/phone-home`, `${s}-shot`, `${s}-card`].map((e) => `public/images/apps/${e}.webp`).find(existsSync)
     add(`app-${s}`, `apps/${s}`, () => ({ icon, pic }))
   }
   for (const s of slugs("projects")) add(`project-${s}`, `projects/${s}`, (h) => ({ pic: picture(h, /src="(\/images\/projects\/[^"]+)"/) }))
