@@ -55,8 +55,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Organised by folders", ar: "مرتّب بالمجلدات" },
       body: {
-        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles.",
-        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين.",
+        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles. One search looks through both pages.",
+        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين. والبحث واحد للصفحتين.",
       },
     },
     {
@@ -76,8 +76,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Subtitles and audio tracks", ar: "ترجمة وصوتيات" },
       body: {
-        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time. Or choose one folder for your subtitles, and the file named like the video, or with the same film name and year, loads by itself.",
-        ar: "اختيار مسار الصوت والترجمة، أو تحميل ‎.srt و‎.ass و‎.vtt، والتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف المحمَّل يعود مع الفيديو في المرة القادمة. ويمكن تحديد مجلد واحد للترجمات، فيُحمَّل تلقائيًا الملف الذي يحمل اسم الفيديو، أو اسم الفيلم وسنته.",
+        en: "Choose the audio and subtitle track, or load .srt, .ass and .vtt files, and control the subtitle size, colour and background. Old Arabic subtitle files are readable, and the file you load comes back with the video next time, like the audio and subtitle track you pick. Or choose one folder for your subtitles, and the file named like the video, or with the same film name and year, loads by itself.",
+        ar: "اختيار مسار الصوت والترجمة، أو تحميل ‎.srt و‎.ass و‎.vtt، والتحكم بحجم الترجمة ولونها وخلفيتها. ملفات الترجمة العربية القديمة تظهر سليمة، والملف المحمَّل يعود مع الفيديو في المرة القادمة، وكذلك مسار الصوت والترجمة المختار. ويمكن تحديد مجلد واحد للترجمات، فيُحمَّل تلقائيًا الملف الذي يحمل اسم الفيديو، أو اسم الفيلم وسنته.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
-        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed from 0.25× to 4×. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings continue from where you stopped, and the last song waits on the music page for one tap.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة من 0.25× إلى 4×. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والمقاطع الطويلة تكمل من موضع التوقّف، وآخر مقطع ينتظر في صفحة الموسيقى ليكمل بضغطة واحدة.",
+        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle (also for a whole folder), repeat and speed from 0.25× to 4×. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings and lessons continue from where you stopped, the list shows how much is left of each, and you can mark them as heard. And the last song waits on the music page for one tap.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وتشغيل عشوائي (ولمجلد كامل أيضًا) وتكرار وسرعة من 0.25× إلى 4×. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والدروس والمقاطع الطويلة تكمل من موضع التوقّف، ويظهر في القائمة ما بقي من كل منها، ويمكن تعليمها كمسموعة. وآخر مقطع ينتظر في صفحة الموسيقى ليكمل بضغطة واحدة.",
       },
     },
   ],
