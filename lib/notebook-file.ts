@@ -5,6 +5,7 @@
  * lib/schemas.ts). Everything here must stay compatible with that: the same field names, the same
  * defaults, and the same rule for the slug.
  */
+import { today } from "./calendar.ts"
 import yaml from "js-yaml"
 
 /** A technical article, or one of the owner's own essays. (The old "reading" kind was removed.) */
@@ -42,12 +43,6 @@ export interface PostFile {
   data: Record<string, unknown>
   /** Everything after the frontmatter. */
   body: string
-}
-
-export function today() {
-  const d = new Date()
-  const p = (n: number) => String(n).padStart(2, "0")
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
 export function emptyDraft(): Draft {

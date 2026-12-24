@@ -7,6 +7,7 @@ import { Eye, ImagePlus } from "lucide-react"
 import { BLOG_DIR, GitHubError, explain, putBase64, putFile } from "@/lib/github"
 import { buildPostFile, draftFromPost, draftHasText, emptyDraft, fileSlug, type Draft, type Kind, type Lang } from "@/lib/notebook-file"
 import { readPicture } from "@/lib/picture"
+import DateField from "./DateField"
 import { DRAFT_NAME, loadDraft } from "./draft"
 import { field, hint, labelCls, smallBtn, type Editing, type Panel } from "./ui"
 
@@ -260,10 +261,7 @@ export default function WriteTab({
           <input id="admin-tags" dir={dir} lang={draft.lang} value={draft.tags} onChange={(e) => set("tags", e.target.value)} className={field} />
         </div>
         <div>
-          <label htmlFor="admin-date" className={labelCls}>
-            التاريخ
-          </label>
-          <input id="admin-date" type="date" dir="ltr" required value={draft.date} onChange={(e) => set("date", e.target.value)} className={field} />
+          <DateField id="admin-date" label="التاريخ" value={draft.date} onValue={(day) => set("date", day)} />
         </div>
       </div>
 

@@ -21,6 +21,7 @@
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
 | `tests/` | `pnpm test`: the writing form's files, the admin page's saves, the search, the settings file, the covers. `pnpm check` runs them with every other check |
+| `components/demos/BearingDemo.tsx`, `lib/cnn.ts` | The experiment on the page of the bearing project: the trained network in the browser, and noise to mislead it. `model.bin` (weights as int8, batch normalisation folded in) and `signals.bin` (one test window per class) are in `public/images/projects/ai-bearing-diagnosis/` |
 | `components/demos/FrequencyDemo.tsx`, `lib/fft.ts` | The experiment on the page of the Frequency Decomposition Explorer: a picture taken apart by frequency, in the browser |
 | `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |
 | `scripts/check-admin.mjs` | The owner's panel in a real browser against a stand-in for GitHub: who is let in, every write, accessibility (daily) |
@@ -28,6 +29,8 @@
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
 | `.github/workflows/watch.yml` | Daily look at the live site; GitHub e-mails the owner only when it fails |
 | `scripts/check-releases.mjs` | Every download matches its `latest.json` (before each publish, and daily on the live site) |
+| `components/admin/DateField.tsx`, `lib/calendar.ts` | The calendar of the writing form, in place of the browser's own |
+| `components/MovedTo.tsx` | What an old address shows before it sends the visitor on (`/write/`, `/accessibility/`) |
 | `components/admin/Preview.tsx`, `lib/picture.ts` | The writing form: the piece as the site will show it; a picture from the device (reduced, without its place and time), saved in `public/images/notebook/` |
 | `components/Words.tsx` | A line in a language that may not be the page's: own order, the page's start edge |
 | `components/CodeBlock.tsx` | Code in articles: a copy button; long code opens on request |

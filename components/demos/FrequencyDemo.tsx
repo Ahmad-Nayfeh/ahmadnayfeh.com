@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ImagePlus } from "lucide-react"
+import Slider from "@/components/demos/Slider"
 import { band, spectrumOf, type Grid } from "@/lib/fft"
 import { t, type Locale } from "@/i18n"
 
@@ -164,17 +165,5 @@ export default function FrequencyDemo({ locale }: { locale: Locale }) {
         </div>
       </div>
     </section>
-  )
-}
-
-function Slider({ label, value, text, onValue }: { label: string; value: number; text: string; onValue: (v: number) => void }) {
-  return (
-    <label className="mt-4 block">
-      <span className="flex justify-between gap-4 text-ds-ui">
-        <span>{label}</span>
-        <span className="tabular-nums text-ds-fg-secondary">{text}</span>
-      </span>
-      <input type="range" min={0} max={100} value={value} aria-valuetext={text} onChange={(e) => onValue(Number(e.target.value))} className="slider" style={{ "--at": value / 100 } as CSSProperties} />
-    </label>
   )
 }

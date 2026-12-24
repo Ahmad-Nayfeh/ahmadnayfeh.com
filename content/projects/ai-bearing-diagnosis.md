@@ -45,6 +45,8 @@ result: "100% on an unseen motor load; 87% with 50% added noise"
 ## What the numbers actually say
 
 - **CWRU is easy for a CNN.** Both models were perfect on the unseen load, so this test cannot show whether SMOTE helps. A harder dataset, or a test on different bearings, would.
+- **Loudness alone solves this test.** In these recordings each condition has its own strength of vibration, and the ranges do not overlap. A rule that only compares the strength of a window with the average of each class in the training data also scores 100% on the unseen load. So the perfect score says little about the network (checked in December 2026).
+- **The network leans on loudness too.** With every test window brought to the same strength, it still knows normal, ball and inner-race windows, but calls 116 of the 117 outer-race windows ball faults. A better test needs other bearings and other fault sizes.
 - **Noise is where it breaks.** At 50% noise, ball faults are mostly mistaken for inner-race faults (BF recall 9%). At 75%, almost everything is called an inner-race fault. A real sensor in a noisy plant would need noise augmentation in training, or denoising before the model.
 - **The app handles real-length signals.** Inputs shorter than a window are extended by reflection padding; longer ones are cut into overlapping windows, and the class probabilities are averaged across them.
 
