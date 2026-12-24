@@ -48,8 +48,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Any audio or video", ar: "أي صوت أو فيديو" },
       body: {
-        en: "A file in any common format, several files at once, a microphone recording, a YouTube link, or an exported WhatsApp chat with its voice notes. The Android app also takes YouTube playlists, podcasts, links to audio files, and voice notes shared straight from WhatsApp.",
-        ar: "ملف بأي صيغة شائعة، عدة ملفات معاً، تسجيل بالميكروفون، رابط يوتيوب، أو محادثة واتساب مُصدَّرة بملاحظاتها الصوتية. ويقبل تطبيق أندرويد أيضاً قوائم تشغيل يوتيوب، والبودكاست، وروابط الملفات الصوتية، والملاحظات الصوتية المشاركة مباشرة من واتساب.",
+        en: "A file in any common format, several files at once, a microphone recording, a YouTube link, or WhatsApp voice notes. The Android app also takes YouTube playlists, podcasts, links to audio files, and voice notes shared straight from WhatsApp.",
+        ar: "ملف بأي صيغة شائعة، عدة ملفات معاً، تسجيل بالميكروفون، رابط يوتيوب، أو رسائل واتساب الصوتية. ويقبل تطبيق أندرويد أيضاً قوائم تشغيل يوتيوب، والبودكاست، وروابط الملفات الصوتية، والملاحظات الصوتية المشاركة مباشرة من واتساب.",
       },
     },
     {
@@ -138,7 +138,7 @@ export const detail: AppDetail = {
     },
     {
       src: "/images/apps/voxa/summary.webp",
-      caption: { en: "At a glance, under Rewrite: a short summary, the key points and chapters that jump to the audio", ar: "«نظرة سريعة» في تبويب «إعادة كتابة»: خلاصة قصيرة وأهم النقاط وفصول تنقل إلى الصوت" },
+      caption: { en: "The Summary tab: a short summary, the key points and chapters that jump to the audio", ar: "تبويب «الملخص»: خلاصة قصيرة وأهم النقاط وفصول تنقل إلى الصوت" },
       shape: "phone",
     },
     {
