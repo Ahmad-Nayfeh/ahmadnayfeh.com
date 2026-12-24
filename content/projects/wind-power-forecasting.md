@@ -60,20 +60,25 @@ MAE, RMSE and SDE are in kW; MAPE is in percent.
 - **Errors compound in the two-stage pipeline.** The Random Forest was trained on real weather features but receives the LSTM's predicted ones, so the LSTM's errors pass straight into the power estimate.
 - **MAPE is not a fair metric here.** A turbine often produces close to zero power, and dividing by near-zero values inflates the percentage error (288% even for the better model). MAE and RMSE are the numbers to trust.
 
-
 ### Output Examples: Learning Curves 
 
-| Direct LSTM                                                             | Indirect LSTM                                                               |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| ![Direct LSTM Learning](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp) | ![Indirect LSTM Learning](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp) |
-|                                                                         |                                                                             |
+**Direct LSTM**
+
+![Direct LSTM Learning](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp)
+
+**Indirect LSTM**
+
+![Indirect LSTM Learning](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp)
 
 ### Output Examples: Actual vs Predicted (Test Set)
 
-| Direct LSTM                                                                            | Indirect RF                                                                        |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![Direct Actual vs Predicted](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp) | ![RF Actual vs Predicted](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp) |
+**Direct LSTM**
 
+![Direct Actual vs Predicted](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp)
+
+**Indirect RF**
+
+![RF Actual vs Predicted](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp)
 
 ## Next
 

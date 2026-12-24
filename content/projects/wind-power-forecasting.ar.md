@@ -61,20 +61,25 @@ result: "نموذج LSTM المباشر: RMSE يساوي 375 kW، مقابل 720
 - **الأخطاء تتراكم في المسار ذي المرحلتين.** دُرّبت الغابة العشوائية على خصائص الطقس الحقيقية لكنها تستقبل الخصائص التي تنبأ بها LSTM، فتنتقل أخطاء LSTM مباشرة إلى تقدير القدرة.
 - **MAPE ليس مقياسًا منصفًا هنا.** كثيرًا ما ينتج التوربين قدرة قريبة من الصفر، والقسمة على قيم قريبة من الصفر تضخّم الخطأ النسبي المئوي (288% حتى للنموذج الأفضل). MAE و RMSE هما الرقمان الجديران بالثقة.
 
-
 ### أمثلة على المخرجات: منحنيات التعلّم
 
-| LSTM المباشر                                                             | LSTM غير المباشر                                                               |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| ![منحنيات تعلّم LSTM المباشر](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp) | ![منحنيات تعلّم LSTM غير المباشر](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp) |
-|                                                                         |                                                                             |
+**LSTM المباشر**
+
+![منحنيات تعلّم LSTM المباشر](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp)
+
+**LSTM غير المباشر**
+
+![منحنيات تعلّم LSTM غير المباشر](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp)
 
 ### أمثلة على المخرجات: الفعلي مقابل المتنبأ به (مجموعة الاختبار)
 
-| LSTM المباشر                                                                            | RF غير المباشر                                                                        |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![المباشر: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp) | ![RF: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp) |
+**LSTM المباشر**
 
+![المباشر: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp)
+
+**RF غير المباشر**
+
+![RF: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp)
 
 ## الخطوات التالية
 
