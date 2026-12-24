@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة إلى ماراثون القراءة</title>
-<meta name="description" content="دُعيت للانضمام إلى ماراثون قراءة. ثبّت التطبيق وأدخل رمز الدعوة.">
+<meta name="description" content="دُعيت للانضمام إلى ماراثون قراءة. الانضمام بعد تثبيت التطبيق وإدخال رمز الدعوة.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#14213D">
 <meta property="og:title" content="دعوة إلى ماراثون القراءة">
-<meta property="og:description" content="انضم إلى مجموعتك: كتاب مشترك، وتسجيل بلمسة، ونقاط وترتيب.">
+<meta property="og:description" content="مجموعة قراءة مع الأصدقاء: كتاب مشترك، وتسجيل بلمسة، ونقاط وترتيب.">
 <meta property="og:image" content="https://ahmadnayfeh.com/apps/marathon/img/og.png">
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -33,25 +33,27 @@
 <main class="wrap box">
   <img class="logo" src="../img/icon.svg" alt="">
   <h1>دُعيت إلى مجموعة قراءة</h1>
-  <p class="muted">انضم إلى المجموعة في تطبيق ماراثون القراءة: كتاب مشترك، وتسجيل بلمسة، وترتيب.</p>
+  <p class="muted">الانضمام إلى المجموعة من تطبيق ماراثون القراءة: كتاب مشترك، وتسجيل بلمسة، وترتيب.</p>
 
   <div id="with-code" hidden>
     <p class="muted" style="margin:24px 0 0">رمز الدعوة</p>
     <div class="code" id="code"></div>
-    <button class="copy" id="copy" type="button">انسخ الرمز</button>
+    <button class="copy" id="copy" type="button">نسخ الرمز</button>
   </div>
 
+  <p class="muted" id="missing" role="status" style="margin:18px 0 0" hidden>التطبيق غير مثبّت على هذا الجهاز. بعد تثبيته تُفتح الدعوة من الرابط نفسه.</p>
+
   <div class="stack">
-    <a class="btn" id="open" href="#" hidden>افتح في التطبيق</a>
-    <a class="btn" id="dl" href="../reading-marathon.apk" download>حمّل التطبيق (APK)</a>
+    <a class="btn" id="open" href="#" hidden>فتح في التطبيق</a>
+    <a class="btn" id="dl" href="../reading-marathon.apk" download>تنزيل التطبيق (APK)</a>
   </div>
 
   <ol class="steps">
-    <li><b>ثبّت التطبيق</b><span>من الزر أعلاه، واسمح بالتثبيت من هذا المصدر إن طُلب.</span></li>
-    <li><b>ادخل واختر اسمك</b><span>بحساب Google.</span></li>
-    <li><b>اضغط رابط الدعوة مرة أخرى</b><span>فيفتح التطبيق على المجموعة مباشرة. أو من «المجموعات ← انضم برمز» أدخل الرمز.</span></li>
+    <li><b>تثبيت التطبيق</b><span>من الزر أعلاه، مع السماح بالتثبيت من هذا المصدر إن طُلب.</span></li>
+    <li><b>تسجيل الدخول واختيار الاسم</b><span>بحساب Google.</span></li>
+    <li><b>فتح رابط الدعوة مرة أخرى</b><span>فيفتح التطبيق على المجموعة مباشرة. أو إدخال الرمز من «المجموعات ← انضم برمز».</span></li>
   </ol>
-  <p class="muted" style="margin-top:28px"><a href="../">تعرّف على التطبيق</a></p>
+  <p class="muted" style="margin-top:28px"><a href="/ar/apps/marathon/">صفحة التطبيق</a></p>
 </main>
 <script>
   (function () {
@@ -64,11 +66,13 @@
       var b = e.currentTarget;
       (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(
         function () { b.textContent = 'نُسخ'; },
-        function () { b.textContent = 'انسخه يدوياً: ' + code; });
+        function () { b.textContent = 'النسخ يدويًا: ' + code; });
     });
-    // On Android, an intent link opens the app when it is installed, else falls back to this page's download.
-    if (/Android/i.test(navigator.userAgent)) {
-      var fallback = encodeURIComponent(location.origin + '/apps/marathon/');
+    // On Android, an intent link opens the app when it is installed, else comes back here, so the code is not lost.
+    var missing = new URLSearchParams(location.search).has('missing');
+    document.getElementById('missing').hidden = !missing;
+    if (/Android/i.test(navigator.userAgent) && !missing) {
+      var fallback = encodeURIComponent(location.origin + '/apps/marathon/join/?code=' + code + '&missing=1');
       var open = document.getElementById('open');
       open.href = 'intent://ahmadnayfeh.com/apps/marathon/join/?code=' + code +
         '#Intent;scheme=https;package=com.readingmarathon.app;S.browser_fallback_url=' + fallback + ';end';
