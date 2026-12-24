@@ -122,6 +122,7 @@ export const allApps: AppEntry[] = [
       ar: "مشغّل فيديو وموسيقى بلا إعلانات، يشغّل صوت AC3 و DTS ويتذكّر موضع التوقّف.",
     },
     icon: img("icons/reel.svg"),
+    thumb: img("reel-card.webp"),
   },
   {
     slug: "aljazari",
