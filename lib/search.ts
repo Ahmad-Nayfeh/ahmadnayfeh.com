@@ -10,7 +10,7 @@ export interface SearchEntry {
   lang?: "en" | "ar"
 }
 
-/** One spelling for the forms people type: no marks, one alef, ه for ة, ي for ى, lower case. */
+/** One spelling for the forms people type: no marks, one alef, ه for ة, ي for ى, Western digits, lower case. */
 export function plain(s: string) {
   return s
     .toLowerCase()
@@ -18,6 +18,7 @@ export function plain(s: string) {
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ة/g, "ه")
     .replace(/ى/g, "ي")
+    .replace(/[٠-٩]/g, (n) => String(n.charCodeAt(0) - 0x0660))
 }
 
 /**

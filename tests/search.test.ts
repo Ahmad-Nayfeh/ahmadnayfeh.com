@@ -10,6 +10,7 @@ const found = (q: string) => search(entries, q).map((e) => e.href)
 
 test("Arabic is matched however it is typed", () => {
   assert.equal(plain("مُناظَرة أُخرى"), "مناظره اخري")
+  assert.equal(plain("دائمًا ٢٠٢٦"), plain("دائماً 2026"))
   for (const q of ["مناظره", "المناظرة", "مناظرة", "munazara", "انترنت"]) assert.deepEqual(found(q), ["/a/"], q)
   assert.deepEqual(queryWords("والصوت الى"), ["صوت", "الي"])
 })
