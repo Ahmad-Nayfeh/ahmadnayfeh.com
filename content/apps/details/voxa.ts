@@ -178,8 +178,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Add the free Gemini key", ar: "إضافة مفتاح Gemini المجاني" },
       body: {
-        en: "Create it at aistudio.google.com/apikey with a Google account, no card needed, then paste it in \"Settings\" and press \"Save and test\".",
-        ar: "يُنشأ من aistudio.google.com/apikey بحساب Google، بلا بطاقة، ثم يُلصق في «الإعدادات» مع الضغط على «حفظ واختبار».",
+        en: "Create it at aistudio.google.com/apikey with a Google account, no card needed. Copy it, then press \"Paste the key\" in Voxa.",
+        ar: "يُنشأ من aistudio.google.com/apikey بحساب Google، بلا بطاقة، ثم يُنسخ ويُضغط «لصق المفتاح» في Voxa.",
       },
     },
     {
