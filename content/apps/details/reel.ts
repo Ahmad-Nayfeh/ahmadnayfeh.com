@@ -69,8 +69,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Full gestures", ar: "إيماءات كاملة" },
       body: {
-        en: "Brightness and volume up to 200%, double tap to skip, free two-finger zoom, press and hold to play faster, and a screen lock.",
-        ar: "سطوع وصوت حتى 200%، ونقر مزدوج للقفز، وتكبير حر بإصبعين، وضغط مطوّل لتسريع التشغيل، وقفل للشاشة.",
+        en: "Brightness and volume up to 200%, double tap to skip, two-finger zoom that you can move around the picture, press and hold to play faster, and a screen lock.",
+        ar: "سطوع وصوت حتى 200%، ونقر مزدوج للقفز، وتكبير بإصبعين مع تحريك الصورة إلى الجزء المطلوب، وضغط مطوّل لتسريع التشغيل، وقفل للشاشة.",
       },
     },
     {
@@ -83,8 +83,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Plenty of options", ar: "خيارات كثيرة" },
       body: {
-        en: "Speed from 0.25× to 4×, a sleep timer that lowers the sound little by little and can end with the video, skipping silent parts, bookmarks, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, and a light, dark or pure black look that follows your phone. The app speaks Arabic and English, and other apps can share videos and songs to it.",
-        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم يخفض الصوت تدريجيًا ويمكن أن ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات للعودة إلى أي موضع، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال. والتطبيق بالعربية والإنجليزية، ويظهر في قائمة المشاركة في التطبيقات الأخرى.",
+        en: "Speed from 0.25× to 4×, a sleep timer that lowers the sound little by little and can end with the video, skipping silent parts, bookmarks, repeat, a playlist, A-B repeat, easy sound settings (Clear voice, Strong bass, Night...), picture-in-picture, playing only the files you select, network links that are remembered and go on by themselves after a dropped connection, and a light, dark or pure black look that follows your phone. The app speaks Arabic and English, and other apps can share videos and songs to it.",
+        ar: "سرعة من 0.25× إلى 4×، ومؤقت نوم يخفض الصوت تدريجيًا ويمكن أن ينتهي مع الفيديو، وتخطي الأجزاء الصامتة، وعلامات للعودة إلى أي موضع، وتكرار، وقائمة تشغيل، وتكرار مقطع محدد، وضبط سهل للصوت (كلام واضح، صوت عميق، ليلي...)، وصورة داخل صورة، وتشغيل الملفات المحددة وحدها، وحفظ آخر روابط الإنترنت وإكمال تشغيلها بعد انقطاع الاتصال، ومظهر فاتح أو داكن أو أسود خالص يتبع الجوال. والتطبيق بالعربية والإنجليزية، ويظهر في قائمة المشاركة في التطبيقات الأخرى.",
       },
     },
     {
@@ -104,8 +104,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
-        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Long recordings continue from where you stopped.",
-        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. والمقاطع الطويلة تكمل من موضع التوقّف.",
+        en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle, repeat and speed. Add songs or a whole folder after the current song, or take any song out of the playlist. Long recordings continue from where you stopped.",
+        ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وخلط وتكرار وسرعة. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. والمقاطع الطويلة تكمل من موضع التوقّف.",
       },
     },
   ],
