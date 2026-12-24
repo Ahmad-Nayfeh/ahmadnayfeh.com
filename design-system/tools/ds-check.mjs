@@ -28,7 +28,7 @@ const baselinePath = path.resolve(appRoot, opt('--baseline', check.baseline ?? `
 const posix = p => p.split(path.sep).join('/');
 const under = (file, list) => (list ?? []).some(p => file === p || file.startsWith(p.replace(/\/$/, '') + '/'));
 
-const DEFAULT_LEVEL = { 'motion-literal': 'warn' }; // everything else: error
+const DEFAULT_LEVEL = { 'motion-literal': 'warn', 'native-select': 'warn' }; // everything else: error
 const level = rule => check.rules?.[rule] ?? DEFAULT_LEVEL[rule] ?? 'error';
 
 // ───────────── rules: [rule, regex, message]. One finding per match. ─────────────
@@ -45,6 +45,7 @@ const RULES = {
   ],
   code: [ // ts, tsx, js, jsx, html: quoted colours, inline styles and Tailwind classes
     ['raw-color', new RegExp(`['"\`]#${HEX}['"\`]`, 'g'), 'raw hex colour; import it from tokens.ts or use a token class'],
+    ['native-select', /<select[\s>]/g, 'native <select>; use the design-system Select (rule F-16)'],
     ['raw-color', /['"`]\s*(?:rgba?|hsla?|oklch)\(\s*(?!var\()/g, 'raw colour string; use a token'],
     ['raw-color', new RegExp(`[\\w-]+-\\[#${HEX}(?:/[\\d.]+)?\\]`, 'g'), 'Tailwind arbitrary colour; use a ds-* colour class'],
     ['off-scale', /(?<![\w-])(?:[mp][xytrblse]?|gap(?:-[xy])?|inset(?:-[xy])?|top|bottom|start|end|text|leading|rounded(?:-[a-z]{1,2})?|space-[xy])-\[\d*\.?\d+(?:px|rem)\]/g, 'Tailwind arbitrary size; use a scale step or a ds-* alias'],
@@ -62,6 +63,7 @@ const RULES = {
   ],
   xml: [
     ['raw-color', /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6})\b/g, 'raw colour; use @color/ds_*'],
+    ['native-select', /<Spinner[\s>]/g, 'native Spinner; use the design-system Select (rule F-16)'],
     ['off-scale', /(?<![\w.])(?!0(?:dp|sp)\b)\d+(?:\.\d+)?(?:dp|sp)\b/g, 'dp/sp literal; use @dimen/ds_*'],
     ['physical-direction', /layout_margin(?:Left|Right)\b|\bandroid:padding(?:Left|Right)\b|[gG]ravity="[^"]*\b(?:left|right)\b/g, 'physical direction; use Start/End'],
   ],

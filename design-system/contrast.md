@@ -1,4 +1,4 @@
-# Contrast report: website (design-system v1.3.2)
+# Contrast report: website (design-system v1.3.3)
 
 WCAG 2 contrast ratio. The build fails when any row is below its minimum.
 

@@ -29,6 +29,8 @@ This site follows the shared design system (Sakina). Its tokens are in `app/ds/`
 - Colours, sizes, radii, type and motion come from tokens. No raw values in code.
 - The theme entry file is `app/globals.css` (with `tailwind.config.ts`). Only these name fonts or map tokens.
 - Never edit a vendored file (everything in `design-system/CHECKSUMS.sha256`). What is missing is requested in `docs/DS-REQUESTS.md`; when a new version is out, re-sync, then run `node scripts/ds-public.mjs`.
+- Words in another language than the page (titles, summaries) go through `components/Words.tsx`: they start at the page's start edge. A whole piece keeps its own direction on its own page.
+- No `<select>`; buttons side by side sit in a container with a gap.
 - Check: `node design-system/tools/ds-check.mjs`. The baseline is zero and stays zero.
 
 ## Before pushing a change to pages

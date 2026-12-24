@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Check, Share2 } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { t, type Locale } from "@/i18n"
 
 /** Opens the phone's share sheet; where there is none, copies the page's address. */
-export default function ShareButton({ title, locale }: { title: string; locale: Locale }) {
+export default function ShareButton({ title, locale, look = "btn-text" }: { title: string; locale: Locale; look?: "btn-text" | "btn-secondary" }) {
   const d = t(locale).share
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -30,7 +31,7 @@ export default function ShareButton({ title, locale }: { title: string; locale: 
   }
 
   return (
-    <button type="button" onClick={share} className="btn btn-text">
+    <button type="button" onClick={share} className={cn("btn", look)}>
       {copied ? <Check size={16} aria-hidden /> : <Share2 size={16} aria-hidden />}
       <span aria-live="polite">{copied ? d.copied : d.label}</span>
     </button>

@@ -105,7 +105,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             })}
           </nav>
         </div>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-2">
           <SiteSearch locale={locale} />
           {langSwitch}
           <a href={siteConfig.resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary hidden lg:inline-flex">

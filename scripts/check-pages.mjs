@@ -1,6 +1,6 @@
 // Opens every page of the sitemap in a real browser, on a phone's width, in light and dark, and reports:
 // accessibility faults (axe, WCAG 2.2 A and AA), sideways overflow, errors in the console, pictures that did
-// not load, and links inside the site that lead nowhere.
+// not load, links inside the site that lead nowhere, and layout() below: rules of the design system seen on the page.
 //
 //   node scripts/check-pages.mjs                          the published site (runs daily: .github/workflows/watch.yml)
 //   node scripts/check-pages.mjs http://localhost:8099    a local copy: (cd out && python3 -m http.server 8099)
@@ -22,6 +22,32 @@ if (pages.length < 20) throw new Error(`The sitemap lists only ${pages.length} p
 const faults = new Set()
 const links = new Map()
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" })
+
+/** Runs in the page. L-29: buttons keep 8 px between them. R-13: every line starts at the page's start edge. F-16: no native list. */
+function layout() {
+  const out = []
+  const name = (e) => `${e.tagName.toLowerCase()} "${(e.textContent || e.getAttribute("aria-label") || "").trim().slice(0, 30)}"`
+  const seen = (e) => e.offsetWidth > 1 && e.offsetHeight > 1 && getComputedStyle(e).visibility !== "hidden" && !e.closest(".sr-only, dialog:not([open])")
+  const buttons = [...document.querySelectorAll(".btn, .chip")].filter(seen).map((e) => ({ e, r: e.getBoundingClientRect() }))
+  buttons.forEach((a, i) => {
+    for (const b of buttons.slice(i + 1)) {
+      if (a.e.contains(b.e) || b.e.contains(a.e)) continue
+      const x = Math.max(a.r.left, b.r.left) - Math.min(a.r.right, b.r.right)
+      const y = Math.max(a.r.top, b.r.top) - Math.min(a.r.bottom, b.r.bottom)
+      if (Math.max(x, y) < 7.5) out.push(`less than 8 px between ${name(a.e)} and ${name(b.e)}`)
+    }
+  })
+  const page = document.documentElement.dir === "rtl" ? "right" : "left"
+  for (const e of document.querySelectorAll("main .card *, footer *")) {
+    const s = getComputedStyle(e)
+    if (!seen(e) || s.display.startsWith("inline") || e.closest(".btn, .chip, .w-fit, svg")) continue
+    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue
+    const edge = s.textAlign === "start" ? (s.direction === "rtl" ? "right" : "left") : s.textAlign
+    if (["left", "right"].includes(edge) && edge !== page) out.push(`starts at the wrong edge: ${name(e)}`)
+  }
+  if (document.querySelector("select")) out.push("has a native list (select)")
+  return out
+}
 
 for (const colorScheme of ["light", "dark"]) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme, reducedMotion: "reduce", bypassCSP: true })
@@ -46,6 +72,7 @@ for (const colorScheme of ["light", "dark"]) {
     })
     seen.broken.forEach((src) => fault(`picture does not load: ${src}`))
     if (seen.wide > 0) fault(`is ${seen.wide} px wider than the screen`)
+    for (const f of await page.evaluate(layout)) fault(f)
     seen.links.forEach((href) => links.has(href) || links.set(href, at))
     await page.evaluate(axe)
     const { violations } = await page.evaluate((tags) => window.axe.run(document, { runOnly: tags }), TAGS)

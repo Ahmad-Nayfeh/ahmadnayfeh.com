@@ -147,7 +147,7 @@ export default function NotebookTab({
             const working = busy === entry.path
             return (
               <li key={entry.path} data-file={entry.name} className="py-4">
-                <h2 dir="auto" lang={post?.lang} className={`text-ds-heading font-semibold ${hidden ? "text-ds-fg-secondary" : ""}`}>
+                <h2 dir="auto" lang={post?.lang} className={`words text-ds-heading font-semibold ${hidden ? "text-ds-fg-secondary" : ""}`}>
                   {post?.title ?? entry.name}
                 </h2>
                 {post ? (

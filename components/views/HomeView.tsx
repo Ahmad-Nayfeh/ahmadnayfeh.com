@@ -7,7 +7,8 @@ import { getAllPosts, getAllProjects, getHomeContent, getRecentPosts, getWorkCon
 import { apps, flagshipApp, otherApps } from "@/content/apps"
 import { siteConfig, tierOf } from "@/config/site"
 import { isHidden, settings } from "@/lib/settings"
-import { dirOf, localePath, t, type Locale } from "@/i18n"
+import Words from "@/components/Words"
+import { localePath, t, type Locale } from "@/i18n"
 
 /** The home page, in either language. */
 export default async function HomeView({ locale }: { locale: Locale }) {
@@ -74,10 +75,10 @@ export default async function HomeView({ locale }: { locale: Locale }) {
                 <ul className="my-4">
                   {l.items.map((item) => (
                     <li key={item.key}>
-                      <a href={item.href} lang={item.lang} dir={item.lang ? dirOf(item.lang) : undefined} className="row-link -mx-3 flex min-h-12 items-center gap-3 px-3 py-2 text-ds-label">
+                      <a href={item.href} className="row-link -mx-3 flex min-h-12 items-center gap-3 px-3 py-2 text-ds-label">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {item.icon && <img src={item.icon} alt="" width={32} height={32} className="app-icon h-8 w-8" />}
-                        {item.name}
+                        <Words lang={item.lang} className="min-w-0 flex-1">{item.name}</Words>
                       </a>
                     </li>
                   ))}

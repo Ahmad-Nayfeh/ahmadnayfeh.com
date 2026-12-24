@@ -449,6 +449,11 @@
   height: auto;
   border-radius: var(--ds-radius-card);
 }
+/* The parent's start edge, whatever the direction of the words (components/Words.tsx). */
+.words {
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
 .prose video {
   width: 100%;
 }

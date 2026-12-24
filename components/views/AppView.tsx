@@ -110,11 +110,11 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
       >
         <div className="flex items-start justify-between gap-8">
           <div>
-            <div className="flex flex-wrap items-start gap-x-3 gap-y-4">
+            <div className="flex flex-wrap items-start gap-3">
               {detail.downloads.map((dl) => (
                 <DownloadButton key={dl.href} d={dl} slug={slug} locale={locale} />
               ))}
-              <ShareButton title={app.name[locale]} locale={locale} />
+              <ShareButton title={app.name[locale]} locale={locale} look="btn-secondary" />
             </div>
             <Updated slug={slug} locale={locale} className="mt-4 text-ds-ui text-ds-fg-secondary" />
             <ul className="mt-6 flex flex-wrap gap-2">
@@ -211,7 +211,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
               </ul>
             )}
           </div>
-          <ul className="mt-6 flex flex-wrap gap-2" dir="ltr">
+          <ul className="mt-6 flex flex-wrap gap-2">
             {detail.build.stack.map((s) => (
               <li key={s} className="chip">
                 {s}

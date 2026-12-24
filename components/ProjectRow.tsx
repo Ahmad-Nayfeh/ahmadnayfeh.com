@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Words from "@/components/Words"
 import type { Project } from "@/types"
 import { splitTitle } from "@/components/projects/projectName"
 import { cn } from "@/lib/utils"
@@ -10,21 +11,21 @@ import { localePath, type Locale } from "@/i18n"
  */
 export default function ProjectRow({ project, locale, showExcerpt = false }: { project: Project; locale: Locale; showExcerpt?: boolean }) {
   const { name, tagline } = splitTitle(project.title)
-  const ar = project.lang === "ar"
+  const lang = project.lang === "ar" ? "ar" : "en"
   const line = tagline || (showExcerpt ? "" : project.excerpt)
   const cover = showExcerpt && project.coverImage && !project.coverImage.startsWith("/placeholder") ? project.coverImage : ""
   return (
     <a
       href={localePath(locale, `/projects/${project.slug}/`)}
-      dir={ar ? "rtl" : "ltr"}
-      lang={ar ? "ar" : "en"}
       className={cn("card card-link grid grid-cols-1 gap-x-8 gap-y-4 p-4", cover && "md:grid-cols-[minmax(0,1fr)_16rem]")}
     >
       <div>
-        <h3 className="title">{name}</h3>
-        {line && <p className="mt-1 max-w-3xl text-ds-body">{line}</p>}
-        {showExcerpt && project.excerpt && <p className="mt-2 line-clamp-3 max-w-3xl text-ds-body text-ds-fg-secondary">{project.excerpt}</p>}
-        {showExcerpt && project.result && <p className="mt-3 max-w-3xl text-ds-body font-medium">{project.result}</p>}
+        <Words as="h3" lang={lang} className="title">
+          {name}
+        </Words>
+        {line && <Words as="p" lang={lang} className="mt-1 max-w-3xl text-ds-body">{line}</Words>}
+        {showExcerpt && project.excerpt && <Words as="p" lang={lang} className="mt-2 line-clamp-3 max-w-3xl text-ds-body text-ds-fg-secondary">{project.excerpt}</Words>}
+        {showExcerpt && project.result && <Words as="p" lang={lang} className="mt-3 max-w-3xl text-ds-body font-medium">{project.result}</Words>}
         <span className="mt-4 flex flex-wrap gap-2">
           {project.tags.slice(0, 3).map((tag) => (
             <bdi key={tag} className="chip">

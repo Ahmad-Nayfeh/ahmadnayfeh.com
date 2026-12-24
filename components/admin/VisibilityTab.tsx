@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { Minus, Plus } from "lucide-react"
 import { SettingsConflict, explain, getSettings, saveSettings, type RemoteSettings } from "@/lib/github"
 import { HOME_SECTIONS, MAX_HOME_COUNT, type SiteSettings } from "@/lib/settings-shape"
 import { check, hint, labelCls, panel, smallBtn, type AdminItem, type Status } from "./ui"
@@ -145,7 +146,7 @@ export default function VisibilityTab({
           {apps.map((a) => (
             <label key={a.slug} className={row}>
               <input type="checkbox" className={check} data-slug={a.slug} checked={!form.hiddenApps.includes(a.slug)} onChange={(e) => toggle("hiddenApps", a.slug, e.target.checked)} />
-              <span dir="auto">{a.name}</span>
+              <span dir="auto" className="words">{a.name}</span>
               {form.hiddenApps.includes(a.slug) && <span className="chip ms-auto">مخفي</span>}
             </label>
           ))}
@@ -158,7 +159,7 @@ export default function VisibilityTab({
           {projects.map((p) => (
             <label key={p.slug} className={row}>
               <input type="checkbox" className={check} data-slug={p.slug} checked={!form.hiddenProjects.includes(p.slug)} onChange={(e) => toggle("hiddenProjects", p.slug, e.target.checked)} />
-              <span dir="auto">{p.name}</span>
+              <span dir="auto" className="words">{p.name}</span>
               {form.hiddenProjects.includes(p.slug) && <span className="chip ms-auto">مخفي</span>}
             </label>
           ))}
@@ -188,16 +189,16 @@ export default function VisibilityTab({
           {form.homeApps.map((slug, i) => (
             <li key={slug} data-slug={slug} className="flex min-h-12 items-center gap-2 py-2 text-ds-body ">
               <span className="w-6 text-ds-fg-secondary">{i + 1}</span>
-              <span dir="auto" className="flex-1">
+              <span dir="auto" className="words flex-1">
                 {nameOf(slug)}
               </span>
-              <button type="button" aria-label={`ارفع ${nameOf(slug)}`} disabled={i === 0} onClick={() => move(slug, -1)} className={`${smallBtn} px-3`}>
+              <button type="button" aria-label={`رفع ${nameOf(slug)}`} disabled={i === 0} onClick={() => move(slug, -1)} className={`${smallBtn} px-3`}>
                 ↑
               </button>
-              <button type="button" aria-label={`أنزل ${nameOf(slug)}`} disabled={i === form.homeApps.length - 1} onClick={() => move(slug, 1)} className={`${smallBtn} px-3`}>
+              <button type="button" aria-label={`إنزال ${nameOf(slug)}`} disabled={i === form.homeApps.length - 1} onClick={() => move(slug, 1)} className={`${smallBtn} px-3`}>
                 ↓
               </button>
-              <button type="button" aria-label={`أزل ${nameOf(slug)} من الصفحة الرئيسية`} onClick={() => setForm((f) => ({ ...f, homeApps: f.homeApps.filter((s) => s !== slug) }))} className={smallBtn}>
+              <button type="button" aria-label={`إزالة ${nameOf(slug)} من الصفحة الرئيسية`} onClick={() => setForm((f) => ({ ...f, homeApps: f.homeApps.filter((s) => s !== slug) }))} className={smallBtn}>
                 إزالة
               </button>
             </li>
@@ -217,7 +218,7 @@ export default function VisibilityTab({
           </div>
         )}
 
-        <div className="mt-6 grid grid-cols-2 gap-4 pt-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
           {(
             [
               ["homeProjects", "عدد المشاريع"],
@@ -225,16 +226,20 @@ export default function VisibilityTab({
             ] as const
           ).map(([name, label]) => (
             <div key={name}>
-              <label htmlFor={`admin-${name}`} className={labelCls}>
+              <p id={`admin-${name}`} className={labelCls}>
                 {label}
-              </label>
-              <select id={`admin-${name}`} value={form[name]} onChange={(e) => setForm((f) => ({ ...f, [name]: Number(e.target.value) }))} className="field">
-                {Array.from({ length: MAX_HOME_COUNT + 1 }, (_, n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
+              </p>
+              <div role="group" aria-labelledby={`admin-${name}`} className="flex items-center gap-2">
+                <button type="button" aria-label="أقل" disabled={form[name] <= 0} onClick={() => setForm((f) => ({ ...f, [name]: f[name] - 1 }))} className={smallBtn}>
+                  <Minus size={16} aria-hidden />
+                </button>
+                <span role="status" className="min-w-8 text-center text-ds-body font-semibold">
+                  {form[name]}
+                </span>
+                <button type="button" aria-label="أكثر" disabled={form[name] >= MAX_HOME_COUNT} onClick={() => setForm((f) => ({ ...f, [name]: f[name] + 1 }))} className={smallBtn}>
+                  <Plus size={16} aria-hidden />
+                </button>
+              </div>
             </div>
           ))}
         </div>

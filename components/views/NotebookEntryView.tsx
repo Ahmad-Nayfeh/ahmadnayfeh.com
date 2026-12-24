@@ -7,10 +7,11 @@ import ShareButton from "@/components/ShareButton"
 import RelatedPosts from "@/components/RelatedPosts"
 import TableOfContents from "@/components/TableOfContents"
 import { firstWords, unescapeForMdx } from "@/lib/notebook-file"
+import { readTimeIn } from "@/components/BlogCard"
 import MdxRenderer from "@/components/MdxRenderer"
 import { getPostBySlug, getRelatedPosts } from "@/lib/content"
 import { extractHeadings } from "@/lib/utils"
-import { localePath, ownerName, t, type Locale } from "@/i18n"
+import { dirOf, localePath, ownerName, t, type Locale } from "@/i18n"
 
 /** Hand-written posts start with their own "# Title"; the page header already shows it. */
 function stripLeadingH1(md: string) {
@@ -23,11 +24,6 @@ function longDate(dateString: string, lang: Locale) {
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-US", { day: "numeric", month: "long", year: "numeric" }).format(d)
 }
 
-/** The reading time in the page's language ("7 min read"). */
-function readTimeIn(readTime: string, locale: Locale) {
-  const n = readTime.match(/\d+/)?.[0]
-  return n ? (locale === "ar" ? `${n} د للقراءة` : `${n} min read`) : readTime
-}
 
 /** One notebook entry. The page frame follows the site language; the piece keeps its own. */
 export default async function NotebookEntryView({ slug, locale }: { slug: string; locale: Locale }) {
@@ -58,9 +54,13 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
         title={post.title}
         lead={lead}
       >
-        <p className="text-ds-ui text-ds-fg-secondary">{facts.join(" · ")}</p>
+        <p className="text-ds-ui text-ds-fg-secondary">
+          <bdi lang={locale} dir={dirOf(locale)}>
+            {facts.join(" · ")}
+          </bdi>
+        </p>
         {post.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2" dir={dir}>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <li key={tag}>
                 <a href={`${localePath(locale, "/notebook/")}?tag=${encodeURIComponent(tag)}`} className="chip">
@@ -90,7 +90,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
             {ownerName[post.lang]} · {longDate(post.date, post.lang)}
           </p>
         </article>
-        <div className="no-print mt-4">
+        <div className="no-print mt-4" dir={dir}>
           <ShareButton title={post.title} locale={locale} />
         </div>
 
