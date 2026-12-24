@@ -8,11 +8,12 @@ export const detail: AppDetail = {
     ar: "في مقعد مهندس التحكم المناوب",
   },
   intro: {
-    en: "A fault in a cable under the street has cut the power to a whole neighbourhood. Find the faulted cable, isolate it at both ends, and bring power back to the homes as quickly and safely as you can, the way control rooms on distribution networks do. Around the game: a guided path, 12 labs that explain the engineering behind each step, 3D exhibits of the equipment, and field procedures.",
-    ar: "عطل في كابل تحت الشارع قطع الكهرباء عن حيّ كامل. المهمة: تحديد الكابل المعطوب، وعزله من طرفيه، وإعادة الكهرباء إلى المنازل بأسرع وقت وبأمان، كما تفعل غرف التحكم في شبكات التوزيع. وحول اللعبة: مسار موجَّه، و 12 مختبرًا تشرح الهندسة وراء كل خطوة، ومعروضات ثلاثية الأبعاد للمعدّات، وإجراءات ميدانية.",
+    en: "A fault in a cable under the street has cut the power to a whole neighbourhood. Find the faulted cable, isolate it at both ends, and bring power back to the homes as quickly and safely as you can, the way control rooms on distribution networks do. Around the game: a path of 3D lessons from the power plant to the home, 12 labs that explain the engineering behind each step, a 3D workshop where you take the equipment apart, and field procedures.",
+    ar: "عطل في كابل تحت الشارع قطع الكهرباء عن حيّ كامل. المهمة: تحديد الكابل المعطوب، وعزله من طرفيه، وإعادة الكهرباء إلى المنازل بأسرع وقت وبأمان، كما تفعل غرف التحكم في شبكات التوزيع. وحول اللعبة: مسار من الدروس ثلاثية الأبعاد يبدأ من محطة التوليد وينتهي في المنزل، و 12 مختبرًا تشرح الهندسة وراء كل خطوة، وورشة ثلاثية الأبعاد لتفكيك المعدّات وتركيبها، وإجراءات ميدانية.",
   },
   facts: [
     { en: "Free game", ar: "لعبة مجانية" },
+    { en: "21 lessons in 3D", ar: "21 درسًا ثلاثي الأبعاد" },
     { en: "12 interactive labs", ar: "12 مختبرًا تفاعليًا" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
     { en: "In the browser, or as an Android app that works offline", ar: "في المتصفح، أو تطبيق أندرويد يعمل بلا إنترنت" },
@@ -48,8 +49,8 @@ export const detail: AppDetail = {
     {
       title: { en: "A guided path", ar: "مسار موجَّه" },
       body: {
-        en: "The home screen, \"Path\", shows one next step at a time, in seven units: First shift, Fault current, Protection, Safety and earthing, Cables and reliability, Transformers and loads, and Under the hood (three-phase systems and AC power). The units mix lessons, labs, 3D exhibits, field procedures and short checks; nothing is locked, and the path picks up from the progress you already have.",
-        ar: "الشاشة الرئيسية «المسار» تعرض خطوة تالية واحدة في كل مرة، في سبع وحدات: «أول مناوبة»، و«تيار العطل»، و«الحماية»، و«السلامة والتأريض»، و«الكابل والموثوقية»، و«المحوّل والأحمال»، و«ما تحت الغطاء» (الأنظمة ثلاثية الأطوار والقدرة). وتجمع الوحدات دروسًا ومختبرات ومعروضات ثلاثية الأبعاد وإجراءات ميدانية واختبارات قصيرة؛ لا شيء مقفل، ويبدأ المسار من التقدّم المحفوظ.",
+        en: "The home screen, \"Path\", shows one next step at a time, in six units: the big picture, the basics, the parts up close, when things go wrong, operating the network, and planning and growth. Each unit starts with short lessons in a 3D scene, then moves to the labs, the exhibits and a check. Nothing is locked, and the path picks up from the progress you already have.",
+        ar: "الشاشة الرئيسية «المسار» تعرض خطوة تالية واحدة في كل مرة، في ست وحدات: الصورة الكبيرة، ثم الأساسيات، ثم القطع عن قرب، ثم حين يحدث خلل، ثم تشغيل الشبكة، ثم التخطيط والنمو. تبدأ كل وحدة بدروس قصيرة داخل مشهد ثلاثي الأبعاد، ثم المختبرات والمعروضات والتحقّق. لا شيء مقفل، ويبدأ المسار من التقدّم المحفوظ.",
       },
     },
     {
@@ -67,10 +68,24 @@ export const detail: AppDetail = {
       },
     },
     {
+      title: { en: "The Workshop", ar: "الورشة" },
+      body: {
+        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you.",
+        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف.",
+      },
+    },
+    {
+      title: { en: "Search", ar: "البحث" },
+      body: {
+        en: "One field finds any term, lesson step, lab, part or card, in Arabic or English, and opens it in its place. It works offline.",
+        ar: "خانة واحدة تجد أي مصطلح أو خطوة درس أو مختبر أو قطعة أو بطاقة، بالعربية أو الإنجليزية، وتفتحها في مكانها. ويعمل البحث بلا إنترنت.",
+      },
+    },
+    {
       title: { en: "Designed for phones", ar: "مصمَّم للجوال" },
       body: {
-        en: "The web app is laid out for a phone first: a navigation bar at the bottom, sheets that slide up, text of at least 14 px and touch targets of at least 44 px, checked automatically at phone widths from 360 px. It follows the device's light or dark theme and reduced-motion setting, and works offline once loaded.",
-        ar: "تطبيق الويب مصمَّم للجوال أولًا: شريط تنقّل في الأسفل، وصفحات تنزلق من الأسفل، ونص لا يقل عن 14 px، وأهداف لمس لا تقل عن 44 px، تُفحص آليًا على عروض الجوال من 360 px. ويتبع الوضع الفاتح أو الداكن في الجهاز وإعداد تقليل الحركة، ويعمل بلا إنترنت بعد تحميله.",
+        en: "The web app is laid out for a phone first: a navigation bar at the bottom, sheets that slide up, text of at least 14 px and touch targets of at least 48 px, checked automatically at phone widths from 360 px. It follows the device's light or dark theme and reduced-motion setting, and works offline once loaded.",
+        ar: "تطبيق الويب مصمَّم للجوال أولًا: شريط تنقّل في الأسفل، وصفحات تنزلق من الأسفل، ونص لا يقل عن 14 px، وأهداف لمس لا تقل عن 48 px، تُفحص آليًا على عروض الجوال من 360 px. ويتبع الوضع الفاتح أو الداكن في الجهاز وإعداد تقليل الحركة، ويعمل بلا إنترنت بعد تحميله.",
       },
     },
     {
@@ -145,25 +160,26 @@ export const detail: AppDetail = {
     },
   ],
   screenshots: [
-    { src: "/images/apps/grid-shift/city3d.webp", caption: { en: "The 3D city at night: every RMU, kiosk and street", ar: "المدينة ليلًا: كل وحدة RMU وكشك وشارع" }, shape: "wide" },
+    { src: "/images/apps/grid-shift/lesson.webp", caption: { en: "A 3D lesson: the journey from the plant to the homes", ar: "درس ثلاثي الأبعاد: الرحلة من محطة التوليد إلى المنازل" }, shape: "wide" },
+    { src: "/images/apps/grid-shift/phone-path.webp", caption: { en: "The path: one next step at a time", ar: "المسار: خطوة تالية واحدة في كل مرة" }, shape: "phone" },
+    { src: "/images/apps/grid-shift/phone-lab.webp", caption: { en: "A lab: predict first, then see why", ar: "مختبر: توقّع أولًا ثم اعرف السبب" }, shape: "phone" },
+    { src: "/images/apps/grid-shift/workshop.webp", caption: { en: "The Workshop: take the unit apart, piece by piece", ar: "الورشة: تفكيك الوحدة قطعة قطعة" }, shape: "wide" },
     { src: "/images/apps/grid-shift/phone-home.webp", caption: { en: "The control room and your work orders", ar: "غرفة التحكم وأوامر العمل" }, shape: "phone" },
-    { src: "/images/apps/grid-shift/inspect.webp", caption: { en: "Inspection: the RMU up close, its flags and nameplate", ar: "التفتيش: الـRMU من قريب بأعلامها ولوحتها" }, shape: "phone" },
-    { src: "/images/apps/grid-shift/review.webp", caption: { en: "Design review: find the mistake in the customer SLD", ar: "مراجعة التصميم: اكتشاف الخطأ في مخطط العميل" }, shape: "wide" },
-    { src: "/images/apps/grid-shift/phone-settings.webp", caption: { en: "Settings: language, sound, 3D quality and the progress transfer code", ar: "الإعدادات: اللغة والصوت وجودة الصورة ورمز نقل التقدّم" }, shape: "phone" },
+    { src: "/images/apps/grid-shift/shift.webp", caption: { en: "A shift: read the fault indicators to find the faulted cable", ar: "مناوبة: قراءة مؤشرات العطل لتحديد الكابل المعطوب" }, shape: "wide" },
   ],
   install: [
     {
-      title: { en: "Open the app and start lesson one", ar: "فتح التطبيق وبدء الدرس الأول" },
+      title: { en: "Open the app and start the journey", ar: "فتح التطبيق وبدء الرحلة" },
       body: {
-        en: "The \"Path\" screen offers one next step; for a new player it is \"Start lesson 1\". In three minutes you bring power back to 265 homes.",
-        ar: "شاشة «المسار» تعرض خطوة تالية واحدة؛ للاعب الجديد هي «ابدأ الدرس 1». ثلاث دقائق تعود فيها الكهرباء إلى 265 منزلًا.",
+        en: "A new player starts with \"The journey of electricity\": a 3D lesson that follows the power from the plant to the lights of a street.",
+        ar: "يبدأ اللاعب الجديد بـ«رحلة الكهرباء»: درس ثلاثي الأبعاد يتتبّع القدرة من محطة التوليد إلى أنوار الشارع.",
       },
     },
     {
       title: { en: "Follow the path", ar: "متابعة المسار" },
       body: {
-        en: "Lessons 2 to 4 teach dispatching crews, earthing, permits to work, and returning to the normal arrangement; the labs and exhibits between them explain why each step is done that way.",
-        ar: "الدروس 2 إلى 4 تعلّم إرسال الفرق، والتأريض، وتصاريح العمل، والعودة إلى الوضع الطبيعي؛ والمختبرات والمعروضات بينها تشرح لماذا تُنفَّذ كل خطوة هكذا.",
+        en: "The path then offers one step at a time: lessons, labs, exhibits, and the shifts in the control room where you find a fault, isolate it and restore supply.",
+        ar: "بعدها يعرض المسار خطوة في كل مرة: دروسًا ومختبرات ومعروضات، ومناوبات في غرفة التحكم يُحدَّد فيها العطل ثم يُعزل ثم تعود التغذية.",
       },
     },
     {
