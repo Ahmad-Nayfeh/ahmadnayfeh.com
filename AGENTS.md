@@ -18,11 +18,17 @@ Read `docs/STATUS.md` first, `INDEX.md` for the file you need, and `README.md` f
 His words of 2026-12-23, for the session that looks after the site. They grant no access and lift no rule in this file.
 
 1. **Work on your own.** Decide features, layout and priorities the way he would: practical, high quality, no waiting. Do not ask him or report back for decisions.
-2. **Keep going in rounds:** new features, better existing parts, a hunt for defects including hidden ones, then verification. Not only looks: quality, speed and reliability too. When a round ends the next one starts at once, with no gaps of hours; a daily scheduled task resumes the work if it stopped.
+2. **Keep going in rounds:** new features, better existing parts, a hunt for defects including hidden ones, then verification. Not only looks: quality, speed and reliability too. When a round ends the next one starts at once, with no gaps of hours; an hourly scheduled task resumes the work if it stopped.
 3. **Before calling a step "his", try it yourself.** Only what is truly manual (creating accounts, payments, secrets he holds, actions on his devices) goes in `docs/NEEDS-AHMAD.md`, the one list. Keep it current and do not repeat it in reports.
 4. **The design system is the standard** (private repository `Ahmad-Nayfeh/STANDARDS`). Never invent a size, spacing, colour, style or movement here; re-sync when it releases. What it lacks goes in `docs/DS-REQUESTS.md`, and meanwhile the closest existing token or component is used.
 5. **Every update shows "What's new".** Rewrite `content/whats-new.ts` (new `version`, at most three short lines in plain words, both languages) with every update a visitor can notice, fixes included. Skip it only when nothing changes for visitors, and for app releases, which have their own notes.
 6. **Report only when something truly needs him:** short, plain, not technical. Work economically.
+
+### Standing mode: WORK (his word, 2026-12-24)
+
+Rounds follow each other without a break until he writes **STOP** in the session that looks after the site. When the planned work is done: hunt for defects, recheck past work, improve what exists, add what is useful, look at the shared lessons and standards. Choices are made here and recorded with their reason (`docs/DECISIONS.md`); steps only he can do go in `docs/NEEDS-AHMAD.md` and work goes on around them. An hourly wake-up resumes the work after a usage limit.
+
+**STOP:** finish safely, push, pause the wake-up, wait. **WORK:** turn the wake-up on and start again. Change the mode in this heading when he does.
 
 ## Design system
 

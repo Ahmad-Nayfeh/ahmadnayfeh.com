@@ -42,6 +42,9 @@ jobs:
 
       - run: pnpm build
 
+      # A page opened a few minutes before this publish still finds its styles and scripts.
+      - run: node scripts/keep-old-files.mjs
+
       # Android reads this file to open Reading Marathon invite links in the app.
       # It lives in a dot-folder, so make sure it reached the output.
       - name: Check required files

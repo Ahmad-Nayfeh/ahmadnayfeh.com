@@ -10,3 +10,4 @@ What a later session might otherwise undo. A record is not edited; a new one rep
 - **D-006 (2026-12): text that cannot be read as MDX is shown as Markdown.** One bad character from the writing form must not stop the whole site.
 - **D-007 (2026-12): a writing keeps its own direction on its own page; in cards and lists it starts at the page's edge** (`components/Words.tsx`).
 - **D-008 (2026-12): visitor numbers, if any, are anonymous totals.** No cookies, no identity, no addresses.
+- **D-009 (2026-12): each publish keeps the hashed files of the last seven days** (`scripts/keep-old-files.mjs`). Several apps publish here many times a day, and a page fetched before a publish would otherwise lose its design and buttons.
