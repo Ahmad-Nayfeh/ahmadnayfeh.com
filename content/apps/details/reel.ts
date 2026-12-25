@@ -95,10 +95,10 @@ export const detail: AppDetail = {
       },
     },
     {
-      title: { en: "Subtitle delay", ar: "تأخير الترجمة" },
+      title: { en: "Subtitle and sound delay", ar: "تأخير الترجمة والصوت" },
       body: {
-        en: "Adjust the timing of a loaded subtitle file from −10 to +10 seconds until it matches the speech. Subtitles built into the video can only be shown later, by up to 10 seconds.",
-        ar: "ضبط توقيت ملف الترجمة المحمَّل من −10 إلى +10 ثوانٍ حتى يتطابق مع الكلام. أما الترجمة المدمجة في الفيديو فيمكن تأخيرها فقط، حتى 10 ثوانٍ.",
+        en: "Adjust the timing of a loaded subtitle file from −10 to +10 seconds until it matches the speech. Subtitles built into the video can only be shown later, by up to 10 seconds. The sound can also be moved, by up to 5 seconds either way, when it does not match the lips.",
+        ar: "ضبط توقيت ملف الترجمة المحمَّل من −10 إلى +10 ثوانٍ حتى يتطابق مع الكلام. أما الترجمة المدمجة في الفيديو فيمكن تأخيرها فقط، حتى 10 ثوانٍ. ويمكن أيضًا تأخير الصوت أو تقديمه حتى 5 ثوانٍ عندما لا يتطابق مع حركة الشفاه.",
       },
     },
     {
