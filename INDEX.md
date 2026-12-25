@@ -25,6 +25,7 @@
 | `components/demos/BearingDemo.tsx`, `lib/cnn.ts` | The experiment on the page of the bearing project: the trained network in the browser, and noise to mislead it. `model.bin` (weights as int8, batch normalisation folded in) and `signals.bin` (one test window per class) are in `public/images/projects/ai-bearing-diagnosis/` |
 | `components/demos/FrequencyDemo.tsx`, `lib/fft.ts` | The experiment on the page of the Frequency Decomposition Explorer: a picture taken apart by frequency, in the browser |
 | `components/demos/FiltersDemo.tsx`, `lib/filters.ts` | The experiment on the page of DIP-Lib: noise, a filter and the edges left, with the numbers of the Python library (`tests/filters-cases.json`, made by `notebook-code/project-checks/dip_filters.py`) |
+| `components/demos/WindDemo.tsx`, `lib/wind.ts` | The experiment on the page of the wind project: forecasts made 1 to 24 hours before, on the real test hours (`notebook-code/project-checks/wind_forecasts.py` writes them) |
 | `components/demos/picture.tsx` | What the two picture experiments share: reading, drawing, the visitor's own picture |
 | `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |
 | `scripts/check-admin.mjs` | The owner's panel in a real browser against a stand-in for GitHub: who is let in, every write, accessibility (daily) |

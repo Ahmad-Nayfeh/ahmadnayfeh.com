@@ -58,7 +58,7 @@ Accurate wind power forecasting is critical for grid stability and energy planni
 MAE, RMSE and SDE are in kW; MAPE is in percent.
 
 - **The direct LSTM beats the two-stage pipeline on every metric.** Its RMSE is about half.
-- **It does not beat the simplest forecast.** "The next hour will be like this one" does slightly better on the same 1,290 test hours, with nothing to train (last row, added in December 2026; [script](https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com/tree/main/notebook-code/project-checks)). One hour ahead, wind power changes little, so R² = 0.93 sounds better than it is. A model like this proves itself further ahead, at 6 or 24 hours, or with a weather forecast as input.
+- **It does not beat the simplest forecast.** "The next hour will be like this one" does slightly better on the same 1,290 test hours, with nothing to train (last row, added in December 2026; [script](https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com/tree/main/notebook-code/project-checks)). One hour ahead, wind power changes little, so R² = 0.93 sounds better than it is. A model like this proves itself further ahead, at 6 or 24 hours, or with a weather forecast as input. There the simple rule is weak: on the same hours its RMSE grows to 928 kW at 6 hours and 1,665 kW at 24, worse than always saying the average (1,385 kW).
 - **Errors compound in the two-stage pipeline.** The Random Forest was trained on real weather features but receives the LSTM's predicted ones, so the LSTM's errors pass straight into the power estimate.
 - **MAPE is not a fair metric here.** A turbine often produces close to zero power, and dividing by near-zero values inflates the percentage error (288% even for the better model). MAE and RMSE are the numbers to trust.
 

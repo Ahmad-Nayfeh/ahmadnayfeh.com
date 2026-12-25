@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import BearingDemo from "@/components/demos/BearingDemo"
 import FiltersDemo from "@/components/demos/FiltersDemo"
 import FrequencyDemo from "@/components/demos/FrequencyDemo"
+import WindDemo from "@/components/demos/WindDemo"
 import PageHeader from "@/components/PageHeader"
 import SectionTitle from "@/components/SectionTitle"
 import ProjectRow from "@/components/ProjectRow"
@@ -109,6 +110,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
 
         {slug === "ai-bearing-diagnosis" && <BearingDemo locale={locale} />}
         {slug === "digital-image-processing-lib" && <FiltersDemo locale={locale} />}
+        {slug === "wind-power-forecasting" && <WindDemo locale={locale} />}
         {slug === "frequency-decomposition-explorer" && <FrequencyDemo locale={locale} />}
 
         {hasCover && (
