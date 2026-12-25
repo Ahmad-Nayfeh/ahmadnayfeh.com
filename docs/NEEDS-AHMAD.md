@@ -13,3 +13,4 @@ Before adding one, check that it really cannot be done from a session.
 | 6 | Optional: a personal photo for the About page | |
 | 7 | Open the bearing project's video in a private window: `https://youtu.be/F31jicRn_A8` | YouTube refuses to describe it to us; it may be private, or only not allowed inside other pages |
 | 8 | Say yes or no: merge the README corrections of `MRI-Tumor-Segmentation` and `WindPowerForecasting-LSTM-RF` (branch `claude/epic-feynman-hu09zj` in each) | The measured results they state are yours; the site already says the corrected ones |
+| 9 | Say yes or no: merge the two-line fix in `Frequency-Decomposition-Explorer` (same branch name) | Merging changes the app that is online. Without it a signal comes back at half its height. After the merge, take the sentence "not yet in the app online" out of the project's page |

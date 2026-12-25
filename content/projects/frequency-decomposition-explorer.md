@@ -4,56 +4,49 @@ slug: "frequency-decomposition-explorer"
 date: "2025-04-29"
 coverImage: "/images/projects/frequency-decomposition-explorer.webp"
 tags: ["Signal Processing", "Image Processing"]
-excerpt: "An interactive Streamlit app to visualize, isolate, and reconstruct 1D or 2D signals based on their frequency bands using FFT and IFFT."
+excerpt: "A Streamlit app that splits a signal or a picture into frequency bands and builds it again from the bands you keep, with the numbers of what is lost."
 category: "Lab"
 githubLink: "https://github.com/Ahmad-Nayfeh/Frequency-Decomposition-Explorer"
 liveDemoUrl: "https://frequency-decomposition-explorer-nahmad.streamlit.app/"
 featured: false
-result: "Interactive app for FFT band filtering of signals and images"
+result: "A tenth of the FFT coefficients keeps a picture at about 40 dB"
 ---
 
 # Frequency Decomposition Explorer
 
-## Overview
+> Which frequencies make the shapes in a picture, which make the edges, and how many can go before anyone notices?
 
-This interactive Streamlit application enables real-time exploration of frequency components in both 1D signals and 2D images using Fast Fourier Transform (FFT). Users can upload data, define custom frequency bands, isolate specific frequency content, and reconstruct the signal/image using only selected components. The tool is designed for educational analysis, research prototyping, and visual intuition building.
+## How it works
 
-## Motivation
+Upload a picture or a signal (`.npy`) and choose the frequency bands: eight are ready, and more can be added. The app takes the Fourier transform (FFT), shows the spectrum, and draws what each band holds on its own. Then tick the bands to keep: it builds the picture or signal again from those, next to the original, with the difference between them and the share of coefficients kept.
 
-Frequency decomposition is fundamental in signal processing, but rarely visualized interactively. This project addresses that gap by combining FFT analysis with user-controllable reconstruction, making it easier to understand how low, mid, and high frequency components shape raw signals and images. It also simulates the effect of frequency-based compression and denoising.
+In a picture a band is a ring around the centre of the spectrum: slow changes near the centre, fine detail far from it.
 
-## Technical Approach
+## Results
 
-- **Frontend**: Built with `Streamlit` for easy deployment and interactive UI
-- **FFT Core**: Uses NumPy's `fft`, `fft2`, and corresponding inverse transforms
-- **Modular System**:
-  - `frequency_analyzer.py`: FFT computation, band masking, filtering
-  - `main.py`: Streamlit app logic and session-based UI
-  - `plotter.py`: Matplotlib-based visualizations (time domain, spectrum, difference)
-- **Features**:
-  - 1D and 2D data support (`.npy`, `.png`, `.jpg`, etc.)
-  - Customizable frequency bands (up to 8 by default)
-  - Selective reconstruction using user-selected bands
-  - Band-wise visualizations + difference map
-  - Compression-like metrics: % of FFT coefficients retained
+What is left when only the lowest frequencies are kept, on the app's two sample pictures:
 
-## Key Features / Contributions
+| Kept | Picture 1 | Picture 2 |
+|---|---|---|
+| 50% | 51.1 dB | 48.3 dB |
+| 10% | 39.9 dB | 41.9 dB |
+| 5% | 37.0 dB | 40.2 dB |
+| 1% | 31.0 dB | 36.7 dB |
 
-- Real-time frequency band control with checkboxes and sliders
-- FFT-based masking and band separation using radial or linear filtering
-- Side-by-side comparison of original vs. reconstructed signals/images
-- Difference plot to visualize removed frequency content
-- Easily extendable architecture (ideal for applying to denoising or compression pipelines)
+PSNR in dB: higher is closer to the original. (Measured with the app's own functions in December 2026; [script](https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com/tree/main/notebook-code/project-checks).)
 
-## Results & Findings
+## What the numbers actually say
 
-- Demonstrated clear trade-offs between frequency selection and signal fidelity
-- Achieved meaningful data reduction (up to ~90% coefficient removal) with visually minimal distortion in low-pass reconstructions
-- Exposed noise and sharp edge contributions by isolating high-frequency bands
+- **A tenth is nearly enough.** About 40 dB is hard to tell from the original by eye. The two pictures are large, about 3,500 and 3,000 pixels wide, which helps: a small picture has less to spare.
+- **The slowest waves carry the most.** The lowest 0.008% of the coefficients hold 62% of the contrast of one picture and 81% of the other.
+- **The eight ready bands leave exactly those out.** They start at 0.005, so with every band ticked the average brightness and the broad shapes are still missing. A band from 0 to 0.005 brings them back.
+- **A fault with signals, found later.** For a one-dimensional signal the app keeps only half of the spectrum, so the result comes back at half its height, even with all frequencies kept. Pictures are not affected. The correction is written and tested, and not yet in the app online.
+- **Fewer coefficients is not a smaller file.** Real compression, such as JPEG, also rounds and packs the numbers. This app shows only the first step.
 
+## Next
 
-![The sample photo used in the app: a red fox on a road](/images/projects/frequency-decomposition-explorer/demo1.webp)
+Bands that start at zero, and wavelets, which also say where in the picture a frequency occurs.
 
-## Reflection
+## Built with
 
-This project sharpened my understanding of frequency-domain transformations and practical filtering techniques. It also allowed me to apply signal theory in a hands-on way, combining interactive UI design with numerical algorithms. Going forward, I plan to extend it to support wavelet transforms and integrate benchmark datasets (like ECG signals, DICOM images) for more real-world testing.
+Python, NumPy for the transforms, Matplotlib for the plots, Pillow for the pictures, Streamlit for the interface.
