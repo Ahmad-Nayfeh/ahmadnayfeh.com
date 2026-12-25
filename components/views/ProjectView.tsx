@@ -134,8 +134,9 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
 
         {hasCover && (
           <div className="media mt-8 aspect-[16/9] rounded-card">
+            {/* 70vw: a dense phone takes the 960 copy (30 KB) and not the full one (up to 240 KB). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.coverImage} srcSet={`${smallCover(project.coverImage)} 960w, ${project.coverImage} 1536w`} sizes="(max-width: 1152px) 100vw, 1152px" alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={project.coverImage} srcSet={`${smallCover(project.coverImage)} 960w, ${project.coverImage} 1536w`} sizes="(max-width: 599px) 70vw, (max-width: 1152px) 100vw, 1152px" alt="" {...(Demo ? { loading: "lazy" as const } : { fetchPriority: "high" as const })} className="absolute inset-0 h-full w-full object-cover" />
           </div>
         )}
 

@@ -94,12 +94,13 @@ export function FlagshipRow({ app, locale, first = false }: { app: AppEntry; loc
   return (
     <div className="card mb-3 grid grid-cols-1 md:grid-cols-2">
       <div className="media aspect-[1200/630] md:order-last md:aspect-auto md:min-h-80">
-        {/* The first picture a phone shows: a small copy for it, half the weight or less. */}
+        {/* The first picture a phone shows: a small copy for it, half the weight or less. A phone with a dense screen
+            would ask for the large one; told 59vw it takes the small one, which still has two dots for each point. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={app.thumb}
           srcSet={`${app.thumb!.replace(".webp", "-small.webp")} 768w, ${app.thumb} 1200w`}
-          sizes="(max-width: 840px) 100vw, 576px"
+          sizes="(max-width: 599px) 59vw, (max-width: 840px) 100vw, 576px"
           alt=""
           loading={first ? "eager" : "lazy"}
           fetchPriority={first ? "high" : undefined}
