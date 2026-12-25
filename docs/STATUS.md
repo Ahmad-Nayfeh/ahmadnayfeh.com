@@ -22,6 +22,8 @@ Updated 2026-12-25. The hand-over between sessions. Rewrite it, do not append. H
 - A page translated by the browser: every button on all 50 pages pressed with the text replaced, plus links and Back. No fault, so no global guard (voxa-014).
 - The first button of every app and project page is in view on a 360 x 640 screen; on the English Aljazari page it is cut by 30 px there, and whole on anything taller.
 - Speed on a slow phone (4G at 1.6 Mbps, processor four times slower), live: text after 1.1-1.5 s on eleven pages. Arabic pages can still jump once when the web font replaces the phone's own: buttons may wrap to another line. Loading the 500 weight early was measured and did not help.
+- Keyboard alone (2026-12-25, nine pages, phone and desktop width): every control is reached, has a visible ring and is not hidden behind the header; the menu and the search close with Escape. Text at 200% and a phone on its side (all 48 pages): nothing cut or outside.
+- `std-check` E-45: the four quiet catches are meant (sign-out help of the browser, the note about the last publish, the page without storage, a lost answer that is asked again).
 - Titles, descriptions, sitemap, language pairs and structured data of all 48 listed pages: no fault. Three article titles are a little longer than a search result shows (70 to 72 letters); they are the owner's titles.
 - The project lines in the CV and on the home page still hold after the corrections of the project pages.
 
