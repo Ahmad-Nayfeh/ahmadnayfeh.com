@@ -42,5 +42,58 @@
       "name": "تفريغ مباشر",
       "url": "./#/live"
     }
+  ],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "audio/*",
+            "video/*",
+            "image/*",
+            "application/pdf",
+            "application/zip",
+            ".opus",
+            ".ogg",
+            ".m4a",
+            ".zip",
+            ".pdf"
+          ]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "audio/*": [
+          ".mp3",
+          ".m4a",
+          ".wav",
+          ".ogg",
+          ".opus",
+          ".oga",
+          ".aac",
+          ".amr",
+          ".flac",
+          ".wma"
+        ],
+        "video/*": [
+          ".mp4",
+          ".mkv",
+          ".mov",
+          ".webm",
+          ".3gp"
+        ]
+      }
+    }
   ]
 }

@@ -1,0 +1,1 @@
+function e(e){let t=e[0]===255&&e[1]===254?`utf-16le`:e[0]===254&&e[1]===255?`utf-16be`:``;if(t)return new TextDecoder(t).decode(e);try{return new TextDecoder(`utf-8`,{fatal:!0}).decode(e)}catch{return new TextDecoder(`windows-1256`).decode(e)}}var t=async t=>e(new Uint8Array(await t.arrayBuffer()));export{t};
