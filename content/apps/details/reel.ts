@@ -122,6 +122,13 @@ export const detail: AppDetail = {
         ar: "صفحة للصوتيات مرتّبة بالمجلدات، مع أزرار في الإشعار والسماعة، وتشغيل عشوائي (ولمجلد كامل أيضًا) وتكرار وسرعة من 0.25× إلى 4×. ويمكن إضافة مقاطع أو مجلد كامل بعد المقطع الحالي، أو إزالة أي مقطع من القائمة. ويُغلق المشغّل الصغير بسحبه إلى الجانب. والدروس والمقاطع الطويلة تكمل من موضع التوقّف، ويظهر في القائمة ما بقي من كل منها، ويمكن تعليمها كمسموعة. وآخر مقطع ينتظر في صفحة الموسيقى ليكمل بضغطة واحدة. وأداة على الشاشة الرئيسية للتشغيل والإيقاف والتنقل دون فتح التطبيق، وزران للرجوع والتقديم 10 ثوانٍ في المقاطع الطويلة.",
       },
     },
+    {
+      title: { en: "Films from your computer at home", ar: "أفلام من كمبيوتر المنزل" },
+      body: {
+        en: "Play films and songs from a shared folder on a computer or a disk at home, without copying them. Reel finds the computers on your Wi-Fi, and picks up the subtitle that lies beside the film.",
+        ar: "تشغيل الأفلام والأغاني من مجلد مشترك على كمبيوتر أو قرص في المنزل، بلا نسخ. يعثر Reel على الأجهزة في شبكة الواي فاي، ويلتقط الترجمة الموجودة بجانب الفيلم.",
+      },
+    },
   ],
   screenshots: [
     {
@@ -231,8 +238,8 @@ export const detail: AppDetail = {
     {
       q: { en: "What does it do with my videos and data?", ar: "ماذا يحدث لمقاطعي وبياناتي؟" },
       a: {
-        en: "They stay on your phone: the app sends no data about you or your phone. It uses the internet for two things only: to play a link you open yourself, and to check ahmadnayfeh.com for a new version (at most once a day, and when you tap \"Check for updates\").",
-        ar: "تبقى على الجوال: لا يرسل التطبيق أي بيانات عن المستخدم أو هاتفه. يستخدم الإنترنت لأمرين فقط: تشغيل رابط يفتحه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد (مرة واحدة في اليوم على الأكثر، وعند الضغط على «التحقق من التحديثات»).",
+        en: "They stay on your phone: the app sends no data about you or your phone. It uses the network for three things only: to play a link you open yourself, to play from a computer at home that you added, and to check ahmadnayfeh.com for a new version (at most once a day, and when you tap \"Check for updates\").",
+        ar: "تبقى على الجوال: لا يرسل التطبيق أي بيانات عن المستخدم أو هاتفه. يستخدم الشبكة لثلاثة أمور فقط: تشغيل رابط يفتحه المستخدم، والتشغيل من كمبيوتر في المنزل أضافه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد (مرة واحدة في اليوم على الأكثر، وعند الضغط على «التحقق من التحديثات»).",
       },
     },
     {
