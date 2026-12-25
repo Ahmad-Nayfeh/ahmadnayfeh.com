@@ -66,21 +66,21 @@ MAE, RMSE and SDE are in kW; MAPE is in percent.
 
 **Direct LSTM**
 
-![Direct LSTM Learning](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp)
+![Loss of the direct LSTM over 24 epochs: it falls fast, then stays flat; the lowest validation loss is 0.0101 at epoch 14](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp)
 
 **Indirect LSTM**
 
-![Indirect LSTM Learning](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp)
+![Loss of the feature LSTM over 32 epochs: it falls fast, then stays flat; the lowest validation loss is 0.0070 at epoch 22](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp)
 
 ### Output Examples: Actual vs Predicted (Test Set)
 
 **Direct LSTM**
 
-![Direct Actual vs Predicted](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp)
+![Hourly power from November 2018 to the end of December, measured and forecast by the direct LSTM: the two lines stay close](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp)
 
 **Indirect RF**
 
-![RF Actual vs Predicted](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp)
+![The same hours forecast by the two-stage pipeline: it follows the rises and falls, but misses the height much more often](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp)
 
 ## Next
 

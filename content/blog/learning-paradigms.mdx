@@ -568,7 +568,7 @@ This bar chart compares the performance of a purely supervised model (trained on
 
 Here we see test examples with predictions from both models. Green indicates correct predictions, while red indicates errors. On these fifteen the two models agree every time, and both miss the same two: a 6 read as 4 and a 7 read as 1. The difference between them only shows over the whole test set.
 
-![Test accuracy against the share of labels: semi-supervised is ahead below 50% and both meet at about 0.93 with all labels](/images/blog/learning_paradigms/learning_curves.webp)
+![Test accuracy against the share of labels: semi-supervised is ahead up to 50% and both meet at about 0.93 with all labels](/images/blog/learning_paradigms/learning_curves.webp)
 
 This learning curve shows how performance scales with the proportion of labeled data. The semi-supervised approach (green) consistently outperforms the supervised-only approach (blue) when labeled data is limited. As the proportion of labeled data increases, the gap narrows until they converge when all data is labeled. This illustrates a key advantage of semi-supervised learning: getting better performance when labels are scarce.
 

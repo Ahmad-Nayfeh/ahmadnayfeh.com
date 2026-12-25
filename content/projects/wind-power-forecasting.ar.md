@@ -67,21 +67,21 @@ result: "نموذج LSTM المباشر: RMSE يساوي 375 kW، مقابل 720
 
 **LSTM المباشر**
 
-![منحنيات تعلّم LSTM المباشر](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp)
+![خسارة نموذج LSTM المباشر خلال 24 دورة: تهبط سريعًا ثم تستقر، وأدنى خسارة تحقق 0.0101 عند الدورة 14](/images/projects/wind-power-forecasting/lstm_direct_learning_curves.webp)
 
 **LSTM غير المباشر**
 
-![منحنيات تعلّم LSTM غير المباشر](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp)
+![خسارة نموذج LSTM للخصائص خلال 32 دورة: تهبط سريعًا ثم تستقر، وأدنى خسارة تحقق 0.0070 عند الدورة 22](/images/projects/wind-power-forecasting/lstm_indirect_learning_curves.webp)
 
 ### أمثلة على المخرجات: الفعلي مقابل المتنبأ به (مجموعة الاختبار)
 
 **LSTM المباشر**
 
-![المباشر: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp)
+![القدرة في كل ساعة من نوفمبر 2018 حتى نهاية ديسمبر، المقيسة وما تنبأ به LSTM المباشر: الخطان متقاربان](/images/projects/wind-power-forecasting/lstm_direct_actual_vs_predicted_test.webp)
 
 **RF غير المباشر**
 
-![RF: الفعلي مقابل المتنبأ به](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp)
+![الساعات نفسها كما تنبأ بها المسار ذو المرحلتين: يتبع الصعود والهبوط، لكنه يخطئ المقدار أكثر بكثير](/images/projects/wind-power-forecasting/rf_indirect_actual_vs_predicted_test.webp)
 
 ## الخطوات التالية
 

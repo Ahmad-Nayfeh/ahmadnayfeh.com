@@ -46,7 +46,7 @@ result: "Pretrained-encoder U-Net: 0.963 test Dice (slice-level split)"
 
 Dice scores. "Project" is the test set as the project scored it. "Recheck" is five sample slices scored correctly in December 2026. **The two lower project scores are wrong,** as explained below.
 
-![Training loss per model](/images/projects/mri-tumor-segmentation/loss_plot.webp)
+![Training loss of the three models over 100 epochs: all end at about 1.47; ResNetUNet gets there first and TransUNet last](/images/projects/mri-tumor-segmentation/loss_plot.webp)
 
 ## What the numbers actually say
 
