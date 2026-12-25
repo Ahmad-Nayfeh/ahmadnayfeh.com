@@ -72,6 +72,8 @@ async function call(key: string, path: string, init: { method?: string; body?: u
       ...(init.body ? { "Content-Type": "application/json" } : {}),
     },
     body: init.body ? JSON.stringify(init.body) : undefined,
+  }).catch(() => {
+    throw new GitHubError(0, "no answer")
   })
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new GitHubError(res.status, typeof data?.message === "string" ? data.message : "")
@@ -186,12 +188,15 @@ export async function lastPublish(): Promise<LastPublish | null> {
 /** A plain Arabic sentence for a failed call. */
 export function explain(e: unknown): string {
   if (e instanceof GitHubError) {
+    if (e.status === 0) return "تعذّر الاتصال بـ GitHub. يلزم اتصال بالإنترنت، ثم إعادة المحاولة."
     if (e.status === 401) return "لم يقبل GitHub المفتاح. إمّا أنه غير صحيح أو أن مدته انتهت. الحل إنشاء مفتاح جديد ولصقه."
     if (e.status === 403 && e.message === "read-only") return "هذا المفتاح يقرأ المستودع ولا يستطيع الكتابة فيه. يجب أن تكون صلاحية Contents هي Read and write."
     if (e.status === 403) return "رفض GitHub الطلب. قد لا يملك المفتاح صلاحية الكتابة، أو كثرت الطلبات وتلزم إعادة المحاولة بعد دقائق."
     if (e.status === 404) return "لم يجد GitHub المطلوب. يجب أن يكون المفتاح منشأً للمستودع ahmadnayfeh.com."
     if (e.message === "broken settings") return "ملف الإعدادات على GitHub تالف، فلم يُقرأ ولم يُحفظ شيء حتى لا يظهر المخفي. الحل إرجاع نسخته السابقة من سجل الملف content/site-settings.json."
+    if (e.status === 429) return "كثرت الطلبات على GitHub. تلزم إعادة المحاولة بعد دقائق."
+    if (e.status >= 500) return "العطل عند GitHub نفسه، وليس في الاتصال ولا في المفتاح. تلزم إعادة المحاولة بعد دقائق."
     return `تعذّر إتمام الطلب (رمز GitHub ${e.status}).`
   }
-  return "تعذّر الاتصال بـ GitHub. يلزم اتصال بالإنترنت، ثم إعادة المحاولة."
+  return "حدث خطأ في اللوحة نفسها، وليس في الاتصال. الحل إعادة تحميل الصفحة."
 }

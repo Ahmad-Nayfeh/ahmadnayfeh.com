@@ -24,6 +24,7 @@
 | `tests/` | `pnpm test`: the writing form's files, the admin page's saves, the search, the settings file, the covers, no commands in Arabic texts. `pnpm check` runs them with every other check |
 | `components/demos/BearingDemo.tsx`, `lib/cnn.ts` | The experiment on the page of the bearing project: the trained network in the browser, and noise to mislead it. `model.bin` (weights as int8, batch normalisation folded in) and `signals.bin` (one test window per class) are in `public/images/projects/ai-bearing-diagnosis/` |
 | `components/demos/FrequencyDemo.tsx`, `lib/fft.ts` | The experiment on the page of the Frequency Decomposition Explorer: a picture taken apart by frequency, in the browser |
+| `tests/tokens.test.ts` | Fails when a design token is used that does not exist |
 | `lib/pairs.ts` | Which notebook entry and project are on the same subject; add a line with a new one |
 | `lib/demos.ts` | Which projects have an experiment on their page: the sign in the list, the button and the search words follow from it |
 | `components/demos/FiltersDemo.tsx`, `lib/filters.ts` | The experiment on the page of DIP-Lib: noise, a filter and the edges left, with the numbers of the Python library (`tests/filters-cases.json`, made by `notebook-code/project-checks/dip_filters.py`) |
