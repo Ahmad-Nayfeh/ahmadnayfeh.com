@@ -27,7 +27,7 @@ export const detail: AppDetail = {
       kind: "apk",
       primary: true,
       version: "1.21.0",
-      size: "9.0 MB",
+      size: "6.5 MB",
       note: { en: "Android 8 or newer. Works offline. Since version 1.6.0 the app is signed with a new key: if you have version 1.5.1 or older, export your progress in Settings, uninstall the old app, install the new one, then import.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت. منذ الإصدار 1.6.0 صار التطبيق موقَّعًا بمفتاح جديد: من لديه الإصدار 1.5.1 أو أقدم يلزمه تصدير التقدّم من الإعدادات، وحذف التطبيق القديم، ثم تثبيت الإصدار الجديد واستيراد التقدّم." },
     },
     {
