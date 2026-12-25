@@ -31,7 +31,14 @@ A course project for **CHE 567 (AI in Chemical Engineering)** at KFUPM. Full cod
 
 ## Results
 
-![All student runs](/images/projects/distill-ssl/all-runs.webp)
+| Model | Top-1 | Weights | Work per picture |
+|---|---|---|---|
+| Teacher, ResNet-18 | 57.9% to 64.4% | 11.2 million | 333 million multiplications |
+| Student, MobileNetV3-Small | 47.1% alone, 53.7% at best | 1.5 million | 11 million multiplications |
+
+The student has a seventh of the weights and does a thirtieth of the work, which is what makes it interesting for a small device. (Counted from the project's models in December 2026; [script](https://github.com/Ahmad-Nayfeh/ahmadnayfeh.com/tree/main/notebook-code/project-checks).)
+
+![Top-1 accuracy of all 22 trained classifiers in order: the student alone near the bottom at 47.1, the distilled students between 47.1 and 53.7, the four teachers at the top from 57.9 to 64.4](/images/projects/distill-ssl/all-runs.webp)
 
 - The student trained alone reached **47.1%** top-1 accuracy.
 - The best distilled student (progressive, SimCLR → DINO → BYOL) reached **53.7%**, a gain of 6.6 points.

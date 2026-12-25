@@ -3,8 +3,12 @@ import { appDetails } from "@/content/apps/details"
 import { searchWords } from "@/content/search-words"
 import { siteConfig } from "@/config/site"
 import { getAllPosts, getAllProjects } from "@/lib/content"
+import { hasDemo } from "@/lib/demos"
 import { localePath, locales, t, type Locale } from "@/i18n"
 import type { SearchEntry } from "@/lib/search"
+
+/** What people type when they look for something to try. */
+const DEMO_WORDS = "try demo experiment interactive تجربة تجريب تفاعلي تفاعلية"
 
 /** /search/en.json and /search/ar.json: what the site search reads. Hidden items are never in it. */
 export const dynamic = "force-static"
@@ -33,7 +37,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
       more: [a.name[other], a.slug, a.kind[locale], searchWords[a.slug]].join(" "),
       lines: said(a.slug, locale),
     })),
-    ...projects.map((p) => ({ href: localePath(locale, `/projects/${p.slug}/`), kind: d.nav.projects, title: p.title, text: p.excerpt, more: [...p.tags, searchWords[p.slug]].join(" "), lang: (p.lang === "ar" ? "ar" : "en") as Locale })),
+    ...projects.map((p) => ({ href: localePath(locale, `/projects/${p.slug}/`), kind: d.nav.projects, title: p.title, text: p.excerpt, more: [...p.tags, searchWords[p.slug], hasDemo(p.slug) ? DEMO_WORDS : ""].join(" "), lang: (p.lang === "ar" ? "ar" : "en") as Locale })),
     ...posts.map((p) => ({ href: localePath(locale, `/notebook/${p.slug}/`), kind: d.nav.notebook, title: p.title, text: p.excerpt, more: [...p.tags, searchWords[p.slug]].join(" "), lang: p.lang })),
     { href: localePath(locale, "/about/"), kind: siteConfig.contact.email, title: d.nav.about, more: searchWords.about },
     { href: siteConfig.resume, kind: "PDF", title: d.cv, more: searchWords.cv },

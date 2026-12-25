@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import BearingDemo from "@/components/demos/BearingDemo"
 import FiltersDemo from "@/components/demos/FiltersDemo"
 import FrequencyDemo from "@/components/demos/FrequencyDemo"
@@ -13,6 +13,14 @@ import { getProjectBySlug, getAllProjects } from "@/lib/content"
 import { hasLink, splitTitle } from "@/components/projects/projectName"
 import { tierOf } from "@/config/site"
 import { localePath, t, type Locale } from "@/i18n"
+import { hasDemo, type DemoSlug } from "@/lib/demos"
+
+const demos: Record<DemoSlug, React.ComponentType<{ locale: Locale }>> = {
+  "ai-bearing-diagnosis": BearingDemo,
+  "digital-image-processing-lib": FiltersDemo,
+  "wind-power-forecasting": WindDemo,
+  "frequency-decomposition-explorer": FrequencyDemo,
+}
 
 /** Project write-ups start with their own "# Title"; the page header already shows it. */
 function stripLeadingH1(md: string) {
@@ -47,6 +55,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
 
   const contentDir = lang === "ar" ? "rtl" : "ltr"
   const demo = hasLink(project.liveDemoUrl)
+  const Demo = hasDemo(slug) ? demos[slug] : null
 
   return (
     <>
@@ -66,13 +75,18 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
         }
       >
         <div className="flex flex-wrap gap-3">
+          {Demo && (
+            <a href="#try" className="btn btn-primary needs-js">
+              {d.projectsPage.tryHere} <ArrowDown size={16} aria-hidden />
+            </a>
+          )}
           {demo && (
-            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className={`btn ${Demo ? "btn-secondary" : "btn-primary"}`}>
               {project.linkLabel ?? d.projectsPage.live} <ArrowUpRight size={16} aria-hidden className="rtl:-scale-x-100" />
             </a>
           )}
           {hasLink(project.githubLink) && (
-            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className={`btn ${demo ? "btn-secondary" : "btn-primary"}`}>
+            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className={`btn ${demo || Demo ? "btn-secondary" : "btn-primary"}`}>
               <Github size={16} aria-hidden /> {d.projectsPage.source}
             </a>
           )}
@@ -108,10 +122,11 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
           )}
         </div>
 
-        {slug === "ai-bearing-diagnosis" && <BearingDemo locale={locale} />}
-        {slug === "digital-image-processing-lib" && <FiltersDemo locale={locale} />}
-        {slug === "wind-power-forecasting" && <WindDemo locale={locale} />}
-        {slug === "frequency-decomposition-explorer" && <FrequencyDemo locale={locale} />}
+        {Demo && (
+          <div id="try">
+            <Demo locale={locale} />
+          </div>
+        )}
 
         {hasCover && (
           <div className="media mt-8 aspect-[16/9] rounded-card">

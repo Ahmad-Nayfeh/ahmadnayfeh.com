@@ -1,10 +1,12 @@
 import Image from "next/image"
+import { MousePointerClick } from "lucide-react"
 import Words from "@/components/Words"
 import type { Project } from "@/types"
 import { splitTitle } from "@/components/projects/projectName"
 import { smallCover } from "@/lib/covers"
 import { cn } from "@/lib/utils"
-import { localePath, type Locale } from "@/i18n"
+import { hasDemo } from "@/lib/demos"
+import { localePath, t, type Locale } from "@/i18n"
 
 /**
  * One project as a row that is a link: the field, the name and a line of text. The projects page
@@ -28,6 +30,11 @@ export default function ProjectRow({ project, locale, showExcerpt = false }: { p
         {showExcerpt && project.excerpt && <Words as="p" lang={lang} className="mt-2 line-clamp-3 max-w-3xl text-ds-body text-ds-fg-secondary">{project.excerpt}</Words>}
         {showExcerpt && project.result && <Words as="p" lang={lang} className="mt-3 max-w-3xl text-ds-body font-medium">{project.result}</Words>}
         <span className="mt-4 flex flex-wrap gap-2">
+          {hasDemo(project.slug) && (
+            <span className="chip needs-js">
+              <MousePointerClick size={16} aria-hidden /> {t(locale).projectsPage.tryable}
+            </span>
+          )}
           {project.tags.slice(0, 3).map((tag) => (
             <bdi key={tag} className="chip">
               {tag}
