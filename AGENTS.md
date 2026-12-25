@@ -24,9 +24,11 @@ His words of 2026-12-23, for the session that looks after the site. They grant n
 5. **Nothing on the site that serves only a rule.** Every page, pop-up, menu item and footer link must answer what the visitor comes to do with it. The "What's new" window and the accessibility statement were removed on 2026-12-24, on his objection (recorded in `STANDARDS` 1.10.0); do not bring them back.
 6. **Report only when something truly needs him:** short, plain, not technical. Work economically.
 
-### Standing mode: WORK (his word, 2026-12-24)
+### Standing mode: STOPPED (his word, 2026-12-25)
 
-Rounds follow each other without a break until he writes **STOP** in the session that looks after the site. When the planned work is done: hunt for defects, recheck past work, improve what exists, add what is useful, look at the shared lessons and standards. Choices are made here and recorded with their reason (`docs/DECISIONS.md`); steps only he can do go in `docs/NEEDS-AHMAD.md` and work goes on around them. An hourly wake-up resumes the work after a usage limit.
+Stopped after the release of 2026-12-25 until Ahmad asks for work again, to save the weekly usage. No rounds and no wake-ups; point 2 above rests until then. What is open is in `docs/STATUS.md` ("Next") and `docs/NEEDS-AHMAD.md`.
+
+In WORK mode, rounds follow each other without a break: hunt for defects, recheck past work, improve what exists, add what is useful, look at the shared lessons and standards. Choices are recorded with their reason (`docs/DECISIONS.md`); steps only he can do go in `docs/NEEDS-AHMAD.md` and work goes on around them. An hourly wake-up resumes the work after a usage limit.
 
 **STOP:** finish safely, push, pause the wake-up, wait. **WORK:** turn the wake-up on and start again. Change the mode in this heading when he does.
 
