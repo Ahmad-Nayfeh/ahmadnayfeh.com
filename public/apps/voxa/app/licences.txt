@@ -1327,6 +1327,10 @@ https://tanzil.net
 
 Capacitor (MIT), https://github.com/ionic-team/capacitor
 AndroidX (Apache License 2.0), https://developer.android.com/jetpack/androidx
+Kotlin and kotlinx.coroutines (Apache License 2.0), https://kotlinlang.org
+Apache Cordova Android (Apache License 2.0), https://cordova.apache.org
+JSpecify (Apache License 2.0), https://jspecify.dev
+Ionic filesystem library for Android, https://github.com/ionic-team/ion-android-filesystem/blob/main/LICENSE
 
 ## Font: Fustat
 
