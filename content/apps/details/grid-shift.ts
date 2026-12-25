@@ -21,20 +21,20 @@ export const detail: AppDetail = {
   ],
   downloads: [
     {
+      label: { en: "Play in the browser", ar: "اللعب في المتصفح" },
+      href: "app/",
+      kind: "open",
+      primary: true,
+      note: { en: "Your progress moves between the site and the app with a transfer code in Settings.", ar: "ينتقل التقدّم بين الموقع والتطبيق برمز نقل من الإعدادات." },
+    },
+    {
       label: { en: "Download the app (APK)", ar: "تنزيل التطبيق (APK)" },
       href: "tayyar.apk",
       release: ".",
       kind: "apk",
-      primary: true,
       version: "1.22.0",
       size: "6.5 MB",
-      note: { en: "Android 8 or newer. Works offline. Since version 1.6.0 the app is signed with a new key: if you have version 1.5.1 or older, export your progress in Settings, uninstall the old app, install the new one, then import.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت. منذ الإصدار 1.6.0 صار التطبيق موقَّعًا بمفتاح جديد: من لديه الإصدار 1.5.1 أو أقدم يلزمه تصدير التقدّم من الإعدادات، وحذف التطبيق القديم، ثم تثبيت الإصدار الجديد واستيراد التقدّم." },
-    },
-    {
-      label: { en: "Play in the browser", ar: "اللعب في المتصفح" },
-      href: "app/",
-      kind: "open",
-      note: { en: "Your progress moves between the site and the app with a transfer code in Settings.", ar: "ينتقل التقدّم بين الموقع والتطبيق برمز نقل من الإعدادات." },
+      note: { en: "Android 8 or newer. Works offline.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت." },
     },
   ],
   video: {
@@ -231,6 +231,13 @@ export const detail: AppDetail = {
       a: {
         en: "\"Where to look\" and \"Why\" are free. \"The exact step\" caps the rating at two stars, and watching the solution caps it at one star.",
         ar: "«أين تنظر» و«لماذا» مجانيان. «الخطوة بالضبط» تجعل أعلى تقييم نجمتين، ومشاهدة الحل نجمة واحدة.",
+      },
+    },
+    {
+      q: { en: "Android refuses to install over an old version?", ar: "يرفض أندرويد التثبيت فوق نسخة قديمة؟" },
+      a: {
+        en: "Version 1.5.1 and older were signed with another key. Export your progress in Settings, uninstall the old app, install the new one, then import.",
+        ar: "الإصدار 1.5.1 وما قبله موقَّع بمفتاح آخر. يلزم تصدير التقدّم من الإعدادات، وحذف التطبيق القديم، ثم تثبيت الجديد واستيراد التقدّم.",
       },
     },
   ],

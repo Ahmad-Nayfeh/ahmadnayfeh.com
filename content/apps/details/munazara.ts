@@ -20,19 +20,19 @@ export const detail: AppDetail = {
   ],
   downloads: [
     {
+      label: { en: "Try it in the browser (no account)", ar: "تجربة في المتصفح بلا حساب" },
+      href: "preview/",
+      kind: "open",
+      primary: true,
+    },
+    {
       label: { en: "Download the app (APK)", ar: "تنزيل التطبيق (APK)" },
       href: "munazara.apk",
       release: ".",
       kind: "apk",
-      primary: true,
       version: "1.0.2",
       size: "2.4 MB",
       note: { en: "Trial version. Android 7 or newer, with Chrome", ar: "نسخة تجريبية. أندرويد 7 فأحدث، مع متصفح Chrome" },
-    },
-    {
-      label: { en: "Try it in the browser (no account)", ar: "تجربة في المتصفح بلا حساب" },
-      href: "preview/",
-      kind: "open",
     },
   ],
   features: [
