@@ -113,9 +113,27 @@ const en = {
     to: "To",
     waves: (n: number) => `${n} ${n === 1 ? "wave" : "waves"} across`,
     numbers: (share: string, energy: string) => `Kept: ${share} of the waves, holding ${energy} of the picture's contrast.`,
+  },
+  ownPicture: {
     own: "Use my picture",
     stays: "It stays on this device.",
     failed: "This picture could not be read. JPG, PNG and WebP work.",
+  },
+  filtersDemo: {
+    title: "Try it here",
+    lead: "Spoil a picture with noise, clean it with a filter, and see what is left of its edges. The filter that suits one kind of noise is weaker on the other.",
+    pictures: { original: "The original", noisy: "With noise", cleaned: "After the filter", edges: "Edges found in the result (Sobel)" },
+    noise: "Noise",
+    level: "Strength",
+    filter: "Filter",
+    window: "Size of its window",
+    names: { salt: "Salt and pepper", gaussian: "Gaussian", none: "None", median: "Median", blur: "Gaussian blur" },
+    verdict: (noisy: number, cleaned: number, filtered: boolean) => {
+      const db = (v: number) => (v === Infinity ? "the same picture" : `${v.toFixed(1)}\u00a0dB`)
+      const start = `Closeness to the original (PSNR, higher is closer): ${db(noisy)} before the filter`
+      if (!filtered) return `${start}. Choose a filter to clean it.`
+      return `${start}, ${db(cleaned)} after it. ${cleaned > noisy + 0.05 ? "The filter helped." : cleaned < noisy - 0.05 ? "The filter did more harm than the noise." : "The filter changed little."}`
+    },
   },
   projectsPage: {
     related: "Similar projects",
@@ -284,9 +302,27 @@ const ar: Dict = {
     to: "إلى",
     waves: (n: number) => (n === 0 ? "صفر" : n === 1 ? "موجة واحدة بعرض الصورة" : n === 2 ? "موجتان بعرض الصورة" : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? "موجات" : "موجة"} بعرض الصورة`),
     numbers: (share: string, energy: string) => `الباقي: ${share} من الموجات، وفيها ${energy} من تباين الصورة.`,
+  },
+  ownPicture: {
     own: "صورة من الجهاز",
     stays: "تبقى الصورة على هذا الجهاز.",
     failed: "تعذّرت قراءة هذه الصورة. الصيغ المقبولة: JPG و PNG و WebP.",
+  },
+  filtersDemo: {
+    title: "التجربة هنا",
+    lead: "إفساد صورة بالضجيج، ثم تنظيفها بمرشّح، ثم رؤية ما بقي من حوافها. المرشّح الأنسب لنوع من الضجيج أضعف مع الآخر.",
+    pictures: { original: "الأصل", noisy: "مع الضجيج", cleaned: "بعد المرشّح", edges: "الحواف في النتيجة (Sobel)" },
+    noise: "الضجيج",
+    level: "الشدة",
+    filter: "المرشّح",
+    window: "حجم نافذته",
+    names: { salt: "ملح وفلفل", gaussian: "غاوسي", none: "بلا مرشّح", median: "الوسيط", blur: "التمويه الغاوسي" },
+    verdict: (noisy: number, cleaned: number, filtered: boolean) => {
+      const db = (v: number) => (v === Infinity ? "مطابقة تامة" : `\u2066${v.toFixed(1)}\u00a0dB\u2069`)
+      const start = `القرب من الأصل (PSNR، والأعلى أقرب): ${db(noisy)} قبل المرشّح`
+      if (!filtered) return `${start}. التنظيف باختيار مرشّح.`
+      return `${start}، و${db(cleaned)} بعده. ${cleaned > noisy + 0.05 ? "المرشّح أفاد." : cleaned < noisy - 0.05 ? "المرشّح أضرّ أكثر من الضجيج." : "المرشّح لم يغيّر كثيرًا."}`
+    },
   },
   projectsPage: {
     related: "مشاريع مشابهة",

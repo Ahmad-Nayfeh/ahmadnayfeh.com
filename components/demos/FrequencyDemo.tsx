@@ -1,15 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ImagePlus } from "lucide-react"
 import Slider from "@/components/demos/Slider"
+import { N, OwnPicture, fetchSample, paint, readGrey } from "@/components/demos/picture"
 import { band, spectrumOf, type Grid } from "@/lib/fft"
 import { t, type Locale } from "@/i18n"
 
-const N = 256
 /** The finest detail there is: the diagonal. */
 const FINEST = Math.ceil(Math.hypot(N / 2, N / 2))
-const SAMPLE = "/images/projects/frequency-decomposition-explorer/demo-256.webp"
 /** The sliders move finely among the coarse shapes, where little changes a lot. */
 const toWaves = (at: number) => Math.round((at / 100) ** 2 * FINEST)
 const toAt = (waves: number) => Math.round(Math.sqrt(waves / FINEST) * 100)
@@ -21,37 +19,11 @@ const PRESETS = [
   { id: "middle", low: toAt(5), high: toAt(20) },
 ] as const
 
-/** The middle square of a picture in grey, N x N. */
-async function readGrey(source: Blob): Promise<Float64Array> {
-  const picture = await createImageBitmap(source)
-  const side = Math.min(picture.width, picture.height)
-  const canvas = document.createElement("canvas")
-  canvas.width = canvas.height = N
-  const c = canvas.getContext("2d", { willReadFrequently: true })!
-  c.imageSmoothingQuality = "high"
-  c.drawImage(picture, (picture.width - side) / 2, (picture.height - side) / 2, side, side, 0, 0, N, N)
-  picture.close()
-  const { data } = c.getImageData(0, 0, N, N)
-  return Float64Array.from({ length: N * N }, (_, i) => 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2])
-}
-
-function paint(canvas: HTMLCanvasElement | null, grey: (i: number) => number) {
-  const c = canvas?.getContext("2d")
-  if (!c) return
-  const out = c.createImageData(N, N)
-  for (let i = 0; i < N * N; i++) {
-    out.data[i * 4] = out.data[i * 4 + 1] = out.data[i * 4 + 2] = grey(i)
-    out.data[i * 4 + 3] = 255
-  }
-  c.putImageData(out, 0, 0)
-}
-
 /** The project's idea to try on the page itself: a picture taken apart by frequency, in the visitor's browser. */
 export default function FrequencyDemo({ locale }: { locale: Locale }) {
   const d = t(locale).frequencyDemo
   const result = useRef<HTMLCanvasElement>(null)
   const map = useRef<HTMLCanvasElement>(null)
-  const file = useRef<HTMLInputElement>(null)
   const [spectrum, setSpectrum] = useState<Grid | null>(null)
   const [low, setLow] = useState(0)
   const [high, setHigh] = useState(100)
@@ -66,13 +38,7 @@ export default function FrequencyDemo({ locale }: { locale: Locale }) {
       setFailed(true)
     }
   }
-  useEffect(() => {
-    void load(async () => {
-      const answer = await fetch(SAMPLE)
-      if (!answer.ok) throw new Error(String(answer.status))
-      return answer.blob()
-    })
-  }, [])
+  useEffect(() => void load(fetchSample), [])
 
   useEffect(() => {
     if (!spectrum) return
@@ -140,28 +106,7 @@ export default function FrequencyDemo({ locale }: { locale: Locale }) {
           <p className="mt-4 text-ds-body" aria-live="polite">
             {d.numbers(percent(numbers.share), percent(numbers.energy))}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <input
-              ref={file}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(e) => {
-                const chosenFile = e.target.files?.[0]
-                if (chosenFile) void load(async () => chosenFile)
-                e.target.value = ""
-              }}
-            />
-            <button type="button" onClick={() => file.current?.click()} className="btn btn-secondary">
-              <ImagePlus size={16} aria-hidden /> <span>{d.own}</span>
-            </button>
-            <span className="text-ds-ui text-ds-fg-secondary">{d.stays}</span>
-          </div>
-          {failed && (
-            <p role="alert" className="mt-3 text-ds-ui text-ds-danger-text">
-              {d.failed}
-            </p>
-          )}
+          <OwnPicture locale={locale} failed={failed} onFile={(f) => void load(async () => f)} />
         </div>
       </div>
     </section>

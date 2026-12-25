@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import BearingDemo from "@/components/demos/BearingDemo"
+import FiltersDemo from "@/components/demos/FiltersDemo"
 import FrequencyDemo from "@/components/demos/FrequencyDemo"
 import PageHeader from "@/components/PageHeader"
 import SectionTitle from "@/components/SectionTitle"
@@ -107,6 +108,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
         </div>
 
         {slug === "ai-bearing-diagnosis" && <BearingDemo locale={locale} />}
+        {slug === "digital-image-processing-lib" && <FiltersDemo locale={locale} />}
         {slug === "frequency-decomposition-explorer" && <FrequencyDemo locale={locale} />}
 
         {hasCover && (
