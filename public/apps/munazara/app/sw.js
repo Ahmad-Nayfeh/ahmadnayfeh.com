@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'my2dhoa1';
-const ASSETS = ["./","./assets/index-DqUtML5v.js","./assets/Account-CYoTz5-X.js","./assets/Admin-D8cCAKfD.js","./assets/Pages-DuPQV-te.js","./assets/Replay-CdrC0E9H.js","./assets/Report-Ct3SyYxs.js","./assets/Settings-Ca-ru3r-.js","./assets/Spot-jRSWmTDu.js","./assets/en-DMyUsxz4.js","./assets/parts-e8mciD0s.js","./assets/resultCard-CQ4btg_4.js","./assets/index-cE1bhL3b.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
+const VERSION = 'my2egl1q';
+const ASSETS = ["./","./assets/index-CCMgRQ5P.js","./assets/Account-CyecnotQ.js","./assets/Admin-BYu02n7G.js","./assets/Pages-B-t6sf67.js","./assets/Replay-CidLparr.js","./assets/Report-BxX7i1je.js","./assets/Settings-D8eixbea.js","./assets/Spot-xYVNIe_t.js","./assets/en-DMyUsxz4.js","./assets/parts-DCafqDhM.js","./assets/resultCard-BaPsQ0hI.js","./assets/index-cE1bhL3b.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
@@ -32,7 +32,7 @@ self.addEventListener('push', (e) => {
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : '' }; }
   const h = new Date().getHours(); // at night (this phone's own clock) the message arrives without a sound
   e.waitUntil(self.registration.showNotification(d.title || 'مناظرة', {
-    body: d.body || '', tag: d.tag, renotify: !!d.tag, dir: 'rtl', lang: 'ar', silent: h >= 22 || h < 7,
+    body: d.body || '', tag: d.tag, renotify: !!d.tag, dir: d.lang === 'en' ? 'ltr' : 'rtl', lang: d.lang || 'ar', silent: h >= 22 || h < 7,
     icon: './icon-192.png', badge: './icon-192.png', data: { url: d.url || '#/' },
   }));
 });
