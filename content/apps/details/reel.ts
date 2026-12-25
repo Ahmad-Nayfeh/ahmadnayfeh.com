@@ -55,8 +55,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Organised by folders", ar: "مرتّب بالمجلدات" },
       body: {
-        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, hide it from the library, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles. One search looks through both pages. On Android 11 and newer a deleted file waits 30 days in \"Recently deleted\" and can be restored.",
-        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وإخفائها من المكتبة وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين. والبحث واحد للصفحتين. على أندرويد 11 وأحدث يبقى الملف المحذوف 30 يومًا في «المحذوفات مؤخرًا» وتمكن استعادته.",
+        en: "Just two pages: video and audio, each organised by folders. Create a folder, rename it, move files into it, hide it from the library, or delete it. You can also delete only the videos you finished in a folder. Show them as a grid or a list, and pinch with two fingers to resize the tiles. One search looks through both pages, and still finds a name typed with a small slip or another spelling. On Android 11 and newer a deleted file waits 30 days in \"Recently deleted\" and can be restored.",
+        ar: "صفحتان فقط: الفيديو والصوتيات، وكل منهما مرتّب بالمجلدات، مع إنشاء المجلدات وتسميتها ونقل الملفات إليها وإخفائها من المكتبة وحذفها. ويمكن حذف ما اكتملت مشاهدته من المجلد وحده. والعرض كشبكة أو قائمة، وتكبير العناصر وتصغيرها بإصبعين. والبحث واحد للصفحتين، ويجد الاسم حتى مع خطأ بسيط أو اختلاف في كتابته. على أندرويد 11 وأحدث يبقى الملف المحذوف 30 يومًا في «المحذوفات مؤخرًا» وتمكن استعادته.",
       },
     },
     {
