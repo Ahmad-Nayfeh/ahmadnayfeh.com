@@ -566,7 +566,7 @@ This bar chart compares the performance of a purely supervised model (trained on
 
 ![Fifteen test digits with the predictions of both models](/images/blog/learning_paradigms/semi_supervised_predictions.webp)
 
-Here we see test examples with predictions from both models. Green indicates correct predictions, while red indicates errors. The two models agree on most of them. In the last row, the semi-supervised model reads a 7 correctly where the supervised-only model says 1.
+Here we see test examples with predictions from both models. Green indicates correct predictions, while red indicates errors. On these fifteen the two models agree every time, and both miss the same two: a 6 read as 4 and a 7 read as 1. The difference between them only shows over the whole test set.
 
 ![Test accuracy against the share of labels: semi-supervised is ahead below 50% and both meet at about 0.93 with all labels](/images/blog/learning_paradigms/learning_curves.webp)
 
@@ -850,7 +850,7 @@ Here we visualize examples from our self-supervised rotation task. Each row show
 
 ![Loss and accuracy of the rotation task over ten epochs: accuracy settles at about 98%](/images/blog/learning_paradigms/rotation_training_history.webp)
 
-These plots show how the model learns to predict rotations. The left panel shows the training loss falling from 0.5 to below 0.05, and the right panel shows accuracy reaching about 98% on images it was not trained on. The model is very good at telling which way up a digit is. The next question is whether that helps it tell digits apart.
+These plots show how the model learns to predict rotations. The first chart shows the training loss falling from 0.5 to below 0.05, and the second shows accuracy reaching about 98% on images it was not trained on. The model is very good at telling which way up a digit is. The next question is whether that helps it tell digits apart.
 
 ![Test accuracy against the share of labels: training on raw pixels is above the frozen rotation features at every point, 96% against 78% with all labels](/images/blog/learning_paradigms/self_supervised_advantage.webp)
 
@@ -1527,7 +1527,7 @@ print("Visualization complete.")
 
 ![Two charts over 100 episodes: reward rises to about 9, steps to the goal fall to about 12](/images/blog/learning_paradigms/rl_training_progress.webp)
 
-These charts show the agent learning. On the left, the total reward per episode climbs and then stays near 9. On the right, the number of steps needed to reach the goal falls from as many as 100 to about 12. It does not settle completely, because the agent still tries a random move one time in five while it trains.
+These charts show the agent learning. In the first, the total reward per episode climbs and then stays near 9. In the second, the number of steps needed to reach the goal falls from as many as 100 to about 12. It does not settle completely, because the agent still tries a random move one time in five while it trains.
 
 ![A 6 by 6 grid with gray obstacles and an arrow in each cell showing the learned move](/images/blog/learning_paradigms/learned_policy.webp)
 

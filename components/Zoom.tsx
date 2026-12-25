@@ -56,6 +56,8 @@ export default function Zoom({ locale }: { locale: Locale }) {
   }
 
   const link = links[at]
+  // A chart with its own drawing for the phone opens large in that drawing (components/Picture.tsx).
+  const src = link?.querySelector<HTMLImageElement>("picture img")?.currentSrc || link?.href
   const alt = link?.querySelector("img")?.alt ?? ""
   const Back = rtl ? ArrowRight : ArrowLeft
   const Next = rtl ? ArrowLeft : ArrowRight
@@ -91,8 +93,8 @@ export default function Zoom({ locale }: { locale: Locale }) {
           {link && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              key={link.href}
-              src={link.href}
+              key={src}
+              src={src}
               alt={alt}
               onClick={(e) => {
                 const r = e.currentTarget.getBoundingClientRect()
