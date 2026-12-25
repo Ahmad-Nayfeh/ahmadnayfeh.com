@@ -113,7 +113,7 @@ export function FlagshipRow({ app, locale, first = false }: { app: AppEntry; loc
           <span className="chip !bg-ds-highlight-soft !text-ds-highlight-text">{d.flagship.kicker}</span>
         </div>
         <h3 className="title-lg mt-4">
-          <a href={localePath(locale, `/apps/${app.slug}/`)} className="underline-offset-8 hover:underline">
+          <a href={localePath(locale, `/apps/${app.slug}/`)} className="relative underline-offset-8 before:absolute before:-inset-y-1 before:inset-x-0 hover:underline">
             {app.name[locale]}
           </a>
         </h3>

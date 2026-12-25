@@ -26,6 +26,8 @@ Updated 2026-12-25. The hand-over between sessions. Rewrite it, do not append. H
 - `std-check` E-45: the four quiet catches are meant (sign-out help of the browser, the note about the last publish, the page without storage, a lost answer that is asked again).
 - Titles, descriptions, sitemap, language pairs and structured data of all 48 listed pages: no fault. Three article titles are a little longer than a search result shows (70 to 72 letters); they are the owner's titles.
 - The project lines in the CV and on the home page still hold after the corrections of the project pages.
+- Live check, 2026-12-25, commit a96de2c, `ds-live-check` on the live Arabic home page, the notebook and a project page: design system 1.39.1, colours, fonts, spacing and dark theme follow the standard. Still reported: links inside sentences smaller than 48 (left as they are), the lines between table rows, and room kept for "..." in cut texts in the other language (nothing is cut; seen in the pictures).
+- Next: `docs/FUNCTIONS.md` (UJ-16), this site beside the best personal sites of its kind.
 - Solved on 2026-12-25: React error #418, which now and then built a whole page again (WebKit: 14 of 140 loads of the Arabic home page with slow scripts; Chrome: about 3 of 120). It took `<main>` for empty when the content was a moment late. The keyed `Fragment` in `SiteShell.tsx` keeps the two apart: 0 of 100 in WebKit, 0 of 180 in Chrome. Do not remove the key.
 - Photographed at 1440 x 900 on one sheet (2026-12-25): six pages light, six dark, both languages; nothing out of line.
 

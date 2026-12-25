@@ -326,6 +326,9 @@
   .segments label:has(:checked) {
     @apply font-semibold text-ds-fg;
   }
+  .segments svg {
+    flex-shrink: 0;
+  }
   .segments-thumb {
     @apply absolute transition-transform duration-base ease-standard;
     inset-block: var(--ds-space-1);
@@ -439,6 +442,10 @@
     .field.field-search {
       padding-inline: var(--ds-space-2);
     }
+    .segments label:has(span:not(.sr-only)) {
+      padding-inline: var(--ds-space-1);
+    }
+    .segments label:has(span:not(.sr-only)) > svg,
     .field-search ~ button,
     :has(> .field-search) > svg {
       display: none;

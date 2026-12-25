@@ -27,7 +27,7 @@ async function open({ width = 390, colorScheme = "light", oldKey } = {}) {
   ])
   const writes = []
   const errors = []
-  const state = { clash: 0, lose: 0 }
+  const state = { clash: 0, lose: 0, fail: 0 }
   const context = await browser.newContext({ viewport: { width, height: 820 }, colorScheme, reducedMotion: "reduce", bypassCSP: true })
   const page = await context.newPage()
   page.on("pageerror", (e) => errors.push(e.message))
@@ -50,6 +50,7 @@ async function open({ width = 390, colorScheme = "light", oldKey } = {}) {
       return files.has(file) ? answer(200, { encoding: "base64", content: Buffer.from(files.get(file)).toString("base64"), sha: "1" }) : answer(404)
     }
     if (state.clash-- > 0) return answer(409)
+    if (state.fail) return state.fail === 502 ? route.fulfill({ status: 502, headers: cors, body: "" }) : answer(state.fail)
     // As GitHub does: a file that is there cannot be created again, one that is gone cannot be deleted.
     if (request.method() === "PUT" && files.has(file) && !request.postDataJSON().sha) return answer(422)
     if (request.method() === "DELETE" && !files.has(file)) return answer(404)
@@ -193,6 +194,24 @@ const step = (text) => console.log(`ok  ${text}`)
   await v.page.waitForFunction(() => !document.querySelector("#admin-title")?.value)
   assert.equal(count(), 1)
   step("a piece whose answer was lost is not published twice")
+
+  await v.page.fill("#admin-title", "كلام طويل")
+  await v.page.fill("#admin-body", "نص لا يجوز أن يضيع")
+  const said = new Set()
+  for (const status of [500, 502, 429, 401]) {
+    v.state.fail = status
+    await v.page.click("main form button[type=submit]")
+    await v.page.waitForFunction((old) => { const a = document.querySelector("main form [role=alert]"); return a && !old.includes(a.innerText) }, status === 502 ? [] : [...said])
+    said.add(await v.page.innerText("main form [role=alert]"))
+    assert.equal(await v.page.inputValue("#admin-body"), "نص لا يجوز أن يضيع", `after an answer of ${status}`)
+  }
+  v.state.fail = 0
+  assert.equal(said.size, 3)
+  await v.page.reload()
+  await v.enter(WRITER)
+  await v.write("#content/write")
+  assert.equal(await v.page.inputValue("#admin-body"), "نص لا يجوز أن يضيع")
+  step("a refused save says the true reason and loses no word, after a reload too")
 
   const second = await v.page.context().newPage()
   await second.goto(`${base}/admin/`)
