@@ -47,7 +47,7 @@ jobs:
           echo "Domain paid until $end"
           test "$(date -d "$end" +%s)" -gt "$(date -d '+30 days' +%s)"
 
-      # The server sometimes drops one file, so the panel gets a second try. The other two do that themselves.
+      # The server sometimes drops one file, so the panel gets a second try. The others do that themselves.
       - name: Every page in a browser
         if: ${{ !cancelled() }}
-        run: pnpm install --frozen-lockfile && node scripts/check-pages.mjs && (node scripts/check-admin.mjs || node scripts/check-admin.mjs) && node scripts/check-demos.mjs
+        run: pnpm install --frozen-lockfile && node scripts/check-pages.mjs && (node scripts/check-admin.mjs || node scripts/check-admin.mjs) && node scripts/check-demos.mjs && node scripts/check-journeys.mjs

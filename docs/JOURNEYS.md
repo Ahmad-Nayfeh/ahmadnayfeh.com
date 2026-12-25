@@ -1,6 +1,6 @@
 # What visitors come to do
 
-Walked at phone size (360 wide) on the live site, in Arabic where the page is Arabic. A task that fails or is too long comes before anything new. Last walked: 2026-12-24. Never on a real phone.
+Walked at phone size (360 wide) on the live site, in Arabic where the page is Arabic. A task that fails or is too long comes before anything new. Last walked: 2026-12-25, in WebKitGTK too (a relative of Safari). Tasks 1, 2, 3, 4 and 6 are walked every day by `scripts/check-journeys.mjs`, task 10's experiments by `scripts/check-demos.mjs`. Never on a real phone.
 
 | # | Task | Starts | Limit | Taps | Result |
 |---|---|---|---|---|---|

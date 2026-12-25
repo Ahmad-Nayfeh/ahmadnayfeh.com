@@ -33,6 +33,7 @@
 | `components/demos/picture.tsx` | What the two picture experiments share: reading, drawing, the visitor's own picture |
 | `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |
 | `scripts/check-admin.mjs` | The owner's panel in a real browser against a stand-in for GitHub: who is let in, every write, accessibility (daily) |
+| `scripts/check-journeys.mjs` | The main tasks of `docs/JOURNEYS.md` walked by pressing: language, menu to a download, CV and mail, search, light and dark (daily) |
 | `scripts/check-demos.mjs` | The experiments of the project pages used as a visitor does, in both languages, against the numbers of the projects (daily) |
 | `lib/settings-saver.ts`, `components/admin/map.ts` | Saves the panel's switches, with undo; the list of its screens |
 | `scripts/retry-files.mjs` | After the build: each page asks again for a script or style sheet the server does not have yet |
