@@ -19,7 +19,7 @@ addEventListener(
     var el = e.target;
     var at = el && (el.src || el.href);
     if (!at || !(el.tagName === 'SCRIPT' || el.rel === 'stylesheet')) return;
-    if (at.indexOf('/%61ssets/') > 0 && el.tagName === 'SCRIPT') return sorry();
+    if (at.indexOf('/%61ssets/') > 0 && el.tagName === 'SCRIPT') return sorry(at);
     if (at.indexOf('/assets/') < 0) return;
     var again = document.createElement(el.tagName);
     var where = at.replace('/assets/', '/%61ssets/');
@@ -36,14 +36,23 @@ addEventListener(
 );
 
 // The second try failed too: a sentence and a button instead of an empty page.
-function sorry() {
+function sorry(at) {
   var ar = document.documentElement.lang === 'ar';
   var text = document.createElement('p');
   text.textContent = ar ? 'تعذّر فتح التطبيق. قد يكون الاتصال ضعيفًا، أو أن تحديثًا يُنشر الآن.' : 'The app could not open. The connection may be weak, or an update is being published.';
   var again = document.createElement('button');
   again.textContent = ar ? 'إعادة المحاولة' : 'Try again';
   again.onclick = function () {
-    location.reload();
+    // Safari's engine remembers the failure: only a new request replaces it
+    var anew = function () {
+      location.reload();
+    };
+    setTimeout(anew, 4000);
+    Promise.all(
+      [at, at.replace('/%61ssets/', '/assets/')].map(function (u) {
+        return fetch(u, { cache: 'reload' });
+      }),
+    ).then(anew, anew);
   };
   document.getElementById('root').replaceChildren(text, again);
 }
