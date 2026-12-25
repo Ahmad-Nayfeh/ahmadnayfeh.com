@@ -127,7 +127,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
       {(isOpen || shown) && (
         <div className={cn("lg:hidden", !isOpen && "is-leaving pointer-events-none")} inert={!isOpen}>
           <button type="button" tabIndex={-1} aria-hidden onClick={() => setIsOpen(false)} className="fade-in absolute inset-x-0 top-full h-screen w-full cursor-default bg-ds-scrim" />
-          <nav id="mobile-nav" className="on-raised rise-in absolute inset-x-0 top-full site-menu overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
+          <nav
+            id="mobile-nav"
+            // With large text the bar is taller than usual; the menu ends where the screen ends.
+            ref={(el) => el?.style.setProperty("--bar-end", `${el.closest("header")!.getBoundingClientRect().bottom}px`)}
+            className="on-raised rise-in absolute inset-x-0 top-full site-menu overflow-y-auto rounded-b-sheet bg-ds-raised shadow-ds-overlay">
             <ul className="wrap pb-6 pt-2">
               {nav.map((item) => {
                 const active = isActivePath(pathname, item.path)

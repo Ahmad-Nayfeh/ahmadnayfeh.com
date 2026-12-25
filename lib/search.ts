@@ -46,7 +46,8 @@ function begins(text: string, word: string) {
 
 /**
  * Every word must appear somewhere, filler aside; a match in the title comes first. Words are looked for at
- * the start of a word. Only when that finds nothing do letters inside a word count.
+ * the start of a word. Only when that finds nothing do letters inside a word count, and only then a word
+ * with one letter wrong.
  */
 export function search(entries: SearchEntry[], query: string): SearchEntry[] {
   const typed = queryWords(query)
@@ -54,7 +55,24 @@ export function search(entries: SearchEntry[], query: string): SearchEntry[] {
   const words = telling.length > 0 ? telling : typed
   if (words.length === 0) return []
   const strict = ranked(entries, words, begins)
-  return strict.length > 0 ? strict : ranked(entries, words, (text, word) => text.includes(word))
+  if (strict.length > 0) return strict
+  const inside = ranked(entries, words, (text, word) => text.includes(word))
+  return inside.length > 0 ? inside : ranked(entries, words, near)
+}
+
+/** The word with one letter wrong, missing, added or swapped with the next; its first letter has to be right. */
+function near(text: string, word: string) {
+  if (begins(text, word)) return true
+  if (word.length < 5) return false
+  return text.split(/[^\p{L}\p{N}]+/u).some((w) => {
+    const other = queryWords(w)[0] ?? ""
+    if (other[0] !== word[0] || Math.abs(other.length - word.length) > 1) return false
+    let i = 0
+    while (i < word.length && word[i] === other[i]) i++
+    const a = word.slice(i)
+    const b = other.slice(i)
+    return a.slice(1) === b.slice(1) || a.slice(1) === b || a === b.slice(1) || (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2))
+  })
 }
 
 function ranked(entries: SearchEntry[], words: string[], has: (text: string, word: string) => boolean): SearchEntry[] {

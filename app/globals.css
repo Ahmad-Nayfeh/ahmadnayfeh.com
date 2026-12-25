@@ -420,11 +420,17 @@
   .site-header {
     @apply sticky top-0 z-sticky w-full bg-ds-canvas;
   }
+  /* A small phone with very large text: the bar takes three rows, so it scrolls away with the page. */
+  @media (max-width: 15rem) {
+    .site-header {
+      position: relative;
+    }
+  }
   .site-bar {
     min-height: var(--ds-size-top-bar);
   }
   .site-menu {
-    max-height: calc(100dvh - var(--ds-size-top-bar));
+    max-height: calc(100dvh - var(--bar-end, var(--ds-size-top-bar)));
   }
   /* The page you are on: heavier text and a small dot. */
   .nav-link {

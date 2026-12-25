@@ -39,3 +39,8 @@ test("a word is looked for at the start of a word, and filler does not count", (
   assert.deepEqual(hits("penc"), ["/tool/"]) // nothing begins with it: letters inside a word count then
   assert.deepEqual(hits("the resume"), ["/cv/"])
 })
+
+test("one wrong letter still finds, when nothing is written that way", () => {
+  for (const q of ["munazra", "munaazara", "munazaar", "manazara", "مناظره", "منظارة", "المناضرة", "انترنيت"]) assert.deepEqual(found(q), ["/a/"], q)
+  for (const q of ["zebra", "sleeping bag", "timr", "monazira", "شاحنة"]) assert.deepEqual(found(q), [], q)
+})
