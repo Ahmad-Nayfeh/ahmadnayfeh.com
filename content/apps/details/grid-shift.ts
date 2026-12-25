@@ -70,8 +70,8 @@ export const detail: AppDetail = {
     {
       title: { en: "The Workshop", ar: "الورشة" },
       body: {
-        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you. Four cases explain what engineers talk about: where the current transformer goes, the way of a command through the low-voltage box, where there is current and where there is voltage, and whether the meter of a metering unit tells the truth.",
-        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف. وأربع حالات تشرح ما يتحدّث عنه المهندسون: مكان محوّل التيار، وطريق الأمر داخل صندوق الجهد المنخفض، وأين التيار وأين الجهد، وهل يصدق عدّاد وحدة القياس.",
+        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you. Five cases explain what engineers talk about: where the current transformer goes, the way of a command through the low-voltage box, where there is current and where there is voltage, whether the meter of a metering unit tells the truth, and why a recloser on a pole tries again before it gives up.",
+        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف. وخمس حالات تشرح ما يتحدّث عنه المهندسون: مكان محوّل التيار، وطريق الأمر داخل صندوق الجهد المنخفض، وأين التيار وأين الجهد، وهل يصدق عدّاد وحدة القياس، ولماذا يعيد قاطع العمود المحاولة قبل أن يستسلم.",
       },
     },
     {
