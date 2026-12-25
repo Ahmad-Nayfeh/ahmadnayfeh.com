@@ -120,6 +120,20 @@ for (const colorScheme of ["light", "dark"]) {
   }
   await context.close()
 }
+
+// A script the server does not have yet must not leave the buttons dead (scripts/retry-files.mjs).
+{
+  const page = await browser.newPage()
+  let missing
+  await page.route(/\/_next\/static\/chunks\/app\/.*\/layout-/, (route) => {
+    missing ??= route.request().url()
+    return route.request().url() === missing ? route.fulfill({ status: 404, body: "" }) : route.continue()
+  })
+  await page.goto(`${base}/`)
+  const alive = () => Object.keys(document.querySelector("header button") ?? {}).some((k) => k.startsWith("__reactProps"))
+  await page.waitForFunction(alive, null, { timeout: 20000 }).catch(() => faults.add("/ stays dead when one script is missing at first"))
+  if (!missing) faults.add("/ the script for the test of a missing file was not found")
+}
 await browser.close()
 
 for (const [href, from] of links) {

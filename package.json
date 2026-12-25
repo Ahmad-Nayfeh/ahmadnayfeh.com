@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/prune-hidden.mjs && node scripts/finish-404.mjs",
+    "build": "next build && node scripts/prune-hidden.mjs && node scripts/finish-404.mjs && node scripts/retry-files.mjs",
     "start": "next start",
     "lint": "next lint --max-warnings 0",
     "test": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tests/*.test.ts",

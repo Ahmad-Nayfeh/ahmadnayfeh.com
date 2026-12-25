@@ -34,6 +34,7 @@
 | `scripts/check-admin.mjs` | The owner's panel in a real browser against a stand-in for GitHub: who is let in, every write, accessibility (daily) |
 | `scripts/check-demos.mjs` | The experiments of the project pages used as a visitor does, in both languages, against the numbers of the projects (daily) |
 | `lib/settings-saver.ts`, `components/admin/map.ts` | Saves the panel's switches, with undo; the list of its screens |
+| `scripts/retry-files.mjs` | After the build: each page asks again for a script or style sheet the server does not have yet |
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
 | `.github/workflows/check.yml`, `.gitleaks.toml`, `.githooks/pre-commit`, `scripts/licence-check.mjs`, `.github/dependabot.yml` | Secrets, faulty packages, licences, unsafe code; weekly updates |
 | `docs/DATA.md` | What is stored, where, and who can read it |
