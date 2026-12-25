@@ -13,8 +13,8 @@ const preload: Record<Locale, string[]> = {
 }
 
 /**
- * What a page may load: the site's own files, and GitHub's API for the control panel (its key is kept in
- * the browser, so nothing else may be reached from here). The scripts written into the pages by Next.js need
+ * What a page may load: the site's own files, and GitHub's API for the control panel (the owner's key is
+ * typed there, so nothing else may be reached from here). The scripts written into the pages by Next.js need
  * 'unsafe-inline': GitHub Pages cannot send a fresh code with every answer. The apps have their own pages.
  */
 const policy = [
