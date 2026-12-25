@@ -8,8 +8,31 @@
     <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
     <title>تيّار · Tayyar</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-xQMMF7Jw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CHbFs_zX.css">
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!-- The app itself, or its style sheet, did not arrive (D-151): say so and offer to ask again, instead of an empty page. -->
+    <script>
+      addEventListener('error', function (e) {
+        var x = e.target, file = x && (x.src || (x.rel === 'stylesheet' && x.href));
+        if (!file || !/^(SCRIPT|LINK)$/.test(x.tagName) || document.getElementById('not-loaded')) return;
+        var show = function () {
+          var l; try { l = localStorage.getItem('gs.lang'); } catch (_) { /* private mode */ }
+          var ar = l ? l === 'ar' : (navigator.language || '').indexOf('ar') === 0;
+          var box = document.createElement('section'), p = document.createElement('p'), b = document.createElement('button');
+          box.id = 'not-loaded'; box.lang = ar ? 'ar' : 'en'; box.dir = ar ? 'rtl' : 'ltr'; box.className = 'ds-card ds-page ds-narrow'; box.setAttribute('role', 'alert');
+          p.textContent = ar ? 'تعذّر فتح تيّار الآن. يُرجى التحقّق من الاتصال بالإنترنت ثم إعادة المحاولة. التقدّم محفوظ.' : 'Tayyar could not open now. Check your internet connection and try again. Your progress is saved.';
+          b.type = 'button'; b.className = 'ds-btn primary'; b.textContent = ar ? 'إعادة المحاولة' : 'Try again';
+          b.onclick = function () { // the file first, past every cache, then the page
+            var go = function () { location.reload(); };
+            setTimeout(go, 6000); fetch(file, { cache: 'reload' }).then(go, go);
+          };
+          box.appendChild(p); box.appendChild(b); document.body.insertBefore(box, document.body.firstChild);
+        };
+        if (document.body) show(); else addEventListener('DOMContentLoaded', show);
+      }, true);
+    </script>
+    <script type="module" crossorigin src="./assets/index-DvvhKo_I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bx2QPSMR.css">
       <script>(function(){var l;try{l=localStorage.getItem('gs.lang')}catch(e){}if(l!=='ar'&&l!=='en')l=(navigator.language||'').indexOf('ar')===0?'ar':'en';var k=document.createElement('link');k.rel='preload';k.as='font';k.type='font/woff2';k.crossOrigin='anonymous';k.href=l==='ar'?'./assets/fustat-200-800-arabic-DszpIaVj.woff2':'./assets/fustat-200-800-latin-DHTMLXcy.woff2';document.head.appendChild(k)})()</script>
       <script>(function(){var l;try{l=localStorage.getItem('gs.lang')}catch(e){}if(l!=='ar'&&l!=='en')l=(navigator.language||'').indexOf('ar')===0?'ar':'en';var k=document.createElement('link');k.rel='modulepreload';k.href=l==='ar'?'./assets/ar-CvA38gQf.js':'./assets/en-Dwd5lU9P.js';document.head.appendChild(k)})()</script>
   </head>
