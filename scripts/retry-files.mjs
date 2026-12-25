@@ -1,8 +1,9 @@
 // Runs after `next build`. In the seconds of a publish a visitor can receive the new page while GitHub's servers
 // do not have its new scripts yet. They remember that "not found" for ten minutes, for everyone nearby, and the page
 // stands there with dead buttons. Asking for the same address again is no help, nor is a "?" after it (measured on
-// 2026-12-25). The same address with one letter written as its code (%6C for l) is a new question to them.
-// So each page starts with a few lines that ask again in that way, four times over half a minute.
+// 2026-12-25). The same address with a doubled slash (/_next//static/) is a new question to them and gives the same
+// file. So each page starts with a few lines that ask again in that way, four times over half a minute, one slash more
+// each time. (A letter written as its code, %6C for l, works too, but WebKit turns it back into the letter.)
 // They go in after the build because React puts the style sheets, which hold back every script, before its own.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -20,11 +21,10 @@ function askAgain() {
       // The loader of the scripts must not hear of it: it would give up. It goes on when the file arrives.
       if (script) event.stopImmediatePropagation()
       setTimeout(function () {
-        const at = from.lastIndexOf("/") + 1 + n
         const next = document.createElement(old.tagName)
         next.dataset.from = from
         next.dataset.n = n + 1
-        const address = from.slice(0, at) + "%" + from.charCodeAt(at).toString(16) + from.slice(at + 1)
+        const address = from.replace("/_next/", "/_next//" + "/".repeat(n))
         if (script) next.src = address
         else {
           next.rel = "stylesheet"

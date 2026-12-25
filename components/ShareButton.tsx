@@ -16,8 +16,13 @@ export default function ShareButton({ title, locale, look = "btn-text" }: { titl
     const url = window.location.origin + window.location.pathname
     // Desktop share sheets are clumsy; copying is what people expect there.
     if (typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches) {
-      await navigator.share({ title, url }).catch(() => {}) // closed by the visitor
-      return
+      try {
+        await navigator.share({ title, url })
+        return
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return // closed by the visitor
+        // The phone would not open the sheet: copy instead.
+      }
     }
     try {
       await navigator.clipboard.writeText(url)
