@@ -40,13 +40,15 @@ export function pageMeta(o: {
   const at = (l: Locale) => (l === "ar" ? `/ar${o.path}` : o.path)
   const canonical = at(o.only ?? o.locale)
   const description = clip(o.description)
+  // What a chat shows above the picture. "About" or "Voxa" alone would not say whose page it is.
+  const shared = o.absoluteTitle ? o.title : `${o.title} | ${ownerName[o.locale]}`
   const image = { url: ogImage(o.locale, o.og), width: 1200, height: 630, alt: o.title }
   return {
     title: o.absoluteTitle ? { absolute: o.title } : o.title,
     description,
     alternates: { canonical, ...(o.only ? {} : { languages: { en: at("en"), ar: at("ar"), "x-default": at("en") } }) },
     openGraph: {
-      title: o.title,
+      title: shared,
       description,
       url: canonical,
       siteName: ownerName[o.locale],
@@ -54,7 +56,7 @@ export function pageMeta(o: {
       images: [image],
       ...(o.publishedTime ? { type: "article" as const, publishedTime: o.publishedTime, authors: [siteConfig.url] } : { type: "website" as const }),
     },
-    twitter: { card: "summary_large_image", title: o.title, description, images: [image.url] },
+    twitter: { card: "summary_large_image", title: shared, description, images: [image.url] },
   }
 }
 
