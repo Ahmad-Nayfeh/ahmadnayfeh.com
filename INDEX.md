@@ -18,6 +18,7 @@
 | `app/feed.xml/`, `app/sitemap.ts`, `app/robots.ts` | RSS, sitemap, robots |
 | `components/views/` | One view per page type, used by both languages |
 | `components/layout/` | Page frame, header, footer |
+| `lib/early-press.ts`, `components/layout/EarlyPress.tsx` | A button pressed before the scripts have arrived is remembered and pressed again once they have |
 | `components/home/`, `components/apps/`, `components/admin/` | Parts of the home page, app cards, the admin panel |
 | `components/PageHeader.tsx`, `components/SectionTitle.tsx` | The opening of a page; the heading of a section |
 | `components/ThemeToggle.tsx`, `components/SiteSearch.tsx` | System / light / dark; the search dialog |
@@ -34,7 +35,7 @@
 | `lib/fetch-file.ts` | The site's own data files (search, experiments), asked for again when a publish leaves one missing for a moment |
 | `lib/covers.ts`, `public/images/projects/small/` | The 960 wide copy of each project cover, for phones and list rows |
 | `scripts/check-admin.mjs` | The owner's panel in a real browser against a stand-in for GitHub: who is let in, every write, accessibility (daily) |
-| `scripts/check-journeys.mjs` | The main tasks of `docs/JOURNEYS.md` walked by pressing: language, menu to a download, CV and mail, search, light and dark (daily) |
+| `scripts/check-journeys.mjs` | The main tasks of `docs/JOURNEYS.md` walked by pressing: language, menu to a download, CV and mail, search, light and dark, a press before the scripts (daily) |
 | `scripts/check-demos.mjs` | The experiments of the project pages used as a visitor does, in both languages, against the numbers of the projects (daily) |
 | `lib/settings-saver.ts`, `components/admin/map.ts` | Saves the panel's switches, with undo; the list of its screens |
 | `scripts/retry-files.mjs` | After the build: each page asks again for a script or style sheet the server does not have yet |

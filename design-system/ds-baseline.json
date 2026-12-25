@@ -1,7 +1,11 @@
 {
   "note": "ds-check ratchet baseline. Numbers may only go down. Do not edit by hand.",
   "ratcheted": [
-    "native-select"
+    "native-select",
+    "native-dialog",
+    "raw-color:named",
+    "off-scale:sizes",
+    "physical-direction:inline"
   ],
   "files": {}
 }

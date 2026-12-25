@@ -13,8 +13,8 @@ export default function PhoneCode({ url, locale }: { url: string; locale: Locale
   return (
     <figure className="card no-print hidden shrink-0 p-4 text-center lg:block">
       {/* Cameras need dark squares on white, in both themes. */}
-      <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} role="img" aria-label={d.codeAlt} shapeRendering="crispEdges" className="mx-auto h-32 w-32 rounded-control bg-white">
-        <path d={path} fill="black" />
+      <svg viewBox={`-2 -2 ${n + 4} ${n + 4}`} role="img" aria-label={d.codeAlt} shapeRendering="crispEdges" className="mx-auto h-32 w-32 rounded-control bg-ds-media-on">
+        <path d={path} className="fill-ds-media-surface" />
       </svg>
       <figcaption className="mt-2 text-ds-caption text-ds-fg-secondary">{d.code}</figcaption>
     </figure>

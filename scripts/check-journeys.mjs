@@ -59,6 +59,15 @@ const journeys = {
     await page.goto(`${base}/ar/apps/`)
     must(await page.evaluate(() => document.documentElement.classList.contains("dark")), "the look was forgotten")
   },
+  async "a button pressed before the scripts have arrived still works"(page) {
+    await page.route("**/_next/static/chunks/**", async (route) => {
+      await new Promise((done) => setTimeout(done, 1500))
+      await route.continue().catch(() => {})
+    })
+    await page.goto(`${base}/ar/`, { waitUntil: "commit" })
+    await page.locator('header button[aria-label="البحث في الموقع"]:visible').first().click()
+    await page.waitForSelector("dialog[open] input[type=search]")
+  },
 }
 
 const faults = []

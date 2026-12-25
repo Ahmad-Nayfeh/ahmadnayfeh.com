@@ -1,5 +1,7 @@
 import type React from "react"
 import "@/app/globals.css"
+import EarlyPress from "@/components/layout/EarlyPress"
+import { rememberPress } from "@/lib/early-press"
 import Navbar from "@/components/layout/Navbar"
 import Zoom from "@/components/Zoom"
 import Footer from "@/components/layout/Footer"
@@ -42,6 +44,8 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
         ))}
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/fonts/fonts.css" />
+        {/* A button pressed before the scripts have arrived: EarlyPress.tsx. */}
+        <script dangerouslySetInnerHTML={{ __html: rememberPress }} />
         {/* Paper is white: the dark theme steps aside while printing. */}
         <script
           dangerouslySetInnerHTML={{
@@ -69,6 +73,7 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
             <Footer locale={locale} />
           </div>
           <Zoom locale={locale} />
+          <EarlyPress />
         </ThemeProvider>
       </body>
     </html>
