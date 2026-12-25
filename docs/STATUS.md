@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-24. The hand-over between sessions. Rewrite it, do not append. History is in git.
+Updated 2026-12-25. The hand-over between sessions. Rewrite it, do not append. History is in git.
 
 - **Live:** `main` is what is published.
 - **Health:** `watch.yml` looks at the live site every day (pages, downloads, certificate, domain, every page in a browser).
@@ -11,15 +11,17 @@ Updated 2026-12-24. The hand-over between sessions. Rewrite it, do not append. H
 
 ## To change with an app's next release
 
+- **Shasha:** the download is still 1.11.2; its code has own playlists, hiding a channel and more. Add them to `content/apps/details/shasha.ts` with that release.
 - **Munazara:** when the version with accounts is published, remove "trial" from `content/apps/details/munazara.ts` (intro and facts).
 - **Reading Marathon:** the published build is Arabic only and has no update notice; the newer code has both. Change `content/apps/details/marathon.ts` with that release.
 
-## Looked at and left (2026-12-24)
+## Looked at and left
 
 - `std-check` fails UJ-01, UJ-09 and UJ-13: they ask for `docs/JOURNEYS.md` in another shape and a `docs/BASICS.md` that compares with similar apps. Neither would change anything for a visitor of a personal site.
 - A page translated by the browser: every button on all 50 pages pressed with the text replaced, plus links and Back. No fault, so no global guard (voxa-014).
 - The first button of every app and project page is in view on a 360 x 640 screen; on the English Aljazari page it is cut by 30 px there, and whole on anything taller.
 - Speed on a slow phone (4G at 1.6 Mbps, processor four times slower), live: text after 1.1-1.5 s on eleven pages. Arabic pages can still jump once when the web font replaces the phone's own: buttons may wrap to another line. Loading the 500 weight early was measured and did not help.
+- Titles, descriptions, sitemap, language pairs and structured data of all 48 listed pages: no fault. Three article titles are a little longer than a search result shows (70 to 72 letters); they are the owner's titles.
 - The project lines in the CV and on the home page still hold after the corrections of the project pages.
 
 ## At the start of a round

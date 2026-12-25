@@ -293,35 +293,10 @@ export async function getAllProjectsWithContent(locale: Lang = "en"): Promise<Fu
   return projects.filter((x) => !isHidden("projects", x.slug)).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-// New Get featured projects
-// ===========================================
-
-export async function getFeaturedProjects(count: number): Promise<Project[]> {
-  const projects = await getAllProjects()
-  return projects
-    .filter((project) => project.featured === true)
-    .slice(0, count)
-}
-
-// ===========================================
-
 // Get a single project by slug
 export async function getProjectBySlug(slug: string, locale: Lang = "en"): Promise<FullProject | null> {
   const projects = await getAllProjectsWithContent(locale)
   return projects.find((project) => project && project.slug === slug) || null
-}
-
-// Get related projects
-export async function getRelatedProjects(project: Project, count: number): Promise<Project[]> {
-   if (!project || !project.tags || !project.slug) {
-      return [];
-   }
-  const allProjects = await getAllProjects()
-
-  return allProjects
-    .filter((p) => p && p.slug !== project.slug)
-    .filter((p) => p.tags && p.tags.some((tag) => project.tags.includes(tag)))
-    .slice(0, count)
 }
 
 // Get all blog posts

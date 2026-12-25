@@ -11,3 +11,5 @@ Before adding one, check that it really cannot be done from a session.
 | 4 | Visitor numbers: Cloudflare, Web Analytics, Add a site, `ahmadnayfeh.com`, then send the code it shows | Needs your Cloudflare account |
 | 5 | Put `https://ahmadnayfeh.com` on LinkedIn and on Shadhra's Google Play page | Your accounts |
 | 6 | Optional: a personal photo for the About page | |
+| 7 | Open the bearing project's video in a private window: `https://youtu.be/F31jicRn_A8` | YouTube refuses to describe it to us; it may be private, or only not allowed inside other pages |
+| 8 | Say yes or no: merge the README corrections of `MRI-Tumor-Segmentation` and `WindPowerForecasting-LSTM-RF` (branch `claude/epic-feynman-hu09zj` in each) | The measured results they state are yours; the site already says the corrected ones |

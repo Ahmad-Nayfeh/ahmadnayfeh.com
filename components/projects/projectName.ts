@@ -14,11 +14,6 @@ export function splitTitle(title: string): { name: string; tagline: string } {
   return { name: clean, tagline: "" }
 }
 
-export function projectYear(p: Pick<Project, "date">): string {
-  const d = new Date(p.date)
-  return Number.isNaN(d.getTime()) ? "" : String(d.getFullYear())
-}
-
 export function hasLink(url?: string): url is string {
   return Boolean(url && url !== "#")
 }

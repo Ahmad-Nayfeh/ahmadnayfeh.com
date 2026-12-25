@@ -27,11 +27,9 @@ export function otherLocalePath(locale: Locale, pathname: string): string {
 }
 
 const en = {
-  brandRole: "Electrical Design Engineer",
   explore: "Explore",
   nav: { home: "Home", apps: "Apps", projects: "Projects", notebook: "Notebook", about: "About" },
   cv: "Download CV",
-  cvShort: "CV",
   switchLabel: "العربية",
   switchAria: "عرض الموقع بالعربية",
   theme: { label: "Theme", system: "System", light: "Light", dark: "Dark" },
@@ -42,7 +40,7 @@ const en = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   skip: "Skip to content",
-  hero: { primary: "See the apps", secondary: "About me", glance: "At a glance", basedIn: "Based in", location: "Riyadh, Saudi Arabia" },
+  hero: { primary: "See the apps", secondary: "About me", basedIn: "Based in", location: "Riyadh, Saudi Arabia" },
   flagship: {
     kicker: "Flagship · own site",
     status: "Live",
@@ -84,7 +82,6 @@ const en = {
     help: "Found a problem or have an idea?",
     helpText: "Write to me. Say which phone or browser you use and what happened.",
     helpButton: "Email me",
-    hostedElsewhere: "This app has its own site. Nothing is downloaded from here.",
   },
   bearingDemo: {
     title: "Try it here",
@@ -136,7 +133,6 @@ const en = {
     source: "Source",
     newer: "Newer",
     older: "Older",
-    english: "This write-up is in English.",
   },
   notebookPage: {
     kindLabel: "Kind",
@@ -187,11 +183,9 @@ const en = {
   contact: {
     kicker: "Contact",
     title: "Let's talk.",
-    rights: "All rights reserved.",
     body: "Open to conversations about switchgear engineering, design automation, and building software products. Email is the fastest way to reach me.",
   },
   footer: {
-    siteOf: "Site of",
     blurb: "Electrical design engineer in medium-voltage switchgear. I build AI-assisted tools and ship software products.",
     contact: "Contact",
     location: "Location",
@@ -204,11 +198,9 @@ const en = {
 export type Dict = typeof en
 
 const ar: Dict = {
-  brandRole: "مهندس تصميم كهربائي",
   explore: "محتوى الموقع",
   nav: { home: "الرئيسية", apps: "التطبيقات", projects: "المشاريع", notebook: "الدفتر", about: "نبذة" },
   cv: "السيرة الذاتية",
-  cvShort: "السيرة",
   switchLabel: "English",
   switchAria: "View the site in English",
   zoom: { title: "الصورة", enlarge: "تكبير", fit: "ملاءمة الشاشة", back: "الصورة السابقة", next: "الصورة التالية", close: "إغلاق" },
@@ -219,7 +211,7 @@ const ar: Dict = {
   menuOpen: "فتح القائمة",
   menuClose: "إغلاق القائمة",
   skip: "الانتقال إلى المحتوى",
-  hero: { primary: "عرض التطبيقات", secondary: "نبذة عني", glance: "لمحة سريعة", basedIn: "الإقامة", location: "الرياض، المملكة العربية السعودية" },
+  hero: { primary: "عرض التطبيقات", secondary: "نبذة عني", basedIn: "الإقامة", location: "الرياض، المملكة العربية السعودية" },
   flagship: {
     kicker: "المشروع الأبرز · موقع مستقل",
     status: "متاح الآن",
@@ -261,7 +253,6 @@ const ar: Dict = {
     help: "مشكلة أو فكرة؟",
     helpText: "يفيد في الرسالة ذكر نوع الجوال أو المتصفح وما الذي حدث.",
     helpButton: "مراسلتي",
-    hostedElsewhere: "لهذا التطبيق موقعه المستقل، ولا يُنزَّل شيء من هنا.",
   },
   bearingDemo: {
     title: "تجربة في الصفحة",
@@ -313,7 +304,6 @@ const ar: Dict = {
     source: "الشيفرة المصدرية",
     newer: "الأحدث",
     older: "الأقدم",
-    english: "هذا الشرح مكتوب بالإنجليزية.",
   },
   notebookPage: {
     kindLabel: "النوع",
@@ -363,11 +353,9 @@ const ar: Dict = {
   contact: {
     kicker: "تواصل",
     title: "لنتحدّث.",
-    rights: "جميع الحقوق محفوظة.",
     body: "أرحّب بالحديث عن هندسة القواطع الكهربائية، وأتمتة التصميم، وبناء المنتجات البرمجية. البريد الإلكتروني أسرع وسيلة للتواصل معي.",
   },
   footer: {
-    siteOf: "موقع",
     blurb: "مهندس تصميم كهربائي في قواطع الجهد المتوسط. أبني أدوات مدعومة بالذكاء الاصطناعي وأُصدر منتجات برمجية.",
     contact: "تواصل",
     location: "الإقامة",
