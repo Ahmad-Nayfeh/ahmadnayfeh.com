@@ -1,0 +1,1 @@
+import{d as a,aA as i,g as u}from"./index-MRmONoij.js";function y(o,d,e,c){const t=`gs.lab${o}.done.${e}`,[r,p]=a(()=>d(e)),[f,g]=a(()=>i(t));return{open:r,mark:n=>g(m=>{const s=[...new Set([...i(t),...m,n])];return u.set(t,JSON.stringify(s)),c.every($=>s.includes($))&&(u.set(`gs.lab${o}.open.${e}`,"1"),p(!0)),s}),done:n=>r||f.includes(n)}}export{y as u};

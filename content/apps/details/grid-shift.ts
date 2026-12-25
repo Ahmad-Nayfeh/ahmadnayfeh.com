@@ -26,7 +26,7 @@ export const detail: AppDetail = {
       release: ".",
       kind: "apk",
       primary: true,
-      version: "1.21.0",
+      version: "1.22.0",
       size: "6.5 MB",
       note: { en: "Android 8 or newer. Works offline. Since version 1.6.0 the app is signed with a new key: if you have version 1.5.1 or older, export your progress in Settings, uninstall the old app, install the new one, then import.", ar: "أندرويد 8 فأحدث. يعمل بلا إنترنت. منذ الإصدار 1.6.0 صار التطبيق موقَّعًا بمفتاح جديد: من لديه الإصدار 1.5.1 أو أقدم يلزمه تصدير التقدّم من الإعدادات، وحذف التطبيق القديم، ثم تثبيت الإصدار الجديد واستيراد التقدّم." },
     },
@@ -70,8 +70,8 @@ export const detail: AppDetail = {
     {
       title: { en: "The Workshop", ar: "الورشة" },
       body: {
-        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you. Five cases explain what engineers talk about: where the current transformer goes, the way of a command through the low-voltage box, where there is current and where there is voltage, whether the meter of a metering unit tells the truth, and why a recloser on a pole tries again before it gives up.",
-        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف. وخمس حالات تشرح ما يتحدّث عنه المهندسون: مكان محوّل التيار، وطريق الأمر داخل صندوق الجهد المنخفض، وأين التيار وأين الجهد، وهل يصدق عدّاد وحدة القياس، ولماذا يعيد قاطع العمود المحاولة قبل أن يستسلم.",
+        en: "Take a ring main unit apart piece by piece and put it back, then operate it and see what its interlocks refuse. Build a small network and feed it, or choose the protection of a transformer and test it with faults. Eight missions set the goal for you. Nine cases explain what engineers talk about: where the current transformer goes, the way of a command through the low-voltage box, where there is current and where there is voltage, whether the meter of a metering unit tells the truth, what changes when three single cables replace one, what a compact unit saves and what it asks for, what the rating plate promises, how long the unit lives on its battery, and why a recloser on a pole tries again before it gives up.",
+        ar: "تفكيك وحدة الحلقة الرئيسية قطعة قطعة وإعادة تركيبها، ثم تشغيلها ورؤية ما تمنعه أقفالها. وبناء شبكة صغيرة وتغذيتها، أو اختيار حماية محوّل واختبارها بالأعطال. وثماني مهمّات تحدّد الهدف. وتسع حالات تشرح ما يتحدّث عنه المهندسون: مكان محوّل التيار، وطريق الأمر داخل صندوق الجهد المنخفض، وأين التيار وأين الجهد، وهل يصدق عدّاد وحدة القياس، وما الذي يتغيّر حين تحلّ ثلاثة كابلات محلّ كابل واحد، وماذا توفّر الوحدة المدمجة وماذا تطلب، وبماذا تَعِد لوحة البيانات، وكم تعيش الوحدة على بطاريتها، ولماذا يعيد قاطع العمود المحاولة قبل أن يستسلم.",
       },
     },
     {
