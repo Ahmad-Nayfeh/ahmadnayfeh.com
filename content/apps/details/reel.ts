@@ -102,6 +102,13 @@ export const detail: AppDetail = {
       },
     },
     {
+      title: { en: "Chapters", ar: "الفصول" },
+      body: {
+        en: "Films, lessons, podcasts and audiobooks that carry chapters list them under More, and a tap goes to one. Works with MKV, MP4, M4B, MP3, OGG and FLAC.",
+        ar: "الأفلام والدروس والبودكاست والكتب الصوتية التي تحوي فصولًا تعرضها في «المزيد»، ولمس أي فصل ينتقل إليه. يعمل ذلك مع MKV وMP4 وM4B وMP3 وOGG وFLAC.",
+      },
+    },
+    {
       title: { en: "Song lyrics", ar: "كلمات الأغنية" },
       body: {
         en: "Lyrics saved inside the song's file show on the music screen. When they carry times, the line being sung is marked, and a tap on a line goes to it.",
