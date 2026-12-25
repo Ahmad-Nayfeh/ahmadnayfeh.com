@@ -105,7 +105,7 @@ export default async function HomeView({ locale }: { locale: Locale }) {
       {show("contact") && (
         <section id="contact" className="wrap pt-16">
           <SectionTitle title={d.contact.title} note={d.contact.body} />
-          <a href={`mailto:${siteConfig.contact.email}`} dir="ltr" className="text-ds-heading font-medium text-ds-link underline-offset-4 [overflow-wrap:anywhere] hover:underline">
+          <a href={`mailto:${siteConfig.contact.email}`} dir="ltr" className="inline-flex min-h-12 items-center text-ds-heading font-medium text-ds-link underline-offset-4 [overflow-wrap:anywhere] hover:underline">
             {siteConfig.contact.email}
           </a>
           <div className="mt-6 flex flex-wrap gap-3">

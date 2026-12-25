@@ -170,6 +170,8 @@
   /* The one title of a page (rule L-31): larger where there is room. */
   .title-page {
     @apply font-ds-display text-ds-display;
+    /* Large text on a small phone: a long word such as "Forecasting" still fits on its line. */
+    font-size: min(var(--ds-type-display-font-size), 15vw);
   }
   @media (min-width: 840px) {
     .title-page {
@@ -215,6 +217,8 @@
     @apply relative inline-flex shrink-0 items-center rounded-chip px-3 py-1 text-ds-ui text-ds-fg;
     background: var(--ctl);
     min-height: var(--ds-space-8);
+    min-width: var(--ds-size-touch-min);
+    justify-content: center;
   }
   .chip-filter::after {
     content: "";

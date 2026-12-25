@@ -19,7 +19,7 @@ export default function Preview({ draft, pictures }: { draft: Draft; pictures: R
       <p className="title-lg">{draft.title}</p>
       {draft.summary && <p className="mt-2 text-ds-body text-ds-fg-secondary">{draft.summary}</p>}
       <div className="article-body mt-6">
-        <div className="prose dark:prose-invert max-w-none prose-lg">
+        <div className="prose max-w-none prose-lg">
           <ReactMarkdown
             remarkPlugins={math ? [remarkGfm, remarkMath] : [remarkGfm]}
             rehypePlugins={math ? [rehypeKatex] : []}

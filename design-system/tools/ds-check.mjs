@@ -38,6 +38,7 @@ const LATE = [
   ['raw-color:named', 'raw-color'],                    // named CSS colours (white, red, black …) count as raw colours
   ['off-scale:sizes', 'off-scale'],                    // width, height, min-/max-, top/bottom, and numeric inline styles in TSX/JSX
   ['physical-direction:inline', 'physical-direction'], // marginLeft, paddingRight, left: 8 … in inline styles
+  ['off-scale:rem-sizes', 'off-scale'],                // a size in rem (height: 3rem): only type follows the reader's font size, sizes are px (T-02)
 ];
 const LATE_MARKS = LATE.map(([mark]) => mark);
 const level = rule => check.rules?.[rule] ?? DEFAULT_LEVEL[rule] ?? 'error';
@@ -100,7 +101,9 @@ const CSS_LITERAL = /(?<![\w.#-])(?!0(?:\.0+)?(?:px|rem)\b)\d*\.?\d+(?:px|rem)\b
 // CSS colour properties whose value may hold a named colour (also a custom property whose whole value is one).
 const CSS_COLOR_DECL = /(?<![\w.#-])(color|background(?:-color)?|border(?:-[a-z]+)*|outline(?:-color)?|fill|stroke|box-shadow|text-shadow|caret-color|accent-color|text-decoration(?:-color)?|column-rule(?:-color)?|--[\w-]+)\s*:\s*([^;{}]*)/g;
 const CSS_NAMED = new RegExp(`(?<![\\w.#-])(?:${NAMED_COLORS})(?![\\w-])`, 'gi');
-// CSS sizes and offsets: a px/rem literal that is not a step of the scale. 0 and a 1px hairline stay. "(min-width: 600px)" in a media query is not a declaration.
+// CSS sizes and offsets: a px literal that is not a step of the scale, and any rem literal: the tokens are px on the web and only type
+// follows the reader's font size (T-02), so a size in rem doubles at 200 % text where the token does not. 0 and a 1px hairline stay.
+// "(min-width: 600px)" in a media query is not a declaration.
 const CSS_DIMENSION = /(?<![\w(-])(?:(?:min-|max-)?(?:width|height|inline-size|block-size)|top|bottom|left|right)\s*:\s*([^;{}]*)/g;
 const CSS_DIM_LITERAL = /(?<![\w.#-])(\d*\.?\d+)(px|rem)\b/g;
 // Inline styles in TSX/JSX: numbers and px strings typed where a token belongs.
@@ -127,6 +130,8 @@ let KNOWN_TOKENS = null;
 let SCALE_PX = new Set([2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64]);
 let CANVAS = new Set();
 const onScale = (n, unit) => { const px = unit === 'rem' ? n * 16 : n; return px === 0 || px === 1 || SCALE_PX.has(Math.round(px * 1000) / 1000); };
+// A size in rem, on the scale or not: it grows with the reader's text, and the size tokens (px) do not.
+const REM_SIZE = (literal, n) => `${literal} is a size in rem: it grows with the reader's font size, and only type does that (T-02). Use a --ds-size-* or --ds-space-* token (px${onScale(n, 'rem') ? `; ${Math.round(n * 16 * 1000) / 1000}px is a step of the scale` : ''}), or a %, fr or ch measure`;
 // The selector (or at-rule prelude) of the CSS block that holds the text at `offset`.
 function selectorAt(text, offset) {
   let depth = 0;
@@ -168,8 +173,11 @@ function scanFile(rel, text, deprecated) {
       }
     }
     if (kind === 'css') {
-      for (const m of line.matchAll(CSS_SIZED)) for (const _ of m[1].matchAll(CSS_LITERAL)) put(n, 'off-scale', 'px/rem literal; use a --ds-space-*, --ds-radius-* or --ds-type-* token');
-      for (const m of line.matchAll(CSS_DIMENSION)) for (const v of m[1].matchAll(CSS_DIM_LITERAL)) if (!onScale(Number(v[1]), v[2])) put(n, 'off-scale', `${v[0]} is not a step of the scale; use a --ds-size-* or --ds-space-* token (or a %, fr or ch measure)`);
+      for (const m of line.matchAll(CSS_SIZED)) for (const _ of m[1].matchAll(CSS_LITERAL)) put(n, 'off-scale', 'px/rem literal; use a --ds-space-* or --ds-radius-* token (px), or a --ds-type-* token (rem) for a font size');
+      for (const m of line.matchAll(CSS_DIMENSION)) for (const v of m[1].matchAll(CSS_DIM_LITERAL)) {
+        if (v[2] === 'rem' && Number(v[1]) !== 0) put(n, 'off-scale', REM_SIZE(v[0], Number(v[1])));
+        else if (!onScale(Number(v[1]), v[2])) put(n, 'off-scale', `${v[0]} is not a step of the scale; use a --ds-size-* or --ds-space-* token (or a %, fr or ch measure)`);
+      }
       if (!palette) for (const m of line.matchAll(CSS_COLOR_DECL)) {
         const value = m[2].replace(/(["'])(?:(?!\1).)*\1/g, '').replace(/\b(?:var|url|env|attr)\((?:[^()]|\([^()]*\))*\)/g, '');
         if (m[1].startsWith('--') ? new RegExp(`^(?:${NAMED_COLORS})$`, 'i').test(value.trim()) : false) put(n, 'raw-color', 'named colour; use a --ds-* colour token');
@@ -178,7 +186,10 @@ function scanFile(rel, text, deprecated) {
     }
     if (inline) {
       for (const m of line.matchAll(INLINE_SPACING)) if (Number(m[1] ?? m[2]) !== 0) put(n, 'off-scale', 'number in an inline style; use the space, radius and type tokens (tokens.ts) or a class');
-      for (const m of line.matchAll(INLINE_DIMENSION)) if (!onScale(Number(m[1] ?? m[2]), m[3] ?? 'px')) put(n, 'off-scale', 'size in an inline style that is not a step of the scale; use the size tokens (tokens.ts) or a class');
+      for (const m of line.matchAll(INLINE_DIMENSION)) {
+        if (m[3] === 'rem' && Number(m[2]) !== 0) put(n, 'off-scale', REM_SIZE(`${m[2]}rem`, Number(m[2])));
+        else if (!onScale(Number(m[1] ?? m[2]), m[3] ?? 'px')) put(n, 'off-scale', 'size in an inline style that is not a step of the scale; use the size tokens (tokens.ts) or a class');
+      }
       for (const _ of line.matchAll(INLINE_PHYSICAL)) put(n, 'physical-direction', 'physical direction in an inline style; use marginInlineStart / paddingInlineEnd / insetInlineStart / textAlign: "start"');
     }
     if (kind === 'code') for (const c of line.matchAll(CLASS_ATTR)) for (const _ of c[0].matchAll(/(?<![\w:-])(?:uppercase|italic|tracking-(?:tighter|tight|wide|wider|widest|\[[^\]]+\]))(?![\w-])/g)) put(n, 'arabic-type', ARABIC_TYPE);

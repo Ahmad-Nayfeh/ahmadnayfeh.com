@@ -5,7 +5,8 @@
     "native-dialog",
     "raw-color:named",
     "off-scale:sizes",
-    "physical-direction:inline"
+    "physical-direction:inline",
+    "off-scale:rem-sizes"
   ],
   "files": {}
 }

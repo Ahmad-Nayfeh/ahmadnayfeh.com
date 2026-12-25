@@ -26,7 +26,6 @@ import type { Options as PrettyCodeOptions } from "rehype-pretty-code"
 
 const prettyCodeOptions: PrettyCodeOptions = {
   // Pair of themes so light/dark mode both look intentional.
-  // Tailwind's `prose-invert` swaps based on `.dark` ancestor.
   theme: {
     light: "github-light-high-contrast",
     dark: "github-dark-high-contrast",
@@ -88,5 +87,5 @@ export default async function MdxRenderer({ source, locale }: MdxRendererProps) 
     console.warn(`An entry is not valid MDX and was read as plain Markdown: ${e.message.slice(0, 300)}`)
     return render("md")
   })
-  return <div className="prose dark:prose-invert max-w-none prose-lg">{content}</div>
+  return <div className="prose max-w-none prose-lg">{content}</div>
 }

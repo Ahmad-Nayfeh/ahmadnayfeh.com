@@ -91,7 +91,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
     <>
       <PageHeader
         eyebrow={
-          <a href={localePath(locale, "/apps/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
+          <a href={localePath(locale, "/apps/")} className="link-quiet inline-flex min-h-12 items-center md:min-h-8 gap-2">
             <Arrow size={16} aria-hidden className="-scale-x-100" /> {d.appPage.allApps}
           </a>
         }

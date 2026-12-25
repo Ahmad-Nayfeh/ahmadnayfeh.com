@@ -52,7 +52,7 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
       <PageHeader
         contentLang={post.lang}
         eyebrow={
-          <a href={localePath(locale, "/notebook/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
+          <a href={localePath(locale, "/notebook/")} className="link-quiet inline-flex min-h-12 items-center md:min-h-8 gap-2">
             <Back size={16} aria-hidden /> {d.notebookPage.back}
           </a>
         }

@@ -19,7 +19,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     { name: "GitHub", href: siteConfig.links.github },
     { name: d.cv, href: siteConfig.resume },
   ]
-  const link = "link-quiet inline-flex min-h-8 items-center"
+  const link = "link-quiet inline-flex min-h-12 items-center md:min-h-8"
 
   return (
     <footer className="on-surface mt-16 bg-ds-surface">
@@ -31,7 +31,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               {ownerName[o]}
             </p>
             <p className="mt-4 max-w-sm text-ds-ui text-ds-fg-secondary">{d.footer.blurb}</p>
-            <a href={`mailto:${siteConfig.contact.email}`} dir="ltr" className="link mt-4 inline-flex min-h-8 items-center text-ds-ui [overflow-wrap:anywhere]">
+            <a href={`mailto:${siteConfig.contact.email}`} dir="ltr" className="link mt-4 inline-flex min-h-12 items-center md:min-h-8 text-ds-ui [overflow-wrap:anywhere]">
               {siteConfig.contact.email}
             </a>
           </div>

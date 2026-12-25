@@ -68,7 +68,7 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
       <PageHeader
         contentLang={lang}
         eyebrow={
-          <a href={localePath(locale, "/projects/")} className="link-quiet inline-flex min-h-8 items-center gap-2">
+          <a href={localePath(locale, "/projects/")} className="link-quiet inline-flex min-h-12 items-center md:min-h-8 gap-2">
             <Back size={16} aria-hidden /> {d.projectsPage.back}
           </a>
         }

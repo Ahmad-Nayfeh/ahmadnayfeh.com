@@ -13,7 +13,7 @@ export default function ContentsMenu({ headings, label }: { headings: TocHeading
       <ul className="px-4 pb-4">
         {headings.map(({ id, text, level }) => (
           <li key={id} className={level === 3 ? "ps-4" : undefined}>
-            <a href={`#${id}`} className="flex min-h-10 items-center py-1 text-ds-ui text-ds-fg-secondary hover:text-ds-fg">
+            <a href={`#${id}`} className="flex min-h-12 items-center py-1 text-ds-ui text-ds-fg-secondary hover:text-ds-fg">
               {text}
             </a>
           </li>
