@@ -7,7 +7,7 @@ Active. Published by every push to `main` (`deploy.yml`: check, build, publish; 
 `https://ahmadnayfeh.com/` and everything in `/sitemap.xml`; `/apps/<app>/latest.json` and the downloads they name; `/.well-known/assetlinks.json`; `/feed.xml`; `/resume.pdf`.
 
 ## Monitors
-`watch.yml`, daily: every address answers, downloads match their release files, the certificate has 14 days left and the domain 30, every page passes in a browser.
+`watch.yml`, daily: every address answers, downloads match their release files, the certificate has 14 days left and the domain 30, every page passes in a browser, the panel saves (against a stand-in), and the experiments give the projects' own numbers.
 
 ## Alerts
 | Alert | Who | First action |
