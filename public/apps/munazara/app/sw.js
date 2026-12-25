@@ -1,6 +1,6 @@
 // Service worker generated at build time (vite.config.ts injects the asset list).
-const VERSION = 'my2faecs';
-const ASSETS = ["./","./assets/index-BBVFPbEA.js","./assets/Account-C-sb0t8A.js","./assets/Admin-BtMAb488.js","./assets/Pages-CUO4tzs1.js","./assets/Replay-DyF0_uXT.js","./assets/Report-BFC5Tjf6.js","./assets/Settings-DR7S-NeK.js","./assets/Spot-9Sj41cdf.js","./assets/en-DMyUsxz4.js","./assets/parts-CWz-BKz6.js","./assets/resultCard-BqeFCZrY.js","./assets/index-cE1bhL3b.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
+const VERSION = 'my2fnkqb';
+const ASSETS = ["./","./assets/index-D8ZVnYzX.js","./assets/Account-DuuUZ4Ij.js","./assets/Admin-BjPqtoPI.js","./assets/Pages-D26DCjn7.js","./assets/Replay-DX-Ti_6N.js","./assets/Report-pnsDVsA7.js","./assets/Settings-BCidpHS4.js","./assets/Spot-DcDhJx8o.js","./assets/en-CWO5oHAv.js","./assets/parts-dHE4C3XI.js","./assets/resultCard-CiUvIMwo.js","./assets/index-DVxVHl9_.css","./licences.txt","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./badge-96.png","./frame-guard.js","./theme-init.js","./fonts/fustat-200-800-arabic.woff2","./fonts/fustat-200-800-latin.woff2","./fonts/ibm-plex-sans-arabic-400-arabic.woff2","./fonts/ibm-plex-sans-arabic-400-latin.woff2","./fonts/ibm-plex-sans-arabic-600-arabic.woff2","./fonts/ibm-plex-sans-arabic-600-latin.woff2"];
 const CACHE = `munazara-${VERSION}`;
 // 'reload' skips the browser's own cache: an old page stored next to new files would not open offline
 self.addEventListener('install', (e) => {
@@ -33,7 +33,7 @@ self.addEventListener('push', (e) => {
   const h = new Date().getHours(); // at night (this phone's own clock) the message arrives without a sound
   e.waitUntil(self.registration.showNotification(d.title || 'مناظرة', {
     body: d.body || '', tag: d.tag, renotify: !!d.tag, dir: d.lang === 'en' ? 'ltr' : 'rtl', lang: d.lang || 'ar', silent: h >= 22 || h < 7,
-    icon: './icon-192.png', badge: './icon-192.png', data: { url: d.url || '#/' },
+    icon: './icon-192.png', badge: './badge-96.png', data: { url: d.url || '#/' },
   }));
 });
 self.addEventListener('notificationclick', (e) => {
