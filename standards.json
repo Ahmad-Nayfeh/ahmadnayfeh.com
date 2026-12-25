@@ -11,7 +11,18 @@
     "security-data",
     "operations-release"
   ],
-  "waivers": [],
+  "waivers": [
+    {
+      "rule": "DP-11",
+      "reason": "The site keeps nothing a visitor made; the owner's texts are plain files in this repository, which is their export",
+      "expires": "2027-06-20"
+    },
+    {
+      "rule": "E-52",
+      "reason": "std-check is private and this repository is public, so a session runs it before a push; every other stage runs in deploy.yml and check.yml",
+      "expires": "2027-06-20"
+    }
+  ],
   "admin": {
     "backend": "github",
     "sections": [

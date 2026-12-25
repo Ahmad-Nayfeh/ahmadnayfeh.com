@@ -35,6 +35,8 @@
 | `scripts/check-demos.mjs` | The experiments of the project pages used as a visitor does, in both languages, against the numbers of the projects (daily) |
 | `lib/settings-saver.ts`, `components/admin/map.ts` | Saves the panel's switches, with undo; the list of its screens |
 | `scripts/check-pages.mjs` | Every page in a real browser: accessibility, overflow, errors, pictures, links (daily on the live site, or on a local copy) |
+| `.github/workflows/check.yml`, `.gitleaks.toml`, `.githooks/pre-commit`, `scripts/licence-check.mjs`, `.github/dependabot.yml` | Secrets, faulty packages, licences, unsafe code; weekly updates |
+| `docs/DATA.md` | What is stored, where, and who can read it |
 | `.github/workflows/watch.yml` | Daily look at the live site; GitHub e-mails the owner only when it fails |
 | `scripts/check-releases.mjs` | Every download matches its `latest.json` (before each publish, and daily on the live site) |
 | `components/admin/DateField.tsx`, `lib/calendar.ts` | The calendar of the writing form, in place of the browser's own |

@@ -1,0 +1,14 @@
+# Secret scan of the whole history (check.yml). What is allowed here was looked at one by one on 2026-12-25.
+[extend]
+useDefault = true
+
+[allowlist]
+regexTarget = "match"
+regexes = [
+  # Firebase web keys of Voxa and Reading Marathon. They name the project and are public by design; each project's
+  # own rules protect its data. Any other Google key is still a finding.
+  '''AIzaSyBjZ7G5S7''',
+  '''AIzaSyDUyZGapP''',
+  # Names under which Grid Shift stores its progress on the device.
+  '''storeKey:"gs\.lab''',
+]

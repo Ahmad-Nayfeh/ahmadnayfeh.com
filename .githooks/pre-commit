@@ -1,0 +1,5 @@
+#!/bin/sh
+# Looks for secrets before a commit. Turn on once per clone: git config core.hooksPath .githooks
+# Without gitleaks on this machine the commit goes on; check.yml looks again after the push.
+command -v gitleaks >/dev/null || { echo "gitleaks is not installed: this commit was not scanned" >&2; exit 0; }
+exec gitleaks git --pre-commit --staged --redact --no-banner
