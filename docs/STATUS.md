@@ -5,7 +5,8 @@ Updated 2026-12-25. The hand-over between sessions. Rewrite it, do not append. H
 - **Live:** `main` is what is published.
 - **Health:** `watch.yml` looks at the live site every day (pages, downloads, certificate, domain, every page in a browser).
 - **Known defects:** none.
-- **Never tested:** a real phone, Safari, a real screen-reader user, saving from `/admin/` with the real key.
+- **Safari:** not tried itself. Its engine on Linux (WebKitGTK 2.52, `apt-get install webkit2gtk-driver xvfb`) was used on 2026-12-25: all 48 pages, the menu, the search, the four experiments and the web apps open and work. Videos could not be tried there (no codecs).
+- **Never tested:** a real phone, a real screen-reader user, saving from `/admin/` with the real key.
 - **Behind by a major version, left on purpose:** Next.js 15, Tailwind 3. Move when there is a reason; both work and are maintained.
 - **Known advisory:** one low, in `katex`, which runs only while the site is built.
 

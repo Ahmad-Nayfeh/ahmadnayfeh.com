@@ -15,6 +15,52 @@
   src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
 }
 
+/*
+ * Safari puts some Arabic words above or below their line (WebKit bug 285708): a word that ends in a mark, such as
+ * the dots of «في» or a shadda, when the space after it comes from another font file. The font pack takes every space
+ * from the Latin file. These are the pack's Arabic files again, with the space in them, for Arabic text only.
+ */
+@font-face {
+  font-family: "Fustat Arabic";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/fustat-200-800-arabic.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-400-arabic.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-500-arabic.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-600-arabic.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Naskh Arabic";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/noto-naskh-arabic-400-700-arabic.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+[lang="ar"] {
+  --ds-font-family-ui: "Plex Arabic", "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --ds-font-family-display: "Fustat Arabic", "Fustat", "Plex Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --ds-font-family-reading: "Naskh Arabic", "Noto Naskh Arabic", "Plex Arabic", "IBM Plex Sans Arabic", serif;
+}
+
 @layer base {
   * {
     border-color: var(--ds-border-subtle);
