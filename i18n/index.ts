@@ -157,6 +157,7 @@ const en = {
     },
   },
   projectsPage: {
+    posts: "From the notebook",
     related: "Similar projects",
     lead: "Engineering and research work: deep learning, signal processing and image processing, with measured results.",
     research: "Research and machine learning",
@@ -176,6 +177,7 @@ const en = {
     older: "Older",
   },
   notebookPage: {
+    project: "A project on this subject",
     kindLabel: "Kind",
     lead: "Each piece stays in the language it was written in.",
     back: "Notebook",
@@ -369,6 +371,7 @@ const ar: Dict = {
     },
   },
   projectsPage: {
+    posts: "من الدفتر",
     related: "مشاريع مشابهة",
     lead: "أعمال هندسية وبحثية في التعلّم العميق ومعالجة الإشارات ومعالجة الصور، بنتائج مقيسة.",
     research: "البحث وتعلّم الآلة",
@@ -388,6 +391,7 @@ const ar: Dict = {
     older: "الأقدم",
   },
   notebookPage: {
+    project: "مشروع في هذا الموضوع",
     kindLabel: "النوع",
     lead: "كل نص يبقى باللغة التي كُتب بها.",
     back: "الدفتر",

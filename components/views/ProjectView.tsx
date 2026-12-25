@@ -6,13 +6,15 @@ import FrequencyDemo from "@/components/demos/FrequencyDemo"
 import WindDemo from "@/components/demos/WindDemo"
 import PageHeader from "@/components/PageHeader"
 import SectionTitle from "@/components/SectionTitle"
+import RelatedPosts from "@/components/RelatedPosts"
 import ProjectRow from "@/components/ProjectRow"
 import MarkdownRenderer from "@/components/MarkdownRenderer"
 import { smallCover } from "@/lib/covers"
-import { getProjectBySlug, getAllProjects } from "@/lib/content"
+import { getAllPosts, getProjectBySlug, getAllProjects } from "@/lib/content"
 import { hasLink, splitTitle } from "@/components/projects/projectName"
 import { tierOf } from "@/config/site"
 import { localePath, t, type Locale } from "@/i18n"
+import { pairs } from "@/lib/pairs"
 import { hasDemo, type DemoSlug } from "@/lib/demos"
 
 const demos: Record<DemoSlug, React.ComponentType<{ locale: Locale }>> = {
@@ -45,6 +47,8 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
   const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null
   const related = all.filter((p) => p.slug !== project.slug && tierOf(p.category) === tierOf(project.category)).slice(0, 3)
 
+  const own = pairs.filter((p) => p.project === slug).map((p) => p.post)
+  const posts = own.length ? (await getAllPosts()).filter((p) => own.includes(p.slug)) : []
   const lang: Locale = project.lang === "ar" ? "ar" : "en"
   const { name, tagline } = splitTitle(project.title)
   const hasCover = project.coverImage && !project.coverImage.startsWith("/placeholder")
@@ -138,6 +142,13 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
         <article className="mt-12 max-w-[var(--ds-size-content-max)]" dir={contentDir} lang={lang}>
           {project.content && <MarkdownRenderer content={stripLeadingH1(project.content)} />}
         </article>
+
+        {posts.length > 0 && (
+          <section className="no-print mt-16">
+            <SectionTitle title={d.projectsPage.posts} />
+            <RelatedPosts posts={posts} locale={locale} />
+          </section>
+        )}
 
         {(prev || next) && (
           <nav aria-label={d.nav.projects} className="no-print mt-16 grid grid-cols-1 gap-3 md:grid-cols-2">

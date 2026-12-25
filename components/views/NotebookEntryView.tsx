@@ -10,7 +10,9 @@ import { firstWords, unescapeForMdx } from "@/lib/notebook-file"
 import { readTimeIn } from "@/components/BlogCard"
 import ContentsMenu from "@/components/ContentsMenu"
 import MdxRenderer from "@/components/MdxRenderer"
-import { getPostBySlug, getRelatedPosts } from "@/lib/content"
+import ProjectRow from "@/components/ProjectRow"
+import { getAllProjects, getPostBySlug, getRelatedPosts } from "@/lib/content"
+import { pairs } from "@/lib/pairs"
 import { extractHeadings } from "@/lib/utils"
 import { dirOf, localePath, ownerName, t, type Locale } from "@/i18n"
 
@@ -33,6 +35,8 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
   if (!post) notFound()
 
   const related = await getRelatedPosts(post, 3)
+  const own = pairs.filter((p) => p.post === post.slug).map((p) => p.project)
+  const projects = own.length ? (await getAllProjects(locale)).filter((p) => own.includes(p.slug)) : []
   const toc = post.content ? extractHeadings(post.content) : []
   const hasCover = post.coverImage && !post.coverImage.startsWith("/placeholder")
   const Back = locale === "ar" ? ArrowRight : ArrowLeft
@@ -95,6 +99,15 @@ export default async function NotebookEntryView({ slug, locale }: { slug: string
         <div className="no-print mt-4" dir={dir}>
           <ShareButton title={post.title} locale={locale} />
         </div>
+
+        {projects.length > 0 && (
+          <section className="no-print mt-16">
+            <SectionTitle title={d.notebookPage.project} />
+            {projects.map((p) => (
+              <ProjectRow key={p.slug} project={p} locale={locale} />
+            ))}
+          </section>
+        )}
 
         {related.length > 0 && (
           <section className="no-print mt-16">

@@ -75,6 +75,8 @@ An older third kind, `reading` (a passage from a book with a comment), was remov
 
 The same can be done from a phone with the admin page `/admin/` (next section).
 
+When a project is on the same subject, add the pair to `lib/pairs.ts`: each page then leads to the other.
+
 ## The admin page
 
 `/admin/` is the owner's panel, built after part 22 of the shared standards. Its wording is Arabic. Nothing links to it, it is not in the sitemap, and it asks search engines to skip it. Without the owner's key it shows only a place to enter one.
