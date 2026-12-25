@@ -161,4 +161,34 @@ export const detail: AppDetail = {
       ],
     },
   ],
+  faq: [
+    {
+      q: { en: "Can I debate a friend now?", ar: "هل يمكن مناظرة صديق الآن؟" },
+      a: {
+        en: "Not yet from two devices: that opens when accounts do. In the trial you can play both sides on one device, or practise against the bot.",
+        ar: "ليس بعد من جهازين، فهذا يُفتح مع فتح الحسابات. وفي النسخة التجريبية يمكن لعب دور الطرفين على جهاز واحد، أو التدريب مع الخصم الآلي.",
+      },
+    },
+    {
+      q: { en: "Who sees what I write?", ar: "من يرى ما أكتبه؟" },
+      a: {
+        en: "In the trial, nobody: everything stays on your device and nothing is sent.",
+        ar: "في النسخة التجريبية لا أحد: كل شيء يبقى على الجهاز، ولا يُرسل شيء.",
+      },
+    },
+    {
+      q: { en: "Do I need to know the rules of debate?", ar: "هل تلزم معرفة قواعد المناظرة؟" },
+      a: {
+        en: "No. The app shows only the replies that fit each moment and says what each one means, and three short exercises teach the idea.",
+        ar: "لا. يعرض التطبيق الردود المناسبة لكل موضع ويشرح معنى كل منها، وفيه ثلاثة تمارين قصيرة تعلّم الفكرة.",
+      },
+    },
+    {
+      q: { en: "Does it work on iPhone, and without internet?", ar: "هل يعمل على آيفون؟ وبلا إنترنت؟" },
+      a: {
+        en: "On iPhone, open it in the browser; the file on this page is for Android. After the first visit the trial opens without internet too.",
+        ar: "على آيفون يُفتح في المتصفح، أما الملف في هذه الصفحة فلأندرويد. وبعد أول زيارة تُفتح النسخة التجريبية بلا إنترنت أيضًا.",
+      },
+    },
+  ],
 }

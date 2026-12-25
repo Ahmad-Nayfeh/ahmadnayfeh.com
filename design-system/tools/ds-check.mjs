@@ -28,7 +28,7 @@ const baselinePath = path.resolve(appRoot, opt('--baseline', check.baseline ?? `
 const posix = p => p.split(path.sep).join('/');
 const under = (file, list) => (list ?? []).some(p => file === p || file.startsWith(p.replace(/\/$/, '') + '/'));
 
-const DEFAULT_LEVEL = { 'motion-literal': 'warn', 'text-direction': 'warn' }; // everything else: error
+const DEFAULT_LEVEL = { 'motion-literal': 'warn', 'text-direction': 'warn', 'unknown-token': 'warn' }; // everything else: error
 // Rules that became errors after apps wrote their baselines. A baseline that does not list one in "ratcheted" may admit
 // its current count once, with --write-baseline; after that it only goes down like every other rule.
 const LATE_RULES = ['native-select']; // error from 1.4.0 (rule F-16)
@@ -82,6 +82,9 @@ const LINTER_ESCAPE = /stylelint-disable|eslint-disable|@ts-ignore|@Suppress(?:L
 const KIND = { '.css': 'css', '.scss': 'css', '.ts': 'code', '.tsx': 'code', '.js': 'code', '.jsx': 'code', '.mjs': 'code', '.cjs': 'code', '.html': 'code', '.kt': 'kotlin', '.kts': 'kotlin', '.xml': 'xml' };
 const SKIP_DIRS = new Set(['node_modules', '.git', 'build', 'dist', 'out', '.gradle', '.next', '.expo', 'coverage']);
 
+// Names of every --ds-* custom property the app can read: the vendored CSS plus anything the app declares itself.
+// Empty when the app has no vendored CSS (a native app): the rule is then off.
+let KNOWN_TOKENS = null;
 function scanFile(rel, text, deprecated) {
   const kind = KIND[path.extname(rel)], findings = [], lines = text.split('\n');
   const palette = under(rel, check.paletteFiles), themeFile = under(rel, check.themeFiles);
@@ -96,6 +99,7 @@ function scanFile(rel, text, deprecated) {
       for (const _ of line.matchAll(re)) found.push([rule, message]);
     }
     if (kind === 'css') for (const m of line.matchAll(CSS_SIZED)) for (const _ of m[1].matchAll(CSS_LITERAL)) found.push(['off-scale', 'px/rem literal; use a --ds-space-*, --ds-radius-* or --ds-type-* token']);
+    if (KNOWN_TOKENS && KNOWN_TOKENS.size) for (const m of line.matchAll(/var\(\s*(--ds-[\w-]+)\s*[,)]/g)) if (!KNOWN_TOKENS.has(m[1])) found.push(['unknown-token', `${m[1]} is not a design-system token: the declaration fails silently (lesson munazara-028)`]);
     for (const d of deprecated) for (const name of d.names) if (line.includes(name)) found.push(['deprecated-token', `${name} is deprecated: ${d.reason}`]);
     if (/ds-allow:\s*\S/.test(raw)) add(n, 'suppression', 'ds-allow comment');
     if (!found.length) return;
@@ -142,6 +146,9 @@ if (!flag('--verify')) {
   const vendored = new Set(fs.existsSync(sums) ? fs.readFileSync(sums, 'utf8').split('\n').filter(Boolean).map(r => r.slice(66)) : []);
   const skip = [docsDir, ...(check.exclude ?? [])];
   const files = [...new Set((check.include ?? ['src']).flatMap(d => walk(d)))].filter(f => !vendored.has(f) && !under(f, skip)).sort();
+  KNOWN_TOKENS = new Set();
+  for (const rel of vendored) if (rel.endsWith('.css') && fs.existsSync(path.join(appRoot, rel))) for (const m of fs.readFileSync(path.join(appRoot, rel), 'utf8').matchAll(/(--ds-[\w-]+)\s*:/g)) KNOWN_TOKENS.add(m[1]);
+  if (KNOWN_TOKENS.size) for (const rel of files) for (const m of fs.readFileSync(path.join(appRoot, rel), 'utf8').matchAll(/(--ds-[\w-]+)\s*:/g)) KNOWN_TOKENS.add(m[1]);
   for (const rel of files) { findings.push(...scanFile(rel, fs.readFileSync(path.join(appRoot, rel), 'utf8'), deprecated)); scanned++; }
 }
 findings = findings.filter(f => level(f.rule) !== 'off');

@@ -206,10 +206,41 @@ export const detail: AppDetail = {
       },
     },
   ],
-  notes: [
+  faq: [
     {
-      en: "Google Play Protect may show a warning because the app is not published on the store. The app contains no ads and sends no data about you or your phone. It uses the internet for two things only: to play a link you open yourself, and to check ahmadnayfeh.com for a new version of the app (at most once a day, and when you tap \"Check for updates\"). An update is downloaded and installed only after you agree.",
-      ar: "قد يعرض Google Play Protect تحذيرًا لأن التطبيق غير منشور في المتجر. التطبيق لا يحتوي إعلانات ولا يرسل أي بيانات عن المستخدم أو هاتفه. يستخدم الإنترنت لأمرين فقط: تشغيل رابط يفتحه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد من التطبيق (مرة واحدة في اليوم على الأكثر، وعند الضغط على «البحث عن تحديث»). لا يُنزَّل التحديث ولا يُثبَّت إلا بعد الموافقة.",
+      q: { en: "Is it free, and are there ads?", ar: "هل هو مجاني؟ وهل فيه إعلانات؟" },
+      a: {
+        en: "It is free, with no ads, no paid version and no account.",
+        ar: "مجاني، بلا إعلانات ولا نسخة مدفوعة ولا حساب.",
+      },
+    },
+    {
+      q: { en: "What does it do with my videos and data?", ar: "ماذا يحدث لمقاطعي وبياناتي؟" },
+      a: {
+        en: "They stay on your phone: the app sends no data about you or your phone. It uses the internet for two things only: to play a link you open yourself, and to check ahmadnayfeh.com for a new version (at most once a day, and when you tap \"Check for updates\").",
+        ar: "تبقى على الجوال: لا يرسل التطبيق أي بيانات عن المستخدم أو هاتفه. يستخدم الإنترنت لأمرين فقط: تشغيل رابط يفتحه المستخدم، والبحث في ahmadnayfeh.com عن إصدار جديد (مرة واحدة في اليوم على الأكثر، وعند الضغط على «التحقق من التحديثات»).",
+      },
+    },
+    {
+      q: { en: "How do I update it?", ar: "كيف يُحدَّث؟" },
+      a: {
+        en: "The app tells you when a new version is out, and downloads and installs it only after you agree. You can also check from Settings. What you had stays: places, bookmarks and settings.",
+        ar: "ينبّه التطبيق إلى الإصدار الجديد، ولا ينزّله ولا يثبّته إلا بعد الموافقة. ويمكن التحقق من الإعدادات أيضًا. وتبقى مواضع المشاهدة والعلامات والإعدادات كما هي.",
+      },
+    },
+    {
+      q: { en: "Moving to a new phone?", ar: "ماذا عن الانتقال إلى جوال جديد؟" },
+      a: {
+        en: "Settings has \"Export data\": it saves your places, bookmarks and settings to a file that you import on the new phone. The videos themselves are not in it.",
+        ar: "في الإعدادات «تصدير البيانات»: تُحفظ مواضع المشاهدة والعلامات والإعدادات في ملف يُستورد على الجوال الجديد. ولا يشمل الملف المقاطع نفسها.",
+      },
+    },
+    {
+      q: { en: "Does it work on iPhone?", ar: "هل يعمل على آيفون؟" },
+      a: {
+        en: "No, it is for Android only.",
+        ar: "لا، التطبيق لأندرويد فقط.",
+      },
     },
   ],
 }
