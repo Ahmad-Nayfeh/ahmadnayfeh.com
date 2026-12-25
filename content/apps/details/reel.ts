@@ -102,6 +102,13 @@ export const detail: AppDetail = {
       },
     },
     {
+      title: { en: "Song lyrics", ar: "كلمات الأغنية" },
+      body: {
+        en: "Lyrics saved inside the song's file show on the music screen. When they carry times, the line being sung is marked, and a tap on a line goes to it.",
+        ar: "الكلمات المحفوظة داخل ملف الأغنية تظهر في شاشة الموسيقى. وإن كانت مؤقَّتة يتميّز السطر الجاري، ولمس أي سطر ينتقل إليه.",
+      },
+    },
+    {
       title: { en: "Music in the background", ar: "موسيقى في الخلفية" },
       body: {
         en: "An audio page organised by folders, with controls in the notification and on the headset, plus shuffle (also for a whole folder), repeat and speed from 0.25× to 4×. Add songs or a whole folder after the current song, or take any song out of the playlist. Swipe the small player to the side to close it. Long recordings and lessons continue from where you stopped, the list shows how much is left of each, and you can mark them as heard. And the last song waits on the music page for one tap. A home-screen widget plays, pauses and skips without opening the app, and long recordings have back and forward buttons of 10 seconds.",
