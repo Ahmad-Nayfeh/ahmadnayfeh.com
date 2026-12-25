@@ -2,6 +2,7 @@
 with less training data and more noise.
 
 Run:  python experiment.py [data_dir]   (numpy, scipy, scikit-learn, torch, matplotlib)
+      python experiment.py [data_dir] --figures   draws the figures again from the saved results.json
 Downloads 16 CWRU .mat files (about 70 MB) into data_dir on the first run.
 Writes the figures to ../../public/images/blog/bearing-fft-vs-cnn/ and the numbers to results.json.
 """
@@ -25,7 +26,9 @@ from torch import nn
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "public/images/blog/bearing-fft-vs-cnn"
 OUT.mkdir(parents=True, exist_ok=True)
-DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "data"
+ONLY_FIGURES = "--figures" in sys.argv
+args = [a for a in sys.argv[1:] if a != "--figures"]
+DATA = Path(args[0]) if args else HERE / "data"
 DATA.mkdir(parents=True, exist_ok=True)
 torch.set_num_threads(4)
 
@@ -157,8 +160,10 @@ test_sets = {str(s): add_noise(Xte, s, rng) for s in NOISE}
 test_sets_4k = {k: lowpass(X) for k, X in test_sets.items()}
 
 results = {"train_pool": np.bincount(ytr_pool).tolist(), "test": np.bincount(yte).tolist(), "runs": []}
+if ONLY_FIGURES:
+    results = json.loads((HERE / "results.json").read_text())
 t0 = time.time()
-for size in SIZES:
+for size in [] if ONLY_FIGURES else SIZES:
     for seed in range(5 if size <= 32 else 3):
         r = np.random.default_rng(100 + seed)
         idx = np.concatenate([r.choice(np.nonzero(ytr_pool == c)[0], size, replace=False) for c in range(4)])
@@ -208,39 +213,66 @@ def top_peaks_hz(num, fs, lo=100, hi=200, k=3):
 results["peaks_hz"] = {"normal_97_read_at_48k": top_peaks_hz(97, 48000), "inner_105_read_at_12k": top_peaks_hz(105, 12000),
                        "normal_97_read_at_12k": top_peaks_hz(97, 12000)}
 results["summary"] = {m: {str(n): {str(s): summary(m, s, n) for s in SIZES} for n in NOISE} for m in METHODS}
-(HERE / "results.json").write_text(json.dumps(results, indent=2))
+if not ONLY_FIGURES:
+    (HERE / "results.json").write_text(json.dumps(results, indent=2))
 
 # --- 5. Figures.
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-fig, ax = plt.subplots(figsize=(8, 4))
-for m, col, ls, lab in STYLE:
-    mean = [summary(m, s, 0)[0] * 100 for s in SIZES]
-    sd = [summary(m, s, 0)[1] * 100 for s in SIZES]
-    ax.errorbar(SIZES, mean, yerr=sd, marker="o", capsize=3, color=col, ls=ls, label=lab)
-ax.set_xscale("log", base=2); ax.set_xticks(SIZES); ax.set_xticklabels(SIZES)
-ax.set_xlabel("training windows per class"); ax.set_ylabel("accuracy at 0 dB test noise (%)")
-ax.axhline(25, color="0.7", ls=":", lw=1); ax.legend(frameon=False, loc="lower right")
-fig.tight_layout(); fig.savefig(OUT / "accuracy-vs-data.png", dpi=150); plt.close(fig)
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
 
-fig, axs = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
-labels = ["clean", "10 dB", "5 dB", "0 dB", "-5 dB"]
-for a, size in zip(axs, [16, 160]):
+
+def save(fig, name, phone, ax=None, ncol=4):
+    """With ax, its legend goes under the plots, where it hides nothing. A phone gets its own narrow figure."""
+    pad = 0
+    if ax:
+        handles, labels = ax.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False)
+        pad = -(-len(labels) // ncol) * 0.24 / fig.get_figheight()
+    fig.tight_layout(rect=(0, pad, 1, 1))
+    fig.savefig(OUT / f"{name}{'-phone' if phone else ''}.png", dpi=150)
+    plt.close(fig)
+
+
+for phone in (False, True):
+    plt.rcParams["font.size"] = 11 if phone else 10
+    fig, ax = plt.subplots(figsize=(4.4, 4.6) if phone else (8.6, 4.3))
     for m, col, ls, lab in STYLE:
-        a.plot(labels, [summary(m, size, n)[0] * 100 for n in NOISE], marker="o", ls=ls, color=col, label=lab)
-    a.set_title(f"{size} training windows per class"); a.set_xlabel("noise added to the test signal (SNR)")
-    a.axhline(25, color="0.7", ls=":", lw=1)
-axs[0].set_ylabel("test accuracy (%)"); axs[1].legend(frameon=False, fontsize=8.5, loc="center left")
-fig.tight_layout(); fig.savefig(OUT / "accuracy-vs-noise.png", dpi=150); plt.close(fig)
+        mean = [summary(m, s, 0)[0] * 100 for s in SIZES]
+        sd = [summary(m, s, 0)[1] * 100 for s in SIZES]
+        ax.errorbar(SIZES, mean, yerr=sd, marker="o", capsize=3, color=col, ls=ls, label=lab)
+    ax.set_xscale("log", base=2); ax.set_xticks(SIZES); ax.set_xticklabels(SIZES)
+    ax.set_xlabel("training windows per class"); ax.set_ylabel("accuracy at 0 dB test noise (%)")
+    ax.axhline(25, color="0.7", ls=":", lw=1)
+    save(fig, "accuracy-vs-data", phone, ax, 1 if phone else 4)
 
-# One window of each class, and its spectrum: what the FFT features see.
-fig, axs = plt.subplots(4, 2, figsize=(9, 6.5), sharex="col")
-f = np.fft.rfftfreq(WIN, 1 / 12000)
-for c in range(4):
-    w = Xte[np.nonzero(yte == c)[0][10]]
-    axs[c, 0].plot(np.arange(WIN) / 12, w, lw=0.6, color="0.25"); axs[c, 0].set_ylabel(CLASSES[c], rotation=0, ha="right")
-    axs[c, 1].semilogy(f, np.abs(np.fft.rfft(w * HANN)) + 1e-3, lw=0.6, color="tab:green")
-axs[3, 0].set_xlabel("time (ms)"); axs[3, 1].set_xlabel("frequency (Hz)")
-axs[0, 0].set_title("raw vibration window"); axs[0, 1].set_title("its spectrum (log scale)")
-fig.tight_layout(); fig.savefig(OUT / "classes.png", dpi=150); plt.close(fig)
+    fig, axs = plt.subplots(*((2, 1) if phone else (1, 2)), figsize=(4.4, 7) if phone else (9, 4), sharey=True)
+    labels = ["clean", "10 dB", "5 dB", "0 dB", "-5 dB"]
+    for a, size in zip(axs, [16, 160]):
+        for m, col, ls, lab in STYLE:
+            a.plot(labels, [summary(m, size, n)[0] * 100 for n in NOISE], marker="o", ls=ls, color=col, label=lab)
+        a.set_title(f"{size} training windows per class")
+        a.axhline(25, color="0.7", ls=":", lw=1)
+        if phone or a is axs[0]:
+            a.set_ylabel("test accuracy (%)")
+        if not phone or a is axs[1]:
+            a.set_xlabel("noise added to the test signal (SNR)")
+    save(fig, "accuracy-vs-noise", phone, axs[1], 1 if phone else 4)
+
+    # One window of each class, and its spectrum: what the FFT features see.
+    fig, axs = plt.subplots(4, 2, figsize=(4.4, 6.4) if phone else (9, 6.5), sharex="col")
+    f = np.fft.rfftfreq(WIN, 1 / 12000)
+    for c in range(4):
+        w = Xte[np.nonzero(yte == c)[0][10]]
+        axs[c, 0].plot(np.arange(WIN) / 12, w, lw=0.6, color="0.25")
+        axs[c, 1].semilogy(f / 1000, np.abs(np.fft.rfft(w * HANN)) + 1e-3, lw=0.6, color="tab:green")
+        if phone:
+            axs[c, 0].set_title(CLASSES[c], loc="left", fontsize=11, fontweight="bold")
+        else:
+            axs[c, 0].set_ylabel(CLASSES[c], rotation=0, ha="right")
+    axs[3, 0].set_xlabel("time (ms)"); axs[3, 1].set_xlabel("frequency (kHz)")
+    if phone:
+        axs[0, 1].set_title("spectrum (log)", loc="left", fontsize=11)
+    else:
+        axs[0, 0].set_title("raw vibration window"); axs[0, 1].set_title("its spectrum (log scale)")
+    save(fig, "classes", phone)
 
 print(json.dumps(results["summary"], indent=1))

@@ -14,14 +14,13 @@ import { Children, isValidElement, type ReactNode } from "react"
 import { compileMDX } from "next-mdx-remote/rsc"
 import CodeBlock from "@/components/CodeBlock"
 import type { Locale } from "@/i18n"
-import ZoomLink from "@/components/ZoomLink"
+import Picture from "@/components/Picture"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import rehypeKatex from "rehype-katex"
 import rehypePrettyCode from "rehype-pretty-code"
 import rehypeSlug from "rehype-slug"
 import "katex/dist/katex.min.css"
-import { imageSize } from "@/lib/imageSize"
 import { TableScroll, TableHead } from "@/components/ProseTable"
 import type { Options as PrettyCodeOptions } from "rehype-pretty-code"
 
@@ -70,12 +69,7 @@ export default async function MdxRenderer({ source, locale }: MdxRendererProps) 
         },
       },
       components: {
-        img: ({ alt, ...props }) => (
-          <ZoomLink src={props.src}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt={alt ?? ""} loading="lazy" decoding="async" {...imageSize(props.src)} {...props} />
-          </ZoomLink>
-        ),
+        img: Picture,
         pre: (props) => <CodeBlock locale={locale} long={lines(props.children) > 30} {...props} />,
         table: TableScroll,
         th: TableHead,

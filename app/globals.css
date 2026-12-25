@@ -658,6 +658,12 @@
   line-height: var(--ds-type-mono-line-height);
 }
 /* The end of a long line can scroll clear of the copy button. */
+/* On a phone the copy button gets its own strip: it would lie on the first line. */
+@media (max-width: 599px) {
+  .prose .code-block pre {
+    padding-top: var(--ds-space-12);
+  }
+}
 .prose .code-block pre code {
   width: max-content;
   padding-inline-end: var(--ds-space-12);

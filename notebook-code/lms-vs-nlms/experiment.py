@@ -106,33 +106,52 @@ results["nlms_minus_lms_second_half_db"] = results["nlms"]["second_half_db"] - r
 (Path(__file__).parent / "results.json").write_text(json.dumps(results, indent=2))
 
 # --- 4. Figures.
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+
+
+def save(fig, name, phone, ax=None, ncol=4):
+    """With ax, its legend goes under the plots, where it hides nothing. A phone gets its own narrow figure."""
+    pad = 0
+    if ax:
+        handles, labels = ax.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False)
+        pad = -(-len(labels) // ncol) * 0.24 / fig.get_figheight()
+    fig.tight_layout(rect=(0, pad, 1, 1))
+    fig.savefig(OUT / f"{name}{'-phone' if phone else ''}.png", dpi=150)
+    plt.close(fig)
+
+
 z = slice(int(29.0 * fs), int(32.0 * fs))
-fig, ax = plt.subplots(3, 1, figsize=(9, 6.5), sharex=True)
-ax[0].plot(t[z], primary[z], lw=0.8, color="0.4"); ax[0].set_title("Recorded: ECG + mains (interference x4 at t = 30 s)")
-ax[1].plot(t[z], e_lms[z], lw=0.8, color="tab:red"); ax[1].set_title(f"LMS output (mu = {best_lms})")
-ax[2].plot(t[z], e_nlms[z], lw=0.8, color="tab:blue"); ax[2].set_title(f"NLMS output (mu = {best_nlms})")
-for a in ax:
-    a.plot(t[z], ecg[z], lw=0.6, color="k", alpha=0.35)
-    a.axvline(30, color="0.6", ls="--", lw=0.8); a.set_ylabel("mV")
-ax[2].set_xlabel("time (s)")
-fig.tight_layout(); fig.savefig(OUT / "waveforms.png", dpi=150); plt.close(fig)
+for phone in (False, True):
+    plt.rcParams["font.size"] = 11 if phone else 10
+    fig, ax = plt.subplots(3, 1, figsize=(4.4, 6.2) if phone else (9, 6.5), sharex=True)
+    ax[0].plot(t[z], primary[z], lw=0.8, color="0.4"); ax[0].set_title("Recorded: ECG + mains" if phone else "Recorded: ECG + mains (interference x4 at t = 30 s)")
+    ax[1].plot(t[z], e_lms[z], lw=0.8, color="tab:red"); ax[1].set_title(f"LMS output (mu = {best_lms})")
+    ax[2].plot(t[z], e_nlms[z], lw=0.8, color="tab:blue"); ax[2].set_title(f"NLMS output (mu = {best_nlms})")
+    for a in ax:
+        a.plot(t[z], ecg[z], lw=0.6, color="k", alpha=0.35)
+        a.axvline(30, color="0.6", ls="--", lw=0.8); a.set_ylabel("mV")
+    ax[2].set_xlabel("time (s)")
+    save(fig, "waveforms", phone)
 
-fig, ax = plt.subplots(figsize=(9, 3.8))
-sec = np.arange(len(tracks["LMS"])) + 0.5
-for k, c in [("No filter", "0.6"), ("Notch", "tab:green"), ("LMS", "tab:red"), ("NLMS", "tab:blue")]:
-    ax.plot(sec, tracks[k], label=k, color=c, lw=1.6)
-ax.axvline(30, color="0.6", ls="--", lw=0.8)
-ax.set_xlabel("time (s)"); ax.set_ylabel("output SNR per second (dB)"); ax.legend(ncol=4, frameon=False)
-fig.tight_layout(); fig.savefig(OUT / "snr-over-time.png", dpi=150); plt.close(fig)
+    fig, ax = plt.subplots(figsize=(4.4, 4.2) if phone else (9, 4))
+    sec = np.arange(len(tracks["LMS"])) + 0.5
+    for k, c in [("No filter", "0.6"), ("Notch", "tab:green"), ("LMS", "tab:red"), ("NLMS", "tab:blue")]:
+        ax.plot(sec, tracks[k], label=k, color=c, lw=1.6)
+    ax.axvline(30, color="0.6", ls="--", lw=0.8)
+    ax.set_xlabel("time (s)"); ax.set_ylabel("output SNR per second (dB)")
+    save(fig, "snr-over-time", phone, ax, 2 if phone else 4)
 
-fig, ax = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
-for a, name, col in [(ax[0], "lms", "tab:red"), (ax[1], "nlms", "tab:blue")]:
-    mus = [r["mu"] for r in sweep[name]]
-    a.semilogx(mus, [r["first_half"] for r in sweep[name]], "o-", color=col, label="first 30 s")
-    a.semilogx(mus, [r["second_half"] for r in sweep[name]], "s--", color=col, alpha=0.6, label="last 30 s (x4)")
-    a.set_title(name.upper()); a.set_xlabel("step size mu")
-ax[0].set_ylabel("output SNR (dB)"); ax[0].legend(frameon=False)
-fig.tight_layout(); fig.savefig(OUT / "step-size-sweep.png", dpi=150); plt.close(fig)
+    fig, ax = plt.subplots(*((2, 1) if phone else (1, 2)), figsize=(4.4, 6.4) if phone else (9, 4), sharey=True)
+    for a, name, col in [(ax[0], "lms", "tab:red"), (ax[1], "nlms", "tab:blue")]:
+        mus = [r["mu"] for r in sweep[name]]
+        a.semilogx(mus, [r["first_half"] for r in sweep[name]], "o-", color=col, label=f"{name.upper()}, first 30 s")
+        a.semilogx(mus, [r["second_half"] for r in sweep[name]], "s--", color=col, alpha=0.6, label=f"{name.upper()}, last 30 s (x4)")
+        a.set_title(name.upper()); a.legend(frameon=False, loc="lower center" if name == "nlms" else "lower left")
+        if phone or name == "lms":
+            a.set_ylabel("output SNR (dB)")
+        if not phone or name == "nlms":
+            a.set_xlabel("step size mu")
+    save(fig, "step-size-sweep", phone)
 
 print(json.dumps(results, indent=2))

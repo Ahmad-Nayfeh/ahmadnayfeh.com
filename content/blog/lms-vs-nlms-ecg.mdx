@@ -86,13 +86,13 @@ To keep the comparison fair, I picked each algorithm's best $\mu$ using **only t
 
 ![Output SNR against step size, before and after the jump](/images/blog/lms-vs-nlms/step-size-sweep.webp)
 
-The left panel is the core of the story:
+The LMS panel is the core of the story:
 
 - **Before the jump**, LMS works best at $\mu = 0.01$ (25.4 dB).
 - **After the jump**, the same $\mu = 0.01$ gives only 9.1 dB. The best value has moved five times lower, to 0.002, because the input power rose sixteen times.
 - Larger steps are worse: $\mu = 0.02$ drops to 0.3 dB after the jump, and $\mu = 0.05$ **diverges** (the weights blow up to infinity), so it has no point on the dashed line.
 
-NLMS (right panel) has the same shape before the jump, and after it the curve changes much less: every step size from 0.005 to 0.2 stays between 13 and 16.3 dB. Its best value barely moves (0.05 before, 0.1 after).
+NLMS (the blue panel) has the same shape before the jump, and after it the curve changes much less: every step size from 0.005 to 0.2 stays between 13 and 16.3 dB. Its best value barely moves (0.05 before, 0.1 after).
 
 ## What happens at t = 30 s
 
@@ -100,12 +100,14 @@ With each algorithm on its tuned step size (LMS 0.01, NLMS 0.05):
 
 ![The recorded signal and both outputs around the jump; the clean ECG is drawn in grey underneath](/images/blog/lms-vs-nlms/waveforms.webp)
 
-| Filter | SNR, first 30 s | SNR, last 30 s | Improvement, last 30 s |
+SNR in dB. The gain is over no filter, in the last 30 s.
+
+| Filter | First 30 s | Last 30 s | Gain |
 |---|---|---|---|
-| No filter | 3.4 dB | −4.9 dB | |
-| LMS ($\mu$ = 0.01) | 25.4 dB | 9.1 dB | 14.0 dB |
-| NLMS ($\mu$ = 0.05) | 25.8 dB | 15.7 dB | 20.5 dB |
-| Notch filters (60 and 180 Hz) | 27.1 dB | 22.9 dB | 27.8 dB |
+| No filter | 3.4 | −4.9 | |
+| LMS | 25.4 | 9.1 | 14.0 |
+| NLMS | 25.8 | 15.7 | 20.5 |
+| Notch | 27.1 | 22.9 | 27.8 |
 
 Before the jump, the two adaptive filters are practically equal: 25.4 dB against 25.8 dB. After it, LMS's step is effectively sixteen times larger than the one it was tuned for, and the output in the figure drifts away from the clean ECG. NLMS keeps the heartbeat shape and ends 6.5 dB ahead.
 

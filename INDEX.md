@@ -46,6 +46,7 @@
 | `components/JsonLd.tsx`, `components/theme-provider.tsx` | Data for search engines; the theme |
 | `components/TableOfContents.tsx`, `components/ContentsMenu.tsx`, `components/RelatedPosts.tsx` | Beside and below a notebook entry |
 | `components/Zoom.tsx`, `components/ZoomLink.tsx` | Pictures that open large: app screens, projects, notebook |
+| `components/Picture.tsx` | A picture in an article or project; a phone gets `<name>-phone.webp` when it lies beside it |
 | `components/SearchField.tsx` | The search field (site search, notebook) |
 | `components/ShareButton.tsx` | Share sheet on phones, copy link on computers |
 | `components/BlogCard.tsx`, `components/BlogGrid.tsx`, `components/ProjectRow.tsx` | Notebook cards and filters; a project row |

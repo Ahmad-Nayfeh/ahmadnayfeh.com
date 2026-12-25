@@ -33,6 +33,13 @@ Long text-only essays are not published.
 - If a result is surprising, investigate it before publishing (the bearing
   article found a dataset artifact this way).
 
+## Charts
+
+- Each chart is drawn twice: `<name>.webp`, and `<name>-phone.webp` (4.4 inches wide at 150 dpi, letters of 11 points,
+  panels under each other), which phones get by themselves (`components/Picture.tsx`). The scripts write both as PNG;
+  save them as WebP.
+- The legend covers no line. The text names a panel by its title or colour, never "left" or "right".
+
 ## Code
 
 - Runs on a normal CPU in under 10 minutes.

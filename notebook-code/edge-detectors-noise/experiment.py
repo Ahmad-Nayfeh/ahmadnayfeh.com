@@ -110,23 +110,40 @@ results["max_gain_canny_vs_sobel"] = float(max(b - a for a, b in zip(f1s["Sobel"
 (HERE / "results.json").write_text(json.dumps(results, indent=2))
 
 # --- Figures.
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
-fig, ax = plt.subplots(figsize=(8, 4))
-for name, col, ls in [("Sobel", "tab:red", "-"), ("Scharr", "tab:orange", "--"), ("Gaussian blur + Sobel", "tab:blue", "-"), ("Canny", "tab:green", "-")]:
-    rows = results["methods"][name]
-    ax.errorbar(NOISE, [r["f1"] for r in rows], yerr=[r["f1_sd"] for r in rows], marker="o", capsize=3, color=col, ls=ls, label=name)
-ax.set_xlabel("noise standard deviation (grey levels, out of 255)"); ax.set_ylabel(f"edge F1 (within {TOL} px)")
-ax.set_ylim(0, 1); ax.legend(frameon=False)
-fig.tight_layout(); fig.savefig(OUT / "f1-vs-noise.png", dpi=150); plt.close(fig)
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+
+
+def save(fig, name, phone, ax=None, ncol=4):
+    """With ax, its legend goes under the plots, where it hides nothing. A phone gets its own narrow figure."""
+    pad = 0
+    if ax:
+        handles, labels = ax.get_legend_handles_labels()
+        fig.legend(handles, labels, loc="lower center", ncol=ncol, frameon=False)
+        pad = -(-len(labels) // ncol) * 0.24 / fig.get_figheight()
+    fig.tight_layout(rect=(0, pad, 1, 1))
+    fig.savefig(OUT / f"{name}{'-phone' if phone else ''}.png", dpi=150)
+    plt.close(fig)
+
 
 img, edge = test[3]
 noisy = img + np.random.default_rng(7).normal(0, 30, img.shape).astype(np.float32)
-fig, axs = plt.subplots(2, 3, figsize=(9, 6.2))
 panels = [("clean image", img, "gray"), ("true edges", edge, "gray_r"), ("noise sd = 30", noisy, "gray")]
 for name in ["Sobel", "Gaussian blur + Sobel", "Canny"]:
     t = next(r["threshold"] for r in results["methods"][name] if r["noise_sd"] == 30)
     panels.append((name, METHODS[name](noisy, t), "gray_r"))
-for a, (title, im, cmap) in zip(axs.ravel(), panels):
-    a.imshow(im, cmap=cmap, vmin=0, vmax=255 if im.dtype != bool else 1); a.set_title(title); a.axis("off")
-fig.tight_layout(); fig.savefig(OUT / "examples.png", dpi=150); plt.close(fig)
+
+for phone in (False, True):
+    plt.rcParams["font.size"] = 11 if phone else 10
+    fig, ax = plt.subplots(figsize=(4.4, 4.4) if phone else (8, 4.2))
+    for name, col, ls in [("Sobel", "tab:red", "-"), ("Scharr", "tab:orange", "--"), ("Gaussian blur + Sobel", "tab:blue", "-"), ("Canny", "tab:green", "-")]:
+        rows = results["methods"][name]
+        ax.errorbar(NOISE, [r["f1"] for r in rows], yerr=[r["f1_sd"] for r in rows], marker="o", capsize=3, color=col, ls=ls, label=name)
+    ax.set_xlabel("noise sd (grey levels, out of 255)"); ax.set_ylabel(f"edge F1 (within {TOL} px)")
+    ax.set_ylim(0, 1)
+    save(fig, "f1-vs-noise", phone, ax, 2 if phone else 4)
+
+    fig, axs = plt.subplots(*((3, 2) if phone else (2, 3)), figsize=(4.4, 7) if phone else (9, 6.2))
+    for a, (title, im, cmap) in zip(axs.ravel(), panels):
+        a.imshow(im, cmap=cmap, vmin=0, vmax=255 if im.dtype != bool else 1); a.set_title(title, fontsize=11); a.axis("off")
+    save(fig, "examples", phone)
 print(json.dumps({k: results[k] for k in ["sobel_vs_scharr_magnitude_correlation"]}))
