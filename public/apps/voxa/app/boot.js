@@ -18,7 +18,9 @@ addEventListener(
   function (e) {
     var el = e.target;
     var at = el && (el.src || el.href);
-    if (!at || at.indexOf('/assets/') < 0 || !(el.tagName === 'SCRIPT' || el.rel === 'stylesheet')) return;
+    if (!at || !(el.tagName === 'SCRIPT' || el.rel === 'stylesheet')) return;
+    if (at.indexOf('/%61ssets/') > 0 && el.tagName === 'SCRIPT') return sorry();
+    if (at.indexOf('/assets/') < 0) return;
     var again = document.createElement(el.tagName);
     var where = at.replace('/assets/', '/%61ssets/');
     if (el.tagName === 'SCRIPT') {
@@ -32,3 +34,16 @@ addEventListener(
   },
   true,
 );
+
+// The second try failed too: a sentence and a button instead of an empty page.
+function sorry() {
+  var ar = document.documentElement.lang === 'ar';
+  var text = document.createElement('p');
+  text.textContent = ar ? 'تعذّر فتح التطبيق. قد يكون الاتصال ضعيفًا، أو أن تحديثًا يُنشر الآن.' : 'The app could not open. The connection may be weak, or an update is being published.';
+  var again = document.createElement('button');
+  again.textContent = ar ? 'إعادة المحاولة' : 'Try again';
+  again.onclick = function () {
+    location.reload();
+  };
+  document.getElementById('root').replaceChildren(text, again);
+}
