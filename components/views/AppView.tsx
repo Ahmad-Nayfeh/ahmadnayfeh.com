@@ -117,7 +117,17 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
               <ShareButton title={app.name[locale]} locale={locale} look="btn-secondary" />
             </div>
             <Updated slug={slug} locale={locale} className="mt-4 text-ds-ui text-ds-fg-secondary" />
-            <ul className="mt-6 flex flex-wrap gap-2">
+            {detail.downloads.some((x) => x.kind === "apk") && (
+              <details className="group mt-2 max-w-xl">
+                <summary className="link-quiet inline-flex min-h-12 cursor-pointer list-none items-center gap-2 text-ds-ui [&::-webkit-details-marker]:hidden">
+                  <Plus size={16} aria-hidden className="group-open:hidden" />
+                  <Minus size={16} aria-hidden className="hidden group-open:block" />
+                  {d.appPage.warning}
+                </summary>
+                <p className="fade-in pb-2 text-ds-ui text-ds-fg-secondary">{d.appPage.warningText}</p>
+              </details>
+            )}
+            <ul className="mt-4 flex flex-wrap gap-2">
               {[app.kind, ...detail.facts].map((f) => (
                 <li key={f.en} className="chip">
                   {f[locale]}

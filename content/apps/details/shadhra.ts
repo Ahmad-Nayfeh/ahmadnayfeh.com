@@ -13,7 +13,6 @@ export const detail: AppDetail = {
   },
   facts: [
     { en: "Free", ar: "مجاني" },
-    { en: "Android and the web", ar: "أندرويد والويب" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
     { en: "Needs an account to keep your library", ar: "يلزم حساب لحفظ المكتبة" },
   ],

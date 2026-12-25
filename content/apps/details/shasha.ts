@@ -12,11 +12,9 @@ export const detail: AppDetail = {
     ar: "يوتيوب هادئ لتلفاز البيت: بلا إعلانات ولا تسجيل دخول، وبحماية للأطفال. على التلفاز لكل طفل ملف لا يرى فيه إلا القنوات المسموحة، بوقت يومي ومواعيد محددة. ويُدار كله بالريموت أو من الجوال.",
   },
   facts: [
-    { en: "Free Android app", ar: "تطبيق أندرويد مجاني" },
-    { en: "For TV and phone", ar: "للتلفاز والجوال" },
+    { en: "Free", ar: "مجاني" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
-    { en: "No ads, no sign-in", ar: "بلا إعلانات ولا تسجيل دخول" },
-    { en: "No accounts, no tracking", ar: "لا حسابات ولا تتبّع" },
+    { en: "No ads, no accounts, no tracking", ar: "بلا إعلانات ولا حسابات ولا تتبّع" },
     { en: "TV: Android 7.1 or newer, and Fire TV", ar: "للتلفاز: أندرويد 7.1 فأحدث و Fire TV" },
     { en: "Phone: Android 8 or newer", ar: "للجوال: أندرويد 8 فأحدث" },
   ],

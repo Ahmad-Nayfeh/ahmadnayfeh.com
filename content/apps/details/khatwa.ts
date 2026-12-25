@@ -12,7 +12,7 @@ export const detail: AppDetail = {
     ar: "خطوة يعدّ الخطوات والمسافة، ويقفل الجوال حتى يكتمل العدد المحدَّد، ويحوّل المشي إلى لعبة: مهمة يومية، ومستويات، وشعلة استمرارية. ويقترح كل يوم مكاناً قريباً للمشي في أنسب وقت.",
   },
   facts: [
-    { en: "Free Android app", ar: "تطبيق أندرويد مجاني" },
+    { en: "Free", ar: "مجاني" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
     { en: "Works without internet and without an account", ar: "يعمل بلا إنترنت وبلا حساب" },
   ],

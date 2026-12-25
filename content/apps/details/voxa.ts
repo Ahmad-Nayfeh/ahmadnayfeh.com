@@ -15,11 +15,9 @@ export const detail: AppDetail = {
     ar: "ملاحظات واتساب الصوتية، الاجتماعات، المحاضرات ومقاطع يوتيوب تصير نصاً منظّماً يبيّن من قال ماذا، مع تلخيص وترجمة وتصدير. يعمل بلا حساب، وتسجيل الدخول يزامن المكتبة بين المتصفح وتطبيق أندرويد.",
   },
   facts: [
-    { en: "Free app", ar: "تطبيق مجاني" },
-    { en: "Browser and Android", ar: "للمتصفح وأندرويد" },
+    { en: "Free", ar: "مجاني" },
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
-    { en: "Works without an account", ar: "يعمل بلا حساب" },
-    { en: "Optional sign-in and sync", ar: "تسجيل دخول ومزامنة اختياريان" },
+    { en: "Works without an account; sign in only to sync", ar: "يعمل بلا حساب، والتسجيل للمزامنة فقط" },
     { en: "Needs a free Gemini key from Google", ar: "يحتاج مفتاح Gemini مجانياً من Google" },
   ],
   downloads: [
@@ -118,8 +116,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Other tools", ar: "أدوات أخرى" },
       body: {
-        en: "Live transcription while you speak, ask questions across your whole library, study cards and quizzes from a lecture, an Arabic proofreader, questions about a PDF, text from images, text to speech (including long audiobooks), and an audio and video converter that runs on your device.",
-        ar: "تفريغ مباشر أثناء الكلام، أسئلة على المكتبة كلها، بطاقات مراجعة واختبارات من المحاضرة، مدقّق عربي، أسئلة على ملف PDF، استخراج النص من الصور، تحويل النص إلى كلام (حتى الكتب الصوتية الطويلة)، ومحوّل للصوت والفيديو يعمل على الجهاز نفسه.",
+        en: "Live transcription while you speak, ask questions across your whole library, study cards and quizzes from a lecture, an Arabic proofreader, questions about a PDF, text from images and PDF files, text to speech (including long audiobooks), and an audio and video converter that runs on your device.",
+        ar: "تفريغ مباشر أثناء الكلام، أسئلة على المكتبة كلها، بطاقات مراجعة واختبارات من المحاضرة، مدقّق عربي، أسئلة على ملف PDF، استخراج النص من الصور وملفات PDF، تحويل النص إلى كلام (حتى الكتب الصوتية الطويلة)، ومحوّل للصوت والفيديو يعمل على الجهاز نفسه.",
       },
     },
     {
@@ -224,6 +222,13 @@ export const detail: AppDetail = {
       a: {
         en: "No. Without an account your library and keys stay on the device you use, and each device has its own library, which can be saved to one file and restored from it. Signing in, with Google or an e-mail and password, adds sync between the website and the Android app.",
         ar: "لا. بلا حساب تبقى المكتبة والمفاتيح على الجهاز نفسه، ولكل جهاز مكتبته، ويمكن حفظها في ملف واحد واستعادتها منه. تسجيل الدخول، بحساب Google أو ببريد وكلمة مرور، يضيف المزامنة بين الموقع وتطبيق أندرويد.",
+      },
+    },
+    {
+      q: { en: "Does it work without internet?", ar: "هل يعمل بلا إنترنت؟" },
+      a: {
+        en: "In part. The library opens without a connection, in the Android app and in a browser that has opened Voxa before, so saved texts can be read, searched and edited. Transcribing, summaries, translation and questions need the internet.",
+        ar: "جزئياً. تُفتح المكتبة بلا اتصال في تطبيق أندرويد، وفي أي متصفح سبق فتح Voxa فيه، فتبقى القراءة والبحث والتعديل في النصوص المحفوظة متاحة. أما التفريغ والتلخيص والترجمة والأسئلة فتحتاج إلى الإنترنت.",
       },
     },
     {

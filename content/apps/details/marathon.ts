@@ -14,7 +14,6 @@ export const detail: AppDetail = {
   facts: [
     { en: "Free", ar: "مجاني" },
     { en: "No ads, no subscriptions", ar: "بلا إعلانات وبلا اشتراكات" },
-    { en: "Android app", ar: "تطبيق أندرويد" },
     { en: "In Arabic", ar: "بالعربية" },
     { en: "Needs a Google account", ar: "يحتاج حساب Google" },
   ],
