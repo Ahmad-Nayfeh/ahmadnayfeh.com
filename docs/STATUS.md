@@ -26,6 +26,8 @@ Updated 2026-12-25. The hand-over between sessions. Rewrite it, do not append. H
 - `std-check` E-45: the four quiet catches are meant (sign-out help of the browser, the note about the last publish, the page without storage, a lost answer that is asked again).
 - Titles, descriptions, sitemap, language pairs and structured data of all 48 listed pages: no fault. Three article titles are a little longer than a search result shows (70 to 72 letters); they are the owner's titles.
 - The project lines in the CV and on the home page still hold after the corrections of the project pages.
+- Open: when `/admin/` is reloaded again and again within a fraction of a second, React now and then reports #418 (about 1 to 4 of 120 in five runs, none in 750 others with a listener in the page). The page repairs itself. Not the cause: the address arriving in parts (30 cases), typing early. Cause not found.
+- Photographed at 1440 x 900 on one sheet (2026-12-25): six pages light, six dark, both languages; nothing out of line.
 
 ## At the start of a round
 
