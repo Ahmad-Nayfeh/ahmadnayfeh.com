@@ -70,5 +70,5 @@
 | `public/apps/<app>/` | Downloads, update files and running web apps, published by each app |
 | `public/images/` | Pictures of the pages |
 | `resume-src/`, `public/resume.pdf` | The CV and its source |
-| `notebook-code/` | The scripts behind the articles; `project-checks/`: later checks of what the project pages claim; `phone-figures/`: the phone versions of the pictures in the three older articles and of the wind project's forecasts |
+| `notebook-code/` | The scripts behind the articles; `project-checks/`: later checks of what the project pages claim; `phone-figures/`: the phone versions of the pictures in the three older articles of the wind project's forecasts and of the app screenshots (`screens.py`) |
 | `.github/workflows/deploy.yml` | Check, build, publish |

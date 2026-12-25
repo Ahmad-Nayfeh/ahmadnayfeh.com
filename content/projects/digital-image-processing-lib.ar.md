@@ -39,9 +39,9 @@ result: "تطبيق تفاعلي بتسع وحدات لمعالجة الصور"
 
 ## لقطات من التطبيق
 
-![رفع صورة واختيار وحدة](/images/projects/digital-image-processing-lib/demo1.webp)
-![معاينة التحسين مع المدرجات التكرارية اللونية قبله وبعده](/images/projects/digital-image-processing-lib/demo2.webp)
-![سلسلة معالجة من خطوتين مع الصورة بعد كل خطوة وقيم PSNR و SSIM النهائية](/images/projects/digital-image-processing-lib/demo3.webp)
+![لوحة التحكم: صورة أزهار مرفوعة وقائمة اختيار الوحدة](/images/projects/digital-image-processing-lib/demo1.webp)
+![صورة داكنة قبل التحسين وبعده مع المدرجات التكرارية اللونية: بعد التحسين تنتقل المنحنيات إلى قيم أفتح](/images/projects/digital-image-processing-lib/demo2.webp)
+![سلسلة معالجة من خطوتين: الأصل، ثم الصورة المحسّنة، ثم الصورة بعد تدويرها، مع القيم النهائية PSNR 9.34 dB و SSIM 0.398](/images/projects/digital-image-processing-lib/demo3.webp)
 
 ## الأدوات المستخدمة
 

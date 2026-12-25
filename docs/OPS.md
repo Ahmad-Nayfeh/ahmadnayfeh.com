@@ -9,7 +9,7 @@ Active. Published by every push to `main` (`deploy.yml`: check, build, publish; 
 ## Monitors
 `watch.yml`, daily: every address answers, downloads match their release files, the certificate has 14 days left and the domain 30, every page passes in a browser, the panel saves (against a stand-in), and the experiments give the projects' own numbers.
 
-`check.yml`, after a push and every Monday: secrets in the history (`.gitleaks.toml` says what is allowed and why), packages with known faults, licences, unsafe code. Dependabot proposes updates once a week; a session merges them when the checks are green.
+`check.yml`, after a push and every Monday: secrets in the history (`.gitleaks.toml` says what is allowed and why), packages with known faults, licences, unsafe code. Dependabot proposes updates once a week; a session reads the notes, looks at the pages and applies them (D-017).
 
 ## Alerts
 | Alert | Who | First action |

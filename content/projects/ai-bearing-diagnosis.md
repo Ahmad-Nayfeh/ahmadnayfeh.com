@@ -51,7 +51,7 @@ result: "100% on an unseen motor load; 87% with 50% added noise"
 - **Noise is where it breaks.** At 50% noise, ball faults are mostly mistaken for inner-race faults (BF recall 9%). At 75%, almost everything is called an inner-race fault. A real sensor in a noisy plant would need noise augmentation in training, or denoising before the model.
 - **The app handles real-length signals.** Inputs shorter than a window are extended by reflection padding; longer ones are cut into overlapping windows, and the class probabilities are averaged across them.
 
-![The Streamlit app](/images/projects/ai-bearing-diagnosis/demo.webp)
+![The app with a noisy test signal loaded: the waveform, and the diagnosis Ball Fault at 99.95%](/images/projects/ai-bearing-diagnosis/demo.webp)
 
 ## Built with
 

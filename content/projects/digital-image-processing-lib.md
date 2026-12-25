@@ -38,9 +38,9 @@ Upload an image, pick a module, adjust its parameters, and preview the effect. A
 
 ## Screens
 
-![Uploading an image and choosing a module](/images/projects/digital-image-processing-lib/demo1.webp)
-![Previewing an enhancement with before-and-after colour histograms](/images/projects/digital-image-processing-lib/demo2.webp)
-![A two-step pipeline with the image after each step and final PSNR and SSIM](/images/projects/digital-image-processing-lib/demo3.webp)
+![The control panel: an uploaded photo of flowers and the list for choosing a module](/images/projects/digital-image-processing-lib/demo1.webp)
+![A dark photo before and after enhancement with their colour histograms: after it, the curves move to brighter values](/images/projects/digital-image-processing-lib/demo2.webp)
+![A two-step pipeline: the original, the enhanced image, then the rotated one, with the final PSNR 9.34 dB and SSIM 0.398](/images/projects/digital-image-processing-lib/demo3.webp)
 
 ## Built with
 

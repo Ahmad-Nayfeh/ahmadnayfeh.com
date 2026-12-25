@@ -56,7 +56,7 @@ Dice scores. "Project" is the test set as the project scored it. "Recheck" is fi
 - **The test score is optimistic.** The split was made per slice, not per patient, so neighbouring slices of the same patient appear in both training and test sets, and they look almost identical. The test also contains only slices with tumor, so false alarms on healthy slices are not measured. A per-patient split, with healthy slices included, is the honest next step and would likely give a lower score.
 - **This is a learning project, not a clinical tool.** Nothing here has been validated for medical use.
 
-![Comparing a prediction with the ground truth in the app](/images/projects/mri-tumor-segmentation/demo.webp)
+![The app with a slider over each picture: the scan against the predicted mask, and the prediction against the ground truth](/images/projects/mri-tumor-segmentation/demo.webp)
 
 ## Built with
 
