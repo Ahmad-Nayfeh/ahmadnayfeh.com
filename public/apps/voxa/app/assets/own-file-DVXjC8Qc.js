@@ -1,0 +1,1 @@
+async function e(e,t=800){let n;for(let r=0;r<3;r++){r&&await new Promise(e=>setTimeout(e,t*r));try{let t=await fetch(r?e.replace(/\/(?=[^/]+$)/,`/`.repeat(r+1)):e,r?{cache:`reload`}:void 0);if(t.ok)return t;n=Error(`${e}: ${t.status}`)}catch(e){n=e}}throw n}export{e as t};

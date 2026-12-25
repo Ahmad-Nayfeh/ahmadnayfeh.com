@@ -1,0 +1,1 @@
+import{i as e,x as t}from"./diag-Cd91mb7h.js";import{u as n}from"./time-CFi-rAWN.js";import{C as r}from"./kit-C68ye68s.js";var i=(i,a)=>t(i,a).catch(t=>{e(`save`,t.message),r(n(`errGeneric`),`danger`)});export{i as t};
