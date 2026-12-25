@@ -425,6 +425,20 @@
     .site-header {
       position: relative;
     }
+    /* The whole window scrolls: beside a fixed field its list had room for one line. */
+    .dialog > div,
+    .dialog ul {
+      max-height: none;
+      overflow: visible;
+    }
+    /* The icons beside the words leave no room for the words, and a field without room writes Arabic backwards. */
+    .field.field-search {
+      padding-inline: var(--ds-space-2);
+    }
+    .field-search ~ button,
+    :has(> .field-search) > svg {
+      display: none;
+    }
   }
   .site-bar {
     min-height: var(--ds-size-top-bar);

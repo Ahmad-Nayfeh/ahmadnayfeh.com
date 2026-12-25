@@ -79,8 +79,8 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
         className="dialog on-raised mt-4 sm:mt-16"
       >
         <div className="flex max-h-[80dvh] flex-col p-6">
-          <div className="flex items-center gap-2">
-            <div className="flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-0 flex-[1_1_7rem]">
               <SearchField
                 inputRef={input}
                 aria-label={d.open}
