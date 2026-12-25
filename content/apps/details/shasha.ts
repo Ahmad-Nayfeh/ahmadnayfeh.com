@@ -8,8 +8,8 @@ export const detail: AppDetail = {
     ar: "يوتيوب هادئ لتلفاز البيت",
   },
   intro: {
-    en: "A calm YouTube for the family TV: no ads, no sign-in, and protection for children. On the TV, each child has a profile that shows only the channels you allow, with a daily time limit and set viewing hours. All of it is managed with the remote or from your phone.",
-    ar: "يوتيوب هادئ لتلفاز البيت: بلا إعلانات ولا تسجيل دخول، وبحماية للأطفال. على التلفاز لكل طفل ملف لا يرى فيه إلا القنوات المسموحة، بوقت يومي ومواعيد محددة. ويُدار كله بالريموت أو من الجوال.",
+    en: "No ads, no sign-in, and protection for children. On the TV, each child has a profile that shows only the channels you allow, with a daily time limit and set viewing hours. All of it is managed with the remote or from your phone.",
+    ar: "بلا إعلانات ولا تسجيل دخول، وبحماية للأطفال. على التلفاز لكل طفل ملف لا يرى فيه إلا القنوات المسموحة، بوقت يومي ومواعيد محددة. ويُدار كله بالريموت أو من الجوال.",
   },
   facts: [
     { en: "Free", ar: "مجاني" },
@@ -18,18 +18,18 @@ export const detail: AppDetail = {
     { en: "TV: Android 7.1 or newer, and Fire TV", ar: "للتلفاز: أندرويد 7.1 فأحدث و Fire TV" },
     { en: "Phone: Android 8 or newer", ar: "للجوال: أندرويد 8 فأحدث" },
   ],
+  // A TV cannot open the file by itself the first time, so the kit comes first; the bare file is for those who know how.
   downloads: [
     {
-      label: { en: "Download the TV app (APK)", ar: "تنزيل تطبيق التلفاز (APK)" },
-      href: "shasha-tv.apk",
-      release: "tv",
-      kind: "apk",
+      label: { en: "Setup kit for the TV (ZIP)", ar: "حقيبة التثبيت للتلفاز (ZIP)" },
+      href: "shasha-setup.zip",
+      release: "kit",
+      kind: "zip",
       primary: true,
-      version: "1.11.2",
-      size: "31.8 MB",
+      size: "55.3 MB",
       note: {
-        en: "Google TV and Android TV (Android 7.1 or newer), and Amazon Fire TV (Fire OS 6 or newer)",
-        ar: "Google TV و Android TV (أندرويد 7.1 فأحدث) و Amazon Fire TV (Fire OS 6 فأحدث)",
+        en: "For the first install, from a computer (Windows, Mac or Linux), in about 15 minutes. The steps are further down",
+        ar: "لأول تثبيت، من حاسوب (ويندوز أو ماك أو لينكس)، في نحو ربع ساعة. والخطوات في أسفل الصفحة",
       },
     },
     {
@@ -42,14 +42,15 @@ export const detail: AppDetail = {
       note: { en: "Android 8 or newer", ar: "أندرويد 8 فأحدث" },
     },
     {
-      label: { en: "Setup kit (ZIP)", ar: "حقيبة التثبيت (ZIP)" },
-      href: "shasha-setup.zip",
-      release: "kit",
-      kind: "zip",
-      size: "55.3 MB",
+      label: { en: "The TV app alone (APK)", ar: "تطبيق التلفاز وحده (APK)" },
+      href: "shasha-tv.apk",
+      release: "tv",
+      kind: "apk",
+      version: "1.11.2",
+      size: "31.8 MB",
       note: {
-        en: "For the first install on a TV, from your computer",
-        ar: "لأول تثبيت على التلفاز، من الحاسوب",
+        en: "It is in the kit already. For Google TV and Android TV (Android 7.1 or newer), and Fire TV (Fire OS 6 or newer)",
+        ar: "وهو موجود في الحقيبة. يناسب Google TV و Android TV (أندرويد 7.1 فأحدث) و Fire TV (Fire OS 6 فأحدث)",
       },
     },
   ],
@@ -359,8 +360,8 @@ export const detail: AppDetail = {
   ],
   notes: [
     {
-      en: "After the first install the app updates from inside itself (versions up to 1.10.1 need one more install by hand; see the question on updating below).",
-      ar: "بعد التثبيت الأول يتحدّث التطبيق من داخله (الإصدارات حتى 1.10.1 تحتاج تثبيتاً يدوياً واحداً آخر؛ التفاصيل في سؤال التحديث أدناه).",
+      en: "After the first install the app updates from inside itself (versions up to 1.10.1 need one more install by hand; see the question on updating above).",
+      ar: "بعد التثبيت الأول يتحدّث التطبيق من داخله (الإصدارات حتى 1.10.1 تحتاج تثبيتاً يدوياً واحداً آخر؛ التفاصيل في سؤال التحديث أعلاه).",
     },
     {
       en: "Each new version installs over the previous one, and your data and settings stay as they are.",

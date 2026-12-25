@@ -16,7 +16,6 @@ export const detail: AppDetail = {
     { en: "Arabic and English", ar: "عربي وإنجليزي" },
     { en: "Trial version: no accounts yet", ar: "نسخة تجريبية: الحسابات لم تُفتح بعد" },
     { en: "An assistant arranges your argument", ar: "مساعدٌ يرتّب الحجة" },
-    { en: "Public or private debates", ar: "مناظرات عامة أو خاصة" },
     { en: "Practise against a bot, beginner or advanced, no account needed", ar: "تدريب مع خصمٍ آلي، بمستويين، بلا حساب" },
   ],
   downloads: [
@@ -68,15 +67,15 @@ export const detail: AppDetail = {
     {
       title: { en: "An argument, not an audience", ar: "الحجة لا الجمهور" },
       body: {
-        en: "Others can read public debates, but cannot comment, vote or react, so nobody wins by mockery. Mocking phrases are left out of an argument before it is published.",
-        ar: "يقرأ الناس المناظرات العامة، لكن لا تعليق ولا تصويت ولا إعجاب، فلا أحد يكسب بالسخرية. وتُبعَد العبارات الساخرة من الحجة قبل نشرها.",
+        en: "Once accounts open, others can read public debates, but cannot comment, vote or react, so nobody wins by mockery. Mocking phrases are left out of an argument before it is published.",
+        ar: "مع فتح الحسابات يقرأ الناس المناظرات العامة، لكن لا تعليق ولا تصويت ولا إعجاب، فلا أحد يكسب بالسخرية. وتُبعَد العبارات الساخرة من الحجة قبل نشرها.",
       },
     },
     {
       title: { en: "Public or private", ar: "عامة أو خاصة" },
       body: {
-        en: "A public debate is shown to readers after review. A private one is seen only by its two sides.",
-        ar: "المناظرة العامة يقرؤها الناس بعد المراجعة، والخاصة لا يراها إلا طرفاها.",
+        en: "Once accounts open: a public debate is shown to readers after review. A private one is seen only by its two sides.",
+        ar: "مع فتح الحسابات: المناظرة العامة يقرؤها الناس بعد المراجعة، والخاصة لا يراها إلا طرفاها.",
       },
     },
     {
