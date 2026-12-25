@@ -13,9 +13,11 @@ export default function EarlyPress() {
     early.stop()
     delete window.earlyPress
     if (!early.last || Date.now() - early.last.at > PATIENCE) return
-    const { control } = early.last
+    const { control, state } = early.last
     // After the other parts of the page have taken over their controls too.
     setTimeout(() => {
+      // Pressed in the very moment the page woke up, and answered: a second press would close the menu again.
+      if (`${control.ariaExpanded}/${control.ariaPressed}` !== state) return
       const place = (control.closest("label") ?? control).getBoundingClientRect()
       if (!control.isConnected || place.bottom < 0 || place.top > innerHeight) return
       // The browser has marked the choice already; without this the press would change nothing.

@@ -38,7 +38,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
     { name: d.nav.about, path: localePath(locale, "/about/") },
   ]
 
+  // Another page: the menu closes. Not at the start, when it may just have been opened.
+  const shownPath = useRef(pathname)
   useEffect(() => {
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
     setIsOpen(false)
   }, [pathname])
 

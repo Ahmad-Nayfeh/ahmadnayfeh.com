@@ -1,4 +1,4 @@
-import type React from "react"
+import { Fragment, type ReactNode } from "react"
 import "@/app/globals.css"
 import EarlyPress from "@/components/layout/EarlyPress"
 import { rememberPress } from "@/lib/early-press"
@@ -31,7 +31,7 @@ const policy = [
 ].join("; ")
 
 /** The whole page frame for one language: <html>, header, main, footer. */
-export default function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+export default function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const d = t(locale)
   return (
     <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
@@ -68,7 +68,10 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
           <div className="relative flex min-h-screen flex-col">
             <Navbar locale={locale} />
             <main id="main" tabIndex={-1} className="flex-1 outline-none">
-              {children}
+              {/* The key matters: it keeps a step between <main> and the content. When the content is a moment late,
+                  React reads the step above it again; if that is <main>, it looks for it in the wrong place, reports
+                  error 418 and builds the whole page again. */}
+              <Fragment key="content">{children}</Fragment>
             </main>
             <Footer locale={locale} />
           </div>
