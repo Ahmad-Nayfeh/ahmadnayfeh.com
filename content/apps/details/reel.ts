@@ -111,8 +111,8 @@ export const detail: AppDetail = {
     {
       title: { en: "Song lyrics", ar: "كلمات الأغنية" },
       body: {
-        en: "Lyrics saved inside the song's file show on the music screen. When they carry times, the line being sung is marked, and a tap on a line goes to it.",
-        ar: "الكلمات المحفوظة داخل ملف الأغنية تظهر في شاشة الموسيقى. وإن كانت مؤقَّتة يتميّز السطر الجاري، ولمس أي سطر ينتقل إليه.",
+        en: "Lyrics saved inside the song's file, or added from a lyrics file (LRC), show on the music screen. When they carry times, the line being sung is marked, and a tap on a line goes to it.",
+        ar: "الكلمات المحفوظة داخل ملف الأغنية، أو المضافة من ملف كلمات (LRC)، تظهر في شاشة الموسيقى. وإن كانت مؤقَّتة يتميّز السطر الجاري، ولمس أي سطر ينتقل إليه.",
       },
     },
     {
