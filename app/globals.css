@@ -17,8 +17,8 @@
 
 /*
  * Safari puts some Arabic words above or below their line (WebKit bug 285708): a word that ends in a mark, such as
- * the dots of «في» or a shadda, when the space after it comes from another font file. The font pack takes every space
- * from the Latin file. These are the pack's Arabic files again, with the space in them, for Arabic text only.
+ * the dots of «في» or a shadda, when the space after it comes from another font face, even of the same file (the
+ * font pack's own fix, 1.25.1, does that). So here the space and the letters are one face, for Arabic text only.
  */
 @font-face {
   font-family: "Fustat Arabic";
@@ -59,6 +59,43 @@
   --ds-font-family-ui: "Plex Arabic", "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
   --ds-font-family-display: "Fustat Arabic", "Fustat", "Plex Arabic", "IBM Plex Sans Arabic", sans-serif;
   --ds-font-family-reading: "Naskh Arabic", "Noto Naskh Arabic", "Plex Arabic", "IBM Plex Sans Arabic", serif;
+}
+
+/*
+ * The font pack takes the space between words from its Arabic files as well. An English
+ * page would fetch 90 KB of Arabic letters for its spaces, so there it comes from the Latin files.
+ */
+@font-face {
+  font-family: "Latin space";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-400-latin.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0;
+}
+@font-face {
+  font-family: "Latin space";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-500-latin.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0;
+}
+@font-face {
+  font-family: "Latin space";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-600-latin.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0;
+}
+@font-face {
+  font-family: "Latin space display";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/fustat-200-800-latin.woff2") format("woff2");
+  unicode-range: U+0020, U+00A0;
+}
+:root[lang="en"] {
+  --ds-font-family-ui: "Latin space", "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --ds-font-family-display: "Latin space display", "Fustat", "IBM Plex Sans Arabic", sans-serif;
 }
 
 @layer base {

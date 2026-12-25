@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowLeft, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowLeft, ArrowUpRight, MousePointerClick } from "lucide-react"
 import Hero from "@/components/home/Hero"
 import WorkSection from "@/components/home/WorkSection"
 import SectionTitle from "@/components/SectionTitle"
@@ -6,6 +6,7 @@ import { FlagshipRow } from "@/components/apps/AppRow"
 import { getAllPosts, getAllProjects, getHomeContent, getRecentPosts, getWorkContent } from "@/lib/content"
 import { apps, flagshipApp, otherApps } from "@/content/apps"
 import { siteConfig, tierOf } from "@/config/site"
+import { hasDemo } from "@/lib/demos"
 import { isHidden, settings } from "@/lib/settings"
 import Words from "@/components/Words"
 import { localePath, t, type Locale } from "@/i18n"
@@ -34,7 +35,7 @@ export default async function HomeView({ locale }: { locale: Locale }) {
       text: d.apps.description,
       all: d.apps.all,
       count: apps.length,
-      items: homeApps.map((app) => ({ key: app.slug, href: localePath(locale, `/apps/${app.slug}/`), name: app.name[locale], icon: app.icon, lang: undefined })),
+      items: homeApps.map((app) => ({ key: app.slug, href: localePath(locale, `/apps/${app.slug}/`), name: app.name[locale], icon: app.icon, lang: undefined, tryable: false })),
     },
     show("projects") && {
       key: "projects",
@@ -42,7 +43,7 @@ export default async function HomeView({ locale }: { locale: Locale }) {
       text: d.projects.description,
       all: d.projects.all,
       count: projects.length,
-      items: selected.map((p) => ({ key: p.slug, href: localePath(locale, `/projects/${p.slug}/`), name: p.title, icon: undefined, lang: p.lang === "ar" ? ("ar" as const) : ("en" as const) })),
+      items: selected.map((p) => ({ key: p.slug, href: localePath(locale, `/projects/${p.slug}/`), name: p.title, icon: undefined, lang: p.lang === "ar" ? ("ar" as const) : ("en" as const), tryable: hasDemo(p.slug) })),
     },
     show("notebook") &&
       allPosts.length > 0 && {
@@ -52,7 +53,7 @@ export default async function HomeView({ locale }: { locale: Locale }) {
         all: d.notebook.all,
         count: allPosts.length,
         // Writings keep their own language and direction.
-        items: posts.map((p) => ({ key: p.slug, href: localePath(locale, `/notebook/${p.slug}/`), name: p.title, icon: undefined, lang: p.lang })),
+        items: posts.map((p) => ({ key: p.slug, href: localePath(locale, `/notebook/${p.slug}/`), name: p.title, icon: undefined, lang: p.lang, tryable: false })),
       },
   ].filter((l): l is Exclude<typeof l, false> => !!l)
 
@@ -78,7 +79,14 @@ export default async function HomeView({ locale }: { locale: Locale }) {
                       <a href={item.href} className="row-link -mx-3 flex min-h-12 items-center gap-3 px-3 py-2 text-ds-label">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {item.icon && <img src={item.icon} alt="" width={32} height={32} className="app-icon h-8 w-8" />}
-                        <Words lang={item.lang} className="min-w-0 flex-1">{item.name}</Words>
+                        <span className="min-w-0 flex-1">
+                          <Words lang={item.lang} className="block">{item.name}</Words>
+                          {item.tryable && (
+                            <span className="needs-js mt-1 flex items-center gap-1 text-ds-caption font-normal text-ds-fg-secondary">
+                              <MousePointerClick size={16} aria-hidden /> {d.projectsPage.tryable}
+                            </span>
+                          )}
+                        </span>
                       </a>
                     </li>
                   ))}

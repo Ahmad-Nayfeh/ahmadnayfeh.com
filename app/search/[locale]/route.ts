@@ -14,12 +14,13 @@ const DEMO_WORDS = "try demo experiment interactive تجربة تجريب تفا
 export const dynamic = "force-static"
 export const generateStaticParams = () => locales.map((l) => ({ locale: `${l}.json` }))
 
-/** The text of an app's features and extra sections, and the questions it answers. */
+/** The text of an app's features and extra sections, its facts, and the questions it answers. */
 function said(slug: string, locale: Locale): string[] {
   const detail = appDetails[slug]
   if (!detail) return []
+  const { appPage } = t(locale)
   const items = [...detail.features, ...(detail.sections ?? []).flatMap((s) => s.items)]
-  return [detail.tagline[locale], ...items.map((i) => `${i.title[locale]}: ${i.body[locale]}`), ...(detail.faq ?? []).map((f) => f.q[locale])]
+  return [detail.tagline[locale], ...items.map((i) => `${i.title[locale]}: ${i.body[locale]}`), ...(detail.faq ?? []).map((f) => `${f.q[locale]} ${f.a[locale]}`), detail.facts.map((f) => f[locale]).join(" · "), ...(detail.downloads.some((x) => x.kind === "apk") ? [`${appPage.warning} ${appPage.warningText}`] : [])]
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ locale: string }> }) {

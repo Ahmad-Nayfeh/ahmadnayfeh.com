@@ -4,13 +4,13 @@
  */
 export const searchWords: Record<string, string> = {
   shadhra: "quote notes highlights read later اقتباس قراءة ملاحظات خواطر مكتبة شذرات",
-  khatwa: "pedometer step counter steps walking fitness health lock phone عداد خطوات مشي رياضة صحة لياقة قفل الهاتف الجوال الموبايل",
+  khatwa: "pedometer step counter steps walking fitness health lock phone عداد خطوات مشي رياضة صحة لياقة قفل الهاتف الجوال الموبايل backup نسخ احتياطي",
   marathon: "book club reading group challenge نادي قراءة جماعية جماعي مجموعة تحدي كتب ماراثون",
   shasha: "youtube kids children television no ads adblock يوتيوب أطفال للأطفال تلفزيون التلفاز بدون إعلانات",
   voxa: "transcribe transcription speech to text audio dictation translate translation تفريغ تحويل الصوت إلى نص كتابة الصوت محاضرات اجتماعات ترجمة فوكسا فوكسة",
   munazara: "debate argument logic discussion نقاش جدل حوار منطق مناظرات",
   "grid-shift": "electricity power engineering game grid shift ألعاب لعبة كهرباء شبكة تيار",
-  reel: "video player music mp4 mkv ريل مشغل فيديو أفلام موسيقى صوت",
+  reel: "video player music mp4 mkv ريل مشغل فيديو أفلام موسيقى صوت أغاني الأغاني backup نسخ احتياطي",
   aljazari: "puzzle engineering game water machines ألعاب لعبة ألغاز ميكانيكا آلات ماكينات",
   "distill-ssl": "machine learning self supervised تعلم الآلة تعلم عميق ذكاء اصطناعي",
   "mri-tumor-segmentation": "tumour cancer medical machine learning ورم أورام سرطان طبي أشعة تعلم الآلة ذكاء اصطناعي",
