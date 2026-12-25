@@ -1,0 +1,1 @@
+import{u as e}from"./time-Ds1iD2Jx.js";import{C as t}from"./kit-C9BUDVk0.js";function n(){t(e(`errNoKey`),`info`,{label:e(`setupAction`),run:()=>{location.hash=`#/settings/service?ret=1`}})}export{n as t};
