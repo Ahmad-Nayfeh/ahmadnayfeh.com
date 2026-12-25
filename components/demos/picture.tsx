@@ -2,6 +2,7 @@
 
 import { useRef } from "react"
 import { ImagePlus } from "lucide-react"
+import { fetchFile } from "@/lib/fetch-file"
 import { t, type Locale } from "@/i18n"
 
 /** Side of the square the experiments work on. */
@@ -23,9 +24,7 @@ export async function readGrey(source: Blob): Promise<Float64Array> {
 }
 
 export async function fetchSample(): Promise<Blob> {
-  const answer = await fetch(SAMPLE)
-  if (!answer.ok) throw new Error(String(answer.status))
-  return answer.blob()
+  return (await fetchFile(SAMPLE)).blob()
 }
 
 export function paint(canvas: HTMLCanvasElement | null, grey: (i: number) => number) {

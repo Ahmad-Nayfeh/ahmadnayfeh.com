@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { fetchFile } from "@/lib/fetch-file"
 import Slider from "@/components/demos/Slider"
 import { INPUT, forecast, miss, type Forecast, type TestHours } from "@/lib/wind"
 import { t, type Locale } from "@/i18n"
@@ -25,8 +26,8 @@ export default function WindDemo({ locale }: { locale: Locale }) {
   const [week, setWeek] = useState(2)
 
   useEffect(() => {
-    fetch(FILE)
-      .then((a) => (a.ok ? a.json() : Promise.reject(new Error(String(a.status)))))
+    fetchFile(FILE)
+      .then((a) => a.json())
       .then(setData, () => setFailed(true))
   }, [])
 

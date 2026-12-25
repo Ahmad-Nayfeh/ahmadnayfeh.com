@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { fetchFile } from "@/lib/fetch-file"
 import Slider from "@/components/demos/Slider"
 import { CLASSES, WINDOW, classify, modelFrom, noise } from "@/lib/cnn"
 import { t, type Locale } from "@/i18n"
@@ -16,9 +17,7 @@ const ORDER = ["normal", "ball", "inner", "outer"] as const
 type Kind = (typeof ORDER)[number]
 
 async function read(name: string) {
-  const answer = await fetch(`${FILES}/${name}`)
-  if (!answer.ok) throw new Error(String(answer.status))
-  return answer.arrayBuffer()
+  return (await fetchFile(`${FILES}/${name}`)).arrayBuffer()
 }
 
 async function load() {

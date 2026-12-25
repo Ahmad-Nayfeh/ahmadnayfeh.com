@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import SearchField from "@/components/SearchField"
 import { Search, X } from "lucide-react"
+import { fetchFile } from "@/lib/fetch-file"
 import { reason, search, type SearchEntry } from "@/lib/search"
 import Words from "@/components/Words"
 import { resultsLabel, t, type Locale } from "@/i18n"
@@ -32,8 +33,8 @@ export default function SiteSearch({ locale }: { locale: Locale }) {
   const load = () => {
     if (entries || loading.current) return
     loading.current = true
-    fetch(`/search/${locale}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    fetchFile(`/search/${locale}.json`)
+      .then((r) => r.json())
       .then((list) => {
         setEntries(list)
         setFailed(false)

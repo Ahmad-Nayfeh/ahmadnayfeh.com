@@ -140,7 +140,7 @@ export default function AppView({ slug, locale }: { slug: string; locale: Locale
       </PageHeader>
 
       {detail.video && (
-        <section id="video" className="wrap">
+        <section id="video" className="wrap no-print">
           <SectionTitle title={d.appPage.video} />
           <video controls preload="none" poster={detail.video.poster} className="aspect-video w-full rounded-card" aria-label={detail.video.title[locale]}>
             <source src={detail.video.src} type="video/mp4" />
