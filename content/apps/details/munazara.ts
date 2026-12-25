@@ -89,15 +89,15 @@ export const detail: AppDetail = {
     {
       title: { en: "Review, keep and share", ar: "مراجعة وحفظ ومشاركة" },
       body: {
-        en: "When a debate is decided you see why it ended that way, what you did well and what to do differently next time. Watch any debate step by step, as it stood after each move. Then start a second round from the very point where you still disagree. Copy the whole debate as text, print it, or share a link to a single premise. What you are writing is kept on your device until you send it.",
-        ar: "بعد الحسم يظهر لماذا انتهت المناظرة هكذا، وما كان جيداً وما يحسن تغييره في المرة القادمة. ثم يمكن بدء جولة ثانية من موضع الخلاف نفسه. ويمكن عرض أي مناظرة خطوة بخطوة، كما كانت بعد كل ردّ، ونسخها نصاً، وطباعتها، ومشاركة رابط إلى مقدمة بعينها. والمكتوب محفوظ على الجهاز حتى يُرسل.",
+        en: "When a debate is decided you see why it ended that way, what you did well and what to do differently next time. Watch any debate step by step, as it stood after each move. Then start a second round from the very point where you still disagree. Copy the whole debate as text, print it, or share a link to a single premise. What you are writing is kept on your device until you send it. Your practice can be saved to a file and opened on another phone.",
+        ar: "بعد الحسم يظهر لماذا انتهت المناظرة هكذا، وما كان جيداً وما يحسن تغييره في المرة القادمة. ثم يمكن بدء جولة ثانية من موضع الخلاف نفسه. ويمكن عرض أي مناظرة خطوة بخطوة، كما كانت بعد كل ردّ، ونسخها نصاً، وطباعتها، ومشاركة رابط إلى مقدمة بعينها. والمكتوب محفوظ على الجهاز حتى يُرسل. ويمكن حفظ التدريب في ملف وفتحه على جوال آخر.",
       },
     },
     {
       title: { en: "Learn as you debate", ar: "التعلّم أثناء المناظرة" },
       body: {
-        en: "Start with three quick exercises: “Where is the flaw?”, “Which reply fits?” and “What is missing?”. Then practise against a bot on a topic you choose, at a beginner or advanced level; some of its arguments hide a weak premise for you to find. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
-        ar: "البداية ثلاثة تمارين سريعة: «أين الخلل؟» و«ما الردّ الأنسب؟» و«ما المقدمة الناقصة؟»، ثم تدريب مع خصم آلي بمستويين وفي موضوع من اختيار المستخدم، وفي بعض حججه مقدمة ضعيفة يُطلب اكتشافها. وفي المناظرات الحقيقية يشرح المدرّب المطلوب ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
+        en: "Start with three quick exercises, 52 questions in all: “Where is the flaw?”, “Which reply fits?” and “What is missing?”. Then practise against a bot on a topic you choose, at a beginner or advanced level; some of its arguments hide a weak premise for you to find. In your real debates a coach says what is waiting on you and what each reply means, until you hide it. Tap a term such as ilzam or ifham to read what it means, and open the timeline to follow a debate move by move.",
+        ar: "البداية ثلاثة تمارين سريعة فيها 52 سؤالاً: «أين الخلل؟» و«ما الردّ الأنسب؟» و«ما المقدمة الناقصة؟»، ثم تدريب مع خصم آلي بمستويين وفي موضوع من اختيار المستخدم، وفي بعض حججه مقدمة ضعيفة يُطلب اكتشافها. وفي المناظرات الحقيقية يشرح المدرّب المطلوب ومعنى كل ردّ، ويمكن إخفاؤه. والضغط على مصطلح مثل «إلزام» أو «إفحام» يعرض معناه، و«المجرى» يعرض المناظرة ردّاً ردّاً.",
       },
     },
     {
