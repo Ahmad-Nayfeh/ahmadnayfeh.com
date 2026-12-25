@@ -1,0 +1,1 @@
+import{u as e}from"./time-CFi-rAWN.js";import{C as t}from"./kit-C68ye68s.js";function n(){t(e(`errNoKey`),`info`,{label:e(`setupAction`),run:()=>{location.hash=`#/settings/service?ret=1`}})}export{n as t};
