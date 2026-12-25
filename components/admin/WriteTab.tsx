@@ -8,7 +8,7 @@ import { BLOG_DIR, GitHubError, explain, putBase64, putFile } from "@/lib/github
 import { buildPostFile, draftFromPost, draftHasText, emptyDraft, fileSlug, type Draft, type Kind, type Lang } from "@/lib/notebook-file"
 import { readPicture } from "@/lib/picture"
 import DateField from "./DateField"
-import { DRAFT_NAME, loadDraft } from "./draft"
+import { DRAFT_NAME, editPicturesName, forgetEdit, keepEdit, loadDraft, loadEdit } from "./draft"
 import { field, hint, labelCls, smallBtn, type Editing, type Panel } from "./ui"
 
 const Preview = dynamic(() => import("./Preview"), { ssr: false, loading: () => <p className={hint}>...</p> })
@@ -30,9 +30,9 @@ function keep(name: string, value: unknown) {
   }
 }
 
-function loadPictures(): Record<string, string> {
+function loadPictures(name = PICTURES_NAME): Record<string, string> {
   try {
-    const saved = JSON.parse(localStorage.getItem(PICTURES_NAME) ?? "null")
+    const saved = JSON.parse(localStorage.getItem(name) ?? "null")
     return saved && typeof saved === "object" ? saved : {}
   } catch {
     return {}
@@ -55,6 +55,8 @@ export default function WriteTab({
   const [saving, setSaving] = useState(false)
   const [problem, setProblem] = useState("")
   const [preview, setPreview] = useState(false)
+  /** Changes to a published entry, kept from an earlier visit, are in the form. */
+  const [restored, setRestored] = useState(false)
   /** Pictures added here and not yet on the site: address on the site → content (base64). */
   const [pictures, setPictures] = useState<Record<string, string>>({})
   const body = useRef<HTMLTextAreaElement>(null)
@@ -62,21 +64,40 @@ export default function WriteTab({
   const tried = useRef<{ entry: string; slug: string } | null>(null)
   const set = <K extends keyof Draft>(name: K, value: Draft[K]) => setDraft((d) => ({ ...d, [name]: value }))
 
-  // Opening an entry fills the form from it; leaving it brings back the unfinished new entry.
+  // Opening an entry fills the form from it, or from the changes to it that were never saved; leaving it brings back the unfinished new entry.
   useEffect(() => {
-    setDraft(editing ? draftFromPost(editing.post) : loadDraft())
-    setPictures(editing ? {} : loadPictures())
+    const kept = editing && loadEdit(editing)
+    setRestored(Boolean(kept))
+    setDraft(editing ? (kept ?? draftFromPost(editing.post)) : loadDraft())
+    setPictures(editing ? (kept ? loadPictures(editPicturesName(editing.path)) : {}) : loadPictures())
     setProblem("")
   }, [editing])
 
   useEffect(() => {
-    if (editing) return
-    keep(DRAFT_NAME, draft)
+    if (!editing) keep(DRAFT_NAME, draft)
   }, [draft, editing])
 
   useEffect(() => {
     if (!editing) keep(PICTURES_NAME, pictures)
   }, [pictures, editing])
+
+  // Written only when the form changes, so that opening an entry never overwrites what is kept for it.
+  const lastEdit = useRef<{ editing: Editing; draft: Draft } | null>(null)
+  useEffect(() => {
+    if (!editing) {
+      lastEdit.current = null
+      return
+    }
+    const before = lastEdit.current
+    lastEdit.current = { editing, draft }
+    // The first pass after opening still holds the form of before.
+    if (before?.editing !== editing) return
+    if (JSON.stringify(draft) === JSON.stringify(draftFromPost(editing.post))) forgetEdit(editing.path)
+    else {
+      keepEdit(editing, draft)
+      keep(editPicturesName(editing.path), pictures)
+    }
+  }, [draft, pictures, editing])
 
   // The same form in a second window: what is typed there appears here, so neither writes an old text over a newer one.
   useEffect(() => {
@@ -131,6 +152,7 @@ export default function WriteTab({
       if (editing) {
         await putFile(keyValue, editing.path, buildPostFile(draft, { existing: editing.post.data }), `Notebook: edit ${title}`, editing.sha)
         slug = editing.post.slug
+        forgetEdit(editing.path)
       } else {
         const entry = JSON.stringify([title, draft.kind, draft.date])
         if (tried.current?.entry !== entry) tried.current = { entry, slug: fileSlug(title, draft.kind, draft.date) }
@@ -172,9 +194,32 @@ export default function WriteTab({
           <p className="text-ds-body">
             النص المفتوح للتعديل: <strong dir="auto">{editing.post.title}</strong>
           </p>
-          <button type="button" onClick={onStopEditing} className={smallBtn}>
+          <button
+            type="button"
+            onClick={() => {
+              forgetEdit(editing.path)
+              onStopEditing()
+            }}
+            className={smallBtn}
+          >
             إلغاء التعديل
           </button>
+          {restored && (
+            <div role="status" className="flex w-full flex-wrap items-center justify-between gap-3">
+              <p className={hint}>في النموذج تعديلات سابقة لم تُحفظ على الموقع.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setDraft(draftFromPost(editing.post))
+                  setPictures({})
+                  setRestored(false)
+                }}
+                className={smallBtn}
+              >
+                العودة إلى النص المنشور
+              </button>
+            </div>
+          )}
         </div>
       )}
 

@@ -53,9 +53,11 @@ export default async function ProjectView({ slug, locale }: { slug: string; loca
   const { name, tagline } = splitTitle(project.title)
   const hasCover = project.coverImage && !project.coverImage.startsWith("/placeholder")
   const Back = locale === "ar" ? ArrowRight : ArrowLeft
-  const facts: { label: string; value: React.ReactNode }[] = [{ label: d.projectsPage.date, value: longDate(project.date, locale) }]
-  if (project.role) facts.push({ label: d.projectsPage.role, value: project.role })
+  // The result first: it is what a visitor in a hurry looks for.
+  const facts: { label: string; value: React.ReactNode }[] = []
   if (project.result) facts.push({ label: d.projectsPage.result, value: project.result })
+  if (project.role) facts.push({ label: d.projectsPage.role, value: project.role })
+  facts.push({ label: d.projectsPage.date, value: longDate(project.date, locale) })
 
   const contentDir = lang === "ar" ? "rtl" : "ltr"
   const demo = hasLink(project.liveDemoUrl)

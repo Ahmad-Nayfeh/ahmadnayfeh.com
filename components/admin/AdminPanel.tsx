@@ -1,7 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { KEY_NAME, checkKey, explain, getSettings, type RemoteSettings } from "@/lib/github"
 import { errorBox, field, hint, labelCls, type AdminItem } from "./ui"
 
@@ -35,6 +35,7 @@ function oldKey() {
 
 export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; projects: AdminItem[] }) {
   const [input, setInput] = useState("")
+  const box = useRef<HTMLInputElement>(null)
   const [checking, setChecking] = useState(false)
   const [problem, setProblem] = useState("")
   /** The key was kept in the browser by an older version of this page. */
@@ -48,6 +49,9 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
     if (key) {
       setInput(key)
       setMoved(true)
+    } else if (box.current?.value) {
+      // Typed, or filled in by a password manager, before this code had arrived: the button must know of it.
+      setInput(box.current.value)
     }
   }, [])
 
@@ -97,7 +101,7 @@ export default function AdminPanel({ apps, projects }: { apps: AdminItem[]; proj
       <label htmlFor="admin-key" className={`${labelCls} mt-6`}>
         المفتاح
       </label>
-      <input id="admin-key" name="password" type="password" autoComplete="current-password" dir="ltr" value={input} onChange={(e) => setInput(e.target.value)} className={field} />
+      <input ref={box} id="admin-key" name="password" type="password" autoComplete="current-password" dir="ltr" value={input} onChange={(e) => setInput(e.target.value)} className={field} />
       {moved && !problem && <p className={hint}>هذا هو المفتاح الذي كان محفوظاً في المتصفح. بعد الدخول لن يبقى محفوظاً هنا، فيُستحسن قبول عرض المتصفح حفظه مع كلمات المرور.</p>}
       {problem && (
         <p role="alert" className={`${errorBox} mt-4`}>
