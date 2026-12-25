@@ -68,6 +68,7 @@
 | `components/views/FailedView.tsx`, `app/(en)/error.tsx`, `app/(ar)/ar/error.tsx` | What a visitor sees when a page's script fails |
 | `scripts/keep-old-files.mjs` | Run by the publish: also carries the styles and scripts of the last week's versions, for pages opened before it |
 | `docs/JOURNEYS.md` | What visitors come to do, walked at phone size, with the result |
+| `docs/SPEED.md` | What a visitor waits for, with limits and measured times |
 | `docs/ACCESSIBILITY.md` | What was tested for accessibility, and the known limits (not shown on the site) |
 | `scripts/ds-public.mjs` | Run after a design system sync; keeps private guides out of this repository |
 | `scripts/notebook/` | Article drafts (switched off) |

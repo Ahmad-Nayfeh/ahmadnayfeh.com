@@ -30,6 +30,27 @@ const policy = [
   "form-action 'none'",
 ].join("; ")
 
+/**
+ * The next page is fetched when a finger or the mouse rests on its link, before the press ends: every link here
+ * loads a whole page, and on a mobile connection that was most of the wait. Only this site's own pages (12 to 30 KB
+ * each): not the apps, the downloads or the panel. Browsers without this feature read past it, and Chrome leaves
+ * it out when the visitor saves data.
+ */
+const nextPage = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/admin/*", "/apps/*/app/*", "/apps/*/join/*", "/*.*"] } },
+          { not: { selector_matches: "[download], [target=_blank]" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+})
+
 /** The whole page frame for one language: <html>, header, main, footer. */
 export default function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const d = t(locale)
@@ -46,6 +67,7 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
         <link rel="stylesheet" href="/fonts/fonts.css" />
         {/* A button pressed before the scripts have arrived: EarlyPress.tsx. */}
         <script dangerouslySetInnerHTML={{ __html: rememberPress }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: nextPage }} />
         {/* Paper is white: the dark theme steps aside while printing. */}
         <script
           dangerouslySetInnerHTML={{
