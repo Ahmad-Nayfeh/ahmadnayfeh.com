@@ -1,16 +1,17 @@
-# Steps only the owner can do
+# خطوات تنتظر أحمد
 
-One list, kept up to date by every session that works on the site. An item is removed when it is done.
-Before adding one, check that it really cannot be done from a session.
+القائمة الوحيدة لما لا يستطيعه غيره في هذا الموقع. تُحذف الخطوة عند إتمامها. قبل إضافة خطوة تُجرَّب أولًا من الجلسة.
 
-| # | Step | Why it needs the owner |
-|---|---|---|
-| 1 | Open the site on your own phone and say what looks wrong | No real phone or Safari in the work environment |
-| 2 | Open `/admin/` on your phone, press "دخول", and accept when the browser offers to save the key. Then switch any app off and on again | Only you hold the key. Every screen was tested against a stand-in for GitHub |
-| 3 | Install the current Shasha by hand once, on the phone and the TV | Version 1.10.1 and older cannot find updates |
-| 4 | Visitor numbers: Cloudflare, Web Analytics, Add a site, `ahmadnayfeh.com`, then send the code it shows | Needs your Cloudflare account |
-| 5 | Put `https://ahmadnayfeh.com` on LinkedIn and on Shadhra's Google Play page | Your accounts |
-| 6 | Optional: a personal photo for the About page | |
-| 7 | Open the bearing project's video in a private window: `https://youtu.be/F31jicRn_A8` | YouTube refuses to describe it to us; it may be private, or only not allowed inside other pages |
-| 8 | Say yes or no: merge the README corrections of `MRI-Tumor-Segmentation` and `WindPowerForecasting-LSTM-RF` (branch `claude/epic-feynman-hu09zj` in each) | The measured results they state are yours; the site already says the corrected ones |
-| 9 | Say yes or no: merge the two-line fix in `Frequency-Decomposition-Explorer` (same branch name) | Merging changes the app that is online. Without it a signal comes back at half its height. After the merge, take the sentence "not yet in the app online" out of the project's page |
+| # | الخطوة | الوقت | لماذا لا يستطيعها غيره |
+|---|---|---|---|
+| 1 | فتح الموقع من هاتفك، وذكر أي شيء يبدو خطأً في الجلسة التي تعتني بالموقع | 5 دقائق | لا يوجد هنا هاتف حقيقي ولا Safari |
+| 2 | فتح `/admin/` من الهاتف، ثم «دخول»، ثم قبول حفظ المفتاح حين يعرضه المتصفح. بعدها إخفاء أي تطبيق وإظهاره من جديد | 5 دقائق | المفتاح عندك وحدك. جُرّبت الشاشات كلها على بديل عن GitHub |
+| 3 | تثبيت نسخة Shasha الحالية يدويًا مرة واحدة، على الهاتف وعلى التلفاز | 10 دقائق | النسخة 1.10.1 وما قبلها لا تجد التحديثات |
+| 4 | أعداد الزوار: في Cloudflare ثم Web Analytics ثم Add a site، وكتابة `ahmadnayfeh.com`، ثم إرسال الكود الذي يظهر (هو كود عام وليس سرًا) | 5 دقائق | يلزم حسابك في Cloudflare. بدونه لا نعرف عدد الزوار |
+| 5 | وضع `https://ahmadnayfeh.com` في LinkedIn وفي صفحة شذرة على Google Play | 5 دقائق | الحسابان لك |
+| 6 | اختياري: صورة شخصية لصفحة «نبذة» | دقيقتان | الصورة عندك |
+| 7 | فتح فيديو مشروع المحامل في نافذة خاصة: `https://youtu.be/F31jicRn_A8`، وذكر هل يعمل | دقيقة | لا يعطينا يوتيوب معلومات عنه: قد يكون خاصًا، أو ممنوع العرض داخل المواقع الأخرى فقط |
+| 8 | نعم أو لا: دمج تصحيح الأرقام في صفحتي المستودعين `MRI-Tumor-Segmentation` و `WindPowerForecasting-LSTM-RF` (الفرع `claude/epic-feynman-hu09zj` في كل منهما) | دقيقة | النتائج نتائجك. الموقع يعرض الأرقام المصحّحة من الآن |
+| 9 | نعم أو لا: دمج تصحيح من سطرين في `Frequency-Decomposition-Explorer` (الفرع نفسه) | دقيقة | الدمج يغيّر التطبيق المنشور. بدونه تعود الإشارة بنصف ارتفاعها |
+
+للجلسة بعد دمج الخطوة 9: حذف جملة "not yet in the app online" ومقابلها العربي من صفحة المشروع.

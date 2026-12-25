@@ -40,7 +40,10 @@ export const detail: AppDetail = {
   video: {
     src: "/apps/voxa/media/voxa-tour.mp4",
     poster: "/apps/voxa/media/voxa-tour.jpg",
-    title: { en: "Voxa in one minute", ar: "Voxa في دقيقة" },
+    title: {
+      en: "Voxa in one minute: a recording becomes text, then a summary, answers, search and files (silent, with Arabic on-screen text)",
+      ar: "Voxa في دقيقة: من التسجيل إلى النص، ثم الملخّص والأسئلة والبحث والتصدير (بلا صوت، بنصوص عربية على الشاشة)",
+    },
   },
   features: [
     {
